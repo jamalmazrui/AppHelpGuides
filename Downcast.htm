@@ -1,8 +1,8 @@
 ﻿<!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US" xml:lang="en-US">
 <head>
   <meta charset="utf-8" />
-  <meta name="generator" content="pandoc 3.12.1" />
+  <meta name="generator" content="pandoc 3.14" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
   <meta name="dcterms.date" content="2026-07-31" />
   <title>Downcast Help Guide</title>
@@ -36,27 +36,6 @@
       }
       h1 {
         font-size: 1.8em;
-      }
-    }
-    @media print {
-      html {
-        color-scheme: light only;
-      }
-      html, body, pre, code {
-        background-color: transparent;
-      }
-      body, a, a:visited, blockquote {
-        color: black;
-      }
-      pre, code {
-        padding: 0;
-      }
-      p, h2, h3 {
-        orphans: 3;
-        widows: 3;
-      }
-      h2, h3, h4 {
-        page-break-after: avoid;
       }
     }
     p {
@@ -164,6 +143,12 @@
       text-decoration: none;
     }
     span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
     div.columns{display: flex; gap: 1.5em;}
     div.column{flex: auto;}
     @media screen {
@@ -180,7 +165,27 @@
       margin: 0 0.8em 0.2em -1.6em;
       vertical-align: middle;
     }
-  </style>
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
 </head>
 <body>
 <header id="title-block-header">
@@ -1478,16 +1483,16 @@ entry</strong>(there may be two)<strong>:</strong></li>
 <li>Click Delete all Files… and confirm by clicking Delete in the
 alert.</li>
 <li>Go to Downcast’s iCloud Syncing options view and wait for each
-option’s state to change from
-<em>Uploading</em><strong><em>to</em></strong><em>Up to Date</em></li>
+option’s state to change from <em>Uploading<strong>to</strong>Up to
+Date</em></li>
 <li>One by one, open Downcast on each of your other devices and
 re-enable its iCloud Syncing options and, <strong>before moving
 on</strong>, wait for each option’s state to change from
-<em>Downloading</em><strong><em>to</em></strong><em>Up to Date.</em>It’s
-possible they’ll also change to Uploading, that’s okay, just try to wait
-until they stabilize at Up to Date. This shouldn’t be necessary but it
-should ensure everything gets initially in sync by not causing
-unnecessary conflicts to occur.</li>
+<em>Downloading<strong>to</strong>Up to Date.</em>It’s possible they’ll
+also change to Uploading, that’s okay, just try to wait until they
+stabilize at Up to Date. This shouldn’t be necessary but it should
+ensure everything gets initially in sync by not causing unnecessary
+conflicts to occur.</li>
 </ol>
 <h4 id="prior-to-v2.9.13"><strong>Prior to v2.9.13</strong></h4>
 <p>If you are encountering recurring issues related to syncing, it is
