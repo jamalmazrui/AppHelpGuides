@@ -1,8 +1,8 @@
 ﻿<!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US" xml:lang="en-US">
 <head>
   <meta charset="utf-8" />
-  <meta name="generator" content="pandoc 3.12.1" />
+  <meta name="generator" content="pandoc 3.14" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
   <meta name="dcterms.date" content="2026-07-31" />
   <title>Eclipse IDE Help Guide</title>
@@ -36,27 +36,6 @@
       }
       h1 {
         font-size: 1.8em;
-      }
-    }
-    @media print {
-      html {
-        color-scheme: light only;
-      }
-      html, body, pre, code {
-        background-color: transparent;
-      }
-      body, a, a:visited, blockquote {
-        color: black;
-      }
-      pre, code {
-        padding: 0;
-      }
-      p, h2, h3 {
-        orphans: 3;
-        widows: 3;
-      }
-      h2, h3, h4 {
-        page-break-after: avoid;
       }
     }
     p {
@@ -164,6 +143,12 @@
       text-decoration: none;
     }
     span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
     div.columns{display: flex; gap: 1.5em;}
     div.column{flex: auto;}
     @media screen {
@@ -180,7 +165,27 @@
       margin: 0 0.8em 0.2em -1.6em;
       vertical-align: middle;
     }
-  </style>
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
 </head>
 <body>
 <header id="title-block-header">
@@ -3526,74 +3531,32 @@ Toolbar buttons are provided for adding buildfiles to the view and for
 executing them.</p>
 <p>To add the Ant view to the current perspective, click <strong>Window
 &gt; Show View &gt; Other… &gt; Ant &gt; Ant</strong>.</p>
-<ul>
-<li><ul>
-<li>Name: Add Buildfiles</li>
-<li>Allows you to add buildfile(s) to the view.</li>
-<li>Availability: View action and context menu</li>
-</ul></li>
-<li><ul>
-<li>Name: Add Buildfile with Search</li>
-<li>Allows you to add buildfile(s) to the view using searching
-tools.</li>
-<li>Availability: View action</li>
-</ul></li>
-<li><ul>
-<li>Name: Hide Internal Targets</li>
-<li>Allows you to hide / filter all internal targets from the view.</li>
-<li>Availability: View action</li>
-</ul></li>
-<li><ul>
-<li>Name: Run Selected Target</li>
-<li>Allows you to run the selected target in the view.</li>
-<li>Availability: View action</li>
-</ul></li>
-<li><ul>
-<li>Name: Remove Selected Buildfile</li>
-<li>Allows you to remove the selected buildfile from the view.</li>
-<li>Availability: View action and context menu</li>
-</ul></li>
-<li><ul>
-<li>Name: Remove All Buildfiles</li>
-<li>Allows you to quickly remove all buildfiles from the view.</li>
-<li>Availability: View action and context menu</li>
-</ul></li>
-<li><ul>
-<li>Name: Open With &gt;</li>
-<li>Allows you to open an editor on the selected buildfile.</li>
-<li>Availability: Context menu</li>
-</ul></li>
-<li><ul>
-<li>Name: Refresh Buildfiles</li>
-<li>Refreshes the contents of the view to reflect the current state of
-all the represented buildfiles.</li>
-<li>Availability: Context menu</li>
-</ul></li>
-<li><ul>
-<li>Name: Run As &gt; Ant Build</li>
-<li>Launches an Ant build for the selected buildfile or for a specific
-selected target of the buildfile in Run mode.</li>
-<li>Availability: Context menu</li>
-</ul></li>
-<li><ul>
-<li>Name: Run As &gt; Ant Build…</li>
-<li>Brings up the launch configuration dialog to edit the configuration
-associated with the selected buildfile in Run mode.</li>
-<li>Availability: Context menu</li>
-</ul></li>
-<li><ul>
-<li>Name: Debug As &gt; Ant Build</li>
-<li>Launches an Ant build for the selected buildfile or for a specific
-selected target of the buildfile in Debug mode.</li>
-<li>Availability: Context menu</li>
-</ul></li>
-<li><ul>
-<li>Name: Debug As &gt; Ant Build…</li>
-<li>Brings up the launch configuration dialog to edit the configuration
-associated with the selected buildfile in Debug mode.</li>
-<li>Availability: Context menu</li>
-</ul></li>
-</ul>
+<p>- - Name: Add Buildfiles - Allows you to add buildfile(s) to the
+view. - Availability: View action and context menu - - Name: Add
+Buildfile with Search - Allows you to add buildfile(s) to the view using
+searching tools. - Availability: View action - - Name: Hide Internal
+Targets - Allows you to hide / filter all internal targets from the
+view. - Availability: View action - - Name: Run Selected Target - Allows
+you to run the selected target in the view. - Availability: View action
+- - Name: Remove Selected Buildfile - Allows you to remove the selected
+buildfile from the view. - Availability: View action and context menu -
+- Name: Remove All Buildfiles - Allows you to quickly remove all
+buildfiles from the view. - Availability: View action and context menu -
+- Name: Open With &gt; - Allows you to open an editor on the selected
+buildfile. - Availability: Context menu - - Name: Refresh Buildfiles -
+Refreshes the contents of the view to reflect the current state of all
+the represented buildfiles. - Availability: Context menu - - Name: Run
+As &gt; Ant Build - Launches an Ant build for the selected buildfile or
+for a specific selected target of the buildfile in Run mode. -
+Availability: Context menu - - Name: Run As &gt; Ant Build… - Brings up
+the launch configuration dialog to edit the configuration associated
+with the selected buildfile in Run mode. - Availability: Context menu -
+- Name: Debug As &gt; Ant Build - Launches an Ant build for the selected
+buildfile or for a specific selected target of the buildfile in Debug
+mode. - Availability: Context menu - - Name: Debug As &gt; Ant Build… -
+Brings up the launch configuration dialog to edit the configuration
+associated with the selected buildfile in Debug mode. - Availability:
+Context menu</p>
 <h4 id="related-concepts-16">Related Concepts</h4>
 <ul>
 <li><a href="#ant-support">Ant support</a></li>
@@ -4106,98 +4069,19 @@ tools</a></li>
 </ul>
 <h3 id="external-tools-and-ant-icons">External Tools and Ant Icons</h3>
 <h4 id="objects">Objects</h4>
-<ul>
-<li><ul>
-<li>Ant buildfiles</li>
-</ul></li>
-<li><ul>
-<li>Ant target containing an error</li>
-</ul></li>
-<li><ul>
-<li>Invalid project builder</li>
-</ul></li>
-<li><ul>
-<li>Default target</li>
-</ul></li>
-<li><ul>
-<li>Public Ant target (target with description)</li>
-</ul></li>
-<li><ul>
-<li>Ant internal target (target with no description)</li>
-</ul></li>
-<li><ul>
-<li>Jar file</li>
-</ul></li>
-<li><ul>
-<li>Ant property</li>
-</ul></li>
-<li><ul>
-<li>Ant task</li>
-</ul></li>
-<li><ul>
-<li>Ant type</li>
-</ul></li>
-<li><ul>
-<li>Ant import task</li>
-</ul></li>
-<li><ul>
-<li>Ant macrodef task</li>
-</ul></li>
-</ul>
+<p>- - Ant buildfiles - - Ant target containing an error - - Invalid
+project builder - - Default target - - Public Ant target (target with
+description) - - Ant internal target (target with no description) - -
+Jar file - - Ant property - - Ant task - - Ant type - - Ant import task
+- - Ant macrodef task</p>
 <h4 id="launch-configurations">Launch Configurations</h4>
-<ul>
-<li><ul>
-<li>Launch external tool</li>
-</ul></li>
-<li><ul>
-<li>Ant launch configuration</li>
-</ul></li>
-<li><ul>
-<li>Program launch configuration</li>
-</ul></li>
-<li><ul>
-<li>Main tab</li>
-</ul></li>
-<li><ul>
-<li>Refresh tab</li>
-</ul></li>
-<li><ul>
-<li>Build tab</li>
-</ul></li>
-<li><ul>
-<li>Targets tab</li>
-</ul></li>
-<li><ul>
-<li>Properties tab</li>
-</ul></li>
-<li><ul>
-<li>Classpath tab</li>
-</ul></li>
-</ul>
+<p>- - Launch external tool - - Ant launch configuration - - Program
+launch configuration - - Main tab - - Refresh tab - - Build tab - -
+Targets tab - - Properties tab - - Classpath tab</p>
 <h4 id="ant-view-1">Ant View</h4>
-<ul>
-<li><ul>
-<li>Ant view</li>
-</ul></li>
-<li><ul>
-<li>Add buildfile</li>
-</ul></li>
-<li><ul>
-<li>Add buildfiles with search</li>
-</ul></li>
-<li><ul>
-<li>Run selected buildfile or selected target</li>
-</ul></li>
-<li><ul>
-<li>Remove selected buildfiles</li>
-</ul></li>
-<li><ul>
-<li>Remove all buildfiles</li>
-</ul></li>
-<li><ul>
-<li>Hide Internal Targets</li>
-</ul></li>
-</ul>
+<p>- - Ant view - - Add buildfile - - Add buildfiles with search - - Run
+selected buildfile or selected target - - Remove selected buildfiles - -
+Remove all buildfiles - - Hide Internal Targets</p>
 <h3 id="modifying-the-ant-classpath">Modifying the Ant Classpath</h3>
 <p>When using an optional or custom task it is usually necessary to add
 extra libraries to the classpath. The Ant classpath can be modified
@@ -5320,173 +5204,58 @@ be configured from the view drop down menu.</p>
 <p><strong>Screenshot: Breakpoints Details</strong></p>
 <p>The commands available in the <strong>Breakpoints View</strong> are
 listed below.</p>
-<ul>
-<li><ul>
-<li>Name: Access</li>
-<li>Changes if the selected watchpoint should suspend on access to its
-associated field.</li>
-<li>Availability: Context menu</li>
-</ul></li>
-<li><ul>
-<li>Name: Add Exception Breakpoint</li>
-<li>Opens the create exception breakpoint dialog.</li>
-<li>Availability: View action</li>
-</ul></li>
-<li><ul>
-<li>Name: Breakpoint Properties…</li>
-<li>Opens the breakpoints properties dialog.</li>
-<li>Availability: Context menu</li>
-</ul></li>
-<li><ul>
-<li>Name: Caught</li>
-<li>Changes if the selected exception breakpoint should suspend when the
-specified type of exception is caught.</li>
-<li>Availability: Context menu</li>
-</ul></li>
-<li><ul>
-<li>Name: Collapse All</li>
-<li>Collapses all of the items in the view.</li>
-<li>Availability: View action</li>
-</ul></li>
-<li><ul>
-<li>Name: Copy</li>
-<li>Copies the selected breakpoints to the system clipboard.</li>
-<li>Availability: Context menu</li>
-</ul></li>
-<li><ul>
-<li>Name: Disable</li>
-<li>Changes the selected breakpoint(s) to be disabled.</li>
-<li>Availability: Context menu</li>
-</ul></li>
-<li><ul>
-<li>Name: Enable</li>
-<li>Changes the selected breakpoint(s) to be enabled.</li>
-<li>Availability: Context menu</li>
-</ul></li>
-<li><ul>
-<li>Name: Entry</li>
-<li>Changes if the selected method breakpoint should suspend on entry to
-the associated method.</li>
-<li>Availability: Context menu</li>
-</ul></li>
-<li><ul>
-<li>Name: Exit</li>
-<li>Changes if the selected method breakpoint should suspend on exit
-from the associated method.</li>
-<li>Availability: Context menu</li>
-</ul></li>
-<li><ul>
-<li>Name: Expand All</li>
-<li>Expands all of the items in the view.</li>
-<li>Availability: View action</li>
-</ul></li>
-<li><ul>
-<li>Name: Export Breakpoints…</li>
-<li>Opens the export breakpoints wizard.</li>
-<li>Availability: Context menu</li>
-</ul></li>
-<li><ul>
-<li>Name: Go to File</li>
-<li>Opens the corresponding location of the breakpoint in the java
-editor.</li>
-<li>Availability: Context menu and view action</li>
-</ul></li>
-<li><ul>
-<li>Name: Group By…</li>
-<li>Allows you to select an alternate grouping for your breakpoints or
-create your own.</li>
-<li>Availability: View action</li>
-</ul></li>
-<li><ul>
-<li>Name: Sort By…</li>
-<li>Allows you to sort your breakpoints.</li>
-<li>Availability: View action</li>
-</ul></li>
-<li><ul>
-<li>Name: Hit Count</li>
-<li>Allows you to set or change the hit count for the selected
-breakpoint.</li>
-<li>Availability: Context menu</li>
-</ul></li>
-<li><ul>
-<li>Name: Import Breakpoints…</li>
-<li>Opens the import breakpoints wizard.</li>
-<li>Availability: Context menu</li>
-</ul></li>
-<li><ul>
-<li>Name: Link with View</li>
-<li>Changes if the breakpoints should be linked to the Debug View.</li>
-<li>Availability: View action</li>
-</ul></li>
-<li><ul>
-<li>Name: Modification</li>
-<li>Changes if the selected watchpoint should suspend when its
-associated field is modified.</li>
-<li>Availability: Context menu</li>
-</ul></li>
-<li><ul>
-<li>Name: Paste</li>
-<li>Pastes copied breakpoints into the view.</li>
-<li>Availability: Context menu</li>
-</ul></li>
-<li><ul>
-<li>Name: Remove All</li>
-<li>Removes all breakpoints from the view.</li>
-<li>Availability: Context menu and view action</li>
-</ul></li>
-<li><ul>
-<li>Name: Remove All Triggers</li>
-<li>Removes all Triggers from the view.</li>
-<li>Availability: Context menu and view action</li>
-</ul></li>
-<li><ul>
-<li>Name: Remove Selected Breakpoints</li>
-<li>Removes only the selected breakpoint(s) from the view.</li>
-<li>Availability: Context menu and view action</li>
-</ul></li>
-<li><ul>
-<li>Name: Select All</li>
-<li>Selects all of the breakpoints in the view.</li>
-<li>Availability: Context menu</li>
-</ul></li>
-<li><ul>
-<li>Name: Select Default Working Set</li>
-<li>Allows you to choose which working set will be the default one.</li>
-<li>Availability: View action</li>
-</ul></li>
-<li><ul>
-<li>Name: Show Qualified Names</li>
-<li>Changes if qualified names are shown or not.</li>
-<li>Availability: View action</li>
-</ul></li>
-<li><ul>
-<li>Name: Show Supported Breakpoints</li>
-<li>Changes if only supported breakpoints should be shown or not.</li>
-<li>Availability: View action</li>
-</ul></li>
-<li><ul>
-<li>Name: Skip All</li>
-<li>Sets all breakpoints to be skipped.</li>
-<li>Availability: View action</li>
-</ul></li>
-<li><ul>
-<li>Name: Suspend</li>
-<li>Allows you to choose what to suspend when the selected breakpoint is
-hit.</li>
-<li>Availability: Context menu</li>
-</ul></li>
-<li><ul>
-<li>Name: Uncaught</li>
-<li>Changes if the selected exception breakpoint should suspend when the
-specified type of exception is not caught.</li>
-<li>Availability: Context menu</li>
-</ul></li>
-<li><ul>
-<li>Name: Working Sets…</li>
-<li>Opens the working sets dialog.</li>
-<li>Availability: View action</li>
-</ul></li>
-</ul>
+<p>- - Name: Access - Changes if the selected watchpoint should suspend
+on access to its associated field. - Availability: Context menu - -
+Name: Add Exception Breakpoint - Opens the create exception breakpoint
+dialog. - Availability: View action - - Name: Breakpoint Properties… -
+Opens the breakpoints properties dialog. - Availability: Context menu -
+- Name: Caught - Changes if the selected exception breakpoint should
+suspend when the specified type of exception is caught. - Availability:
+Context menu - - Name: Collapse All - Collapses all of the items in the
+view. - Availability: View action - - Name: Copy - Copies the selected
+breakpoints to the system clipboard. - Availability: Context menu - -
+Name: Disable - Changes the selected breakpoint(s) to be disabled. -
+Availability: Context menu - - Name: Enable - Changes the selected
+breakpoint(s) to be enabled. - Availability: Context menu - - Name:
+Entry - Changes if the selected method breakpoint should suspend on
+entry to the associated method. - Availability: Context menu - - Name:
+Exit - Changes if the selected method breakpoint should suspend on exit
+from the associated method. - Availability: Context menu - - Name:
+Expand All - Expands all of the items in the view. - Availability: View
+action - - Name: Export Breakpoints… - Opens the export breakpoints
+wizard. - Availability: Context menu - - Name: Go to File - Opens the
+corresponding location of the breakpoint in the java editor. -
+Availability: Context menu and view action - - Name: Group By… - Allows
+you to select an alternate grouping for your breakpoints or create your
+own. - Availability: View action - - Name: Sort By… - Allows you to sort
+your breakpoints. - Availability: View action - - Name: Hit Count -
+Allows you to set or change the hit count for the selected breakpoint. -
+Availability: Context menu - - Name: Import Breakpoints… - Opens the
+import breakpoints wizard. - Availability: Context menu - - Name: Link
+with View - Changes if the breakpoints should be linked to the Debug
+View. - Availability: View action - - Name: Modification - Changes if
+the selected watchpoint should suspend when its associated field is
+modified. - Availability: Context menu - - Name: Paste - Pastes copied
+breakpoints into the view. - Availability: Context menu - - Name: Remove
+All - Removes all breakpoints from the view. - Availability: Context
+menu and view action - - Name: Remove All Triggers - Removes all
+Triggers from the view. - Availability: Context menu and view action - -
+Name: Remove Selected Breakpoints - Removes only the selected
+breakpoint(s) from the view. - Availability: Context menu and view
+action - - Name: Select All - Selects all of the breakpoints in the
+view. - Availability: Context menu - - Name: Select Default Working Set
+- Allows you to choose which working set will be the default one. -
+Availability: View action - - Name: Show Qualified Names - Changes if
+qualified names are shown or not. - Availability: View action - - Name:
+Show Supported Breakpoints - Changes if only supported breakpoints
+should be shown or not. - Availability: View action - - Name: Skip All -
+Sets all breakpoints to be skipped. - Availability: View action - -
+Name: Suspend - Allows you to choose what to suspend when the selected
+breakpoint is hit. - Availability: Context menu - - Name: Uncaught -
+Changes if the selected exception breakpoint should suspend when the
+specified type of exception is not caught. - Availability: Context menu
+- - Name: Working Sets… - Opens the working sets dialog. - Availability:
+View action</p>
 <h4 id="related-concepts-33">Related Concepts</h4>
 <ul>
 <li><a href="#breakpoints">Breakpoints</a></li>
@@ -5512,81 +5281,31 @@ breakpoints</a></li>
 <h3 id="call-hierarchy-view">Call Hierarchy View</h3>
 <p>The Call Hierarchy view shows callers and callees for a selected Java
 member.</p>
-<ul>
-<li><ul>
-<li>Name: Refresh</li>
-<li>Refresh the whole hierarchy</li>
-</ul></li>
-<li><ul>
-<li>Name: Refresh (context menu)</li>
-<li>Refresh the selected elements and their direct children</li>
-</ul></li>
-<li><ul>
-<li>Name: Cancel Current Search</li>
-<li>Cancel the current running search. Useful for long running
-searches.</li>
-</ul></li>
-<li><ul>
-<li>Name: Show Caller Hierarchy</li>
-<li>Show all callers in the search scope of the selected member.</li>
-</ul></li>
-<li><ul>
-<li>Name: Show Callee Hierarchy</li>
-<li>Show all members which are called by the currently selected
-member.</li>
-</ul></li>
-<li><ul>
-<li>Name: Show History List</li>
-<li>This menu displays a history of previously displayed call
-hierarchies.</li>
-</ul></li>
-<li><ul>
-<li>Name: Pin the Call Hierarchy View</li>
-<li>Pins the current view and enables the user to open multiple Call
-Hierarchy views at the same time.</li>
-</ul></li>
-<li><ul>
-<li>Name: Layout</li>
-<li>Specifies the layout of the call hierarchy views</li>
-</ul></li>
-<li><ul>
-<li>Name: Field Accesses</li>
-<li>Specifies which field accesses to show: Read or write accesses, or
-both</li>
-</ul></li>
-<li><ul>
-<li>Name: Search In…</li>
-<li>Specifies where in the scope the Call Hierarchy should search for
-results.</li>
-</ul></li>
-<li><ul>
-<li>Name: Search Scope</li>
-<li>Defines the scope for the search for callers.</li>
-</ul></li>
-<li><ul>
-<li>Name: Filters</li>
-<li>Specifies the patterns whose matching members will be hidden from
-the view.</li>
-</ul></li>
-<li><ul>
-<li>Name: Expand with Constructors (context menu)</li>
-<li>Expands and replaces an instance method’s normal children with: the
-constructors of the method’s declaring class a node that contains the
-direct callers of the method This is especially useful for methods in
-anonymous classes.</li>
-</ul></li>
-<li><ul>
-<li>Name: Expand with Constructors…</li>
-<li>Specifies the list of types whose instance methods are expanded with
-constructors by default. The feature can also be enabled or disabled for
-all methods declared in anonymous types at once using the All methods in
-anonymous types option.</li>
-</ul></li>
-<li><ul>
-<li>Name: Remove from View</li>
-<li>Remove the selected nodes from the view</li>
-</ul></li>
-</ul>
+<p>- - Name: Refresh - Refresh the whole hierarchy - - Name: Refresh
+(context menu) - Refresh the selected elements and their direct children
+- - Name: Cancel Current Search - Cancel the current running search.
+Useful for long running searches. - - Name: Show Caller Hierarchy - Show
+all callers in the search scope of the selected member. - - Name: Show
+Callee Hierarchy - Show all members which are called by the currently
+selected member. - - Name: Show History List - This menu displays a
+history of previously displayed call hierarchies. - - Name: Pin the Call
+Hierarchy View - Pins the current view and enables the user to open
+multiple Call Hierarchy views at the same time. - - Name: Layout -
+Specifies the layout of the call hierarchy views - - Name: Field
+Accesses - Specifies which field accesses to show: Read or write
+accesses, or both - - Name: Search In… - Specifies where in the scope
+the Call Hierarchy should search for results. - - Name: Search Scope -
+Defines the scope for the search for callers. - - Name: Filters -
+Specifies the patterns whose matching members will be hidden from the
+view. - - Name: Expand with Constructors (context menu) - Expands and
+replaces an instance method’s normal children with: the constructors of
+the method’s declaring class a node that contains the direct callers of
+the method This is especially useful for methods in anonymous classes. -
+- Name: Expand with Constructors… - Specifies the list of types whose
+instance methods are expanded with constructors by default. The feature
+can also be enabled or disabled for all methods declared in anonymous
+types at once using the All methods in anonymous types option. - - Name:
+Remove from View - Remove the selected nodes from the view</p>
 <h4 id="related-concepts-34">Related Concepts</h4>
 <p><a href="#java-views">Java views</a></p>
 <h4 id="related-references-16">Related References</h4>
@@ -5750,37 +5469,16 @@ Console</strong></a></li>
 Console</strong> preference page.</p>
 <p>The commands available in the <strong>Console View</strong> are
 listed below.</p>
-<ul>
-<li><ul>
-<li>Name: Clear Console</li>
-<li>Clears the currently active console, and is available as both a view
-command and a contextual menu item.</li>
-<li>Availability: Context menu and view action</li>
-</ul></li>
-<li><ul>
-<li>Name: Display Selected Console</li>
-<li>Opens a listing of current consoles and allows you to select which
-one you would like to see.</li>
-<li>Availability: View action</li>
-</ul></li>
-<li><ul>
-<li>Name: Open Console</li>
-<li>Opens a new console of the selected type.</li>
-<li>Availability: View action</li>
-</ul></li>
-<li><ul>
-<li>Name: Pin</li>
-<li>Pins the current console to remain on top of all other
-consoles.</li>
-<li>Availability: View action</li>
-</ul></li>
-<li><ul>
-<li>Name: Scroll Lock</li>
-<li>Changes if scroll lock should be enabled or not in the current
-console.</li>
-<li>Availability: Context menu and view action</li>
-</ul></li>
-</ul>
+<p>- - Name: Clear Console - Clears the currently active console, and is
+available as both a view command and a contextual menu item. -
+Availability: Context menu and view action - - Name: Display Selected
+Console - Opens a listing of current consoles and allows you to select
+which one you would like to see. - Availability: View action - - Name:
+Open Console - Opens a new console of the selected type. - Availability:
+View action - - Name: Pin - Pins the current console to remain on top of
+all other consoles. - Availability: View action - - Name: Scroll Lock -
+Changes if scroll lock should be enabled or not in the current console.
+- Availability: Context menu and view action</p>
 <h4 id="related-concepts-39">Related Concepts</h4>
 <ul>
 <li><a href="#java-views">Java views</a></li>
@@ -5880,42 +5578,17 @@ recent CVS operations.</p>
 <p><strong>Screenshot: CVS Console</strong></p>
 <p>The extra commands available in the <strong>CVS Console</strong> are
 listed below.</p>
-<ul>
-<li><ul>
-<li>Name: Copy</li>
-<li>Copies the selected material from the console onto the system
-clipboard.</li>
-<li>Availability: Context menu</li>
-</ul></li>
-<li><ul>
-<li>Name: Cut</li>
-<li>Copies the selected material to the system clipboard and removes it
-from the console.</li>
-<li>Availability: Context menu</li>
-</ul></li>
-<li><ul>
-<li>Name: Find/Replace</li>
-<li>Allows you to search for and replace a specified expression.</li>
-<li>Availability: Context menu</li>
-</ul></li>
-<li><ul>
-<li>Name: Open Link</li>
-<li>Allows you to follow the hyperlink which was right-clicked on in the
-current stacktrace.</li>
-<li>Availability: Context menu</li>
-</ul></li>
-<li><ul>
-<li>Name: Paste</li>
-<li>Pastes material saved on the system clipboard into the current
-console.</li>
-<li>Availability: Context menu</li>
-</ul></li>
-<li><ul>
-<li>Name: Select All</li>
-<li>Selects all of the contents of the current console.</li>
-<li>Availability: Context menu</li>
-</ul></li>
-</ul>
+<p>- - Name: Copy - Copies the selected material from the console onto
+the system clipboard. - Availability: Context menu - - Name: Cut -
+Copies the selected material to the system clipboard and removes it from
+the console. - Availability: Context menu - - Name: Find/Replace -
+Allows you to search for and replace a specified expression. -
+Availability: Context menu - - Name: Open Link - Allows you to follow
+the hyperlink which was right-clicked on in the current stacktrace. -
+Availability: Context menu - - Name: Paste - Pastes material saved on
+the system clipboard into the current console. - Availability: Context
+menu - - Name: Select All - Selects all of the contents of the current
+console. - Availability: Context menu</p>
 <h4 id="related-concepts-40">Related Concepts</h4>
 <ul>
 <li><a href="#java-views">Java views</a></li>
@@ -5940,64 +5613,24 @@ can evaluate and display a selection either from the editor or directly
 from the <strong>Debug Shell View</strong>.</p>
 <p><strong>Screenshot: Debug Shell View</strong></p>
 <p>The commands available in the debug shell view are listed below.</p>
-<ul>
-<li><ul>
-<li>Name: Clear</li>
-<li>Clears the current contents of the view.</li>
-<li>Availability: Context menu and view action</li>
-</ul></li>
-<li><ul>
-<li>Name: Copy</li>
-<li>Copies the selected statements to the system clipboard.</li>
-<li>Availability: Context menu</li>
-</ul></li>
-<li><ul>
-<li>Name: Content Assist</li>
-<li>Opens the content assist popup for context sensitive coding
-assistance</li>
-<li>Availability: Context menu</li>
-</ul></li>
-<li><ul>
-<li>Name: Cut</li>
-<li>Copies the selected statements to the system clipboard and removes
-them from the view.</li>
-<li>Availability: Context menu</li>
-</ul></li>
-<li><ul>
-<li>Name: Display</li>
-<li>Displays the result of the selected statement inline in the
-view.</li>
-<li>Availability: Context menu and view action</li>
-</ul></li>
-<li><ul>
-<li>Name: Execute</li>
-<li>Runs the selected statement. This action is analogous to running the
-statement in normal code.</li>
-<li>Availability: Context menu and view action</li>
-</ul></li>
-<li><ul>
-<li>Name: Find/Replace</li>
-<li>Allows you to search for and replace specific statements, or
-portions of statements</li>
-<li>Availability: Context menu</li>
-</ul></li>
-<li><ul>
-<li>Name: Inspect Result</li>
-<li>Allows you to inspect what the return value of the selected
-statement will be.</li>
-<li>Availability: Context menu and view action</li>
-</ul></li>
-<li><ul>
-<li>Name: Paste</li>
-<li>Copies material from the system clipboard into the view</li>
-<li>Availability: Context menu</li>
-</ul></li>
-<li><ul>
-<li>Name: Select All</li>
-<li>Selects all of the statements in the view</li>
-<li>Availability: Context menu</li>
-</ul></li>
-</ul>
+<p>- - Name: Clear - Clears the current contents of the view. -
+Availability: Context menu and view action - - Name: Copy - Copies the
+selected statements to the system clipboard. - Availability: Context
+menu - - Name: Content Assist - Opens the content assist popup for
+context sensitive coding assistance - Availability: Context menu - -
+Name: Cut - Copies the selected statements to the system clipboard and
+removes them from the view. - Availability: Context menu - - Name:
+Display - Displays the result of the selected statement inline in the
+view. - Availability: Context menu and view action - - Name: Execute -
+Runs the selected statement. This action is analogous to running the
+statement in normal code. - Availability: Context menu and view action -
+- Name: Find/Replace - Allows you to search for and replace specific
+statements, or portions of statements - Availability: Context menu - -
+Name: Inspect Result - Allows you to inspect what the return value of
+the selected statement will be. - Availability: Context menu and view
+action - - Name: Paste - Copies material from the system clipboard into
+the view - Availability: Context menu - - Name: Select All - Selects all
+of the statements in the view - Availability: Context menu</p>
 <h4 id="related-concepts-41">Related Concepts</h4>
 <ul>
 <li><a href="#java-views">Java views</a></li>
@@ -6019,202 +5652,82 @@ elements.</p>
 <p>The <a href="#execution-control-commands"><strong>Execution Control
 Commands</strong></a> allow you to debug your program, starting,
 stopping and stepping through the code.</p>
-<ul>
-<li><ul>
-<li>Name: Automatic</li>
-<li>Configures the debug view to switch layout between a tree and a
-breadcrumb viewer automatically when the view is resized.</li>
-<li>Availability: View action</li>
-</ul></li>
-<li><ul>
-<li>Name: Auto-Expand Breadcrumb</li>
-<li>Configures the Debug Breadcrumb Drop-down to automatically expand
-elements when opened.</li>
-<li>Availability: View action</li>
-</ul></li>
-<li><ul>
-<li>Name: Breadcrumb</li>
-<li>Configures the debug view layout to use a breadcrumb viewer.</li>
-<li>Availability: View action</li>
-</ul></li>
-<li><ul>
-<li>Name: Copy Stack</li>
-<li>Copies the selected stack of suspended threads as well as the state
-of the running threads to the clipboard.</li>
-<li>Availability: Context menu</li>
-</ul></li>
-<li><ul>
-<li>Name: Disconnect</li>
-<li>Disconnects the debugger from the selected debug target when
-debugging remotely.</li>
-<li>Availability: Context menu and view action</li>
-</ul></li>
-<li><ul>
-<li>Name: Drop to Frame</li>
-<li>This command lets you drop back and reenter a specified stack frame.
-This feature is similar to “running backwards” and restarting your
-program part-way through. To drop back and reenter a specified stack
-frame, select the stack frame that you want to “drop” to, and select
-Drop to Frame . Some caveats apply to this feature: You cannot drop past
-a native method on the stack. Global data are unaffected and will retain
-their current values. For example, a static vector containing elements
-will not be cleared. Note: This command is only enabled if the
-underlying VM supports this feature.</li>
-<li>Availability: Context menu and view action</li>
-</ul></li>
-<li><ul>
-<li>Name: Edit [configuration name]…</li>
-<li>Opens the launch configuration dialog on the associated launch
-configuration, allowing you to make changes.</li>
-<li>Availability: Context menu</li>
-</ul></li>
-<li><ul>
-<li>Name: Edit Step Filters</li>
-<li>Opens the Step Filtering preference page to allowing editing of step
-filters</li>
-<li>Availability: Context menu</li>
-</ul></li>
-<li><ul>
-<li>Name: Edit Source Lookup</li>
-<li>Opens the source lookup dialog, allowing you to make changes.</li>
-<li>Availability: Context menu</li>
-</ul></li>
-<li><ul>
-<li>Name: Filter Package</li>
-<li>Adds the containing package for the type from the current suspended
-execution to the listing of step filters</li>
-<li>Availability: Context menu</li>
-</ul></li>
-<li><ul>
-<li>Name: Filter Type</li>
-<li>Adds the type from the current suspended execution to the listing of
-step filters</li>
-<li>Availability: Context menu</li>
-</ul></li>
-<li><ul>
-<li>Name: Find…</li>
-<li>Opens the debug view element searching dialog.</li>
-<li>Availability: Context menu</li>
-</ul></li>
-<li><ul>
-<li>Name: Lookup Source</li>
-<li>Forces source lookup to take place</li>
-<li>Availability: Context menu</li>
-</ul></li>
-<li><ul>
-<li>Name: Open Declared Type</li>
-<li>Opens the declared type for the selected stack frame in a new
-editor.</li>
-<li>Availability: Context menu</li>
-</ul></li>
-<li><ul>
-<li>Name: Open Declared Type Hierarchy</li>
-<li>Opens the type hierarchy for the declared type of the selected stack
-frame.</li>
-<li>Availability: Context menu</li>
-</ul></li>
-<li><ul>
-<li>Name: Properties</li>
-<li>This command displays the properties of the selected launch. It also
-allows you to view the full command line for a selected process.</li>
-<li>Availability: Context menu</li>
-</ul></li>
-<li><ul>
-<li>Name: Relaunch</li>
-<li>This command relaunches the selected debug target.</li>
-<li>Availability: Context menu</li>
-</ul></li>
-<li><ul>
-<li>Name: Remove All Terminated Launches</li>
-<li>Clears all terminated debug targets from the view display.</li>
-<li>Availability: Context menu and view action</li>
-</ul></li>
-<li><ul>
-<li>Name: Resume</li>
-<li>Resumes a suspended thread.</li>
-<li>Availability: Context menu, Run menu and view action</li>
-</ul></li>
-<li><ul>
-<li>Name: Show Monitors</li>
-<li>This option can be toggled to display or hide monitors. Note: this
-command will only display monitor information if the underlying VM
-supports it.</li>
-<li>Availability: View action</li>
-</ul></li>
-<li><ul>
-<li>Name: Show Qualified Names</li>
-<li>This option can be toggled to display or hide qualified names.</li>
-<li>Availability: View action</li>
-</ul></li>
-<li><ul>
-<li>Name: Show System Threads</li>
-<li>This option can be toggled to display or hide system threads</li>
-<li>Availability: View action</li>
-</ul></li>
-<li><ul>
-<li>Name: Show Thread Groups</li>
-<li>This option can be toggled to display or hide thread groups</li>
-<li>Availability: View action</li>
-</ul></li>
-<li><ul>
-<li>Name: Step Into</li>
-<li>Steps into the highlighted statement.</li>
-<li>Availability: Context menu, Run menu and view action</li>
-</ul></li>
-<li><ul>
-<li>Name: Step Over</li>
-<li>Steps over the highlighted statement. Execution will continue at the
-next line either in the same method or (if you are at the end of a
-method) it will continue in the method from which the current method was
-called. The cursor jumps to the declaration of the method and selects
-this line.</li>
-<li>Availability: Context menu, Run menu and view action</li>
-</ul></li>
-<li><ul>
-<li>Name: Step Return</li>
-<li>Steps out of the current method. This option stops execution after
-exiting the current method.</li>
-<li>Availability: Context menu, Run menu and view action</li>
-</ul></li>
-<li><ul>
-<li>Name: Suspend</li>
-<li>Suspends the selected thread of a target so that you can browse or
-modify code, inspect data, step, and so on.</li>
-<li>Availability: Context menu, Run menu and view action</li>
-</ul></li>
-<li><ul>
-<li>Name: Terminate</li>
-<li>Terminates the selected debug target.</li>
-<li>Availability: Context menu, Run menu and view action</li>
-</ul></li>
-<li><ul>
-<li>Name: Terminate/Disconnect All</li>
-<li>Terminates all active launches in the view.</li>
-<li>Availability: Context menu</li>
-</ul></li>
-<li><ul>
-<li>Name: Terminate and Relaunch</li>
-<li>Terminates the selected debug target and relaunches it.</li>
-<li>Availability: Context menu</li>
-</ul></li>
-<li><ul>
-<li>Name: Terminate and Remove</li>
-<li>Terminates the selected debug target and removes it from the
-view.</li>
-<li>Availability: Context menu</li>
-</ul></li>
-<li><ul>
-<li>Name: Tree</li>
-<li>Configures the debug view layout to use a tree viewer.</li>
-<li>Availability: View action</li>
-</ul></li>
-<li><ul>
-<li>Name: Use Step Filters</li>
-<li>Toggles step filters on/off. When on, all step functions apply step
-filters.</li>
-<li>Availability: Context menu, Run menu and view action</li>
-</ul></li>
-</ul>
+<p>- - Name: Automatic - Configures the debug view to switch layout
+between a tree and a breadcrumb viewer automatically when the view is
+resized. - Availability: View action - - Name: Auto-Expand Breadcrumb -
+Configures the Debug Breadcrumb Drop-down to automatically expand
+elements when opened. - Availability: View action - - Name: Breadcrumb -
+Configures the debug view layout to use a breadcrumb viewer. -
+Availability: View action - - Name: Copy Stack - Copies the selected
+stack of suspended threads as well as the state of the running threads
+to the clipboard. - Availability: Context menu - - Name: Disconnect -
+Disconnects the debugger from the selected debug target when debugging
+remotely. - Availability: Context menu and view action - - Name: Drop to
+Frame - This command lets you drop back and reenter a specified stack
+frame. This feature is similar to “running backwards” and restarting
+your program part-way through. To drop back and reenter a specified
+stack frame, select the stack frame that you want to “drop” to, and
+select Drop to Frame . Some caveats apply to this feature: You cannot
+drop past a native method on the stack. Global data are unaffected and
+will retain their current values. For example, a static vector
+containing elements will not be cleared. Note: This command is only
+enabled if the underlying VM supports this feature. - Availability:
+Context menu and view action - - Name: Edit [configuration name]… -
+Opens the launch configuration dialog on the associated launch
+configuration, allowing you to make changes. - Availability: Context
+menu - - Name: Edit Step Filters - Opens the Step Filtering preference
+page to allowing editing of step filters - Availability: Context menu -
+- Name: Edit Source Lookup - Opens the source lookup dialog, allowing
+you to make changes. - Availability: Context menu - - Name: Filter
+Package - Adds the containing package for the type from the current
+suspended execution to the listing of step filters - Availability:
+Context menu - - Name: Filter Type - Adds the type from the current
+suspended execution to the listing of step filters - Availability:
+Context menu - - Name: Find… - Opens the debug view element searching
+dialog. - Availability: Context menu - - Name: Lookup Source - Forces
+source lookup to take place - Availability: Context menu - - Name: Open
+Declared Type - Opens the declared type for the selected stack frame in
+a new editor. - Availability: Context menu - - Name: Open Declared Type
+Hierarchy - Opens the type hierarchy for the declared type of the
+selected stack frame. - Availability: Context menu - - Name: Properties
+- This command displays the properties of the selected launch. It also
+allows you to view the full command line for a selected process. -
+Availability: Context menu - - Name: Relaunch - This command relaunches
+the selected debug target. - Availability: Context menu - - Name: Remove
+All Terminated Launches - Clears all terminated debug targets from the
+view display. - Availability: Context menu and view action - - Name:
+Resume - Resumes a suspended thread. - Availability: Context menu, Run
+menu and view action - - Name: Show Monitors - This option can be
+toggled to display or hide monitors. Note: this command will only
+display monitor information if the underlying VM supports it. -
+Availability: View action - - Name: Show Qualified Names - This option
+can be toggled to display or hide qualified names. - Availability: View
+action - - Name: Show System Threads - This option can be toggled to
+display or hide system threads - Availability: View action - - Name:
+Show Thread Groups - This option can be toggled to display or hide
+thread groups - Availability: View action - - Name: Step Into - Steps
+into the highlighted statement. - Availability: Context menu, Run menu
+and view action - - Name: Step Over - Steps over the highlighted
+statement. Execution will continue at the next line either in the same
+method or (if you are at the end of a method) it will continue in the
+method from which the current method was called. The cursor jumps to the
+declaration of the method and selects this line. - Availability: Context
+menu, Run menu and view action - - Name: Step Return - Steps out of the
+current method. This option stops execution after exiting the current
+method. - Availability: Context menu, Run menu and view action - - Name:
+Suspend - Suspends the selected thread of a target so that you can
+browse or modify code, inspect data, step, and so on. - Availability:
+Context menu, Run menu and view action - - Name: Terminate - Terminates
+the selected debug target. - Availability: Context menu, Run menu and
+view action - - Name: Terminate/Disconnect All - Terminates all active
+launches in the view. - Availability: Context menu - - Name: Terminate
+and Relaunch - Terminates the selected debug target and relaunches it. -
+Availability: Context menu - - Name: Terminate and Remove - Terminates
+the selected debug target and removes it from the view. - Availability:
+Context menu - - Name: Tree - Configures the debug view layout to use a
+tree viewer. - Availability: View action - - Name: Use Step Filters -
+Toggles step filters on/off. When on, all step functions apply step
+filters. - Availability: Context menu, Run menu and view action</p>
 <h4 id="related-concepts-42">Related Concepts</h4>
 <ul>
 <li><a href="#debugger">Debugger</a></li>
@@ -6272,83 +5785,30 @@ provided by the Eclipse platform.</p>
 <p>A number of commands are available in the default <strong>Detail
 Pane</strong>. They are accessed by right-clicking the <strong>Detail
 Pane</strong> to open up a context menu.</p>
-<ul>
-<li><ul>
-<li>Name: Assign Value</li>
-<li>Assigns a new value to the currently selected variable by evaluating
-the text in the detail pane.</li>
-<li>Availability: Context menu</li>
-</ul></li>
-<li><ul>
-<li>Name: Content Assist</li>
-<li>Opens the Content Assist popup dialog, offering code completion
-help.</li>
-<li>Availability: Context menu</li>
-</ul></li>
-<li><ul>
-<li>Name: Cut</li>
-<li>Copies the selected material to the system clipboard and removes it
-from the detail pane.</li>
-<li>Availability: Context menu</li>
-</ul></li>
-<li><ul>
-<li>Name: Copy</li>
-<li>Copies the selected material from the detail pane onto the system
-clipboard.</li>
-<li>Availability: Context menu</li>
-</ul></li>
-<li><ul>
-<li>Name: Display</li>
-<li>Evaluates the selected text and displays the result in a popup
-dialog.</li>
-<li>Availability: Context menu</li>
-</ul></li>
-<li><ul>
-<li>Name: Execute</li>
-<li>Executes the selected text as normal Java code.</li>
-<li>Availability: Context menu</li>
-</ul></li>
-<li><ul>
-<li>Name: Find/Replace</li>
-<li>Allows you to search for and replace a specified expression.</li>
-<li>Availability: Context menu</li>
-</ul></li>
-<li><ul>
-<li>Name: Force Return</li>
-<li>Allows you to immediately return from the method in which execution
-is suspended.</li>
-<li>Availability: Context menu</li>
-</ul></li>
-<li><ul>
-<li>Name: Inspect</li>
-<li>Allows you to inspect what the return value of the selected
-statement will be.</li>
-<li>Availability: Context menu</li>
-</ul></li>
-<li><ul>
-<li>Name: Max Length</li>
-<li>Opens a dialog allowing you to change the maximum number of
-characters displayed in the detail pane.</li>
-<li>Availability: Context menu</li>
-</ul></li>
-<li><ul>
-<li>Name: Paste</li>
-<li>Pastes material saved on the system clipboard into the detail
-pane.</li>
-<li>Availability: Context menu</li>
-</ul></li>
-<li><ul>
-<li>Name: Select All</li>
-<li>Selects all text in the detail pane.</li>
-<li>Availability: Context menu</li>
-</ul></li>
-<li><ul>
-<li>Name: Wrap Text</li>
-<li>Change if the text displayed in the detail pane should wrap at the
-predefined width or not.</li>
-<li>Availability: Context menu</li>
-</ul></li>
-</ul>
+<p>- - Name: Assign Value - Assigns a new value to the currently
+selected variable by evaluating the text in the detail pane. -
+Availability: Context menu - - Name: Content Assist - Opens the Content
+Assist popup dialog, offering code completion help. - Availability:
+Context menu - - Name: Cut - Copies the selected material to the system
+clipboard and removes it from the detail pane. - Availability: Context
+menu - - Name: Copy - Copies the selected material from the detail pane
+onto the system clipboard. - Availability: Context menu - - Name:
+Display - Evaluates the selected text and displays the result in a popup
+dialog. - Availability: Context menu - - Name: Execute - Executes the
+selected text as normal Java code. - Availability: Context menu - -
+Name: Find/Replace - Allows you to search for and replace a specified
+expression. - Availability: Context menu - - Name: Force Return - Allows
+you to immediately return from the method in which execution is
+suspended. - Availability: Context menu - - Name: Inspect - Allows you
+to inspect what the return value of the selected statement will be. -
+Availability: Context menu - - Name: Max Length - Opens a dialog
+allowing you to change the maximum number of characters displayed in the
+detail pane. - Availability: Context menu - - Name: Paste - Pastes
+material saved on the system clipboard into the detail pane. -
+Availability: Context menu - - Name: Select All - Selects all text in
+the detail pane. - Availability: Context menu - - Name: Wrap Text -
+Change if the text displayed in the detail pane should wrap at the
+predefined width or not. - Availability: Context menu</p>
 <h4 id="related-references-28">Related References</h4>
 <ul>
 <li><a href="#expressions-view">Expressions View</a></li>
@@ -6814,60 +6274,27 @@ href="#variables-view"><strong>Variables View</strong></a>)</li>
 <h3 id="execution-control-commands">Execution Control Commands</h3>
 <p>Execution control commands allow you to change the execution state of
 code being executed.</p>
-<ul>
-<li><ul>
-<li>Name: Resume</li>
-<li>Resumes a suspended thread.</li>
-<li>Availability: Context menu, Run menu and view action</li>
-</ul></li>
-<li><ul>
-<li>Name: Step Into</li>
-<li>Steps into the highlighted statement.</li>
-<li>Availability: Context menu, Run menu and view action</li>
-</ul></li>
-<li><ul>
-<li>Name: Step Over</li>
-<li>Steps over the highlighted statement. Execution will continue at the
-next line either in the same method or (if you are at the end of a
-method) it will continue in the method from which the current method was
-called. The cursor jumps to the declaration of the method and selects
-this line.</li>
-<li>Availability: Context menu, Run menu and view action</li>
-</ul></li>
-<li><ul>
-<li>Name: Step Return</li>
-<li>Steps out of the current method. This option stops execution after
-exiting the current method.</li>
-<li>Availability: Context menu, Run menu and view action</li>
-</ul></li>
-<li><ul>
-<li>Name: Suspend</li>
-<li>Suspends the selected thread of a target so that you can browse or
-modify code, inspect data, step, and so on.</li>
-<li>Availability: Context menu, Run menu and view action</li>
-</ul></li>
-<li><ul>
-<li>Name: Terminate</li>
-<li>Terminates the selected debug target.</li>
-<li>Availability: Context menu, Run menu and view action</li>
-</ul></li>
-<li><ul>
-<li>Name: Terminate &amp; Relaunch</li>
-<li>Terminates the selected debug target and relaunches it.</li>
-<li>Availability: Context menu</li>
-</ul></li>
-<li><ul>
-<li>Name: Terminate &amp; Remove</li>
-<li>Terminates the selected debug target and removes it from the
-view.</li>
-<li>Availability: Context menu</li>
-</ul></li>
-<li><ul>
-<li>Name: Terminate/Disconnect All</li>
-<li>Terminates all active launches in the view.</li>
-<li>Availability: Context menu</li>
-</ul></li>
-</ul>
+<p>- - Name: Resume - Resumes a suspended thread. - Availability:
+Context menu, Run menu and view action - - Name: Step Into - Steps into
+the highlighted statement. - Availability: Context menu, Run menu and
+view action - - Name: Step Over - Steps over the highlighted statement.
+Execution will continue at the next line either in the same method or
+(if you are at the end of a method) it will continue in the method from
+which the current method was called. The cursor jumps to the declaration
+of the method and selects this line. - Availability: Context menu, Run
+menu and view action - - Name: Step Return - Steps out of the current
+method. This option stops execution after exiting the current method. -
+Availability: Context menu, Run menu and view action - - Name: Suspend -
+Suspends the selected thread of a target so that you can browse or
+modify code, inspect data, step, and so on. - Availability: Context
+menu, Run menu and view action - - Name: Terminate - Terminates the
+selected debug target. - Availability: Context menu, Run menu and view
+action - - Name: Terminate &amp; Relaunch - Terminates the selected
+debug target and relaunches it. - Availability: Context menu - - Name:
+Terminate &amp; Remove - Terminates the selected debug target and
+removes it from the view. - Availability: Context menu - - Name:
+Terminate/Disconnect All - Terminates all active launches in the view. -
+Availability: Context menu</p>
 <p>See the <a href="#debug-view"><strong>Debug View</strong></a> for
 more information.</p>
 <h4 id="related-concepts-56">Related Concepts</h4>
@@ -6954,166 +6381,58 @@ the area at the bottom of the view displaying text..</p>
 <p><strong>Screenshot: Expressions View</strong></p>
 <p>There are many commands available in the Expressions View:</p>
 <ul>
-<li><p><a href="#variable-display-commands"><strong>View Display
+<li><a href="#variable-display-commands"><strong>View Display
 Commands</strong></a> affect what data and variables are displayed and
-how they are presented.</p></li>
-<li><p>The <a href="#detail-pane"><strong>Detail Pane</strong></a> has
-many commands available by right clicking on it.</p></li>
-<li><p><a href="#view-layout-commands"><strong>View Layout
-Commands</strong></a> affect how the detail pane is oriented.</p></li>
-<li><p>Other commands are listed below.</p></li>
-<li><ul>
-<li>Add Watch Expression</li>
-<li>Allows you to add a watch expression.</li>
-<li>Context menu</li>
-</ul></li>
-<li><ul>
-<li>All Instances</li>
-<li>Opens a popup dialog displaying a list of all instances of the
-selected Java type. Your Java virtual machine must support instance
-retrieval.</li>
-<li>Context menu</li>
-</ul></li>
-<li><ul>
-<li>All References</li>
-<li>Opens a popup dialog displaying a list of all Java objects that have
-references to the selected variable. Your Java virtual machine must
-support reference retrieval.</li>
-<li>Context menu</li>
-</ul></li>
-<li><ul>
-<li>Change Value…</li>
-<li>Allows you to change the value for the underlying selected
-variable.</li>
-<li>Context menu</li>
-</ul></li>
-<li><ul>
-<li>Collapses all the currently expanded variables.</li>
-<li>View action</li>
-</ul></li>
-<li><ul>
-<li>Copy Expressions</li>
-<li>Copies the selected expressions and variables to the system
-clipboard.</li>
-<li>Context menu</li>
-</ul></li>
-<li><ul>
-<li>Convert to Watch Expression</li>
-<li>Converts the selected inspect expression to a corresponding watch
-expression.</li>
-<li>Context menu</li>
-</ul></li>
-<li><ul>
-<li>Disable</li>
-<li>Disables a currently enabled expression.</li>
-<li>Context menu</li>
-</ul></li>
-<li><ul>
-<li>Edit Watch Expression</li>
-<li>Allows you to edit the currently selected expression.</li>
-<li>Context menu</li>
-</ul></li>
-<li><ul>
-<li>Enable</li>
-<li>Enables a currently disabled expression.</li>
-<li>Context menu</li>
-</ul></li>
-<li><ul>
-<li>Find…</li>
-<li>Opens the search dialog to find elements in the variables view.</li>
-<li>Context menu</li>
-</ul></li>
-<li><ul>
-<li>Inspect</li>
-<li>Creates a new inspect expression for the selected variable and adds
-it to the view.</li>
-<li>Context menu</li>
-</ul></li>
-<li><ul>
-<li>Instance Breakpoints…</li>
-<li>Allows you to filter existing breakpoints to the selected variable
-instance.</li>
-<li>Context menu</li>
-</ul></li>
-<li><ul>
-<li>Java Preferences…</li>
-<li>Opens several preference pages containing options that affect the
-view.</li>
-<li>View action</li>
-</ul></li>
-<li><ul>
-<li>New Detail Formatter…</li>
-<li>Allows you to create your own detail formatter for that type of
-variable.</li>
-<li>Context menu</li>
-</ul></li>
-<li><ul>
-<li>Open Actual Type</li>
-<li>Opens the actual type of the selected variable.</li>
-<li>Context menu</li>
-</ul></li>
-<li><ul>
-<li>Open Actual Type Hierarchy</li>
-<li>Opens the actual type hierarchy for the actual type of the selected
-variable.</li>
-<li>Context menu</li>
-</ul></li>
-<li><ul>
-<li>Open Declared Type</li>
-<li>Opens the declared type for the selected variable in a new
-editor.</li>
-<li>Context menu</li>
-</ul></li>
-<li><ul>
-<li>Open Declared Type Hierarchy</li>
-<li>Opens the type hierarchy for the declared type of the selected
-variable.</li>
-<li>Context menu</li>
-</ul></li>
-<li><ul>
-<li>Reevaluate Expression</li>
-<li>Reevaluates the currently selected expression.</li>
-<li>Context menu</li>
-</ul></li>
-<li><ul>
-<li>Remove</li>
-<li>Removes the currently selected expression(s) from the view.</li>
-<li>Context menu and view action</li>
-</ul></li>
-<li><ul>
-<li>Remove All</li>
-<li>Removes all of the expressions from the view.</li>
-<li>Context menu and view action</li>
-</ul></li>
-<li><ul>
-<li>Select All</li>
-<li>Selects all of the variables in the view.</li>
-<li>Context menu</li>
-</ul></li>
-<li><ul>
-<li>Show Logical Structure</li>
-<li>Allows you to select a formatter for showing the selected logical
-structure type variable.</li>
-<li>Context menu</li>
-</ul></li>
-<li><ul>
-<li>Edit Logical Structure</li>
-<li>Opens preference page to edit logical structures.</li>
-<li>Sub Context menu</li>
-</ul></li>
-<li><ul>
-<li>Show Details As…</li>
-<li>Allows you to select a different detail pane for showing detailed
-information about selected variables.</li>
-<li>Context menu</li>
-</ul></li>
-<li><ul>
-<li>Toggle Watchpoint</li>
-<li>Creates a new watchpoint on the currently selected field or removes
-the watchpoint if one already exists.</li>
-<li>Context menu</li>
-</ul></li>
+how they are presented.</li>
+<li>The <a href="#detail-pane"><strong>Detail Pane</strong></a> has many
+commands available by right clicking on it.</li>
+<li><a href="#view-layout-commands"><strong>View Layout
+Commands</strong></a> affect how the detail pane is oriented.</li>
+<li>Other commands are listed below.</li>
 </ul>
+<p>- - Add Watch Expression - Allows you to add a watch expression. -
+Context menu - - All Instances - Opens a popup dialog displaying a list
+of all instances of the selected Java type. Your Java virtual machine
+must support instance retrieval. - Context menu - - All References -
+Opens a popup dialog displaying a list of all Java objects that have
+references to the selected variable. Your Java virtual machine must
+support reference retrieval. - Context menu - - Change Value… - Allows
+you to change the value for the underlying selected variable. - Context
+menu - - Collapses all the currently expanded variables. - View action -
+- Copy Expressions - Copies the selected expressions and variables to
+the system clipboard. - Context menu - - Convert to Watch Expression -
+Converts the selected inspect expression to a corresponding watch
+expression. - Context menu - - Disable - Disables a currently enabled
+expression. - Context menu - - Edit Watch Expression - Allows you to
+edit the currently selected expression. - Context menu - - Enable -
+Enables a currently disabled expression. - Context menu - - Find… -
+Opens the search dialog to find elements in the variables view. -
+Context menu - - Inspect - Creates a new inspect expression for the
+selected variable and adds it to the view. - Context menu - - Instance
+Breakpoints… - Allows you to filter existing breakpoints to the selected
+variable instance. - Context menu - - Java Preferences… - Opens several
+preference pages containing options that affect the view. - View action
+- - New Detail Formatter… - Allows you to create your own detail
+formatter for that type of variable. - Context menu - - Open Actual Type
+- Opens the actual type of the selected variable. - Context menu - -
+Open Actual Type Hierarchy - Opens the actual type hierarchy for the
+actual type of the selected variable. - Context menu - - Open Declared
+Type - Opens the declared type for the selected variable in a new
+editor. - Context menu - - Open Declared Type Hierarchy - Opens the type
+hierarchy for the declared type of the selected variable. - Context menu
+- - Reevaluate Expression - Reevaluates the currently selected
+expression. - Context menu - - Remove - Removes the currently selected
+expression(s) from the view. - Context menu and view action - - Remove
+All - Removes all of the expressions from the view. - Context menu and
+view action - - Select All - Selects all of the variables in the view. -
+Context menu - - Show Logical Structure - Allows you to select a
+formatter for showing the selected logical structure type variable. -
+Context menu - - Edit Logical Structure - Opens preference page to edit
+logical structures. - Sub Context menu - - Show Details As… - Allows you
+to select a different detail pane for showing detailed information about
+selected variables. - Context menu - - Toggle Watchpoint - Creates a new
+watchpoint on the currently selected field or removes the watchpoint if
+one already exists. - Context menu</p>
 <h4 id="related-concepts-59">Related Concepts</h4>
 <ul>
 <li><a href="#java-views">Java views</a></li>
@@ -7425,50 +6744,27 @@ View</strong></a></li>
 <p><a href="#evaluating-expressions-task">Evaluating Expressions</a></p>
 <h3 id="java-editor-view-reference">Java editor (view reference)</h3>
 <h4 id="toolbar-actions">Toolbar Actions</h4>
-<ul>
-<li><ul>
-<li>Command: Toggle Java Editor Breadcrumb</li>
-<li>This button enables the Java editor breadcrumb. The enablement is
-remembered for each perspective separately.</li>
-</ul></li>
-<li><ul>
-<li>Command: Toggle Mark Occurrences</li>
-<li>Turns mark occurrences on and off in the Java editor.</li>
-</ul></li>
-<li><ul>
-<li>Command: Toggle Block Selection Mode</li>
-<li>This button enables block (aka column) selection mode in the
-editor.</li>
-</ul></li>
-<li><ul>
-<li>Command: Show Whitespace Characters</li>
-<li>This button enables the display of whitespace characters in an
-editor.</li>
-</ul></li>
-<li><ul>
-<li>Command: Show Source of Selected Element Only</li>
-<li>This button enabled display of a segmented view of the source of a
-compilation unit. This button is only shown if you customize your
-perspective to show the Editor Presentation actions. For example, if a
-method is selected in the Outline view, the Show Source Of Selected
-Element Only option causes only that method to be displayed in the
-editor, as opposed to the entire class. Off : The entire compilation
-unit is displayed in the editor, with the selected Java element
-highlighted in the marker bar with a range indicator. On : Only the
-selected Java element is displayed in the editor, which is linked to the
-selection in the Outline or Type Hierarchy view.</li>
-</ul></li>
-<li><ul>
-<li>Command: Go to Next Problem</li>
-<li>This command navigates to the next problem marker in the active
-editor.</li>
-</ul></li>
-<li><ul>
-<li>Command: Go to Previous Problem</li>
-<li>This command navigates to the previous problem marker in the active
-editor.</li>
-</ul></li>
-</ul>
+<p>- - Command: Toggle Java Editor Breadcrumb - This button enables the
+Java editor breadcrumb. The enablement is remembered for each
+perspective separately. - - Command: Toggle Mark Occurrences - Turns
+mark occurrences on and off in the Java editor. - - Command: Toggle
+Block Selection Mode - This button enables block (aka column) selection
+mode in the editor. - - Command: Show Whitespace Characters - This
+button enables the display of whitespace characters in an editor. - -
+Command: Show Source of Selected Element Only - This button enabled
+display of a segmented view of the source of a compilation unit. This
+button is only shown if you customize your perspective to show the
+Editor Presentation actions. For example, if a method is selected in the
+Outline view, the Show Source Of Selected Element Only option causes
+only that method to be displayed in the editor, as opposed to the entire
+class. Off : The entire compilation unit is displayed in the editor,
+with the selected Java element highlighted in the marker bar with a
+range indicator. On : Only the selected Java element is displayed in the
+editor, which is linked to the selection in the Outline or Type
+Hierarchy view. - - Command: Go to Next Problem - This command navigates
+to the next problem marker in the active editor. - - Command: Go to
+Previous Problem - This command navigates to the previous problem marker
+in the active editor.</p>
 <h4 id="key-binding-actions">Key Binding Actions</h4>
 <p>The following actions can only be reached through key bindings. The
 <strong>Key bindings</strong> field in <strong>Window &gt; Preferences
@@ -7507,40 +6803,17 @@ for a selected element</a></p>
 <p>This view displays an outline of the structure of the
 currently-active Java file in the editor area.</p>
 <h4 id="toolbar-buttons">Toolbar Buttons</h4>
-<ul>
-<li><ul>
-<li>Name: Go into Top Level Type</li>
-<li>Makes the top level type of the compilation unit the new input for
-this view. Package declaration and import statements are no longer
-shown.</li>
-</ul></li>
-<li><ul>
-<li>Name: Collapse All</li>
-<li>Collapse all top level types.</li>
-</ul></li>
-<li><ul>
-<li>Name: Sort</li>
-<li>This option can be toggled to either sort the outline elements in
-alphabetical order or sequential order, as defined on the Java &gt;
-Appearance &gt; Member Sort Order preference page.</li>
-</ul></li>
-<li><ul>
-<li>Name: Hide Fields</li>
-<li>Shows or hides the fields.</li>
-</ul></li>
-<li><ul>
-<li>Name: Hide Static Fields and Methods</li>
-<li>Shows or hides the static fields and methods.</li>
-</ul></li>
-<li><ul>
-<li>Name: Hide Non-Public Members</li>
-<li>Shows or hides the non-public fields and methods.</li>
-</ul></li>
-<li><ul>
-<li>Name: Hide Local Types</li>
-<li>Shows or hides the local types.</li>
-</ul></li>
-</ul>
+<p>- - Name: Go into Top Level Type - Makes the top level type of the
+compilation unit the new input for this view. Package declaration and
+import statements are no longer shown. - - Name: Collapse All - Collapse
+all top level types. - - Name: Sort - This option can be toggled to
+either sort the outline elements in alphabetical order or sequential
+order, as defined on the Java &gt; Appearance &gt; Member Sort Order
+preference page. - - Name: Hide Fields - Shows or hides the fields. - -
+Name: Hide Static Fields and Methods - Shows or hides the static fields
+and methods. - - Name: Hide Non-Public Members - Shows or hides the
+non-public fields and methods. - - Name: Hide Local Types - Shows or
+hides the local types.</p>
 <h5 id="related-concepts-66">Related Concepts</h5>
 <ul>
 <li><a href="#java-editor-concept">Java editor</a></li>
@@ -7570,33 +6843,14 @@ breakpoints</a></li>
 displayed, under the control of the debugger.</p>
 <p><strong>Note:</strong> Content assist (such as code assist) is
 available on scrapbook pages.</p>
-<ul>
-<li><ul>
-<li>Name: Run Snippet</li>
-<li>Running an expression evaluates an expression but does not display a
-result.</li>
-</ul></li>
-<li><ul>
-<li>Name: Display</li>
-<li>Displaying shows the result of evaluating an expression as a string
-in the scrapbook editor.</li>
-</ul></li>
-<li><ul>
-<li>Name: Inspect</li>
-<li>Inspecting shows the result of evaluating an expression in the
-Expressions view.</li>
-</ul></li>
-<li><ul>
-<li>Name: Terminate</li>
-<li>This command terminates the Java VM that is used to evaluate
-expressions.</li>
-</ul></li>
-<li><ul>
-<li>Name: Set the Import Declarations</li>
-<li>This commands sets the import declarations to be used for the
-context of evaluating the code</li>
-</ul></li>
-</ul>
+<p>- - Name: Run Snippet - Running an expression evaluates an expression
+but does not display a result. - - Name: Display - Displaying shows the
+result of evaluating an expression as a string in the scrapbook editor.
+- - Name: Inspect - Inspecting shows the result of evaluating an
+expression in the Expressions view. - - Name: Terminate - This command
+terminates the Java VM that is used to evaluate expressions. - - Name:
+Set the Import Declarations - This commands sets the import declarations
+to be used for the context of evaluating the code</p>
 <h4 id="related-concepts-67">Related Concepts</h4>
 <p><a href="#scrapbook">Scrapbook</a></p>
 <h4 id="related-tasks-79">Related Tasks</h4>
@@ -7652,36 +6906,15 @@ type</a></li>
 Java editor or in a Java view.</p>
 <p>You can also click individual package names displayed in the header
 to see a package’s Javadoc.</p>
-<ul>
-<li><ul>
-<li>Name: Back</li>
-<li>Navigates to the previous page.</li>
-</ul></li>
-<li><ul>
-<li>Name: Forward</li>
-<li>Navigates to the next page.</li>
-</ul></li>
-<li><ul>
-<li>Name: Link with Selection</li>
-<li>Links the Javadoc view’s input with the selection in the Java editor
-or in a Java view.</li>
-</ul></li>
-<li><ul>
-<li>Name: Link with Selection (showing last valid input)</li>
-<li>Indicates that the Javadoc view’s content is no longer in sync with
-the current selection.</li>
-</ul></li>
-<li><ul>
-<li>Name: Open Input</li>
-<li>Opens the current input element of the Javadoc view in the Java
-editor.</li>
-</ul></li>
-<li><ul>
-<li>Name: Open Attached Javadoc in a Browser (Shift+F2)</li>
-<li>Opens the attached javadoc of current input of the Javadoc view in a
-browser.</li>
-</ul></li>
-</ul>
+<p>- - Name: Back - Navigates to the previous page. - - Name: Forward -
+Navigates to the next page. - - Name: Link with Selection - Links the
+Javadoc view’s input with the selection in the Java editor or in a Java
+view. - - Name: Link with Selection (showing last valid input) -
+Indicates that the Javadoc view’s content is no longer in sync with the
+current selection. - - Name: Open Input - Opens the current input
+element of the Javadoc view in the Java editor. - - Name: Open Attached
+Javadoc in a Browser (Shift+F2) - Opens the attached javadoc of current
+input of the Javadoc view in a browser.</p>
 <h4 id="related-concepts-69">Related Concepts</h4>
 <p><a href="#java-views">Java views</a></p>
 <h4 id="related-reference-19">Related Reference</h4>
@@ -7689,81 +6922,25 @@ browser.</li>
 <h3 id="junit-view">JUnit View</h3>
 <p>The JUnit view shows you the JUnit test run progress and status, and
 allows you to rerun tests.</p>
-<ul>
-<li><ul>
-<li>Name: Next Failed Test</li>
-<li>Navigates to the next failed test.</li>
-</ul></li>
-<li><ul>
-<li>Name: Previous Failed Test</li>
-<li>Navigates to the previous failed test.</li>
-</ul></li>
-<li><ul>
-<li>Name: Show Failures Only</li>
-<li>Shows only failed tests.</li>
-</ul></li>
-<li><ul>
-<li>Name: Show Skipped Tests Only</li>
-<li>Shows only skipped (ignored or assumption failed) tests.</li>
-</ul></li>
-<li><ul>
-<li>Name: Scroll Lock</li>
-<li>Changes if scroll lock should be enabled or not.</li>
-</ul></li>
-<li><ul>
-<li>Name: Rerun Test</li>
-<li>Rerun the test.</li>
-</ul></li>
-<li><ul>
-<li>Name: Rerun Test - Failures First</li>
-<li>Rerun the test, and run the failures first.</li>
-</ul></li>
-<li><ul>
-<li>Name: Stop JUnit Test Run</li>
-<li>Stops the current JUnit test run.</li>
-</ul></li>
-<li><ul>
-<li>Name: Test Run History</li>
-<li>This menu displays a history of previously run tests.</li>
-</ul></li>
-<li><ul>
-<li>Name: Clear Terminated</li>
-<li>Clears all the terminated test runs from the histroy.</li>
-</ul></li>
-<li><ul>
-<li>Name: Import…</li>
-<li>Imports a test run result from a XML file.</li>
-</ul></li>
-<li><ul>
-<li>Name: Import from URL…</li>
-<li>Imports a test run result via an URL.</li>
-</ul></li>
-<li><ul>
-<li>Name: Import URL from Clipboard</li>
-<li>Imports a test run result via an URL placed on clipboard.</li>
-</ul></li>
-<li><ul>
-<li>Name: Export</li>
-<li>Exports the test run result to a XML file.</li>
-</ul></li>
-<li><ul>
-<li>Name: Show Tests in Hierarchy</li>
-<li>Shows the tests in a hierarchical layout.</li>
-</ul></li>
-<li><ul>
-<li>Name: Show Execution Time</li>
-<li>Shows execution time for the tests.</li>
-</ul></li>
-<li><ul>
-<li>Name: Layout</li>
-<li>Specifies the layout of the JUnit view.</li>
-</ul></li>
-<li><ul>
-<li>Name: Activate on Error/Failure Only</li>
-<li>Changes if the JUnit view should be activated only on error/failure
-or not.</li>
-</ul></li>
-</ul>
+<p>- - Name: Next Failed Test - Navigates to the next failed test. - -
+Name: Previous Failed Test - Navigates to the previous failed test. - -
+Name: Show Failures Only - Shows only failed tests. - - Name: Show
+Skipped Tests Only - Shows only skipped (ignored or assumption failed)
+tests. - - Name: Scroll Lock - Changes if scroll lock should be enabled
+or not. - - Name: Rerun Test - Rerun the test. - - Name: Rerun Test -
+Failures First - Rerun the test, and run the failures first. - - Name:
+Stop JUnit Test Run - Stops the current JUnit test run. - - Name: Test
+Run History - This menu displays a history of previously run tests. - -
+Name: Clear Terminated - Clears all the terminated test runs from the
+histroy. - - Name: Import… - Imports a test run result from a XML file.
+- - Name: Import from URL… - Imports a test run result via an URL. - -
+Name: Import URL from Clipboard - Imports a test run result via an URL
+placed on clipboard. - - Name: Export - Exports the test run result to a
+XML file. - - Name: Show Tests in Hierarchy - Shows the tests in a
+hierarchical layout. - - Name: Show Execution Time - Shows execution
+time for the tests. - - Name: Layout - Specifies the layout of the JUnit
+view. - - Name: Activate on Error/Failure Only - Changes if the JUnit
+view should be activated only on error/failure or not.</p>
 <h4 id="related-concepts-70">Related Concepts</h4>
 <p><a href="#java-views">Java views</a></p>
 <h4 id="related-references-59">Related References</h4>
@@ -8002,52 +7179,26 @@ and external JAR files. Opening a Java element inside a JAR opens the
 CLASS file editor, and if there is a source attachment for the JAR file,
 its corresponding source is shown.</p>
 <h4 id="toolbar-buttons-1">Toolbar Buttons</h4>
-<ul>
-<li><ul>
-<li>Name: Back</li>
-<li>Navigates to the most recently-displayed state of the view with a
-different element at the top level.</li>
-</ul></li>
-<li><ul>
-<li>Name: Forward</li>
-<li>Navigates to the state of the view with a different element at the
-top level that was displayed immediately after the current state.</li>
-</ul></li>
-<li><ul>
-<li>Name: Up</li>
-<li>Navigates to the parent container of the package that is currently
-displayed at the top level in the view.</li>
-</ul></li>
-<li><ul>
-<li>Name: Collapse All</li>
-<li>Collapses all tree nodes.</li>
-</ul></li>
-<li><ul>
-<li>Name: Link with Editor</li>
-<li>Links the package explorer’s selection to the active editor.</li>
-</ul></li>
-<li><ul>
-<li>Name: Top Level Elements &gt; Projects</li>
-<li>Shows project as top level elements in the Package Explorer. Only
-projects which are part of the currently active working sets are shown.
-Following actions can be used to configure the active working sets:
-Select Working Set: Opens the Select Working Set dialog to allow
-selecting the working set from which elements should be shown. Deselect
-Working Set: Deselect the active working sets. All elements are shown
-after invoking this action Edit Active Working Set: Opens the Edit
-Working Set wizard to edit the currently active working set</li>
-</ul></li>
-<li><ul>
-<li>Name: Top Level Elements &gt; Working Sets</li>
-<li>Shows Working Sets as top level elements in the Package Explorer.
-The Configure Working Sets… action can be used to open a dialog which
-allows to configure the visible working sets.</li>
-</ul></li>
-<li><ul>
-<li>Name: Filters…</li>
-<li>Opens the Java element filters dialog.</li>
-</ul></li>
-</ul>
+<p>- - Name: Back - Navigates to the most recently-displayed state of
+the view with a different element at the top level. - - Name: Forward -
+Navigates to the state of the view with a different element at the top
+level that was displayed immediately after the current state. - - Name:
+Up - Navigates to the parent container of the package that is currently
+displayed at the top level in the view. - - Name: Collapse All -
+Collapses all tree nodes. - - Name: Link with Editor - Links the package
+explorer’s selection to the active editor. - - Name: Top Level Elements
+&gt; Projects - Shows project as top level elements in the Package
+Explorer. Only projects which are part of the currently active working
+sets are shown. Following actions can be used to configure the active
+working sets: Select Working Set: Opens the Select Working Set dialog to
+allow selecting the working set from which elements should be shown.
+Deselect Working Set: Deselect the active working sets. All elements are
+shown after invoking this action Edit Active Working Set: Opens the Edit
+Working Set wizard to edit the currently active working set - - Name:
+Top Level Elements &gt; Working Sets - Shows Working Sets as top level
+elements in the Package Explorer. The Configure Working Sets… action can
+be used to open a dialog which allows to configure the visible working
+sets. - - Name: Filters… - Opens the Java element filters dialog.</p>
 <h5 id="related-concepts-79">Related Concepts</h5>
 <ul>
 <li><a href="#java-views">Java views</a></li>
@@ -8117,70 +7268,27 @@ text:</p>
 <strong>Run/Debug &gt; Console</strong> preference page.</p>
 <p>The extra commands available in the <strong>Process Console</strong>
 are listed below.</p>
-<ul>
-<li><ul>
-<li>Name: Copy</li>
-<li>Copies the selected material from the console onto the system
-clipboard.</li>
-<li>Availability: Context menu</li>
-</ul></li>
-<li><ul>
-<li>Name: Cut</li>
-<li>Copies the selected material to the system clipboard and removes it
-from the console.</li>
-<li>Availability: Context menu</li>
-</ul></li>
-<li><ul>
-<li>Name: Find/Replace</li>
-<li>Allows you to search for and replace s specified expression.</li>
-<li>Availability: Context menu</li>
-</ul></li>
-<li><ul>
-<li>Name: Paste</li>
-<li>Pastes material saved on the system clipboard into the current
-console.</li>
-<li>Availability: Context menu</li>
-</ul></li>
-<li><ul>
-<li>Name: Preferences…</li>
-<li>Opens the Console Preference Page , allowing you to customize you
-consoles.</li>
-<li>Availability: Context menu</li>
-</ul></li>
-<li><ul>
-<li>Name: Remove All Terminated Launches</li>
-<li>Removes all of the terminated launches from the current
-console.</li>
-<li>Availability: Context menu and view action</li>
-</ul></li>
-<li><ul>
-<li>Name: Remove Launch</li>
-<li>Removes the current launch from the console.</li>
-<li>Availability: View action</li>
-</ul></li>
-<li><ul>
-<li>Name: Terminate</li>
-<li>Terminates the running launch in the current console.</li>
-<li>Availability: View action</li>
-</ul></li>
-<li><ul>
-<li>Name: Select All</li>
-<li>Selects all of the contents of the current console.</li>
-<li>Availability: Context menu</li>
-</ul></li>
-<li><ul>
-<li>Name: Show Console When Standard Out Changes</li>
-<li>Will open (if needed) and bring a console to the front when
-information is written to the System.out stream</li>
-<li>Availability: View Action</li>
-</ul></li>
-<li><ul>
-<li>Name: Show Console When Standard Error Changes</li>
-<li>Will open (if needed) and bring a console to the front when
-information is written to the System.err stream</li>
-<li>Availability: View Action</li>
-</ul></li>
-</ul>
+<p>- - Name: Copy - Copies the selected material from the console onto
+the system clipboard. - Availability: Context menu - - Name: Cut -
+Copies the selected material to the system clipboard and removes it from
+the console. - Availability: Context menu - - Name: Find/Replace -
+Allows you to search for and replace s specified expression. -
+Availability: Context menu - - Name: Paste - Pastes material saved on
+the system clipboard into the current console. - Availability: Context
+menu - - Name: Preferences… - Opens the Console Preference Page ,
+allowing you to customize you consoles. - Availability: Context menu - -
+Name: Remove All Terminated Launches - Removes all of the terminated
+launches from the current console. - Availability: Context menu and view
+action - - Name: Remove Launch - Removes the current launch from the
+console. - Availability: View action - - Name: Terminate - Terminates
+the running launch in the current console. - Availability: View action -
+- Name: Select All - Selects all of the contents of the current console.
+- Availability: Context menu - - Name: Show Console When Standard Out
+Changes - Will open (if needed) and bring a console to the front when
+information is written to the System.out stream - Availability: View
+Action - - Name: Show Console When Standard Error Changes - Will open
+(if needed) and bring a console to the front when information is written
+to the System.err stream - Availability: View Action</p>
 <h4 id="related-concepts-81">Related Concepts</h4>
 <ul>
 <li><a href="#java-views">Java views</a></li>
@@ -8865,54 +7973,20 @@ to source code locations.</p>
 <p><strong>Screenshot: Stacktrace Console</strong></p>
 <p>The extra commands available in the <strong>Stacktrace
 Console</strong> are listed below.</p>
-<ul>
-<li><ul>
-<li>Name: Auto Format</li>
-<li>Automatically formats stacktraces when pasted into a stacktrace
-console</li>
-<li>Availability: View Action</li>
-</ul></li>
-<li><ul>
-<li>Name: Copy</li>
-<li>Copies the selected material from the console onto the system
-clipboard.</li>
-<li>Availability: Context menu</li>
-</ul></li>
-<li><ul>
-<li>Name: Cut</li>
-<li>Copies the selected material to the system clipboard and removes it
-from the console.</li>
-<li>Availability: Context menu</li>
-</ul></li>
-<li><ul>
-<li>Name: Find/Replace</li>
-<li>Allows you to search for and replace s specified expression.</li>
-<li>Availability: Context menu</li>
-</ul></li>
-<li><ul>
-<li>Name: Format</li>
-<li>Reformats the current stacktrace. This command in only available to
-stacktrace consoles.</li>
-<li>Availability: Context menu</li>
-</ul></li>
-<li><ul>
-<li>Name: Open Link</li>
-<li>Allows you to follow the hyperlink which was right-clicked on in the
-current stacktrace.</li>
-<li>Availability: Context menu</li>
-</ul></li>
-<li><ul>
-<li>Name: Paste</li>
-<li>Pastes material saved on the system clipboard into the current
-console.</li>
-<li>Availability: Context menu</li>
-</ul></li>
-<li><ul>
-<li>Name: Select All</li>
-<li>Selects all of the contents of the current console.</li>
-<li>Availability: Context menu</li>
-</ul></li>
-</ul>
+<p>- - Name: Auto Format - Automatically formats stacktraces when pasted
+into a stacktrace console - Availability: View Action - - Name: Copy -
+Copies the selected material from the console onto the system clipboard.
+- Availability: Context menu - - Name: Cut - Copies the selected
+material to the system clipboard and removes it from the console. -
+Availability: Context menu - - Name: Find/Replace - Allows you to search
+for and replace s specified expression. - Availability: Context menu - -
+Name: Format - Reformats the current stacktrace. This command in only
+available to stacktrace consoles. - Availability: Context menu - - Name:
+Open Link - Allows you to follow the hyperlink which was right-clicked
+on in the current stacktrace. - Availability: Context menu - - Name:
+Paste - Pastes material saved on the system clipboard into the current
+console. - Availability: Context menu - - Name: Select All - Selects all
+of the contents of the current console. - Availability: Context menu</p>
 <h4 id="related-concepts-99">Related Concepts</h4>
 <ul>
 <li><a href="#java-views">Java views</a></li>
@@ -9320,76 +8394,38 @@ consists of two panes:</p>
 Pane Toolbar Buttons</h4>
 <p>The type hierarchy tree shows supertypes, suptypes or both of a given
 type depending on the selection made in the toolbar.</p>
-<ul>
-<li><ul>
-<li>Name: Previous Hierarchy Inputs</li>
-<li>This menu displays a history of previously displayed type
-hierarchies.</li>
-</ul></li>
-<li><ul>
-<li>Name: Show the Type Hierarchy</li>
-<li>This command displays the type in its full context (i.e.,
-superclasses and subclasses) in the Type Hierarchy view. To see for
-which type the hierarchy is shown, hover over the view title (e.g.,
-“Types”).</li>
-</ul></li>
-<li><ul>
-<li>Name: Show the Supertype Hierarchy</li>
-<li>This command displays the supertypes and the hierarchy of all
-implemented interfaces of the type in the Type Hierarchy view. The tree
-starts at the selected type and displays the result of traversing up the
-hierarchy. Note: The selected type is always at the top level, in the
-upper-left corner.</li>
-</ul></li>
-<li><ul>
-<li>Name: Show the Subtype Hierarchy</li>
-<li>This command displays the subtypes of the selected class and/or all
-implementors of the interface in the Type Hierarchy view. The tree
-starts at the selected type and displays the result of traversing down
-the hierarchy Note: The selected type is always at the top level, in the
-upper-left corner.</li>
-</ul></li>
-<li><ul>
-<li>Name: Layout &gt; Hierarchy View Only</li>
-<li>Hides the member list pane.</li>
-</ul></li>
-</ul>
+<p>- - Name: Previous Hierarchy Inputs - This menu displays a history of
+previously displayed type hierarchies. - - Name: Show the Type Hierarchy
+- This command displays the type in its full context (i.e., superclasses
+and subclasses) in the Type Hierarchy view. To see for which type the
+hierarchy is shown, hover over the view title (e.g., “Types”). - - Name:
+Show the Supertype Hierarchy - This command displays the supertypes and
+the hierarchy of all implemented interfaces of the type in the Type
+Hierarchy view. The tree starts at the selected type and displays the
+result of traversing up the hierarchy. Note: The selected type is always
+at the top level, in the upper-left corner. - - Name: Show the Subtype
+Hierarchy - This command displays the subtypes of the selected class
+and/or all implementors of the interface in the Type Hierarchy view. The
+tree starts at the selected type and displays the result of traversing
+down the hierarchy Note: The selected type is always at the top level,
+in the upper-left corner. - - Name: Layout &gt; Hierarchy View Only -
+Hides the member list pane.</p>
 <h4 id="member-list-pane-toolbar-buttons">Member List Pane Toolbar
 Buttons</h4>
 <p>The member list pane displays the members of the currently selected
 type in the type hierarchy tree pane.</p>
-<ul>
-<li><ul>
-<li>Name: Lock View and Show Members in Hierarchy</li>
-<li>Shows the members implementing the selected method Only types
-implementing the method are shown. When the view is locked, the member
-list pane no longer tracks the selection in the hierarchy pane
-above.</li>
-</ul></li>
-<li><ul>
-<li>Name: Show All Inherited Members</li>
-<li>Shows or hides all methods and fields inherited by base classes.
-When this option is set, the name of the type that defines the method is
-appended to the method name.</li>
-</ul></li>
-<li><ul>
-<li>Name: Sort Members by the Defining Type</li>
-<li>Sorts the members according to the type in which they are
-defined.</li>
-</ul></li>
-<li><ul>
-<li>Name: Hide Fields</li>
-<li>Shows or hides the fields.</li>
-</ul></li>
-<li><ul>
-<li>Name: Hide Static Fields and Methods</li>
-<li>Shows or hides the static fields and methods.</li>
-</ul></li>
-<li><ul>
-<li>Name: Hide Non-Public Members</li>
-<li>Shows or hides the non-public fields and methods.</li>
-</ul></li>
-</ul>
+<p>- - Name: Lock View and Show Members in Hierarchy - Shows the members
+implementing the selected method Only types implementing the method are
+shown. When the view is locked, the member list pane no longer tracks
+the selection in the hierarchy pane above. - - Name: Show All Inherited
+Members - Shows or hides all methods and fields inherited by base
+classes. When this option is set, the name of the type that defines the
+method is appended to the method name. - - Name: Sort Members by the
+Defining Type - Sorts the members according to the type in which they
+are defined. - - Name: Hide Fields - Shows or hides the fields. - -
+Name: Hide Static Fields and Methods - Shows or hides the static fields
+and methods. - - Name: Hide Non-Public Members - Shows or hides the
+non-public fields and methods.</p>
 <h5 id="related-concepts-110">Related Concepts</h5>
 <p><a href="#java-views">Java views</a></p>
 <h5 id="related-references-110">Related References</h5>
@@ -9462,44 +8498,20 @@ Structures</strong> commands are available on the view toolbar. The
 other actions can be found in the drop down menu of the view as shown
 below.</p>
 <p><strong>Screenshot: View Display Commands</strong></p>
-<ul>
-<li><ul>
-<li>Name: Show Constants</li>
-<li>Changes whether constants should be shown in the view.</li>
-<li>Availability: View action</li>
-</ul></li>
-<li><ul>
-<li>Name: Show Logical Structures</li>
-<li>Changes whether logical structures should be shown in the view.</li>
-<li>Availability: View action</li>
-</ul></li>
-<li><ul>
-<li>Name: Show Null Array Entries</li>
-<li>Change whether null array entries should be shown in the view.</li>
-<li>Availability: View action</li>
-</ul></li>
-<li><ul>
-<li>Name: Show Qualified Names</li>
-<li>Changes whether qualified names should be shown in the view.</li>
-<li>Availability: View action</li>
-</ul></li>
-<li><ul>
-<li>Name: Show References</li>
-<li>Changes whether references to variables should be displayed in the
-view. Your Java virtual machine must support reference retrieval.</li>
-<li>Availability: View action</li>
-</ul></li>
-<li><ul>
-<li>Name: Show Static Fields</li>
-<li>Changes whether static fields should be shown in the view.</li>
-<li>Availability: View action</li>
-</ul></li>
-<li><ul>
-<li>Name: Show Type Names</li>
-<li>Changes whether type names should be shown in the view.</li>
-<li>Availability: View action</li>
-</ul></li>
-</ul>
+<p>- - Name: Show Constants - Changes whether constants should be shown
+in the view. - Availability: View action - - Name: Show Logical
+Structures - Changes whether logical structures should be shown in the
+view. - Availability: View action - - Name: Show Null Array Entries -
+Change whether null array entries should be shown in the view. -
+Availability: View action - - Name: Show Qualified Names - Changes
+whether qualified names should be shown in the view. - Availability:
+View action - - Name: Show References - Changes whether references to
+variables should be displayed in the view. Your Java virtual machine
+must support reference retrieval. - Availability: View action - - Name:
+Show Static Fields - Changes whether static fields should be shown in
+the view. - Availability: View action - - Name: Show Type Names -
+Changes whether type names should be shown in the view. - Availability:
+View action</p>
 <h4 id="related-references-112">Related References</h4>
 <ul>
 <li><a href="#expressions-view">Expressions View</a></li>
@@ -9520,132 +8532,56 @@ displaying text.</p>
 <p><strong>Screenshot: Variables View with columns</strong></p>
 <p>There are many commands available in the Variables View:</p>
 <ul>
-<li><p><a href="#variable-display-commands"><strong>View Display
+<li><a href="#variable-display-commands"><strong>View Display
 Commands</strong></a> affect what variables are displayed and how they
-are presented.</p></li>
-<li><p>The <a href="#detail-pane"><strong>Detail Pane</strong></a> has
-many commands available by right clicking on it.</p></li>
-<li><p><a href="#view-layout-commands"><strong>View Layout
+are presented.</li>
+<li>The <a href="#detail-pane"><strong>Detail Pane</strong></a> has many
+commands available by right clicking on it.</li>
+<li><a href="#view-layout-commands"><strong>View Layout
 Commands</strong></a> affect how the detail pane is oriented and whether
-columns are displayed.</p></li>
-<li><p>Other commands are listed below.</p></li>
-<li><ul>
-<li>Name: All Instances</li>
-<li>Opens a popup dialog displaying a list of all instances of the
-selected Java type. Your Java virtual machine must support instance
-retrieval.</li>
-<li>Availability: Context menu</li>
-</ul></li>
-<li><ul>
-<li>Name: All References</li>
-<li>Opens a popup dialog displaying a list of all Java objects that have
-references to the selected variable. Your Java virtual machine must
-support reference retrieval.</li>
-<li>Availability: Context menu</li>
-</ul></li>
-<li><ul>
-<li>Name: Change Value…</li>
-<li>Allows you to change the value for the underlying selected
-variable.</li>
-<li>Availability: Context menu</li>
-</ul></li>
-<li><ul>
-<li>Name: Collapse All</li>
-<li>Collapses all the currently expanded variables.</li>
-<li>Availability: View action</li>
-</ul></li>
-<li><ul>
-<li>Name: Copy Variables</li>
-<li>Copies the selected variables to the system clipboard.</li>
-<li>Availability: Context menu</li>
-</ul></li>
-<li><ul>
-<li>Name: Create Watch Expression</li>
-<li>Allows you to create a watch expression for the selected
-variable.</li>
-<li>Availability: Context menu</li>
-</ul></li>
-<li><ul>
-<li>Name: Find…</li>
-<li>Opens the search dialog to find elements in the variables view.</li>
-<li>Availability: Context menu</li>
-</ul></li>
-<li><ul>
-<li>Name: Inspect</li>
-<li>Creates a new inspect statement for the selected variable and adds
-it to the expressions view.</li>
-<li>Availability: Context menu</li>
-</ul></li>
-<li><ul>
-<li>Name: Instance Breakpoints…</li>
-<li>Allows you to filter existing breakpoints to the selected variable
-instance.</li>
-<li>Availability: Context menu</li>
-</ul></li>
-<li><ul>
-<li>Name: Java Preferences…</li>
-<li>Opens several preference pages containing options that affect the
-view.</li>
-<li>Availability: View action</li>
-</ul></li>
-<li><ul>
-<li>Name: New Detail Formatter…</li>
-<li>Allows you to create your own detail formatter for that type of
-variable.</li>
-<li>Availability: Context menu</li>
-</ul></li>
-<li><ul>
-<li>Name: Open Actual Type</li>
-<li>Opens the actual type of the selected variable.</li>
-<li>Availability: Context menu</li>
-</ul></li>
-<li><ul>
-<li>Name: Open Actual Type Hierarchy</li>
-<li>Opens the actual type hierarchy for the actual type of the selected
-variable.</li>
-<li>Availability: Context menu</li>
-</ul></li>
-<li><ul>
-<li>Name: Open Declared Type</li>
-<li>Opens the declared type for the selected variable in a new
-editor.</li>
-<li>Availability: Context menu</li>
-</ul></li>
-<li><ul>
-<li>Name: Open Declared Type Hierarchy</li>
-<li>Opens the type hierarchy for the declared type of the selected
-variable.</li>
-<li>Availability: Context menu</li>
-</ul></li>
-<li><ul>
-<li>Name: Select All</li>
-<li>Selects all of the variables in the view.</li>
-<li>Availability: Context menu</li>
-</ul></li>
-<li><ul>
-<li>Name: Show Logical Structure</li>
-<li>Allows you to select a formatter for showing the selected logical
-structure type variable.</li>
-<li>Availability: Context menu</li>
-</ul></li>
-<li><ul>
-<li>Name: Edit Logical Structure</li>
-<li>Opens preference page to edit logical structures.</li>
-<li>Availability: Sub Context menu</li>
-</ul></li>
-<li><ul>
-<li>Name: Show Details As…</li>
-<li>Allows you to select a different detail pane for showing detailed
-information about selected variables.</li>
-<li>Availability: Context menu</li>
-</ul></li>
-<li><ul>
-<li>Name: Toggle Watchpoint</li>
-<li>Creates a new watchpoint on the currently selected field or removes
-the watchpoint if one already exists.</li>
-<li>Availability: Context menu</li>
-</ul></li>
+columns are displayed.</li>
+<li>Other commands are listed below.</li>
 </ul>
+<p>- - Name: All Instances - Opens a popup dialog displaying a list of
+all instances of the selected Java type. Your Java virtual machine must
+support instance retrieval. - Availability: Context menu - - Name: All
+References - Opens a popup dialog displaying a list of all Java objects
+that have references to the selected variable. Your Java virtual machine
+must support reference retrieval. - Availability: Context menu - - Name:
+Change Value… - Allows you to change the value for the underlying
+selected variable. - Availability: Context menu - - Name: Collapse All -
+Collapses all the currently expanded variables. - Availability: View
+action - - Name: Copy Variables - Copies the selected variables to the
+system clipboard. - Availability: Context menu - - Name: Create Watch
+Expression - Allows you to create a watch expression for the selected
+variable. - Availability: Context menu - - Name: Find… - Opens the
+search dialog to find elements in the variables view. - Availability:
+Context menu - - Name: Inspect - Creates a new inspect statement for the
+selected variable and adds it to the expressions view. - Availability:
+Context menu - - Name: Instance Breakpoints… - Allows you to filter
+existing breakpoints to the selected variable instance. - Availability:
+Context menu - - Name: Java Preferences… - Opens several preference
+pages containing options that affect the view. - Availability: View
+action - - Name: New Detail Formatter… - Allows you to create your own
+detail formatter for that type of variable. - Availability: Context menu
+- - Name: Open Actual Type - Opens the actual type of the selected
+variable. - Availability: Context menu - - Name: Open Actual Type
+Hierarchy - Opens the actual type hierarchy for the actual type of the
+selected variable. - Availability: Context menu - - Name: Open Declared
+Type - Opens the declared type for the selected variable in a new
+editor. - Availability: Context menu - - Name: Open Declared Type
+Hierarchy - Opens the type hierarchy for the declared type of the
+selected variable. - Availability: Context menu - - Name: Select All -
+Selects all of the variables in the view. - Availability: Context menu -
+- Name: Show Logical Structure - Allows you to select a formatter for
+showing the selected logical structure type variable. - Availability:
+Context menu - - Name: Edit Logical Structure - Opens preference page to
+edit logical structures. - Availability: Sub Context menu - - Name: Show
+Details As… - Allows you to select a different detail pane for showing
+detailed information about selected variables. - Availability: Context
+menu - - Name: Toggle Watchpoint - Creates a new watchpoint on the
+currently selected field or removes the watchpoint if one already
+exists. - Availability: Context menu</p>
 <h4 id="related-concepts-112">Related Concepts</h4>
 <ul>
 <li><a href="#java-views">Java views</a></li>
@@ -9725,37 +8661,16 @@ View</strong></a></li>
 <p>The commands are available under the Layout menu, which is shown
 below in the Variables View.</p>
 <p><strong>Screenshot: View Layout Menu</strong></p>
-<ul>
-<li><ul>
-<li>Name: Show Columns</li>
-<li>Changes if columns should be shown in the view or not. Variables
-View only.</li>
-<li>Availability: View action</li>
-</ul></li>
-<li><ul>
-<li>Name: Select Columns…</li>
-<li>Allows you to select which columns are shown when columns are
-visible. Variables View only.</li>
-<li>Availability: View action</li>
-</ul></li>
-<li><ul>
-<li>Name: Horizontal</li>
-<li>Displays the detail pane at the right side of the view, aligning the
-parts of the view horizontally.</li>
-<li>Availability: View action</li>
-</ul></li>
-<li><ul>
-<li>Name: Vertical</li>
-<li>Displays the detail pane at the bottom of the view, aligning the
-parts of the view vertically.</li>
-<li>Availability: View action</li>
-</ul></li>
-<li><ul>
-<li>Name: View Only</li>
-<li>Hides the detail pane.</li>
-<li>Availability: View action</li>
-</ul></li>
-</ul>
+<p>- - Name: Show Columns - Changes if columns should be shown in the
+view or not. Variables View only. - Availability: View action - - Name:
+Select Columns… - Allows you to select which columns are shown when
+columns are visible. Variables View only. - Availability: View action -
+- Name: Horizontal - Displays the detail pane at the right side of the
+view, aligning the parts of the view horizontally. - Availability: View
+action - - Name: Vertical - Displays the detail pane at the bottom of
+the view, aligning the parts of the view vertically. - Availability:
+View action - - Name: View Only - Hides the detail pane. - Availability:
+View action</p>
 <h4 id="related-references-115">Related References</h4>
 <ul>
 <li><a href="#expressions-view">Expressions View</a></li>
@@ -13114,22 +12029,14 @@ remote Java application launch configuration</a></li>
 actions</a></p>
 <h3 id="run-and-debug-toolbar-actions">Run and Debug toolbar
 actions</h3>
-<ul>
-<li><ul>
-<li>Command: Run</li>
-<li>This command re-launches the most recently launched application, or
-launches the selected resource or active editor depending on the launch
-operation preference settings found on the Run/Debug &gt; Launching
-preference page</li>
-</ul></li>
-<li><ul>
-<li>Command: Debug</li>
-<li>This command re-launches the most recently launched application
-under debugger control, or launches the selected resource or active
-editor depending on the launch operation preference settings found on
-the Run/Debug &gt; Launching preference page</li>
-</ul></li>
-</ul>
+<p>- - Command: Run - This command re-launches the most recently
+launched application, or launches the selected resource or active editor
+depending on the launch operation preference settings found on the
+Run/Debug &gt; Launching preference page - - Command: Debug - This
+command re-launches the most recently launched application under
+debugger control, or launches the selected resource or active editor
+depending on the launch operation preference settings found on the
+Run/Debug &gt; Launching preference page</p>
 <h4 id="related-concepts-160">Related Concepts</h4>
 <ul>
 <li><a href="#debugger">Debugger</a></li>
@@ -13163,187 +12070,71 @@ of the menu are visible at different times, as each <a
 href="#java-perspectives">perspective</a> can be customized to show only
 specific capabilities.</p>
 <p>The <strong>Run Menu</strong> commands.</p>
-<ul>
-<li><ul>
-<li>Name: Add Java Exception Breakpoint</li>
-<li>Opens the Add Java Exception dialog to select the exception
-breakpoint type to create</li>
-</ul></li>
-<li><ul>
-<li>Name: Add Class Load Breakpoint</li>
-<li>Opens the Select Type dialog to select the Java type to add a class
-load breakpoint to</li>
-</ul></li>
-<li><ul>
-<li>Name: All Instances…</li>
-<li>Displays all of the instances of the selected type in the current VM
-in a popup (only available with a Java 1.6 VM)</li>
-<li>Shortcut: Ctrl + Shift + N</li>
-</ul></li>
-<li><ul>
-<li>Name: All References…</li>
-<li>Displays all of the references of the selected type in the current
-VM in a popup (only available with a Java 1.6 VM)</li>
-</ul></li>
-<li><ul>
-<li>Name: Debug As</li>
-<li>Presents a sub menu of registered debug launch shortcuts. Launch
-shortcuts provide support for workbench or active editor selection
-sensitive launching.</li>
-</ul></li>
-<li><ul>
-<li>Name: Debug History</li>
-<li>Presents a sub menu of the recent history of launch configurations
-launched in debug mode</li>
-</ul></li>
-<li><ul>
-<li>Name: Debug Last Launched / Debug</li>
-<li>Allows you to quickly repeat the most recent launch in debug mode or
-to debug the current selection, if that mode is supported (based on your
-current launch settings).</li>
-<li>Shortcut: F11</li>
-</ul></li>
-<li><ul>
-<li>Name: Display</li>
-<li>Uses the Debug Shell view to show the result of evaluating the
-selected expression in the context of a stack frame or variable in that
-thread. If the current active part is a Java Snippet Editor, the result
-is displayed there.</li>
-<li>Shortcut: Ctrl + Shift + D</li>
-</ul></li>
-<li><ul>
-<li>Name: Execute</li>
-<li>Within the context of the Java snippet editor, this command allows
-you to evaluate an expression but does not display a result.</li>
-<li>Shortcut: Ctrl + E</li>
-</ul></li>
-<li><ul>
-<li>Name: Force Return</li>
-<li>Forces the current method to return with the specified value</li>
-<li>Shortcut: Alt + Shift + F</li>
-</ul></li>
-<li><ul>
-<li>Name: Inspect</li>
-<li>Uses the Expressions view to show the result of inspecting the
-selected expression or variable in the context of a stack frame or
-variable in that thread.</li>
-<li>Shortcut: Ctrl + Shift + I</li>
-</ul></li>
-<li><ul>
-<li>Name: Open Debug Dialog…</li>
-<li>This command opens the launch configuration dialog to manage debug
-mode launch configurations.</li>
-</ul></li>
-<li><ul>
-<li>Name: Open Run Dialog…</li>
-<li>Opens the launch configuration dialog to manage run mode launch
-configurations.</li>
-</ul></li>
-<li><ul>
-<li>Name: Remove All Breakpoints</li>
-<li>Removes all of the breakpoints from the current workspace</li>
-</ul></li>
-<li><ul>
-<li>Name: Resume</li>
-<li>Resumes a suspended thread.</li>
-<li>Shortcut: F8</li>
-</ul></li>
-<li><ul>
-<li>Name: Run As</li>
-<li>Presents a sub menu of registered run launch shortcuts. Launch
-shortcuts provide support for workbench or active editor selection
-sensitive launching.</li>
-</ul></li>
-<li><ul>
-<li>Name: Run History</li>
-<li>Presents a sub menu of the recent history of launch configurations
-launched in run mode</li>
-</ul></li>
-<li><ul>
-<li>Name: Run Last Launched / Run</li>
-<li>Allows you to quickly repeat the most recent launch in run mode or
-quickly run the selected resource, if that mode is supported (based on
-your current launch settings).</li>
-<li>Shortcut: Ctrl + F11</li>
-</ul></li>
-<li><ul>
-<li>Name: Run To Line</li>
-<li>Executes the program to the currently selected line in the
-editor</li>
-<li>Shortcut: Ctrl + R</li>
-</ul></li>
-<li><ul>
-<li>Name: Step Into</li>
-<li>Steps into the current statement.</li>
-<li>Shortcut: F5</li>
-</ul></li>
-<li><ul>
-<li>Name: Step Into Selection</li>
-<li>Steps into the selected statement in the editor</li>
-<li>Shortcut: Ctrl + F5</li>
-</ul></li>
-<li><ul>
-<li>Name: Step Over</li>
-<li>Steps over the highlighted statement. Execution will continue at the
-next line either in the same method or (if you are at the end of a
-method) it will continue in the method from which the current method was
-called. The cursor jumps to the declaration of the method and selects
-this line.</li>
-<li>Shortcut: F6</li>
-</ul></li>
-<li><ul>
-<li>Name: Step Return</li>
-<li>Steps out of the current method. This option stops execution after
-exiting the current method.</li>
-<li>Shortcut: F7</li>
-</ul></li>
-<li><ul>
-<li>Name: Suspend</li>
-<li>Suspends the selected thread of a target so that you can browse or
-modify code, inspect data, step, and so on.</li>
-</ul></li>
-<li><ul>
-<li>Name: Terminate</li>
-<li>Terminates the selected debug target.</li>
-<li>Shortcut: Ctrl + F2</li>
-</ul></li>
-<li><ul>
-<li>Name: Toggle Breakpoint</li>
-<li>Toggles the appropriate type of breakpoint based on what is
-currently selected</li>
-<li>Shortcut: Ctrl + Shift + B</li>
-</ul></li>
-<li><ul>
-<li>Name: Toggle Tracepoint</li>
-<li>Toggles the conditional breakpoint using the “systrace” template,
-which prints the class and method name</li>
-</ul></li>
-<li><ul>
-<li>Name: Toggle Line Breakpoint</li>
-<li>Toggles a line breakpoint on the current executable line of
-code</li>
-</ul></li>
-<li><ul>
-<li>Name: Toggle Method Breakpoint</li>
-<li>Toggles a method breakpoint on the currently selected method
-declaration</li>
-</ul></li>
-<li><ul>
-<li>Name: Toggle Watchpoint</li>
-<li>Toggles a watchpoint on the currently selected field</li>
-</ul></li>
-<li><ul>
-<li>Name: Use Step Filters</li>
-<li>Toggles step filters on/off. When on, all step functions apply step
-filters.</li>
-<li>Shortcut: Shift + F5</li>
-</ul></li>
-<li><ul>
-<li>Name: Watch</li>
-<li>Used to create a watch item. A watch item is an expression in the
-Expressions view whose value is updated as you debug.</li>
-</ul></li>
-</ul>
+<p>- - Name: Add Java Exception Breakpoint - Opens the Add Java
+Exception dialog to select the exception breakpoint type to create - -
+Name: Add Class Load Breakpoint - Opens the Select Type dialog to select
+the Java type to add a class load breakpoint to - - Name: All Instances…
+- Displays all of the instances of the selected type in the current VM
+in a popup (only available with a Java 1.6 VM) - Shortcut: Ctrl + Shift
++ N - - Name: All References… - Displays all of the references of the
+selected type in the current VM in a popup (only available with a Java
+1.6 VM) - - Name: Debug As - Presents a sub menu of registered debug
+launch shortcuts. Launch shortcuts provide support for workbench or
+active editor selection sensitive launching. - - Name: Debug History -
+Presents a sub menu of the recent history of launch configurations
+launched in debug mode - - Name: Debug Last Launched / Debug - Allows
+you to quickly repeat the most recent launch in debug mode or to debug
+the current selection, if that mode is supported (based on your current
+launch settings). - Shortcut: F11 - - Name: Display - Uses the Debug
+Shell view to show the result of evaluating the selected expression in
+the context of a stack frame or variable in that thread. If the current
+active part is a Java Snippet Editor, the result is displayed there. -
+Shortcut: Ctrl + Shift + D - - Name: Execute - Within the context of the
+Java snippet editor, this command allows you to evaluate an expression
+but does not display a result. - Shortcut: Ctrl + E - - Name: Force
+Return - Forces the current method to return with the specified value -
+Shortcut: Alt + Shift + F - - Name: Inspect - Uses the Expressions view
+to show the result of inspecting the selected expression or variable in
+the context of a stack frame or variable in that thread. - Shortcut:
+Ctrl + Shift + I - - Name: Open Debug Dialog… - This command opens the
+launch configuration dialog to manage debug mode launch configurations.
+- - Name: Open Run Dialog… - Opens the launch configuration dialog to
+manage run mode launch configurations. - - Name: Remove All Breakpoints
+- Removes all of the breakpoints from the current workspace - - Name:
+Resume - Resumes a suspended thread. - Shortcut: F8 - - Name: Run As -
+Presents a sub menu of registered run launch shortcuts. Launch shortcuts
+provide support for workbench or active editor selection sensitive
+launching. - - Name: Run History - Presents a sub menu of the recent
+history of launch configurations launched in run mode - - Name: Run Last
+Launched / Run - Allows you to quickly repeat the most recent launch in
+run mode or quickly run the selected resource, if that mode is supported
+(based on your current launch settings). - Shortcut: Ctrl + F11 - -
+Name: Run To Line - Executes the program to the currently selected line
+in the editor - Shortcut: Ctrl + R - - Name: Step Into - Steps into the
+current statement. - Shortcut: F5 - - Name: Step Into Selection - Steps
+into the selected statement in the editor - Shortcut: Ctrl + F5 - -
+Name: Step Over - Steps over the highlighted statement. Execution will
+continue at the next line either in the same method or (if you are at
+the end of a method) it will continue in the method from which the
+current method was called. The cursor jumps to the declaration of the
+method and selects this line. - Shortcut: F6 - - Name: Step Return -
+Steps out of the current method. This option stops execution after
+exiting the current method. - Shortcut: F7 - - Name: Suspend - Suspends
+the selected thread of a target so that you can browse or modify code,
+inspect data, step, and so on. - - Name: Terminate - Terminates the
+selected debug target. - Shortcut: Ctrl + F2 - - Name: Toggle Breakpoint
+- Toggles the appropriate type of breakpoint based on what is currently
+selected - Shortcut: Ctrl + Shift + B - - Name: Toggle Tracepoint -
+Toggles the conditional breakpoint using the “systrace” template, which
+prints the class and method name - - Name: Toggle Line Breakpoint -
+Toggles a line breakpoint on the current executable line of code - -
+Name: Toggle Method Breakpoint - Toggles a method breakpoint on the
+currently selected method declaration - - Name: Toggle Watchpoint -
+Toggles a watchpoint on the currently selected field - - Name: Use Step
+Filters - Toggles step filters on/off. When on, all step functions apply
+step filters. - Shortcut: Shift + F5 - - Name: Watch - Used to create a
+watch item. A watch item is an expression in the Expressions view whose
+value is updated as you debug.</p>
 <h4 id="related-concepts-161">Related Concepts</h4>
 <ul>
 <li><a href="#debugger">Debugger</a></li>
@@ -15360,29 +14151,8 @@ document:</p>
 <h3 id="editor-area-marker-bar">Editor Area Marker Bar</h3>
 <p>The following markers can appear in the marker bar (to the left of
 the editor area):</p>
-<ul>
-<li><ul>
-<li>Bookmark</li>
-</ul></li>
-<li><ul>
-<li>Breakpoint</li>
-</ul></li>
-<li><ul>
-<li>Task marker</li>
-</ul></li>
-<li><ul>
-<li>Search result</li>
-</ul></li>
-<li><ul>
-<li>Error marker</li>
-</ul></li>
-<li><ul>
-<li>Warning marker</li>
-</ul></li>
-<li><ul>
-<li>Information marker</li>
-</ul></li>
-</ul>
+<p>- - Bookmark - - Breakpoint - - Task marker - - Search result - -
+Error marker - - Warning marker - - Information marker</p>
 <h3 id="editor-templates">Editor Templates</h3>
 <p>Templates are a structured description of coding patterns that
 reoccur in source code. The Java editor supports the use of templates to
@@ -22786,41 +21556,10 @@ Provides menu items that allow you switching help view pages.
 <h4 id="icons">Icons</h4>
 <p>The following icons can appear in the various pages of the Help
 view.</p>
-<ul>
-<li><ul>
-<li>Book (closed)</li>
-</ul></li>
-<li><ul>
-<li>Book (open)</li>
-</ul></li>
-<li><ul>
-<li>Topic (container)</li>
-</ul></li>
-<li><ul>
-<li>Topic</li>
-</ul></li>
-<li><ul>
-<li>Search of local help</li>
-</ul></li>
-<li><ul>
-<li>Search of remote info-center</li>
-</ul></li>
-<li><ul>
-<li>Search of web engine</li>
-</ul></li>
-<li><ul>
-<li>Highlight search terms</li>
-</ul></li>
-<li><ul>
-<li>Open link in a help window</li>
-</ul></li>
-<li><ul>
-<li>Bookmark document</li>
-</ul></li>
-<li><ul>
-<li>Bookmarked document</li>
-</ul></li>
-</ul>
+<p>- - Book (closed) - - Book (open) - - Topic (container) - - Topic - -
+Search of local help - - Search of remote info-center - - Search of web
+engine - - Highlight search terms - - Open link in a help window - -
+Bookmark document - - Bookmarked document</p>
 <h5 id="related-concepts-233">Related Concepts</h5>
 <p><a href="#help-concept">Help</a></p>
 <h5 id="related-tasks-227">Related Tasks</h5>
@@ -25809,33 +24548,22 @@ are considered when building the current projects. At the right
 buttons to modify these details.</p>
 <p>The <strong>All Modules</strong> list uses the following icon
 decorations to distinguish different kinds of modules:</p>
-<ul>
-<li><ul>
-<li>Meaning: The focus module, i.e., the module implemented by the
+<p>- - Meaning: The focus module, i.e., the module implemented by the
 current project. This module will always be shown at the top of the
-list, followed by other modules in alphabetical order.</li>
-<li>A system module, i.e., a module provided by the Java System
-Library.</li>
-<li>An automatic module, i.e., a module that is not declared using
+list, followed by other modules in alphabetical order. - A system
+module, i.e., a module provided by the Java System Library. - An
+automatic module, i.e., a module that is not declared using
 module-info.java , but inferred from information like the file name of a
 jar archive, or an attribute in MANIFEST.MF and the list of contained,
-non-empty packages.</li>
-</ul></li>
-<li><ul>
-<li>Meaning: A system module, i.e., a module provided by the Java System
-Library.</li>
-<li>An automatic module, i.e., a module that is not declared using
+non-empty packages. - - Meaning: A system module, i.e., a module
+provided by the Java System Library. - An automatic module, i.e., a
+module that is not declared using module-info.java , but inferred from
+information like the file name of a jar archive, or an attribute in
+MANIFEST.MF and the list of contained, non-empty packages. - - Meaning:
+An automatic module, i.e., a module that is not declared using
 module-info.java , but inferred from information like the file name of a
 jar archive, or an attribute in MANIFEST.MF and the list of contained,
-non-empty packages.</li>
-</ul></li>
-<li><ul>
-<li>Meaning: An automatic module, i.e., a module that is not declared
-using module-info.java , but inferred from information like the file
-name of a jar archive, or an attribute in MANIFEST.MF and the list of
-contained, non-empty packages.</li>
-</ul></li>
-</ul>
+non-empty packages.</p>
 <p>Operations offered for the All Modules list:</p>
 <ul>
 <li>You may remove one or more System modules by selecting the
@@ -25863,50 +24591,35 @@ the selected module can be configured.</li>
 </ul>
 <p>The elements in this part of the page are marked with one of the
 following decorated icons:</p>
-<ul>
-<li><ul>
-<li>Meaning: A module which the selected module reads . This corresponds
-to a requires declaration.</li>
-<li>A package which the selected module exports to other modules,
-possibly qualified with a list of modules to which the package is
-exclusively exported. This corresponds to an exports or exports _ to
-declaration.</li>
-<li>A package which the selected module opens to other modules (for
-reflection), possibly qualified with a list of modules to which the
-package is exclusively opened. This corresponds to an opens or opens _
-to declaration.</li>
-<li>A project (or source folder) that patches the selected module, i.e.,
-all types in that project (or source folder) will be associated with ,
-and compiled as part of the selected module.</li>
-</ul></li>
-<li><ul>
-<li>Meaning: A package which the selected module exports to other
-modules, possibly qualified with a list of modules to which the package
-is exclusively exported. This corresponds to an exports or exports _ to
-declaration.</li>
-<li>A package which the selected module opens to other modules (for
-reflection), possibly qualified with a list of modules to which the
-package is exclusively opened. This corresponds to an opens or opens _
-to declaration.</li>
-<li>A project (or source folder) that patches the selected module, i.e.,
-all types in that project (or source folder) will be associated with ,
-and compiled as part of the selected module.</li>
-</ul></li>
-<li><ul>
-<li>Meaning: A package which the selected module opens to other modules
-(for reflection), possibly qualified with a list of modules to which the
-package is exclusively opened. This corresponds to an opens or opens _
-to declaration.</li>
-<li>A project (or source folder) that patches the selected module, i.e.,
-all types in that project (or source folder) will be associated with ,
-and compiled as part of the selected module.</li>
-</ul></li>
-<li><ul>
-<li>Meaning: A project (or source folder) that patches the selected
-module, i.e., all types in that project (or source folder) will be
-associated with , and compiled as part of the selected module.</li>
-</ul></li>
-</ul>
+<p>- - Meaning: A module which the selected module reads . This
+corresponds to a requires declaration. - A package which the selected
+module exports to other modules, possibly qualified with a list of
+modules to which the package is exclusively exported. This corresponds
+to an exports or exports _ to declaration. - A package which the
+selected module opens to other modules (for reflection), possibly
+qualified with a list of modules to which the package is exclusively
+opened. This corresponds to an opens or opens _ to declaration. - A
+project (or source folder) that patches the selected module, i.e., all
+types in that project (or source folder) will be associated with , and
+compiled as part of the selected module. - - Meaning: A package which
+the selected module exports to other modules, possibly qualified with a
+list of modules to which the package is exclusively exported. This
+corresponds to an exports or exports _ to declaration. - A package which
+the selected module opens to other modules (for reflection), possibly
+qualified with a list of modules to which the package is exclusively
+opened. This corresponds to an opens or opens _ to declaration. - A
+project (or source folder) that patches the selected module, i.e., all
+types in that project (or source folder) will be associated with , and
+compiled as part of the selected module. - - Meaning: A package which
+the selected module opens to other modules (for reflection), possibly
+qualified with a list of modules to which the package is exclusively
+opened. This corresponds to an opens or opens _ to declaration. - A
+project (or source folder) that patches the selected module, i.e., all
+types in that project (or source folder) will be associated with , and
+compiled as part of the selected module. - - Meaning: A project (or
+source folder) that patches the selected module, i.e., all types in that
+project (or source folder) will be associated with , and compiled as
+part of the selected module.</p>
 <p>Operations offered for the Details tree, provided that a module has
 been selected in the All Modules list:</p>
 <ul>
@@ -26379,53 +25092,27 @@ folder specifies its own output folder.</p>
 <p>The tree shows the project as it will look like when switching to the
 package explorer. Several operations can be executed on this tree to
 change the structure of the project.</p>
-<ul>
-<li><ul>
-<li>Option: Add source folder</li>
-<li>Add a folder to the Java build path as source folder.</li>
-</ul></li>
-<li><ul>
-<li>Option: Link additional source to project</li>
-<li>Add a link to a folder in the file system as source folder to the
-Java build path.</li>
-</ul></li>
-<li><ul>
-<li>Option: Remove from buildpath</li>
-<li>Remove a source folder from the Java build path and change it into a
-normal folder.</li>
-</ul></li>
-<li><ul>
-<li>Option: Exclude</li>
-<li>Add a resource to the exclusion filter of its parent source folder.
-The excluded resource and all its children are no longer visible to the
-compiler.</li>
-</ul></li>
-<li><ul>
-<li>Option: Include</li>
-<li>Includes a previously excluded resource.</li>
-</ul></li>
-<li><ul>
-<li>Option: Configure source folder properties</li>
-<li>The edit source folder property menu has two actions Configure
-Inclusion / Exclusions Filters : Customize the inclusion and exclusion
-filters by defining string patterns. It is possible to use wildcard in
-patters (i.e. to exclude all java files which start with “Test” write
+<p>- - Option: Add source folder - Add a folder to the Java build path
+as source folder. - - Option: Link additional source to project - Add a
+link to a folder in the file system as source folder to the Java build
+path. - - Option: Remove from buildpath - Remove a source folder from
+the Java build path and change it into a normal folder. - - Option:
+Exclude - Add a resource to the exclusion filter of its parent source
+folder. The excluded resource and all its children are no longer visible
+to the compiler. - - Option: Include - Includes a previously excluded
+resource. - - Option: Configure source folder properties - The edit
+source folder property menu has two actions Configure Inclusion /
+Exclusions Filters : Customize the inclusion and exclusion filters by
+defining string patterns. It is possible to use wildcard in patters
+(i.e. to exclude all java files which start with “Test” write
 “Test*.java”). Configure Output Folder : Change the output folder for a
 source folder. This action is only enabled if Allow output folders for
-source folders is enabled.</li>
-</ul></li>
-<li><ul>
-<li>Option: Undo all changes</li>
-<li>All changes that have been applied to the project in this wizard
-will be withdrawn and the original state of the project is
-reconstructed.</li>
-</ul></li>
-<li><ul>
-<li>Option: Allow output folders for source folders</li>
-<li>If enabled, each source folder can have its own output folder.
-Otherwise all source folders will use the default output folder.</li>
-</ul></li>
-</ul>
+source folders is enabled. - - Option: Undo all changes - All changes
+that have been applied to the project in this wizard will be withdrawn
+and the original state of the project is reconstructed. - - Option:
+Allow output folders for source folders - If enabled, each source folder
+can have its own output folder. Otherwise all source folders will use
+the default output folder.</p>
 <p>A shorter description of all operations is visible in the
 <strong>Details</strong> pane below the project tree.</p>
 <h4 id="library-tab-project-tab-and-order-tab">Library Tab, Project Tab
@@ -29733,55 +28420,20 @@ compatibility</li>
 is passed to it.</p>
 <h4 id="summary">Summary</h4>
 <p>This table sums up what methods are used in different conditions:</p>
-<ul>
-<li><ul>
-<li>java.util.List</li>
-<li>java.util.Collection</li>
-<li>java.util.Map</li>
-<li>Array of primitive type</li>
-<li>Array of non-primitive type</li>
-</ul></li>
-<li><strong>jdk 1.4</strong>
-<ul>
-<li>-</li>
-<li>-</li>
-<li>-</li>
-<li>helper method arrayToString(array, len)</li>
-<li>Arrays.asList(array)</li>
-</ul></li>
-<li><strong>jdk 1.4/1.5, limit elements</strong>
-<ul>
-<li>member.subList()</li>
-<li>helper method toSting(collection, maxLen)</li>
-<li>helper method toString(collection, maxLen) with map.entrySet()</li>
-<li>helper method arrayToString(array, len, maxLen)</li>
-<li>Arrays.asList(array).subList()</li>
-</ul></li>
-<li><strong>jdk 1.5</strong>
-<ul>
-<li>-</li>
-<li>-</li>
-<li>-</li>
-<li>Arrays.toString()</li>
-<li>Arrays.asList(array)</li>
-</ul></li>
-<li><strong>jdk 1.6</strong>
-<ul>
-<li>-</li>
-<li>-</li>
-<li>-</li>
-<li>Arrays.toString()</li>
-<li>Arrays.toString()</li>
-</ul></li>
-<li><strong>jdk 1.6, limit elements</strong>
-<ul>
-<li>member.subList()</li>
-<li>helper method toString(Collection)</li>
-<li>helper method toString(Collection) with map.entrySet()</li>
-<li>Arrays.toString(Arrays.copyOf(member, …))</li>
-<li>Arrays.asList(array).subList()</li>
-</ul></li>
-</ul>
+<p>- - java.util.List - java.util.Collection - java.util.Map - Array of
+primitive type - Array of non-primitive type - <strong>jdk 1.4</strong>
+- - - - - - - helper method arrayToString(array, len) -
+Arrays.asList(array) - <strong>jdk 1.4/1.5, limit elements</strong> -
+member.subList() - helper method toSting(collection, maxLen) - helper
+method toString(collection, maxLen) with map.entrySet() - helper method
+arrayToString(array, len, maxLen) - Arrays.asList(array).subList() -
+<strong>jdk 1.5</strong> - - - - - - - Arrays.toString() -
+Arrays.asList(array) - <strong>jdk 1.6</strong> - - - - - - -
+Arrays.toString() - Arrays.toString() - <strong>jdk 1.6, limit
+elements</strong> - member.subList() - helper method
+toString(Collection) - helper method toString(Collection) with
+map.entrySet() - Arrays.toString(Arrays.copyOf(member, …)) -
+Arrays.asList(array).subList()</p>
 <h4 id="additional-notes">Additional Notes</h4>
 <ul>
 <li>If a helper method must be generated for at least one member, it is
@@ -33345,586 +31997,105 @@ actions</a></li>
 </ul>
 <h3 id="jdt-icons">JDT Icons</h3>
 <h4 id="objects-1">Objects</h4>
-<ul>
-<li><ul>
-<li>Compilation unit (*.java file)</li>
-</ul></li>
-<li><ul>
-<li>Java file which is not on a build path</li>
-</ul></li>
-<li><ul>
-<li>Class file</li>
-</ul></li>
-<li><ul>
-<li>Generic file (unknown content type)</li>
-</ul></li>
-<li><ul>
-<li>Unknown object</li>
-</ul></li>
-<li><ul>
-<li>Java scrapbook page (*.jpage file)</li>
-</ul></li>
-<li><ul>
-<li>Java scrapbook page (evaluation in progress)</li>
-</ul></li>
-<li><ul>
-<li>JAR description file</li>
-</ul></li>
-<li><ul>
-<li>JUnit test result file</li>
-</ul></li>
-<li><ul>
-<li>Java working set</li>
-</ul></li>
-<li><ul>
-<li>Java model</li>
-</ul></li>
-<li><ul>
-<li>Library container</li>
-</ul></li>
-<li><ul>
-<li>JAR file with attached source</li>
-</ul></li>
-<li><ul>
-<li>JAR file without attached source</li>
-</ul></li>
-<li><ul>
-<li>Class folder with attached source</li>
-</ul></li>
-<li><ul>
-<li>Class folder without attached source</li>
-</ul></li>
-<li><ul>
-<li>Source folder</li>
-</ul></li>
-<li><ul>
-<li>Package</li>
-</ul></li>
-<li><ul>
-<li>Empty package</li>
-</ul></li>
-<li><ul>
-<li>Logical package</li>
-</ul></li>
-<li><ul>
-<li>Empty logical package</li>
-</ul></li>
-<li><ul>
-<li>Package only containing non Java resources</li>
-</ul></li>
-<li><ul>
-<li>Package declaration</li>
-</ul></li>
-<li><ul>
-<li>Import container</li>
-</ul></li>
-<li><ul>
-<li>Import</li>
-</ul></li>
-<li><ul>
-<li>Class (public)</li>
-</ul></li>
-<li><ul>
-<li>Interface (public)</li>
-</ul></li>
-<li><ul>
-<li>Enum type (public)</li>
-</ul></li>
-<li><ul>
-<li>Annotation type (public)</li>
-</ul></li>
-<li><ul>
-<li>Package visible class</li>
-</ul></li>
-<li><ul>
-<li>Private class</li>
-</ul></li>
-<li><ul>
-<li>Protected class</li>
-</ul></li>
-<li><ul>
-<li>Default field (package visible)</li>
-</ul></li>
-<li><ul>
-<li>Private field</li>
-</ul></li>
-<li><ul>
-<li>Protected field</li>
-</ul></li>
-<li><ul>
-<li>Public field</li>
-</ul></li>
-<li><ul>
-<li>Default method (package visible)</li>
-</ul></li>
-<li><ul>
-<li>Private method</li>
-</ul></li>
-<li><ul>
-<li>Protected method</li>
-</ul></li>
-<li><ul>
-<li>Public method</li>
-</ul></li>
-</ul>
+<p>- - Compilation unit (*.java file) - - Java file which is not on a
+build path - - Class file - - Generic file (unknown content type) - -
+Unknown object - - Java scrapbook page (*.jpage file) - - Java scrapbook
+page (evaluation in progress) - - JAR description file - - JUnit test
+result file - - Java working set - - Java model - - Library container -
+- JAR file with attached source - - JAR file without attached source - -
+Class folder with attached source - - Class folder without attached
+source - - Source folder - - Package - - Empty package - - Logical
+package - - Empty logical package - - Package only containing non Java
+resources - - Package declaration - - Import container - - Import - -
+Class (public) - - Interface (public) - - Enum type (public) - -
+Annotation type (public) - - Package visible class - - Private class - -
+Protected class - - Default field (package visible) - - Private field -
+- Protected field - - Public field - - Default method (package visible)
+- - Private method - - Protected method - - Public method</p>
 <h4 id="object-adornments">Object Adornments</h4>
-<ul>
-<li><ul>
-<li>Marks project as Java project</li>
-</ul></li>
-<li><ul>
-<li>Decorates files and folders if they are on the build path of their
-enclosing Java project</li>
-</ul></li>
-<li><ul>
-<li>Decorates Java projects and source folders where all optional
-compile problems are ignored</li>
-</ul></li>
-<li><ul>
-<li>Decorates Java projects and working sets that contain build path
-errors</li>
-</ul></li>
-<li><ul>
-<li>This Java element causes an error</li>
-</ul></li>
-<li><ul>
-<li>This Java element causes a warning</li>
-</ul></li>
-<li><ul>
-<li>This Java element causes an info problem</li>
-</ul></li>
-<li><ul>
-<li>This Java element is deprecated</li>
-</ul></li>
-<li><ul>
-<li>Constructor</li>
-</ul></li>
-<li><ul>
-<li>Abstract member</li>
-</ul></li>
-<li><ul>
-<li>Final member</li>
-</ul></li>
-<li><ul>
-<li>Static member</li>
-</ul></li>
-<li><ul>
-<li>Default method</li>
-</ul></li>
-<li><ul>
-<li>Synchronized member</li>
-</ul></li>
-<li><ul>
-<li>Native method</li>
-</ul></li>
-<li><ul>
-<li>Transient field</li>
-</ul></li>
-<li><ul>
-<li>Volatile field</li>
-</ul></li>
-<li><ul>
-<li>Type with public static void main(String[] args)</li>
-</ul></li>
-<li><ul>
-<li>Implements method</li>
-</ul></li>
-<li><ul>
-<li>Overrides method</li>
-</ul></li>
-<li><ul>
-<li>Type with focus in Type Hierarchy or Quick Outline/Hierarchy</li>
-</ul></li>
-<li><ul>
-<li>Maximal expansion level in Call Hierarchy</li>
-</ul></li>
-<li><ul>
-<li>Recursive call in Call Hierarchy</li>
-</ul></li>
-<li><ul>
-<li>Compilation unit containing an abstract class as primary type</li>
-</ul></li>
-<li><ul>
-<li>Compilation unit containing an interface as primary type</li>
-</ul></li>
-<li><ul>
-<li>Compilation unit containing an enum as primary type</li>
-</ul></li>
-<li><ul>
-<li>Compilation unit containing an annotation as primary type</li>
-</ul></li>
-</ul>
+<p>- - Marks project as Java project - - Decorates files and folders if
+they are on the build path of their enclosing Java project - - Decorates
+Java projects and source folders where all optional compile problems are
+ignored - - Decorates Java projects and working sets that contain build
+path errors - - This Java element causes an error - - This Java element
+causes a warning - - This Java element causes an info problem - - This
+Java element is deprecated - - Constructor - - Abstract member - - Final
+member - - Static member - - Default method - - Synchronized member - -
+Native method - - Transient field - - Volatile field - - Type with
+public static void main(String[] args) - - Implements method - -
+Overrides method - - Type with focus in Type Hierarchy or Quick
+Outline/Hierarchy - - Maximal expansion level in Call Hierarchy - -
+Recursive call in Call Hierarchy - - Compilation unit containing an
+abstract class as primary type - - Compilation unit containing an
+interface as primary type - - Compilation unit containing an enum as
+primary type - - Compilation unit containing an annotation as primary
+type</p>
 <h4 id="build-path">Build Path</h4>
-<ul>
-<li><ul>
-<li>Class path variable</li>
-</ul></li>
-<li><ul>
-<li>JAR with attached source</li>
-</ul></li>
-<li><ul>
-<li>JAR without attached source</li>
-</ul></li>
-<li><ul>
-<li>System library</li>
-</ul></li>
-<li><ul>
-<li>Build path ordering</li>
-</ul></li>
-<li><ul>
-<li>Inclusion filter</li>
-</ul></li>
-<li><ul>
-<li>Exclusion filter</li>
-</ul></li>
-<li><ul>
-<li>Access rules</li>
-</ul></li>
-<li><ul>
-<li>Javadoc location</li>
-</ul></li>
-<li><ul>
-<li>Source attachment</li>
-</ul></li>
-<li><ul>
-<li>Native library location</li>
-</ul></li>
-<li><ul>
-<li>Output folder</li>
-</ul></li>
-</ul>
+<p>- - Class path variable - - JAR with attached source - - JAR without
+attached source - - System library - - Build path ordering - - Inclusion
+filter - - Exclusion filter - - Access rules - - Javadoc location - -
+Source attachment - - Native library location - - Output folder</p>
 <h4 id="code-assist">Code Assist</h4>
-<ul>
-<li><ul>
-<li>HTML tag</li>
-</ul></li>
-<li><ul>
-<li>Javadoc tag</li>
-</ul></li>
-<li><ul>
-<li>Local variable</li>
-</ul></li>
-<li><ul>
-<li>Template</li>
-</ul></li>
-<li><ul>
-<li>SWT template</li>
-</ul></li>
-</ul>
+<p>- - HTML tag - - Javadoc tag - - Local variable - - Template - - SWT
+template</p>
 <h4 id="compare">Compare</h4>
-<ul>
-<li><ul>
-<li>Field</li>
-</ul></li>
-<li><ul>
-<li>Method</li>
-</ul></li>
-</ul>
+<p>- - Field - - Method</p>
 <h4 id="debugger-1">Debugger</h4>
-<ul>
-<li><ul>
-<li>Debug launch</li>
-</ul></li>
-<li><ul>
-<li>Run launch</li>
-</ul></li>
-<li><ul>
-<li>Terminated run launch</li>
-</ul></li>
-<li><ul>
-<li>Process</li>
-</ul></li>
-<li><ul>
-<li>Terminated process</li>
-</ul></li>
-<li><ul>
-<li>Debug target</li>
-</ul></li>
-<li><ul>
-<li>Suspended debug target</li>
-</ul></li>
-<li><ul>
-<li>Terminated debug target</li>
-</ul></li>
-<li><ul>
-<li>Thread</li>
-</ul></li>
-<li><ul>
-<li>Suspended thread</li>
-</ul></li>
-<li><ul>
-<li>Stack frame</li>
-</ul></li>
-<li><ul>
-<li>Running stack frame</li>
-</ul></li>
-<li><ul>
-<li>Adornment that marks a stack frame that may be out of synch with the
-target VM as a result of an unsuccessful hot code replace</li>
-</ul></li>
-<li><ul>
-<li>Adornment that marks a stack frame that is out of synch with the
-target VM as a result of an unsuccessful hot code replace</li>
-</ul></li>
-<li><ul>
-<li>Inspected object or primitive value</li>
-</ul></li>
-<li><ul>
-<li>Watch expression</li>
-</ul></li>
-<li><ul>
-<li>Local variable</li>
-</ul></li>
-<li><ul>
-<li>Monitor</li>
-</ul></li>
-<li><ul>
-<li>A monitor in contention</li>
-</ul></li>
-<li><ul>
-<li>A thread in contention for a monitor</li>
-</ul></li>
-<li><ul>
-<li>A monitor that is owned by a thread</li>
-</ul></li>
-<li><ul>
-<li>A thread that owns a monitor</li>
-</ul></li>
-<li><ul>
-<li>Current instruction pointer (top of stack)</li>
-</ul></li>
-<li><ul>
-<li>Current instruction pointer</li>
-</ul></li>
-<li><ul>
-<li>Enabled line breakpoint</li>
-</ul></li>
-<li><ul>
-<li>Disabled line breakpoint</li>
-</ul></li>
-<li><ul>
-<li>Adornment that marks a breakpoint as skipped</li>
-</ul></li>
-<li><ul>
-<li>Adornment that marks a line breakpoint as installed</li>
-</ul></li>
-<li><ul>
-<li>Adornment that marks a breakpoint as conditional</li>
-</ul></li>
-<li><ul>
-<li>Adornment that marks an entry method breakpoint</li>
-</ul></li>
-<li><ul>
-<li>Adornment that marks an exit method breakpoint</li>
-</ul></li>
-<li><ul>
-<li>Field access watchpoint</li>
-</ul></li>
-<li><ul>
-<li>Field modification watchpoint</li>
-</ul></li>
-<li><ul>
-<li>Field access and modification watchpoint</li>
-</ul></li>
-<li><ul>
-<li>Adornment that marks a watchpoint as installed</li>
-</ul></li>
-<li><ul>
-<li>Exception breakpoint</li>
-</ul></li>
-<li><ul>
-<li>Runtime exception breakpoint</li>
-</ul></li>
-<li><ul>
-<li>Disabled exception breakpoint</li>
-</ul></li>
-<li><ul>
-<li>Adornment that marks an exception breakpoint as caught</li>
-</ul></li>
-<li><ul>
-<li>Adornment that marks an exception breakpoint as uncaught</li>
-</ul></li>
-<li><ul>
-<li>Adornment that marks an exception breakpoint as scoped</li>
-</ul></li>
-<li><ul>
-<li>Adornment that marks an exception breakpoint as installed</li>
-</ul></li>
-</ul>
+<p>- - Debug launch - - Run launch - - Terminated run launch - - Process
+- - Terminated process - - Debug target - - Suspended debug target - -
+Terminated debug target - - Thread - - Suspended thread - - Stack frame
+- - Running stack frame - - Adornment that marks a stack frame that may
+be out of synch with the target VM as a result of an unsuccessful hot
+code replace - - Adornment that marks a stack frame that is out of synch
+with the target VM as a result of an unsuccessful hot code replace - -
+Inspected object or primitive value - - Watch expression - - Local
+variable - - Monitor - - A monitor in contention - - A thread in
+contention for a monitor - - A monitor that is owned by a thread - - A
+thread that owns a monitor - - Current instruction pointer (top of
+stack) - - Current instruction pointer - - Enabled line breakpoint - -
+Disabled line breakpoint - - Adornment that marks a breakpoint as
+skipped - - Adornment that marks a line breakpoint as installed - -
+Adornment that marks a breakpoint as conditional - - Adornment that
+marks an entry method breakpoint - - Adornment that marks an exit method
+breakpoint - - Field access watchpoint - - Field modification watchpoint
+- - Field access and modification watchpoint - - Adornment that marks a
+watchpoint as installed - - Exception breakpoint - - Runtime exception
+breakpoint - - Disabled exception breakpoint - - Adornment that marks an
+exception breakpoint as caught - - Adornment that marks an exception
+breakpoint as uncaught - - Adornment that marks an exception breakpoint
+as scoped - - Adornment that marks an exception breakpoint as
+installed</p>
 <h4 id="editor">Editor</h4>
-<ul>
-<li><ul>
-<li>Implements</li>
-</ul></li>
-<li><ul>
-<li>Overrides</li>
-</ul></li>
-<li><ul>
-<li>Quick assist available</li>
-</ul></li>
-<li><ul>
-<li>Search match</li>
-</ul></li>
-</ul>
+<p>- - Implements - - Overrides - - Quick assist available - - Search
+match</p>
 <h4 id="junit">JUnit</h4>
-<ul>
-<li><ul>
-<li>Test</li>
-</ul></li>
-<li><ul>
-<li>Currently running test</li>
-</ul></li>
-<li><ul>
-<li>Successful test</li>
-</ul></li>
-<li><ul>
-<li>Failing test</li>
-</ul></li>
-<li><ul>
-<li>Test throwing an exception</li>
-</ul></li>
-<li><ul>
-<li>Ignored test</li>
-</ul></li>
-<li><ul>
-<li>Test with an assumption failure</li>
-</ul></li>
-<li><ul>
-<li>Test suite</li>
-</ul></li>
-<li><ul>
-<li>Currently running test suite</li>
-</ul></li>
-<li><ul>
-<li>Successfully completed test suite</li>
-</ul></li>
-<li><ul>
-<li>Test suite with failing test</li>
-</ul></li>
-<li><ul>
-<li>Test suite with exception throwing test</li>
-</ul></li>
-<li><ul>
-<li>Caught exception</li>
-</ul></li>
-<li><ul>
-<li>Stack frame element</li>
-</ul></li>
-</ul>
+<p>- - Test - - Currently running test - - Successful test - - Failing
+test - - Test throwing an exception - - Ignored test - - Test with an
+assumption failure - - Test suite - - Currently running test suite - -
+Successfully completed test suite - - Test suite with failing test - -
+Test suite with exception throwing test - - Caught exception - - Stack
+frame element</p>
 <h4 id="nls-tools">NLS Tools</h4>
-<ul>
-<li><ul>
-<li>Skipped NLS key</li>
-</ul></li>
-<li><ul>
-<li>Translated NLS key</li>
-</ul></li>
-<li><ul>
-<li>Untranslated NLS key</li>
-</ul></li>
-</ul>
+<p>- - Skipped NLS key - - Translated NLS key - - Untranslated NLS
+key</p>
 <h4 id="quick-fix-1">Quick Fix</h4>
-<ul>
-<li><ul>
-<li>Quick fixable error</li>
-</ul></li>
-<li><ul>
-<li>Quick fixable warning</li>
-</ul></li>
-<li><ul>
-<li>Add</li>
-</ul></li>
-<li><ul>
-<li>Change</li>
-</ul></li>
-<li><ul>
-<li>Change cast</li>
-</ul></li>
-<li><ul>
-<li>Fix multiple problems</li>
-</ul></li>
-<li><ul>
-<li>Move to another package</li>
-</ul></li>
-<li><ul>
-<li>Remove</li>
-</ul></li>
-<li><ul>
-<li>Remove import</li>
-</ul></li>
-<li><ul>
-<li>Rename</li>
-</ul></li>
-<li><ul>
-<li>Rename in file</li>
-</ul></li>
-<li><ul>
-<li>Surround with try/catch</li>
-</ul></li>
-</ul>
+<p>- - Quick fixable error - - Quick fixable warning - - Add - - Change
+- - Change cast - - Fix multiple problems - - Move to another package -
+- Remove - - Remove import - - Rename - - Rename in file - - Surround
+with try/catch</p>
 <h4 id="refactoring">Refactoring</h4>
-<ul>
-<li><ul>
-<li>General change</li>
-</ul></li>
-<li><ul>
-<li>Composite change</li>
-</ul></li>
-<li><ul>
-<li>Text change</li>
-</ul></li>
-<li><ul>
-<li>File change</li>
-</ul></li>
-<li><ul>
-<li>Stop error</li>
-</ul></li>
-<li><ul>
-<li>Error</li>
-</ul></li>
-<li><ul>
-<li>Warning</li>
-</ul></li>
-<li><ul>
-<li>Information</li>
-</ul></li>
-<li><ul>
-<li>Change filter</li>
-</ul></li>
-</ul>
+<p>- - General change - - Composite change - - Text change - - File
+change - - Stop error - - Error - - Warning - - Information - - Change
+filter</p>
 <h4 id="search-2">Search</h4>
-<ul>
-<li><ul>
-<li>Java Search</li>
-</ul></li>
-<li><ul>
-<li>Search for declarations</li>
-</ul></li>
-<li><ul>
-<li>Search for references</li>
-</ul></li>
-</ul>
+<p>- - Java Search - - Search for declarations - - Search for
+references</p>
 <h4 id="search---occurrences-in-file">Search - Occurrences in File</h4>
-<ul>
-<li><ul>
-<li>A general match</li>
-</ul></li>
-<li><ul>
-<li>Read access to local or field</li>
-</ul></li>
-<li><ul>
-<li>Write access to local or field</li>
-</ul></li>
-</ul>
+<p>- - A general match - - Read access to local or field - - Write
+access to local or field</p>
 <h4 id="type-hierarchy-view-2">Type Hierarchy View</h4>
-<ul>
-<li><ul>
-<li>Type outside of selected package</li>
-</ul></li>
-<li><ul>
-<li>Interface outside of selected package</li>
-</ul></li>
-</ul>
+<p>- - Type outside of selected package - - Interface outside of
+selected package</p>
 <h3 id="member-sort-order-preferences">Member Sort Order
 Preferences</h3>
 <p>Indicate your preferences for the Member Sort Order settings on the
@@ -35816,49 +33987,21 @@ an editor area and the following views.</p>
 <li><a href="#variables-view">Variables view</a></li>
 </ul>
 <h3 id="java-toolbar-actions">Java Toolbar Actions</h3>
-<ul>
-<li><ul>
-<li>Command: Create a Java Project</li>
-<li>This command helps you create a new Java project. See new Java
-project wizard</li>
-</ul></li>
-<li><ul>
-<li>Command: Create a Java Package</li>
-<li>This command helps you create a new Java package. See new Java
-package wizard</li>
-</ul></li>
-<li><ul>
-<li>Command: Create a Java Class</li>
-<li>This command helps you create a new Java class. See new Java class
-wizard</li>
-</ul></li>
-<li><ul>
-<li>Command: Create a Java enum</li>
-<li>This command helps you create a new Java enum. See new Java enum
-wizard</li>
-</ul></li>
-<li><ul>
-<li>Command: Create a Java Interface</li>
-<li>This command helps you create a new Java interface. See new Java
-interface wizard</li>
-</ul></li>
-<li><ul>
-<li>Command: Create a Java annotation</li>
-<li>This command helps you create a new Java annotation. See new Java
-annotation wizard</li>
-</ul></li>
-<li><ul>
-<li>Command: Create a JUnit test case</li>
-<li>This command helps you create a new JUnit test case.</li>
-</ul></li>
-<li><ul>
-<li>Command: Open Type</li>
-<li>This command allows you to browse the workspace for a type to open
-in the defined default Java editor. You can optionally choose to display
-the type simultaneously in the Type Hierarchy view. See Open Type dialog
-.</li>
-</ul></li>
-</ul>
+<p>- - Command: Create a Java Project - This command helps you create a
+new Java project. See new Java project wizard - - Command: Create a Java
+Package - This command helps you create a new Java package. See new Java
+package wizard - - Command: Create a Java Class - This command helps you
+create a new Java class. See new Java class wizard - - Command: Create a
+Java enum - This command helps you create a new Java enum. See new Java
+enum wizard - - Command: Create a Java Interface - This command helps
+you create a new Java interface. See new Java interface wizard - -
+Command: Create a Java annotation - This command helps you create a new
+Java annotation. See new Java annotation wizard - - Command: Create a
+JUnit test case - This command helps you create a new JUnit test case. -
+- Command: Open Type - This command allows you to browse the workspace
+for a type to open in the defined default Java editor. You can
+optionally choose to display the type simultaneously in the Type
+Hierarchy view. See Open Type dialog .</p>
 <h4 id="related-concepts-306">Related Concepts</h4>
 <p><a href="#java-development-tools-jdt">Java development tools
 (JDT)</a></p>
@@ -36539,29 +34682,8 @@ syntax errors, the errors will automatically be logged in this view.</p>
 perspective. To add it to the current perspective, click <strong>Window
 &gt; Show View &gt; Other… &gt; General &gt; Problems</strong>.</p>
 <p>The following icons are used by the Problems view:</p>
-<ul>
-<li><ul>
-<li>Information</li>
-</ul></li>
-<li><ul>
-<li>Warning</li>
-</ul></li>
-<li><ul>
-<li>Warning with quick fix</li>
-</ul></li>
-<li><ul>
-<li>Error</li>
-</ul></li>
-<li><ul>
-<li>Error with quick fix</li>
-</ul></li>
-<li><ul>
-<li>Delete</li>
-</ul></li>
-<li><ul>
-<li>Filter</li>
-</ul></li>
-</ul>
+<p>- - Information - - Warning - - Warning with quick fix - - Error - -
+Error with quick fix - - Delete - - Filter</p>
 <p>The first column indicates whether the line item is a task or a
 compiler generated error, warning or info.</p>
 <p>The Description column contains a description of the line item. You
@@ -36813,20 +34935,8 @@ resource</li>
 <p><a href="#compare-editor">Compare editor</a></p>
 <h3 id="project-explorer-view-icons">Project Explorer View Icons</h3>
 <p>The following icons can appear in the navigation views:</p>
-<ul>
-<li><ul>
-<li>Project (open)</li>
-</ul></li>
-<li><ul>
-<li>Folder (open)</li>
-</ul></li>
-<li><ul>
-<li>Project (closed)</li>
-</ul></li>
-<li><ul>
-<li>Generic File</li>
-</ul></li>
-</ul>
+<p>- - Project (open) - - Folder (open) - - Project (closed) - - Generic
+File</p>
 <h3 id="project-menu">Project Menu</h3>
 <p>The Project menu allows you to perform actions (builds or
 compilations) on projects in the Workbench.</p>
@@ -37508,17 +35618,7 @@ Tasks view</a></li>
 <p><a href="#tasks-view-reference">Tasks view</a></p>
 <h3 id="tasks-view-reference-icons">Tasks View (reference icons)</h3>
 <p>The following markers can appear in the Tasks view:</p>
-<ul>
-<li><ul>
-<li>High priority task</li>
-</ul></li>
-<li><ul>
-<li>Low priority task</li>
-</ul></li>
-<li><ul>
-<li>Completed task</li>
-</ul></li>
-</ul>
+<p>- - High priority task - - Low priority task - - Completed task</p>
 <h3 id="tasks-view-reference">Tasks View (reference)</h3>
 <p>The Tasks view displays tasks that you add manually. You can
 associate a task with a resource in the Workbench, but this is not
@@ -37527,26 +35627,8 @@ required.</p>
 To add it to the current perspective, click <strong>Window &gt; Show
 View &gt; Other… &gt; General &gt; Tasks</strong>.</p>
 <p>The following icons are used by the Tasks view:</p>
-<ul>
-<li><ul>
-<li>High priority task</li>
-</ul></li>
-<li><ul>
-<li>Low priority task</li>
-</ul></li>
-<li><ul>
-<li>Completed task</li>
-</ul></li>
-<li><ul>
-<li>Add task</li>
-</ul></li>
-<li><ul>
-<li>Delete</li>
-</ul></li>
-<li><ul>
-<li>Filter</li>
-</ul></li>
-</ul>
+<p>- - High priority task - - Low priority task - - Completed task - -
+Add task - - Delete - - Filter</p>
 <p>The first column indicates whether the task is completed. Completed
 tasks are flagged with a check mark, which you add manually.</p>
 <p>The second column indicates whether the task is high, normal, or low
@@ -37639,95 +35721,25 @@ current cursor position</p>
 <h3 id="toolbar-buttons-2">Toolbar Buttons</h3>
 <p>The following buttons may appear in the Workbench toolbar, toolbars
 for views, and the shortcut bar:</p>
-<ul>
-<li><ul>
-<li>Open a new perspective</li>
-<li>Save the active editor contents</li>
-</ul></li>
-<li><ul>
-<li>Save the contents of all editors</li>
-<li>Save editor contents under a new name or location</li>
-</ul></li>
-<li><ul>
-<li>Opens the search dialog</li>
-<li>Print editor contents</li>
-</ul></li>
-<li><ul>
-<li>Open a resource creation wizard</li>
-<li>Open a file creation wizard</li>
-</ul></li>
-<li><ul>
-<li>Open a folder creation wizard</li>
-<li>Open a project creation wizard</li>
-</ul></li>
-<li><ul>
-<li>Open the import wizard</li>
-<li>Open the export wizard</li>
-</ul></li>
-<li><ul>
-<li>Run incremental build</li>
-<li>Run a program</li>
-</ul></li>
-<li><ul>
-<li>Debug a program</li>
-<li>Run an external tool or Ant</li>
-</ul></li>
-<li><ul>
-<li>Cut selection to clipboard</li>
-<li>Copy selection to clipboard</li>
-</ul></li>
-<li><ul>
-<li>Paste selection from clipboard</li>
-<li>Undo most recent edit</li>
-</ul></li>
-<li><ul>
-<li>Redo most recent undone edit</li>
-<li>Navigate to next item in a list</li>
-</ul></li>
-<li><ul>
-<li>Navigate to previous item in a list</li>
-<li>Navigate forwards</li>
-</ul></li>
-<li><ul>
-<li>Navigate backwards</li>
-<li>Navigate up one level</li>
-</ul></li>
-<li><ul>
-<li>Add bookmark or task</li>
-<li>Open a view’s drop down menu</li>
-</ul></li>
-<li><ul>
-<li>Close view or editor</li>
-<li>Pin editor to prevent automatic reuse</li>
-</ul></li>
-<li><ul>
-<li>Filter tasks or properties</li>
-<li>Go to a task, problem, or bookmark in the editor</li>
-</ul></li>
-<li><ul>
-<li>Restore default properties</li>
-<li>Show items as a tree</li>
-</ul></li>
-<li><ul>
-<li>Refresh view contents</li>
-<li>Sort list in alphabetical order</li>
-</ul></li>
-<li><ul>
-<li>Cancel a long running operation</li>
-<li>Delete selected item or content</li>
-</ul></li>
-<li><ul>
-<li>Last edit location</li>
-<li>Toggle Mark Occurrences</li>
-</ul></li>
-<li><ul>
-<li>Toggle Block Selection Mode</li>
-<li>Show Whitespace Characters</li>
-</ul></li>
-<li><ul>
-<li>Show source of selected element only</li>
-</ul></li>
-</ul>
+<p>- - Open a new perspective - Save the active editor contents - - Save
+the contents of all editors - Save editor contents under a new name or
+location - - Opens the search dialog - Print editor contents - - Open a
+resource creation wizard - Open a file creation wizard - - Open a folder
+creation wizard - Open a project creation wizard - - Open the import
+wizard - Open the export wizard - - Run incremental build - Run a
+program - - Debug a program - Run an external tool or Ant - - Cut
+selection to clipboard - Copy selection to clipboard - - Paste selection
+from clipboard - Undo most recent edit - - Redo most recent undone edit
+- Navigate to next item in a list - - Navigate to previous item in a
+list - Navigate forwards - - Navigate backwards - Navigate up one level
+- - Add bookmark or task - Open a view’s drop down menu - - Close view
+or editor - Pin editor to prevent automatic reuse - - Filter tasks or
+properties - Go to a task, problem, or bookmark in the editor - -
+Restore default properties - Show items as a tree - - Refresh view
+contents - Sort list in alphabetical order - - Cancel a long running
+operation - Delete selected item or content - - Last edit location -
+Toggle Mark Occurrences - - Toggle Block Selection Mode - Show
+Whitespace Characters - - Show source of selected element only</p>
 <h4 id="related-concepts-329">Related Concepts</h4>
 <p><a href="#toolbars-in-the-workbench">Toolbars</a></p>
 <h3 id="toolbars-in-the-workbench">Toolbars in the Workbench</h3>
@@ -38070,31 +36082,13 @@ them.</li>
 <p><em>Drop cursors</em> indicate where a view will dock when you
 release your mouse button. This indication is relative to the view or
 editor area underneath the cursor.</p>
-<ul>
-<li><ul>
-<li>Name: Dock above</li>
-<li>The view will appear above the view underneath the cursor.</li>
-</ul></li>
-<li><ul>
-<li>Name: Dock below</li>
-<li>The view will appear below the view underneath the cursor.</li>
-</ul></li>
-<li><ul>
-<li>Name: Dock to the right</li>
-<li>The view will appear to the right of the view underneath the
-cursor.</li>
-</ul></li>
-<li><ul>
-<li>Name: Dock to the left</li>
-<li>The view will appear to the left of the view underneath the
-cursor.</li>
-</ul></li>
-<li><ul>
-<li>Name: Stack</li>
-<li>The view will appear as a tab in the same pane as the view
-underneath the cursor.</li>
-</ul></li>
-</ul>
+<p>- - Name: Dock above - The view will appear above the view underneath
+the cursor. - - Name: Dock below - The view will appear below the view
+underneath the cursor. - - Name: Dock to the right - The view will
+appear to the right of the view underneath the cursor. - - Name: Dock to
+the left - The view will appear to the left of the view underneath the
+cursor. - - Name: Stack - The view will appear as a tab in the same pane
+as the view underneath the cursor.</p>
 <h4 id="double-click">Double-Click</h4>
 <p>Double-clicking a view or editor’s title bar maximizes the part in
 the Workbench window.</p>
@@ -38366,9 +36360,7 @@ perspective</li>
 this option is turned off, refactorings may prompt to save modified
 files if required. If it is turned on, all modified files are saved
 without prompting prior to opening a refactoring wizard.</li>
-<li>Default: Off</li>
-</ul></li>
-<li><ul>
+<li>Default: Off -</li>
 <li>Rename in editor without dialog If this option is turned on, then
 the rename refactoring will not show a dialog if invoked inside a Java
 editor. Instead the new name for the element to rename can be typed into
@@ -39338,20 +37330,11 @@ dragging the empty space to the right of the view tabs.</li>
 </ol>
 <p>While dragging the view, you will see an overlay to indicate
 <em>where the view will be positioned</em>.</p>
-<ul>
-<li><ul>
-<li>View positioning: drop, vertical bar : marks the insertion between
-other view tabs.</li>
-</ul></li>
-<li><ul>
-<li>View positioning: drop, rectangular area : shows the positioning of
-the view in an empty area: either in the IDE or as detached view.</li>
-</ul></li>
-<li><ul>
-<li>View positioning: prohibition : signals you can not dock the view in
-this area.</li>
-</ul></li>
-</ul>
+<p>- - View positioning: drop, vertical bar : marks the insertion
+between other view tabs. - - View positioning: drop, rectangular area :
+shows the positioning of the view in an empty area: either in the IDE or
+as detached view. - - View positioning: prohibition : signals you can
+not dock the view in this area.</p>
 <h4 id="related-concepts-359">Related Concepts</h4>
 <ul>
 <li><a href="#views-concept">Views</a></li>

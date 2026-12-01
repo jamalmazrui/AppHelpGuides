@@ -1,8 +1,8 @@
 ﻿<!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US" xml:lang="en-US">
 <head>
   <meta charset="utf-8" />
-  <meta name="generator" content="pandoc 3.12.1" />
+  <meta name="generator" content="pandoc 3.14" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
   <meta name="dcterms.date" content="2026-08-10" />
   <title>Accessibility Insights for Windows: the complete help
@@ -37,27 +37,6 @@ guide</title>
       }
       h1 {
         font-size: 1.8em;
-      }
-    }
-    @media print {
-      html {
-        color-scheme: light only;
-      }
-      html, body, pre, code {
-        background-color: transparent;
-      }
-      body, a, a:visited, blockquote {
-        color: black;
-      }
-      pre, code {
-        padding: 0;
-      }
-      p, h2, h3 {
-        orphans: 3;
-        widows: 3;
-      }
-      h2, h3, h4 {
-        page-break-after: avoid;
       }
     }
     p {
@@ -165,6 +144,12 @@ guide</title>
       text-decoration: none;
     }
     span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
     div.columns{display: flex; gap: 1.5em;}
     div.column{flex: auto;}
     @media screen {
@@ -181,7 +166,27 @@ guide</title>
       margin: 0 0.8em 0.2em -1.6em;
       vertical-align: middle;
     }
-  </style>
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
 </head>
 <body>
 <header id="title-block-header">
@@ -427,14 +432,17 @@ select colors that provide sufficient contrast.</p></li>
 element, and you can use a timer to run automated checks after a delay.
 However the checks are triggered, it is important to ensure that the
 application is in a “steady state” while being checked. Scan results may
-be inconclusive when checks are performed while the UI is in transition.
-#### Running automated checks on an entire app Running automated checks
-on an entire app is the quickest way to identify issues. 1. In
-Accessibility Insights for Windows, go to the <strong>Live
-Inspect</strong> view. 2. Under <strong>What to select</strong>, choose
-<strong>Entire app</strong>. 3. Select an app, and then run automated
-checks on it: - Using a mouse: 1. Hover over the app. 1. Click the test
-icon that appears in the upper right corner of the app.</p>
+be inconclusive when checks are performed while the UI is in
+transition.</p>
+<h4 id="running-automated-checks-on-an-entire-app">Running automated
+checks on an entire app</h4>
+<p>Running automated checks on an entire app is the quickest way to
+identify issues. 1. In Accessibility Insights for Windows, go to the
+<strong>Live Inspect</strong> view. 2. Under <strong>What to
+select</strong>, choose <strong>Entire app</strong>. 3. Select an app,
+and then run automated checks on it: - Using a mouse: 1. Hover over the
+app. 1. Click the test icon that appears in the upper right corner of
+the app.</p>
 <p>or - Using a keyboard: 1. Press <strong>Alt+Tab</strong> on your
 keyboard to move focus to the app. 1. Press <strong>Shift+F8</strong>.
 (You can customize this <a
@@ -465,15 +473,18 @@ instructions are provided for each rule.</p>
 <p>(image: The app screenshot shows a single highlighted element.
 Accessibility Insights for Windows shows the element in the UIA tree,
 lists the two rules failed by that element, and displays how-to-fix
-instructions for the first rule.) #### Running automated checks on a
-selected UI element Running automated checks on a selected UI element
-scopes the results to that element and its children. Scoped results make
-it easier to identify a specific problem, for example when filing a
-bug.</p>
+instructions for the first rule.)</p>
+<h4 id="running-automated-checks-on-a-selected-ui-element">Running
+automated checks on a selected UI element</h4>
+<p>Running automated checks on a selected UI element scopes the results
+to that element and its children. Scoped results make it easier to
+identify a specific problem, for example when filing a bug.</p>
 <p>You can run automated checks on an element by selecting the element
 either (1) directly in the app or (2) in the UI Automation tree in
-Accessibility Insights for Windows. ##### Selecting an element in the
-app Selecting an element directly in the app the quickest way to run
+Accessibility Insights for Windows.</p>
+<h5 id="selecting-an-element-in-the-app">Selecting an element in the
+app</h5>
+<p>Selecting an element directly in the app the quickest way to run
 automated checks on it. 1. In Accessibility Insights for Windows, go to
 the <strong>Live Inspect</strong> view. 2. Under <strong>What to
 select</strong>, choose <strong>Element</strong>. 3. Select an element,
@@ -601,12 +612,14 @@ you must test the contrast ratio manually.</p>
 for Windows. The mouse is hovering over text that says, “Wildlife
 Manager.” A tooltip says “Ratio: 21:1, Confidence: High.” Accessibility
 Insights for Windows indicates that the ratio passes all of the WCAG
-success criteria for contrast.) #### Manually check contrast ratio
-Because auto detect uses a heuristic intended specifically for text, the
-contrast ratio of UI components and graphical elements must be tested
-manually. Also, when auto detect doesn’t work on text, the contrast
-ratio must be tested manually. 1. Turn off the toggle for <strong>Auto
-detect contrast ratio</strong>.</p>
+success criteria for contrast.)</p>
+<h4 id="manually-check-contrast-ratio">Manually check contrast
+ratio</h4>
+<p>Because auto detect uses a heuristic intended specifically for text,
+the contrast ratio of UI components and graphical elements must be
+tested manually. Also, when auto detect doesn’t work on text, the
+contrast ratio must be tested manually. 1. Turn off the toggle for
+<strong>Auto detect contrast ratio</strong>.</p>
 <h5 id="text-1">Text</h5>
 <ol type="1">
 <li>Under Color 1, select the foreground color of the text (typically a
@@ -626,9 +639,12 @@ contrast ratio passes the relevant WCAG 2.1 AA success criteria.</p>
 for Windows. The mouse is hovering over the background of button that
 says “Close.” Accessibility Insights for Windows indicates the color of
 the text foreground and background, and indicates that the contrast
-ratio fails the WCAG success criteria for regular or large text.) #####
-UI Components 1. Interact with each UI component in the target app to
-determine which of the following states it can adopt:</p>
+ratio fails the WCAG success criteria for regular or large text.)</p>
+<h5 id="ui-components">UI Components</h5>
+<ol type="1">
+<li>Interact with each UI component in the target app to determine which
+of the following states it can adopt:</li>
+</ol>
 <p>Normal 2. Focused 3. Mouseover 4. Selected</p>
 <ol type="1">
 <li>The boundary of the component’s clickable area</li>
@@ -729,32 +745,38 @@ the action. 4. Run the action. 5. Verify that the action succeeded.</p>
 GetSelection action returned the selected UI Element and a list of its
 properties. (image: SelectionPattern Actions dialog after running the
 GetSelection action.) Repeat steps 1 and 2 for each pattern listed in
-the <strong>Patterns</strong> section. #### Verify that the element
-generates expected events 1. Learn about the required events for the
-element’s <a
+the <strong>Patterns</strong> section.</p>
+<h4 id="verify-that-the-element-generates-expected-events">Verify that
+the element generates expected events</h4>
+<ol type="1">
+<li>Learn about the required events for the element’s <a
 href="https://docs.microsoft.com/en-us/windows/desktop/winauto/uiauto-supportinguiautocontroltypes">control
-type</a>. 2. Find the selected element in the <strong>UIA Tree</strong>,
-and select <strong>More options</strong> &gt; <strong>Listen to
+type</a>.</li>
+<li>Find the selected element in the <strong>UIA Tree</strong>, and
+select <strong>More options</strong> &gt; <strong>Listen to
 Events</strong>. A new <strong>Events</strong> view will open in
 Accessibility Insights for Windows. The view includes an
 <strong>Events</strong> table and two tabs, <strong>Details</strong> and
 <strong>Configuration.</strong> By default, the <strong>Events</strong>
 table is empty, and the <strong>Configuration</strong> tab is open.
 (image: Events view with the Events table empty and the Configuration
-tab open.) 3. Select the events you wish to record. By default, expected
-events based on the control type are recorded. If the type of event you
-wish to monitor is not listed, you can record any supported UI
-Automation event type by expanding “My Events” in the tree view and
-opening the “Edit My Events…” node contained within. 4. Start recording.
-The <strong>Details</strong> tab will open automatically, and new events
-will appear in the <strong>Events</strong> table. (image: Events view
-with the Details tab open.) 5. Interact with the element using your
-mouse or keyboard. 6. Verify that the element generates the required
-events. Events generated by the selected element will be added to the
+tab open.)</li>
+<li>Select the events you wish to record. By default, expected events
+based on the control type are recorded. If the type of event you wish to
+monitor is not listed, you can record any supported UI Automation event
+type by expanding “My Events” in the tree view and opening the “Edit My
+Events…” node contained within.</li>
+<li>Start recording. The <strong>Details</strong> tab will open
+automatically, and new events will appear in the <strong>Events</strong>
+table. (image: Events view with the Details tab open.)</li>
+<li>Interact with the element using your mouse or keyboard.</li>
+<li>Verify that the element generates the required events. Events
+generated by the selected element will be added to the
 <strong>Events</strong> table. In this example, selecting an item in the
 <strong>Species</strong> list (in the target application) generated a
 series of focus change events. (image: New events recorded in the Events
-table.)</p>
+table.)</li>
+</ol>
 <h3 id="what-is-event-monitoring">What is event monitoring?</h3>
 <p>Event monitoring is a feature in Accessibility Insights for Windows
 that enables you to easily verify that a UI element in a Windows app: -
@@ -851,8 +873,12 @@ accessibility issues in keyboard navigation.</p>
 application).</li>
 </ol>
 <p>(image: Screenshot showing the target application and Accessibility
-Insights for Windows) #### Complete the automated checks 1. Run the
-automated checks:</p>
+Insights for Windows)</p>
+<h4 id="complete-the-automated-checks">Complete the automated
+checks</h4>
+<ol type="1">
+<li>Run the automated checks:</li>
+</ol>
 <p>Hover your mouse over the target application window, then click the
 test beaker icon that appears in the upper right corner. 2. Press
 Alt+Tab to switch to the target application window, then press Shift+F8.
@@ -889,10 +915,13 @@ needed, press the Right arrow key to expand a node.)</p>
 navigation bar.</p>
 <p>or - Press Ctrl+T.</p>
 <p>If you’re a developer, we recommend fixing the automated check
-failures before proceeding to the next part of the FastPass. ####
-Complete the manual test for tab stops 1. Be sure you are in the
-<strong>Tests</strong> view. 2. Go to the <strong>Tab stops</strong>
-test:</p>
+failures before proceeding to the next part of the FastPass.</p>
+<h4 id="complete-the-manual-test-for-tab-stops">Complete the manual test
+for tab stops</h4>
+<ol type="1">
+<li>Be sure you are in the <strong>Tests</strong> view.</li>
+<li>Go to the <strong>Tab stops</strong> test:</li>
+</ol>
 <p>Click <strong>Tab Stops</strong> in the navigation pane. 3. Use these
 keyboard commands:</p>
 <p>Press Tab until you reach the <strong>Automated checks</strong> tab.
@@ -1059,29 +1088,35 @@ patterns.</p>
 account</h4>
 <p>Open Accessibility Insights for Windows. Accessibility Insights will
 open to the <strong>Live Inspect</strong> view: (image: Screenshot
-showing the “Live Inspect” view in Accessibility Insights for Windows)
-##### To sign in to Azure Boards 1. Go to <strong>Sign In</strong>. The
-<strong>Settings</strong> &gt; <strong>Connection</strong> tab will
-open, with two options for filing issue: <strong>Azure Boards</strong>
-or <strong>GitHub</strong>. (image: Screenshot showing the “Settings”
-view with the “Connection” tab open) 2. Select <strong>Azure
-Boards</strong>. A text field and button will appear. (image: Screenshot
-showing the “Enter desired Azure boards link” text field and “Connect
-Azure Boards account” button) 3. Enter the URL for your Azure Boards
-account in the text field. The <strong>Connect Azure Boards
-account</strong> button will become enabled. (image: Screenshot showing
-the “Connect Azure Boards account” button enabled) 4. Select the
-<strong>Connect Azure Boards account</strong> button. A <strong>Pick an
-account</strong> dialog _might _open: (image: Screenshot showing the
-“Pick an account” dialog) 5. Select the account you want to use for
-filing issues. Under <strong>Select your Azure Boards team</strong>, a
-list of teams associated with the selected account will appear: (image:
-Screenshot showing the list of teams associated with the selected
-account) 6. Select your team. The <strong>Save and close</strong> button
-will become enabled: (image: Screenshot showing the team selected) 7.
-Select <strong>Save and close</strong>. You’ll return to the
+showing the “Live Inspect” view in Accessibility Insights for
+Windows)</p>
+<h5 id="to-sign-in-to-azure-boards">To sign in to Azure Boards</h5>
+<ol type="1">
+<li>Go to <strong>Sign In</strong>. The <strong>Settings</strong> &gt;
+<strong>Connection</strong> tab will open, with two options for filing
+issue: <strong>Azure Boards</strong> or <strong>GitHub</strong>. (image:
+Screenshot showing the “Settings” view with the “Connection” tab
+open)</li>
+<li>Select <strong>Azure Boards</strong>. A text field and button will
+appear. (image: Screenshot showing the “Enter desired Azure boards link”
+text field and “Connect Azure Boards account” button)</li>
+<li>Enter the URL for your Azure Boards account in the text field. The
+<strong>Connect Azure Boards account</strong> button will become
+enabled. (image: Screenshot showing the “Connect Azure Boards account”
+button enabled)</li>
+<li>Select the <strong>Connect Azure Boards account</strong> button. A
+<strong>Pick an account</strong> dialog _might _open: (image: Screenshot
+showing the “Pick an account” dialog)</li>
+<li>Select the account you want to use for filing issues. Under
+<strong>Select your Azure Boards team</strong>, a list of teams
+associated with the selected account will appear: (image: Screenshot
+showing the list of teams associated with the selected account)</li>
+<li>Select your team. The <strong>Save and close</strong> button will
+become enabled: (image: Screenshot showing the team selected)</li>
+<li>Select <strong>Save and close</strong>. You’ll return to the
 <strong>Live Inspect</strong> view: (image: Screenshot showing the “Live
-Inspect” view)</p>
+Inspect” view)</li>
+</ol>
 <h5 id="to-sign-in-to-github">To sign in to GitHub</h5>
 <ol type="1">
 <li>Go to <strong>Sign In</strong>. The <strong>Settings</strong> &gt;
@@ -1118,8 +1153,12 @@ Shift+F8.</p>
 over the app, and individual failure instances will be highlighted in
 the screenshot. Failed rules and failure instances will also appear in
 Accessibility Insights for Windows in the <strong>Automated
-Checks</strong> tree grid. #### File an issue 1. In the
-<strong>Automated Checks</strong> tree grid, expand a rule:</p>
+Checks</strong> tree grid.</p>
+<h4 id="file-an-issue">File an issue</h4>
+<ol type="1">
+<li>In the <strong>Automated Checks</strong> tree grid, expand a
+rule:</li>
+</ol>
 <p>Use a mouse to click the rule. 2. Use these keyboard commands:</p>
 <p>Press the Tab key to navigate to the <strong>Automated
 checks</strong> tree grid. 3. Press the Up and Down arrow keys to
@@ -1281,13 +1320,18 @@ UIAccess.cmd EnableCopy</p>
 authentication error while using the setup wizard</h4>
 <p><strong>Problem</strong> Accessibility Insights for Windows was
 unable to install the application on your device due to a GitHub
-Authentication issue when downloading. <strong>Solution</strong> #####
-Using the setup wizard 1. Open a new private browser window. 2. Go to <a
+Authentication issue when downloading. <strong>Solution</strong></p>
+<h5 id="using-the-setup-wizard-1">Using the setup wizard</h5>
+<ol type="1">
+<li>Open a new private browser window.</li>
+<li>Go to <a
 href="https://accessibilityinsights.io/downloads">Accessibility Insights
-Downloads</a>. 3. Under <strong>For Windows</strong>, select
-<strong>Download for Windows.</strong> 4. When the installer file
-finishes downloading, open it. 5. Follow the instructions in the setup
-wizard.</p>
+Downloads</a>.</li>
+<li>Under <strong>For Windows</strong>, select <strong>Download for
+Windows.</strong></li>
+<li>When the installer file finishes downloading, open it.</li>
+<li>Follow the instructions in the setup wizard.</li>
+</ol>
 <h5 id="using-a-command-prompt-1">Using a command prompt</h5>
 <p>This method is an alternative to using the setup wizard. 1. Open a
 new private browser window. 2. Go to <a

@@ -1,8 +1,8 @@
 ﻿<!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US" xml:lang="en-US">
 <head>
   <meta charset="utf-8" />
-  <meta name="generator" content="pandoc 3.12.1" />
+  <meta name="generator" content="pandoc 3.14" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
   <meta name="dcterms.date" content="2026-07-28" />
   <title>WordPress Help Compendium</title>
@@ -36,27 +36,6 @@
       }
       h1 {
         font-size: 1.8em;
-      }
-    }
-    @media print {
-      html {
-        color-scheme: light only;
-      }
-      html, body, pre, code {
-        background-color: transparent;
-      }
-      body, a, a:visited, blockquote {
-        color: black;
-      }
-      pre, code {
-        padding: 0;
-      }
-      p, h2, h3 {
-        orphans: 3;
-        widows: 3;
-      }
-      h2, h3, h4 {
-        page-break-after: avoid;
       }
     }
     p {
@@ -164,6 +143,12 @@
       text-decoration: none;
     }
     span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
     div.columns{display: flex; gap: 1.5em;}
     div.column{flex: auto;}
     @media screen {
@@ -180,7 +165,27 @@
       margin: 0 0.8em 0.2em -1.6em;
       vertical-align: middle;
     }
-  </style>
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
 </head>
 <body>
 <header id="title-block-header">
@@ -940,8 +945,8 @@ problems, please do not use anything other than the officially released
 versions.</p>
 <p>Some folks in <a href="https://make.wordpress.org/chat">WordPress
 Slack</a> might be familiar with unreleased versions, but it’ll be
-hit-or-miss, and no guarantee of support is provided. #### Support
-Policy</p>
+hit-or-miss, and no guarantee of support is provided.</p>
+<h4 id="support-policy">Support Policy</h4>
 <p>Security updates are only backported to older branches as a courtesy.
 There is no guarantee and no timeframe for older releases. There is no
 fixed period of support nor Long Term Support (LTS) version such as
@@ -18694,7 +18699,8 @@ Screens</a>.</p>
 <p><strong>Note:</strong> If you have turned the Toolbar on in your
 profile settings, but still don’t see it on the front end of your site,
 it may be that your theme does not call wp_footer() in its footer.php
-file, or the Toolbar may be disabled by a plugin. #### Resources</p>
+file, or the Toolbar may be disabled by a plugin.</p>
+<h4 id="resources">Resources</h4>
 <ul>
 <li><a href="http://generatewp.com/toolbar">WordPress Toolbar
 Generator</a></li>
@@ -20433,7 +20439,8 @@ the Trash.</li>
 </ul>
 <h3 id="users-add-new-screen">Users Add New screen</h3>
 <p>The <strong>Users Add New Screen</strong> allows you to add new users
-who can login to your site. #### Add New User</p>
+who can login to your site.</p>
+<h4 id="add-new-user">Add New User</h4>
 <p>In this Screen, you may add new Users to your site. If the
 <strong>Anyone can register</strong> option is set in the Membership
 section of Administration &gt; Settings &gt; General, users can register
@@ -21066,7 +21073,8 @@ media library.</p>
 <p>Uploading media item from openverse category uploads to the media
 library as well</p>
 <p><a href="https://wordpress.org/gutenberg">Visit the Gutenberg demo
-website to try the Block Editor.</a> #### Related topics</p>
+website to try the Block Editor.</a></p>
+<h4 id="related-topics">Related topics</h4>
 <ul>
 <li><a href="#work-with-blocks-3">Work with blocks (You can add blocks
 for paragraphs, images, headings)</a></li>
@@ -21108,15 +21116,12 @@ will also hide the errors, so they do not interrupt page generation.</p>
 <pre><code>// Enable WP_DEBUG mode
 define( &#39;WP_DEBUG&#39;, true );
 
-
 // Enable Debug logging to the /wp-content/debug.log file
 define( &#39;WP_DEBUG_LOG&#39;, true );
-
 
 // Disable display of errors and warnings
 define( &#39;WP_DEBUG_DISPLAY&#39;, false );
 @ini_set( &#39;display_errors&#39;, 0 );
-
 
 // Use dev versions of core JS and CSS files (only needed if you are modifying these core files)
 define( &#39;SCRIPT_DEBUG&#39;, true );</code></pre>
@@ -21130,7 +21135,6 @@ href="https://developer.wordpress.org/advanced-administration/wordpress/wp-confi
 file on development copies of WordPress.</p>
 <pre><code>// This enables debugging.
 define( &#39;WP_DEBUG&#39;, true );
-
 
 // This disables debugging.
 define( &#39;WP_DEBUG&#39;, false );</code></pre>
@@ -38977,7 +38981,8 @@ OpenSSL/1.1.1a PHP/7.3.0</li>
 </ul>
 <p>That’s it. Make sure you remember to delete the file once you’re done
 with it, because leaving it there could help hackers compromise your
-server. #### Information and Resources</p>
+server.</p>
+<h4 id="information-and-resources">Information and Resources</h4>
 <ul>
 <li><a href="https://www.php.net/phpinfo">PHP.net’s phpinfo
 Manual</a></li>
@@ -47019,7 +47024,6 @@ the same as minor core updates.</p>
 <p>To disable translation file updates, use the following:</p>
 <pre><code>add_filter( &#39;auto_update_translation&#39;, &#39;__return_false&#39; );
 
-
 // Disable update emails
 add_filter( &#39;auto_core_update_send_email&#39;, &#39;__return_false&#39; );</code></pre>
 <p>This filter can also be used to manipulate update emails according to
@@ -53448,8 +53452,9 @@ href="https://codex.wordpress.org/Using_the_Support_Forums">WordPress
 Support Forum</a> where <strong>knowledgeable</strong> volunteers answer
 your questions and help solve any problems related to WordPress. And, of
 course, this Support site which is filled with hundreds of articles
-designed to make your WordPress experience a success! #### More
-Information and Resources</p>
+designed to make your WordPress experience a success!</p>
+<h4 id="more-information-and-resources">More Information and
+Resources</h4>
 <ul>
 <li><a href="https://wordpress.org/support/article/glossary">The
 WordPress Glossary</a></li>
@@ -55804,8 +55809,6 @@ Your Twitter Timeline into WordPress</a>.</p>
 <p>See <a
 href="https://wordpress.org/documentation/article/importing-content/#movable-type-and-typepad">Movable
 Type and TypePad</a>.</p>
-<p>If you’ve installed the WooCommerce plugin, this importer will
-already be installed. Click “Run Importer” to upload a CSV file.</p>
 <p>If you’ve installed the WooCommerce plugin, this importer will
 already be installed. Click “Run Importer” to upload a CSV file.</p>
 <p>WordPress includes an import tool designed specifically for importing

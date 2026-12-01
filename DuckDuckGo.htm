@@ -1,8 +1,8 @@
 ﻿<!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US" xml:lang="en-US">
 <head>
   <meta charset="utf-8" />
-  <meta name="generator" content="pandoc 3.12.1" />
+  <meta name="generator" content="pandoc 3.14" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
   <meta name="dcterms.date" content="2026-08-01" />
   <title>DuckDuckGo Help Guide</title>
@@ -36,27 +36,6 @@
       }
       h1 {
         font-size: 1.8em;
-      }
-    }
-    @media print {
-      html {
-        color-scheme: light only;
-      }
-      html, body, pre, code {
-        background-color: transparent;
-      }
-      body, a, a:visited, blockquote {
-        color: black;
-      }
-      pre, code {
-        padding: 0;
-      }
-      p, h2, h3 {
-        orphans: 3;
-        widows: 3;
-      }
-      h2, h3, h4 {
-        page-break-after: avoid;
       }
     }
     p {
@@ -164,6 +143,12 @@
       text-decoration: none;
     }
     span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
     div.columns{display: flex; gap: 1.5em;}
     div.column{flex: auto;}
     @media screen {
@@ -180,7 +165,27 @@
       margin: 0 0.8em 0.2em -1.6em;
       vertical-align: middle;
     }
-  </style>
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
 </head>
 <body>
 <header id="title-block-header">
@@ -2114,82 +2119,95 @@ behalf of the model provider)</p></li>
 </ul>
 <p>We allow limited, clearly defined exceptions to these requirements,
 and we document all of them here.</p>
+<p>-</p>
+<pre><code>Provider
+
+:
+
+Models Available
+
+ZDR
+
+Training Prohibited
+
+Retention Exceptions*</code></pre>
+<p>-</p>
+<pre><code>Tinfoil
+
+:
+
+· GPT-oss 120B (free)
+
+· Gemma 4 31B (free)
+
+✔️+
+
+✔️+
+
+None</code></pre>
+<p>-</p>
+<pre><code>Mistral
+
+:
+
+· Mistral Small 4 (free)
+
+✔️
+
+✔️
+
+None</code></pre>
+<p>-</p>
+<pre><code>Azure
+
+:
+
+· OpenAI models (backup)
+
+· Anthropic models (backup)
+
+✔️
+
+✔️
+
+None</code></pre>
+<p>-</p>
+<pre><code>OpenAI
+
+:
+
+· GPT-5.4 (Plus)
+
+· GPT-5.4 nano (free)
+
+· GPT-5.4 mini (free)
+
+✔️
+
+✔️
+
+· Prompt caching: Chats may be held in short-term memory for up to 1 hour to reduce token costs and speed up responses; never written to disk
+
+· For voice chats, see [Voice Chat and Dictation Privacy](#is-duck-ai-voice-chat-and-dictation-private)</code></pre>
+<p>-</p>
+<pre><code>Anthropic
+
+:
+
+· Claude Opus 4.8 (Pro)
+
+· Claude Sonnet 4.6 (Plus)
+
+· Claude Hailku 4.5 (free)
+
+✔️
+
+✔️
+
+· Prompt caching: Chats may be held in short-term memory for up to 1 hour to reduce token costs and speed up responses; never written to disk
+
+· Chats may be retained where required by law or as necessary to combat malicious use</code></pre>
 <ul>
-<li><dl>
-<dt>Provider</dt>
-<dd>
-
-</dd>
-</dl>
-<p>Models Available</p>
-<p>ZDR</p>
-<p>Training Prohibited</p>
-<p>Retention Exceptions*</p></li>
-<li><dl>
-<dt>Tinfoil</dt>
-<dd>
-
-</dd>
-</dl>
-<p>· GPT-oss 120B (free)</p>
-<p>· Gemma 4 31B (free)</p>
-<p>✔️+</p>
-<p>✔️+</p>
-<p>None</p></li>
-<li><dl>
-<dt>Mistral</dt>
-<dd>
-
-</dd>
-</dl>
-<p>· Mistral Small 4 (free)</p>
-<p>✔️</p>
-<p>✔️</p>
-<p>None</p></li>
-<li><dl>
-<dt>Azure</dt>
-<dd>
-
-</dd>
-</dl>
-<p>· OpenAI models (backup)</p>
-<p>· Anthropic models (backup)</p>
-<p>✔️</p>
-<p>✔️</p>
-<p>None</p></li>
-<li><dl>
-<dt>OpenAI</dt>
-<dd>
-
-</dd>
-</dl>
-<p>· GPT-5.4 (Plus)</p>
-<p>· GPT-5.4 nano (free)</p>
-<p>· GPT-5.4 mini (free)</p>
-<p>✔️</p>
-<p>✔️</p>
-<p>· Prompt caching: Chats may be held in short-term memory for up to 1
-hour to reduce token costs and speed up responses; never written to
-disk</p>
-<p>· For voice chats, see <a
-href="#is-duck-ai-voice-chat-and-dictation-private">Voice Chat and
-Dictation Privacy</a></p></li>
-<li><dl>
-<dt>Anthropic</dt>
-<dd>
-
-</dd>
-</dl>
-<p>· Claude Opus 4.8 (Pro)</p>
-<p>· Claude Sonnet 4.6 (Plus)</p>
-<p>· Claude Hailku 4.5 (free)</p>
-<p>✔️</p>
-<p>✔️</p>
-<p>· Prompt caching: Chats may be held in short-term memory for up to 1
-hour to reduce token costs and speed up responses; never written to
-disk</p>
-<p>· Chats may be retained where required by law or as necessary to
-combat malicious use</p></li>
 <li><p>All uploaded images and files are scanned for child sexual abuse
 material (CSAM) by a third-party content moderation provider and, in
 some cases, the model provider. Images and files are not retained unless
@@ -8019,58 +8037,47 @@ Average Monthly Active Recipients in the EU of Duck.ai</li>
 <p>In compliance with the EU Digital Services Act (DSA), we adhere to
 the DSA’s requirements for transparency reporting. To learn more, you
 can access our latest DSA Transparency Report below.</p>
+<p>-</p>
+<pre><code>Reporting Period
+
+:
+
+Transparency Report</code></pre>
+<p>-</p>
+<pre><code>17 February – 31 December 2024
+
+: [Download Report (PDF)](https://duckduckgo.com/duckduckgo-help-pages/static-assets/pdfs/2025-02-dsa-transparency-report.pdf)</code></pre>
+<p>-</p>
+<pre><code>1 January 2025 - 31 December 2025
+
+:
+
+[Download Report for Search (.xlsx)](https://duckduckgo.com/duckduckgo-help-pages/static-assets/reports/DSA_Transparency_Report-Feb_2026-DuckDuckGo-Search.xlsx)
+
+[Download Report for Duck.ai (.xlsx)](https://duckduckgo.com/duckduckgo-help-pages/static-assets/reports/DSA_Transparency_Report-Feb_2026-DuckDuckGo-Duck_ai.xlsx)
+
+[Download Report for VPN (.xlsx)](https://duckduckgo.com/duckduckgo-help-pages/static-assets/reports/DSA_Transparency_Report-Feb_2026-DuckDuckGo-VPN.xlsx)</code></pre>
 <ul>
-<li><dl>
-<dt>Reporting Period</dt>
-<dd>
-
-</dd>
-</dl>
-<p>Transparency Report</p></li>
-<li><dl>
-<dt>17 February – 31 December 2024</dt>
-<dd>
-<p><a
-href="https://duckduckgo.com/duckduckgo-help-pages/static-assets/pdfs/2025-02-dsa-transparency-report.pdf">Download
-Report (PDF)</a></p>
-</dd>
-</dl></li>
-<li><dl>
-<dt>1 January 2025 - 31 December 2025</dt>
-<dd>
-
-</dd>
-</dl>
-<p><a
-href="https://duckduckgo.com/duckduckgo-help-pages/static-assets/reports/DSA_Transparency_Report-Feb_2026-DuckDuckGo-Search.xlsx">Download
-Report for Search (.xlsx)</a></p>
-<p><a
-href="https://duckduckgo.com/duckduckgo-help-pages/static-assets/reports/DSA_Transparency_Report-Feb_2026-DuckDuckGo-Duck_ai.xlsx">Download
-Report for Duck.ai (.xlsx)</a></p>
-<p><a
-href="https://duckduckgo.com/duckduckgo-help-pages/static-assets/reports/DSA_Transparency_Report-Feb_2026-DuckDuckGo-VPN.xlsx">Download
-Report for VPN (.xlsx)</a></p></li>
-<li><p><a href="#privacy-rights-and-related-information">Privacy Rights
-and Related Information</a></p></li>
-<li><p><a href="#platform-to-business-regulation-eu-2019-1150">Platform
-to Business Regulation (EU 2019/1150)</a></p></li>
-<li><p><a href="#online-safety-statement">Online Safety
-Statement</a></p></li>
-<li><p><a href="#duckduckgo-image-licenses">DuckDuckGo Image
-Licenses</a></p></li>
-<li><p><a href="#duckduckgo-financial-data-licenses">DuckDuckGo
-Financial Data Licenses</a></p></li>
-<li><p><a href="#what-is-duckduckgo-s-app-store-privacy-label">What is
-DuckDuckGo’s App Store Privacy Label?</a></p></li>
-<li><p><a href="#report-copyright-or-trademark-infringement">Report
-Copyright or Trademark Infringement</a></p></li>
-<li><p><a
+<li><a href="#privacy-rights-and-related-information">Privacy Rights and
+Related Information</a></li>
+<li><a href="#platform-to-business-regulation-eu-2019-1150">Platform to
+Business Regulation (EU 2019/1150)</a></li>
+<li><a href="#online-safety-statement">Online Safety Statement</a></li>
+<li><a href="#duckduckgo-image-licenses">DuckDuckGo Image
+Licenses</a></li>
+<li><a href="#duckduckgo-financial-data-licenses">DuckDuckGo Financial
+Data Licenses</a></li>
+<li><a href="#what-is-duckduckgo-s-app-store-privacy-label">What is
+DuckDuckGo’s App Store Privacy Label?</a></li>
+<li><a href="#report-copyright-or-trademark-infringement">Report
+Copyright or Trademark Infringement</a></li>
+<li><a
 href="#duckduckgo-preview-for-windows-crash-report-disclaimer">DuckDuckGo
-Preview for Windows crash report disclaimer</a></p></li>
-<li><p><a href="#impressum-und-transparenzangaben">Impressum und
-Transparenzangaben</a></p></li>
-<li><p><a href="#translated-microsoft-ads-notice">Legal - Translated
-Microsoft Ads Notice</a></p></li>
+Preview for Windows crash report disclaimer</a></li>
+<li><a href="#impressum-und-transparenzangaben">Impressum und
+Transparenzangaben</a></li>
+<li><a href="#translated-microsoft-ads-notice">Legal - Translated
+Microsoft Ads Notice</a></li>
 </ul>
 <h3 id="duckduckgo-financial-data-licenses">DuckDuckGo Financial Data
 Licenses</h3>

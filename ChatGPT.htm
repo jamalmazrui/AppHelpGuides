@@ -1,8 +1,8 @@
 ﻿<!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US" xml:lang="en-US">
 <head>
   <meta charset="utf-8" />
-  <meta name="generator" content="pandoc 3.12.1" />
+  <meta name="generator" content="pandoc 3.14" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
   <meta name="dcterms.date" content="2026-07-17" />
   <title>ChatGPT Help Compendium</title>
@@ -36,27 +36,6 @@
       }
       h1 {
         font-size: 1.8em;
-      }
-    }
-    @media print {
-      html {
-        color-scheme: light only;
-      }
-      html, body, pre, code {
-        background-color: transparent;
-      }
-      body, a, a:visited, blockquote {
-        color: black;
-      }
-      pre, code {
-        padding: 0;
-      }
-      p, h2, h3 {
-        orphans: 3;
-        widows: 3;
-      }
-      h2, h3, h4 {
-        page-break-after: avoid;
       }
     }
     p {
@@ -164,6 +143,12 @@
       text-decoration: none;
     }
     span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
     div.columns{display: flex; gap: 1.5em;}
     div.column{flex: auto;}
     @media screen {
@@ -180,7 +165,27 @@
       margin: 0 0.8em 0.2em -1.6em;
       vertical-align: middle;
     }
-  </style>
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
 </head>
 <body>
 <header id="title-block-header">
@@ -27537,8 +27542,6 @@ requirements.</li>
 <h4 id="eligibility-and-constraints">Eligibility and constraints</h4>
 <p>Publishing to the GPT Store depends on your plan and, in managed
 workspaces, your workspace settings and role permissions.</p>
-<p>Publishing to the GPT Store depends on your plan and, in managed
-workspaces, your workspace settings and role permissions.</p>
 <p>A GPT may not be eligible for public publishing if:</p>
 <ul>
 <li>Public publishing is disabled for your workspace.</li>
@@ -38613,7 +38616,8 @@ href="https://platform.openai.com/settings/organization/general">General
   &quot;tenant_id&quot;: &quot;&lt;UUID&gt;&quot;,
   &quot;vault_uri&quot;: &quot;https://&lt;VAULT_NAME&gt;.vault.azure.net/&quot;,
   &quot;key_name&quot;: &quot;org-xxx--some-key&quot;
-}&#39;</code></pre>
+}&#39;</code></pre></li>
+</ul>
 <h6 id="sample-response-2">Sample Response</h6>
 <pre><code>{
   &quot;id&quot;: &quot;extkey_xxxx&quot;,
@@ -38627,8 +38631,7 @@ href="https://platform.openai.com/settings/organization/general">General
   &quot;key_name&quot;: &quot;org-xxx--some-key&quot;
 }</code></pre>
 <h4 id="delete-an-external-key-registered-on-your-organization">Delete
-an external key registered on your organization</h4></li>
-</ul>
+an external key registered on your organization</h4>
 <p><strong>Note:</strong> You can only delete an external key if it is
 not associated with any active API projects or workspace. If it is
 associated with an active API project, archive that project first. If it

@@ -197,7 +197,6 @@ id="toc-claude-help-claude-code">Claude help: Claude Code</a>
 <li><a href="#launch-guides" id="toc-launch-guides">Launch
 guides</a></li>
 </ul></li>
-<li></li>
 </ul>
 </nav>
 <main>
@@ -4171,7 +4170,7 @@ the recommended form.)</p>
 <p>Reference: <a
 href="https://code.claude.com/docs/en/skills">Skills</a></p>
 <h4 id="appendix-quick-reference-1">Appendix: Quick reference</h4>
-<h2 id="section"></h2>
+<p>#</p>
 <p>Use case</p>
 <p>Sample prompt</p>
 <p>1</p>
@@ -4205,7 +4204,7 @@ href="https://code.claude.com/docs/en/skills">Skills</a></p>
 <p>10</p>
 <p>Create a skill</p>
 <p><code>make me a /[name] skill that [steps]</code></p>
-<h5 id="appendix-resource-directory-2">Appendix: Resource directory</h5>
+<h4 id="appendix-resource-directory-2">Appendix: Resource directory</h4>
 <p>Resource</p>
 <p>Link</p>
 <p>Quickstart</p>
@@ -4235,14 +4234,14 @@ href="https://code.claude.com/docs">code.claude.com/docs</a>. Claude
 Code ships frequently—verify version-specific details against <a
 href="https://code.claude.com/docs">code.claude.com/docs</a> before
 distributing internally.</p>
-<h4 id="give-claude-context-claude.md-and-better-prompts">Give Claude
-context: CLAUDE.md and better prompts</h4>
+<h3 id="give-claude-context-claude.md-and-better-prompts">Give Claude
+context: CLAUDE.md and better prompts</h3>
 <p>Claude Code works well out of the box, but it becomes noticeably more
 effective once it knows your project’s conventions and once you adopt a
 few prompting habits. This guide covers both.</p>
-<h5 id="part-1-claude.md-your-projects-memory">Part 1 — CLAUDE.md: your
-project’s memory</h5>
-<h6 id="what-it-is">What it is</h6>
+<h4 id="part-1-claude.md-your-projects-memory">Part 1 — CLAUDE.md: your
+project’s memory</h4>
+<h5 id="what-it-is">What it is</h5>
 <p><code>CLAUDE.md</code> is a plain markdown file that Claude
 automatically reads at the start of every session in that directory.
 Think of it as the briefing you would give a capable new teammate on
@@ -4250,7 +4249,7 @@ their first morning: how the team does things, what to avoid, and where
 the important pieces live.</p>
 <p>You do not need to reference it in prompts or attach it manually. If
 the file exists, Claude has already read it.</p>
-<h6 id="where-it-lives">Where it lives</h6>
+<h5 id="where-it-lives">Where it lives</h5>
 <p>Claude looks in a few places and merges what it finds, from broad to
 specific:</p>
 <p>Location</p>
@@ -4270,8 +4269,8 @@ directory, not at session start)</p>
 <code>frontend/</code> vs <code>api/</code>).</p>
 <p>Most teams only need the project-root file. Commit it to git so the
 whole team benefits.</p>
-<h6 id="how-its-loaded-and-what-it-costs">How it’s loaded (and what it
-costs)</h6>
+<h5 id="how-its-loaded-and-what-it-costs">How it’s loaded (and what it
+costs)</h5>
 <p>The files at and above your working directory are read at session
 start and delivered to Claude as a user message immediately after the
 system prompt (not embedded inside the system prompt itself).
@@ -4296,14 +4295,14 @@ keeping the file lean for context-window space and signal-to-noise, but
 you do not need to ration lines purely to control per-message spend. In
 the Enterprise usage dashboard, the file’s footprint will show up almost
 entirely as cache-read tokens rather than standard input tokens.</p>
-<h6 id="getting-started-run-init">Getting started: run
-<code>/init</code></h6>
+<h5 id="getting-started-run-init">Getting started: run
+<code>/init</code></h5>
 <p>In any project, type <code>/init</code>. Claude will explore the
 codebase and draft a <code>CLAUDE.md</code> for you, covering build
 commands, test commands, a structure overview, and any conventions it
 detects. Review the draft, remove anything inaccurate, and commit it.
 This takes about five minutes and pays off permanently.</p>
-<h6 id="what-actually-belongs-in-it">What actually belongs in it</h6>
+<h5 id="what-actually-belongs-in-it">What actually belongs in it</h5>
 <p>Aim for a file that is short and signal-dense — under roughly 200
 lines. Every line is loaded into context on every request, so each one
 should be worth its cost.</p>
@@ -4327,7 +4326,7 @@ edit <code>generated/</code>.”</li>
 <li>Anything that is already obvious from the file tree.</li>
 <li>Aspirational rules the team does not actually follow.</li>
 </ul>
-<h6 id="how-often-to-update-it">How often to update it</h6>
+<h5 id="how-often-to-update-it">How often to update it</h5>
 <p>Treat it like a living onboarding doc, not a spec.</p>
 <ul>
 <li>After <code>/init</code> — review once to clean up the generated
@@ -4342,25 +4341,25 @@ are worse than none.</li>
 <p>You can also add to it mid-session: open <code>/memory</code> to edit
 the file directly, or just ask Claude to “remember” a rule and it will
 append it to the right <code>CLAUDE.md</code> for you.</p>
-<h5 id="part-2-prompting-habits-that-pay-off-in-claude-code">Part 2 —
-Prompting habits that pay off in Claude Code</h5>
+<h4 id="part-2-prompting-habits-that-pay-off-in-claude-code">Part 2 —
+Prompting habits that pay off in Claude Code</h4>
 <p>These are not generic prompt-engineering tips; they are the habits
 that matter most specifically when Claude is reading and editing a real
 codebase.</p>
-<h6 id="state-the-outcome-not-the-steps">1. State the outcome, not the
-steps</h6>
+<h5 id="state-the-outcome-not-the-steps">1. State the outcome, not the
+steps</h5>
 <p>Claude can explore the codebase itself. Tell it what you want and
 why, and let it figure out where.</p>
 <p>❌ “Open <code>userService.ts</code>, find the <code>validate</code>
 function, add a null check on line 42.”</p>
 <p>✅ “Users with no email are crashing the validation step. Make it
 handle that gracefully and add a test.”</p>
-<h6 id="give-it-the-error-verbatim">2. Give it the error, verbatim</h6>
+<h5 id="give-it-the-error-verbatim">2. Give it the error, verbatim</h5>
 <p>Paste the full stack trace rather than summarizing it. The exact
 filename, line number, and message are what allow Claude to find the
 right location quickly.</p>
-<h6 id="scope-big-tasks-with-plan-mode-first">3. Scope big tasks with
-Plan Mode first</h6>
+<h5 id="scope-big-tasks-with-plan-mode-first">3. Scope big tasks with
+Plan Mode first</h5>
 <p>For anything touching more than a couple of files, press Shift+Tab
 twice to cycle into plan mode (the first press enters acceptEdits) and
 ask:</p>
@@ -4369,29 +4368,29 @@ anything yet.”</p>
 <p>Review the plan, adjust it in conversation, then switch modes and say
 “do step 1.” This catches misunderstandings before they turn into a
 twelve-file diff.</p>
-<h6 id="point-at-files-when-you-already-know-them">4. Point at files
-when you already know them</h6>
+<h5 id="point-at-files-when-you-already-know-them">4. Point at files
+when you already know them</h5>
 <p>Claude can search the codebase on its own, but if you already know
 the relevant file, say so — it is faster and uses fewer tokens. Use
 <code>@</code> to reference paths, for example
 <code>@src/auth/login.ts</code>.</p>
-<h6 id="say-what-done-looks-like">5. Say what “done” looks like</h6>
+<h5 id="say-what-done-looks-like">5. Say what “done” looks like</h5>
 <p>Examples include “tests pass,” “matches the style of the other
 handlers,” or “no new dependencies.” Stating acceptance criteria up
 front is more efficient than several rounds of revision.</p>
-<h6 id="one-task-per-conversation-clear-between-them">6. One task per
-conversation; <code>/clear</code> between them</h6>
+<h5 id="one-task-per-conversation-clear-between-them">6. One task per
+conversation; <code>/clear</code> between them</h5>
 <p>Long sessions accumulate noise. When you switch from “fix the login
 bug” to “refactor the billing module,” run <code>/clear</code> and start
 fresh. Your <code>CLAUDE.md</code> carries the durable context forward,
 so the chat history does not need to.</p>
-<h6 id="correct-it-like-a-colleague-not-a-search-engine">7. Correct it
-like a colleague, not a search engine</h6>
+<h5 id="correct-it-like-a-colleague-not-a-search-engine">7. Correct it
+like a colleague, not a search engine</h5>
 <p>If the first answer is off, you do not need to rephrase the whole
 request. Simply say what is wrong — for example, “That changes the
 public API; keep the signature the same.” Claude will keep everything
 else and adjust only that point.</p>
-<h5 id="quick-reference">Quick reference</h5>
+<h4 id="quick-reference">Quick reference</h4>
 <p>Want to…</p>
 <p>Do this</p>
 <p>Generate a starting <code>CLAUDE.md</code></p>
@@ -4404,11 +4403,11 @@ else and adjust only that point.</p>
 <p><code>/clear</code></p>
 <p>Reference a specific file in a prompt</p>
 <p><code>@path/to/file</code></p>
-<h4 id="models-usage-and-limits-in-claude-code">Models, usage, and
-limits in Claude Code</h4>
+<h3 id="models-usage-and-limits-in-claude-code">Models, usage, and
+limits in Claude Code</h3>
 <p>This guide explains which model you are using, how usage is metered,
 and how to keep long sessions within their context and usage limits.</p>
-<h5 id="how-usage-is-metered">How usage is metered</h5>
+<h4 id="how-usage-is-metered">How usage is metered</h4>
 <p>How you signed in determines how usage is metered. Everything else
 about Claude Code behaves the same way regardless.</p>
 <p>You signed in with…</p>
@@ -4426,7 +4425,7 @@ rolling window.</p>
 to think about tokens until you reach a limit. If you are using an API
 key, the <code>/cost</code> command shows your running spend for the
 current session.</p>
-<h5 id="choosing-a-model">Choosing a model</h5>
+<h4 id="choosing-a-model">Choosing a model</h4>
 <p>Run <code>/model</code> at any time to see which model you’re using,
 check which models are available to your account, and switch between
 them. Your default model depends on how you signed in and on your
@@ -4446,8 +4445,8 @@ common pattern is to plan with Opus and execute with Sonnet.</p>
 <p>Note: Exact model names, versions, and availability change over time.
 The <code>/model</code> command is always the source of truth for your
 account.</p>
-<h5 id="what-actually-consumes-tokens">What actually consumes
-tokens</h5>
+<h4 id="what-actually-consumes-tokens">What actually consumes
+tokens</h4>
 <p>Every turn sends three things to the model:</p>
 <ul>
 <li>The conversation so far — every previous message in this
@@ -4460,7 +4459,7 @@ has read.</li>
 in which Claude has read twenty files and produced fifteen diffs is
 carrying all of that on every subsequent message. This is where both
 cost and context limits originate.</p>
-<h5 id="managing-the-context-window">Managing the context window</h5>
+<h4 id="managing-the-context-window">Managing the context window</h4>
 <p>The context window is the maximum amount of text the model can
 consider at once. Claude Code shows a live indicator of how full it is.
 When it fills up, Claude can no longer see the oldest parts of the
@@ -4479,11 +4478,11 @@ hard wall.</li>
 </ul>
 <p>Rule of thumb: use <code>/clear</code> when starting a new task, and
 <code>/compact</code> when continuing a long one.</p>
-<h5 id="five-habits-that-stretch-your-usage-furthest">Five habits that
-stretch your usage furthest</h5>
+<h4 id="five-habits-that-stretch-your-usage-furthest">Five habits that
+stretch your usage furthest</h4>
 <p>Almost every “I burned through my limit by lunchtime” report traces
 back to one of these five.</p>
-<h6 id="clear-between-tasks">1. Clear between tasks</h6>
+<h5 id="clear-between-tasks">1. Clear between tasks</h5>
 <p>Every previous message is resent on every turn, so a session that has
 wandered through three unrelated problems pays for all three on each new
 message.</p>
@@ -4496,7 +4495,7 @@ project files stay put; only the chat history goes.</p>
 need something from the history, copy it out first or run
 <code>/compact</code> instead, which preserves a summary rather than
 wiping everything.</p>
-<h6 id="match-the-model-to-the-job">2. Match the model to the job</h6>
+<h5 id="match-the-model-to-the-job">2. Match the model to the job</h5>
 <p>Opus costs several times more per turn than Sonnet, and Sonnet more
 than Haiku. Spending Opus on routine work is the fastest way to drain a
 daily limit.</p>
@@ -4505,8 +4504,8 @@ bugs, refactors); Opus when you’re genuinely stuck or the change is wide
 (hard debugging, cross-cutting refactors, architecture calls); Haiku for
 quick mechanical work (renames, log lines, regex explanations,
 boilerplate).</p>
-<h6 id="point-at-files-instead-of-pasting-them">3. Point at files
-instead of pasting them</h6>
+<h5 id="point-at-files-instead-of-pasting-them">3. Point at files
+instead of pasting them</h5>
 <p>Anything you paste sits in context, in full, for the rest of the
 session. Referencing a file by path lets Claude read selectively and
 focus on the part you care about.</p>
@@ -4518,7 +4517,7 @@ tree into context, so use a bare path when you are trying to save
 tokens.) For logs and stack traces, trim to the relevant 20 or 30 lines
 before pasting. For anything large (lockfiles, build logs, data dumps),
 put it on disk and reference the path.</p>
-<h6 id="keep-claude.md-lean">4. Keep CLAUDE.md lean</h6>
+<h5 id="keep-claude.md-lean">4. Keep CLAUDE.md lean</h5>
 <p>This file is prepended to every turn. Prompt caching means turns
 after the first are billed at the much cheaper cache-read rate, so the
 dollar cost is lower than the raw line count suggests, but it still
@@ -4534,8 +4533,8 @@ minute to write down. Every few weeks, read the whole file and delete
 anything that is no longer true or whose purpose you can’t remember.
 Stale notes are worse than missing notes because they actively misdirect
 Claude.</p>
-<h6 id="ask-for-a-plan-before-big-changes">5. Ask for a plan before big
-changes</h6>
+<h5 id="ask-for-a-plan-before-big-changes">5. Ask for a plan before big
+changes</h5>
 <p>A plan costs a few hundred tokens. A wrong 400-line diff that you
 revert and regenerate costs thousands, twice, plus the turns spent
 explaining what went wrong. In practice: for anything touching more than
@@ -4550,8 +4549,8 @@ handles it at a fraction of the cost. This pattern is built in as
 <code>/model opusplan</code>, which uses Opus while planning and Sonnet
 for execution. Switching models doesn’t clear the conversation, so
 Sonnet still sees everything Opus produced.</p>
-<h5 id="what-to-do-when-you-reach-a-limit">What to do when you reach a
-limit</h5>
+<h4 id="what-to-do-when-you-reach-a-limit">What to do when you reach a
+limit</h4>
 <ul>
 <li>Enterprise seat users: the message tells you when your window
 resets. In the meantime you can switch to a lighter model with
@@ -4565,7 +4564,7 @@ that were never cleared.</li>
 <code>/compact</code> to keep going, or <code>/clear</code> if the older
 history is no longer needed.</li>
 </ul>
-<h5 id="quick-reference-1">Quick reference</h5>
+<h4 id="quick-reference-1">Quick reference</h4>
 <p>Command</p>
 <p>What it does</p>
 <p><code>/model</code></p>
@@ -4578,9 +4577,9 @@ history is no longer needed.</li>
 <p>Summarize history to free up context.</p>
 <p><code>/context</code></p>
 <p>Inspect what is currently loaded into context.</p>
-<h4
+<h3
 id="troubleshoot-claude-code-installation-and-authentication">Troubleshoot
-Claude Code installation and authentication</h4>
+Claude Code installation and authentication</h3>
 <p>These ten issues account for the large majority of installation and
 authentication support tickets related to Claude Code. Each entry
 includes the most reliable fix.</p>
@@ -4588,64 +4587,64 @@ includes the most reliable fix.</p>
 to install. Sign in to the app with your paid Claude plan and open the
 “Code” tab. If a terminal install is giving you trouble, Claude Desktop
 is also the quickest way to get unblocked.</p>
-<h5 id="claude-command-not-found-right-after-installing.">1. claude:
-command not found right after installing.</h5>
+<h4 id="claude-command-not-found-right-after-installing.">1. claude:
+command not found right after installing.</h4>
 <p>The installer added <code>claude</code> to your PATH, but your
 current shell has not picked it up yet. Open a new terminal, or run
 <code>source ~/.zshrc</code> (or <code>~/.bashrc</code>). On Windows,
 close and reopen PowerShell.</p>
-<h5 id="npm-install-fails-with-eacces-permission-denied.">2. npm install
-fails with <code>EACCES</code> / permission denied.</h5>
+<h4 id="npm-install-fails-with-eacces-permission-denied.">2. npm install
+fails with <code>EACCES</code> / permission denied.</h4>
 <p>This usually means the install was run with <code>sudo</code>, or
 your global npm directory is root-owned. Do not use sudo. Instead, use
 the native installer
 (<code>curl -fsSL https://claude.ai/install.sh | bash</code>), or fix
 npm’s prefix with <code>npm config set prefix ~/.npm-global</code> and
 add that <code>bin</code> directory to your PATH.</p>
-<h5 id="node-version-not-supported-or-silent-crash-on-launch.">3. “Node
-version not supported” or silent crash on launch.</h5>
+<h4 id="node-version-not-supported-or-silent-crash-on-launch.">3. “Node
+version not supported” or silent crash on launch.</h4>
 <p>Claude Code requires Node 18 or later. Check your version with
 <code>node -v</code>. If it is older, install a current version via
 <code>nvm install --lts</code>, or use the native installer, which
 bundles its own runtime and avoids this issue entirely.</p>
-<h5 id="wsl-claude-runs-the-windows-node-instead-of-linux-node.">4. WSL:
-claude runs the Windows Node instead of Linux Node.</h5>
+<h4 id="wsl-claude-runs-the-windows-node-instead-of-linux-node.">4. WSL:
+claude runs the Windows Node instead of Linux Node.</h4>
 <p>Windows PATH leaks into WSL and overrides nvm. Prepend your Linux
 node to PATH in <code>~/.bashrc</code>:
 <code>export PATH="\$HOME/.nvm/versions/node/\$(nvm current)/bin:\$PATH"</code></p>
-<h5 id="installer-hangs-or-fails-behind-a-corporate-network.">5.
-Installer hangs or fails behind a corporate network.</h5>
+<h4 id="installer-hangs-or-fails-behind-a-corporate-network.">5.
+Installer hangs or fails behind a corporate network.</h4>
 <p>The download host (<code>storage.googleapis.com</code>) is likely
 blocked. Set your proxy first with
 <code>export HTTPS_PROXY=http://proxy.example.com:port</code>, then
 re-run the installer. If that is not possible, ask your IT team for the
 offline package.</p>
-<h5 id="self_signed_cert_in_chain-or-other-tls-errors.">6.
-SELF_SIGNED_CERT_IN_CHAIN or other TLS errors.</h5>
+<h4 id="self_signed_cert_in_chain-or-other-tls-errors.">6.
+SELF_SIGNED_CERT_IN_CHAIN or other TLS errors.</h4>
 <p>Your company injects its own certificate. Point Node at the corporate
 CA bundle:
 <code>export NODE_EXTRA_CA_CERTS=/path/to/company-ca.pem</code> Add it
 to your shell profile so it persists.</p>
-<h5
+<h4
 id="login-opens-a-browser-but-the-terminal-never-finishes-waiting-for-authentication.">7.
 /login opens a browser but the terminal never finishes (“Waiting for
-authentication…”).</h5>
+authentication…”).</h4>
 <p>This usually means the localhost callback is blocked, which is common
 over remote SSH, in devcontainers, or behind a strict firewall. Use the
 manual flow instead: copy the URL printed in the terminal, complete
 login in any browser, then paste the returned code back into the
 terminal.</p>
-<h5 id="not-authenticated-even-though-you-set-anthropic_api_key.">8.
+<h4 id="not-authenticated-even-though-you-set-anthropic_api_key.">8.
 “Not authenticated” even though you set
-<code>ANTHROPIC_API_KEY</code>.</h5>
+<code>ANTHROPIC_API_KEY</code>.</h4>
 <p>There are three common causes: the key was exported in a different
 shell (run <code>echo</code> <code>$ANTHROPIC_API_KEY</code> to check),
 Claude Code has not yet been told to trust this key (it prompts once on
 first use; until you approve, <code>ANTHROPIC_API_KEY</code> takes
 precedence over any OAuth session only after that approval), or the key
 is a Console key but your organization requires SSO login instead.</p>
-<h5 id="bedrock-vertex-could-not-load-credentials.">9. Bedrock / Vertex:
-“Could not load credentials.”</h5>
+<h4 id="bedrock-vertex-could-not-load-credentials.">9. Bedrock / Vertex:
+“Could not load credentials.”</h4>
 <p>Claude Code uses the standard provider SDKs, so the fix is the same
 as for any AWS/GCP CLI tool. For Bedrock, confirm
 <code>aws sts get-caller-identity</code> works and
@@ -4653,29 +4652,29 @@ as for any AWS/GCP CLI tool. For Bedrock, confirm
 For Vertex, confirm <code>gcloud auth application-default login</code>
 has been run and that <code>ANTHROPIC_VERTEX_PROJECT_ID</code> and
 <code>CLOUD_ML_REGION</code> are set.</p>
-<h5
+<h4
 id="it-installed-and-authenticated-but-every-request-errors-with-403-model-not-available.">10.
 It installed and authenticated, but every request errors with 403 /
-“model not available.”</h5>
+“model not available.”</h4>
 <p>Your account exists but does not have access to the model Claude Code
 is requesting. For Enterprise seats, confirm that your seat is active in
 your organization’s admin settings. On Bedrock or Vertex, confirm that
 the specific Claude model is enabled in that region or project. As a
 quick workaround, run <code>/model</code> and select a model you know
 you have access to.</p>
-<h5 id="still-stuck">Still stuck?</h5>
+<h4 id="still-stuck">Still stuck?</h4>
 <p>Run <code>claude doctor</code> from your normal shell (not from
 inside a Claude session). It prints a diagnostic report you can attach
 to a support ticket. For the full list of known issues, see the <a
 href="https://code.claude.com/docs/en/troubleshooting">troubleshooting
 guide</a>.</p>
-<h4 id="your-first-day-in-claude-code">Your first day in Claude
-Code</h4>
+<h3 id="your-first-day-in-claude-code">Your first day in Claude
+Code</h3>
 <p>Goal: In about 15 minutes, you’ll open Claude Code, sign in, and
 complete your first AI-assisted change. This guide covers only what you
 need on day one; links to deeper material appear at the end.</p>
-<h5 id="step-1-open-claude-code-2-minutes">Step 1: Open Claude Code (2
-minutes)</h5>
+<h4 id="step-1-open-claude-code-2-minutes">Step 1: Open Claude Code (2
+minutes)</h4>
 <p>Recommended: Download Claude Desktop, sign in with your paid plan,
 and open the “Code” tab. Claude Desktop includes Claude Code, so there’s
 nothing else to install. Follow the desktop quickstart in the Claude
@@ -4696,7 +4695,7 @@ machine and paste it into a terminal.</p>
 causes file-permission problems later.</p>
 <p>Verify the installation:</p>
 <pre><code>claude --version</code></pre>
-<h5 id="step-2-sign-in-2-minutes">Step 2: Sign in (2 minutes)</h5>
+<h4 id="step-2-sign-in-2-minutes">Step 2: Sign in (2 minutes)</h4>
 <p>If you’re using Claude Desktop, you’re already signed in and Claude
 Code uses the same account. Skip to Step 3.</p>
 <p>In the terminal, how you authenticate depends on how your
@@ -4719,8 +4718,8 @@ credentials, then run <code>claude</code>.</p>
 <p>If you are unsure which method applies, check with your administrator
 or try <code>/login</code> first, which is the default for most
 organizations.</p>
-<h5 id="step-3-open-a-project-1-minute">Step 3: Open a project (1
-minute)</h5>
+<h4 id="step-3-open-a-project-1-minute">Step 3: Open a project (1
+minute)</h4>
 <p>In Claude Desktop, start a new session in the “Code” tab and choose
 the folder for the repository you want to work on. In the terminal,
 start Claude Code from inside the repository:</p>
@@ -4728,8 +4727,8 @@ start Claude Code from inside the repository:</p>
 claude</code></pre>
 <p>Claude Code reads your files on demand, so there’s nothing to upload
 or attach.</p>
-<h5 id="step-4-understand-the-one-safety-rule-1-minute">Step 4:
-Understand the one safety rule (1 minute)</h5>
+<h4 id="step-4-understand-the-one-safety-rule-1-minute">Step 4:
+Understand the one safety rule (1 minute)</h4>
 <p>Claude will always ask before changing a file or running a command.
 When it proposes a change, you will see a diff and three choices:</p>
 <ul>
@@ -4742,33 +4741,33 @@ remainder of the session.</li>
 Accept Edits → default). If a change produces an unexpected result, your
 git history remains untouched until you commit, so
 <code>git checkout</code> will undo it.</p>
-<h5 id="step-5-five-things-to-try-first">Step 5: Five things to try
-first</h5>
+<h4 id="step-5-five-things-to-try-first">Step 5: Five things to try
+first</h4>
 <p>Copy and paste these into the prompt one at a time. Each example
 demonstrates a different core capability.</p>
-<h6 id="get-oriented">1. Get oriented</h6>
+<h5 id="get-oriented">1. Get oriented</h5>
 <pre><code>Give me a 5-bullet summary of what this codebase does and where the entry point is.</code></pre>
 <p>Why this is useful: It shows how Claude explores files on its own,
 without being pointed at specific paths.</p>
-<h6 id="find-something">2. Find something</h6>
+<h5 id="find-something">2. Find something</h5>
 <pre><code>Where is user authentication handled? Show me the file and the key function.</code></pre>
 <p>Why this is useful: It is often faster than <code>grep</code> when
 you do not know the exact symbol or filename.</p>
-<h6 id="make-a-safe-edit">3. Make a safe edit</h6>
+<h5 id="make-a-safe-edit">3. Make a safe edit</h5>
 <pre><code>Add a docstring to the function &lt;name&gt; in &lt;file&gt;. Keep it to 2 lines.</code></pre>
 <p>Why this is useful: It lets you practice reviewing and approving a
 diff on a low-risk change.</p>
-<h6 id="fix-something-real">4. Fix something real</h6>
+<h5 id="fix-something-real">4. Fix something real</h5>
 <pre><code>This test is failing: &lt;paste the error&gt;. Find the cause and fix it.</code></pre>
 <p>Why this is useful: This is the primary workflow—you describe the
 symptom, and Claude investigates and proposes a fix.</p>
-<h6 id="let-it-handle-git">5. Let it handle git</h6>
+<h5 id="let-it-handle-git">5. Let it handle git</h5>
 <pre><code>Stage my changes and write a commit message that follows our existing style.</code></pre>
 <p>Why this is useful: Claude can run <code>git</code> on your behalf
 (with approval) and will match your repository’s existing commit
 conventions.</p>
-<h5 id="step-6-before-you-finish-for-the-day">Step 6: Before you finish
-for the day</h5>
+<h4 id="step-6-before-you-finish-for-the-day">Step 6: Before you finish
+for the day</h4>
 <p>Run this once per project:</p>
 <pre><code>/init</code></pre>
 <p>This generates a <code>CLAUDE.md</code> file at your project root
@@ -4776,7 +4775,7 @@ that captures your codebase’s conventions. Claude reads it automatically
 at the start of every session, so future responses will already be
 tailored to your project. It is the single highest-value setup step you
 can take.</p>
-<h5 id="next-steps">Next steps</h5>
+<h4 id="next-steps">Next steps</h4>
 <p>You have now opened Claude Code, signed in, made an edit, and set up
 project memory. When you are ready to go further, the official
 documentation covers <a

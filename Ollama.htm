@@ -1,8 +1,8 @@
 ﻿<!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US" xml:lang="en-US">
 <head>
   <meta charset="utf-8" />
-  <meta name="generator" content="pandoc 3.12.1" />
+  <meta name="generator" content="pandoc 3.14" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
   <meta name="dcterms.date" content="2026-07-31" />
   <title>Ollama Help Guide</title>
@@ -36,27 +36,6 @@
       }
       h1 {
         font-size: 1.8em;
-      }
-    }
-    @media print {
-      html {
-        color-scheme: light only;
-      }
-      html, body, pre, code {
-        background-color: transparent;
-      }
-      body, a, a:visited, blockquote {
-        color: black;
-      }
-      pre, code {
-        padding: 0;
-      }
-      p, h2, h3 {
-        orphans: 3;
-        widows: 3;
-      }
-      h2, h3, h4 {
-        page-break-after: avoid;
       }
     }
     p {
@@ -164,6 +143,12 @@
       text-decoration: none;
     }
     span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
     div.columns{display: flex; gap: 1.5em;}
     div.column{flex: auto;}
     @media screen {
@@ -245,7 +230,27 @@
     code span.va { color: #19177c; } /* Variable */
     code span.vs { color: #4070a0; } /* VerbatimString */
     code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
-  </style>
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
 </head>
 <body>
 <header id="title-block-header">
@@ -3818,34 +3823,26 @@ Anthropic-compatible API.</p>
 <pre><code>    Chat
     Ask questions about a repository or task
 
-
     Command line
     Run commands with Claude Code&#39;s permission flow
-
 
     Tool calling
     Use tools with compatible models
 
-
     File edits
     Read and edit files in your project
-
 
     Subagents
     Split work across tasks
 
-
     Web search
     Search the web through Ollama
-
 
     Web fetch
     Fetch and summarize web pages
 
-
     Vision
     Send images and screenshots
-
 
     Thinking
     Use thinking controls with compatible models</code></pre>
@@ -4625,22 +4622,17 @@ runs commands.</p>
 <pre><code>    Chat
     Ask questions about a repository or task
 
-
     Command line
     Run commands from your working directory
-
 
     File edits
     Read and edit files in your project
 
-
     Subagents
     Split work across tasks
 
-
     Web fetch
     Fetch and summarize web pages
-
 
     Vision
     Send images and screenshots</code></pre>

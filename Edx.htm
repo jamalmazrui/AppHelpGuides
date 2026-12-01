@@ -1,14 +1,20 @@
 ﻿<!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US" xml:lang="en-US">
 <head>
   <meta charset="utf-8" />
-  <meta name="generator" content="pandoc" />
+  <meta name="generator" content="pandoc 3.14" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
   <title>edX help</title>
   <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
     html {
       color: #1a1a1a;
+      color: light-dark(#1a1a1a, #fdfdfd);
       background-color: #fdfdfd;
+      background-color: light-dark(#fdfdfd, #1a1a1a);
+      color-scheme: light dark;
     }
     body {
       margin: 0 auto;
@@ -31,33 +37,17 @@
         font-size: 1.8em;
       }
     }
-    @media print {
-      html {
-        background-color: white;
-      }
-      body {
-        background-color: transparent;
-        color: black;
-        font-size: 12pt;
-      }
-      p, h2, h3 {
-        orphans: 3;
-        widows: 3;
-      }
-      h2, h3, h4 {
-        page-break-after: avoid;
-      }
-    }
     p {
       margin: 1em 0;
     }
-    a {
-      color: #1a1a1a;
-    }
-    a:visited {
-      color: #1a1a1a;
+    a, a:visited {
+      color: inherit;
     }
     img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
       max-width: 100%;
     }
     h1, h2, h3, h4, h5, h6 {
@@ -80,10 +70,14 @@
     blockquote {
       margin: 1em 0 1em 1.7em;
       padding-left: 1em;
-      border-left: 2px solid #e6e6e6;
+      border-left: 2px solid;
+      border-color: #e6e6e6;
+      border-color: light-dark(#e6e6e6, #4c4c4c);
       color: #606060;
+      color: light-dark(#606060, #b6b6b6);
     }
     code {
+      white-space: pre-wrap;
       font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
       font-size: 85%;
       margin: 0;
@@ -103,8 +97,8 @@
      overflow: visible;
     }
     hr {
-      background-color: #1a1a1a;
       border: none;
+      border-top: 1px solid currentColor;
       height: 1px;
       margin: 1em 0;
     }
@@ -121,11 +115,11 @@
     }
     tbody {
       margin-top: 0.5em;
-      border-top: 1px solid #1a1a1a;
-      border-bottom: 1px solid #1a1a1a;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
     }
     th {
-      border-top: 1px solid #1a1a1a;
+      border-top: 1px solid currentColor;
       padding: 0.25em 0.5em 0.25em 0.5em;
     }
     td {
@@ -147,10 +141,19 @@
     #TOC a:not(:hover) {
       text-decoration: none;
     }
-    code{white-space: pre-wrap;}
     span.smallcaps{font-variant: small-caps;}
-    div.columns{display: flex; gap: min(4vw, 1.5em);}
-    div.column{flex: auto; overflow-x: auto;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
     div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
     /* The extra [class] is a hack that increases specificity enough to
        override a similar rule in reveal.js */
@@ -161,8 +164,27 @@
       margin: 0 0.8em 0.2em -1.6em;
       vertical-align: middle;
     }
-    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
-  </style>
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
 </head>
 <body>
 <nav id="TOC" role="doc-toc" aria-label="Contents">
@@ -172,1626 +194,161 @@
 <li><a href="#contents" id="toc-contents">Contents</a></li>
 <li><a href="#about-audit-and-verified-courses"
 id="toc-about-audit-and-verified-courses">About Audit and Verified
-Courses</a>
-<ul>
-<li><a
-href="#does-upgrading-to-the-verified-track-extend-my-access-to-the-course"
-id="toc-does-upgrading-to-the-verified-track-extend-my-access-to-the-course">Does
-upgrading to the verified track extend my access to the course?</a></li>
-<li><a href="#how-can-i-get-access-after-a-course-expires"
-id="toc-how-can-i-get-access-after-a-course-expires">How can I get
-access after a course expires?</a></li>
-<li><a
-href="#how-long-can-i-access-a-course-in-the-audit-track-before-it-expires"
-id="toc-how-long-can-i-access-a-course-in-the-audit-track-before-it-expires">How
-long can I access a course in the audit track before it
-expires?</a></li>
-<li><a
-href="#what-are-the-differences-between-audit-free-and-verified-paid-courses"
-id="toc-what-are-the-differences-between-audit-free-and-verified-paid-courses">What
-are the differences between audit (free) and verified (paid)
-courses?</a></li>
-<li><a href="#what-is-the-audit-track"
-id="toc-what-is-the-audit-track">What is the audit track?</a></li>
-<li><a href="#what-is-the-verified-track-what-does-verified-mean"
-id="toc-what-is-the-verified-track-what-does-verified-mean">What is the
-verified track? What does verified mean?</a></li>
-<li><a href="#why-cant-i-access-the-assignments-and-exams"
-id="toc-why-cant-i-access-the-assignments-and-exams">Why can’t I access
-the assignments and exams?</a></li>
-</ul></li>
+Courses</a></li>
 <li><a href="#about-dates-and-schedules"
-id="toc-about-dates-and-schedules">About Dates and Schedules</a>
-<ul>
-<li><a href="#does-my-course-have-due-dates"
-id="toc-does-my-course-have-due-dates">Does my course have due
-dates?</a></li>
-<li><a
-href="#how-can-i-prepare-before-my-course-begins-is-there-suggested-reading-material"
-id="toc-how-can-i-prepare-before-my-course-begins-is-there-suggested-reading-material">How
-can I prepare before my course begins? Is there suggested reading
-material?</a></li>
-<li><a href="#how-does-the-suggested-schedule-work"
-id="toc-how-does-the-suggested-schedule-work">How does the suggested
-schedule work?</a></li>
-<li><a href="#how-long-do-i-have-to-finish-when-does-the-course-end"
-id="toc-how-long-do-i-have-to-finish-when-does-the-course-end">How long
-do I have to finish? When does the course end?</a></li>
-<li><a href="#what-time-is-the-class"
-id="toc-what-time-is-the-class">What time is the class?</a></li>
-<li><a href="#when-does-my-course-start-and-end"
-id="toc-when-does-my-course-start-and-end">When does my course start and
-end?</a></li>
-<li><a href="#when-does-the-course-start"
-id="toc-when-does-the-course-start">When does the course start?</a></li>
-<li><a href="#when-will-this-course-be-offered-again"
-id="toc-when-will-this-course-be-offered-again">When will this course be
-offered again?</a></li>
-<li><a href="#where-can-i-view-my-due-dates"
-id="toc-where-can-i-view-my-due-dates">Where can I view my due
-dates?</a></li>
-<li><a href="#why-is-the-submit-button-not-active"
-id="toc-why-is-the-submit-button-not-active">Why is the submit button
-not active?</a></li>
-</ul></li>
+id="toc-about-dates-and-schedules">About Dates and Schedules</a></li>
 <li><a href="#about-identity-verification"
-id="toc-about-identity-verification">About Identity Verification</a>
-<ul>
-<li><a href="#can-i-complete-id-verification-without-a-webcam"
-id="toc-can-i-complete-id-verification-without-a-webcam">Can I complete
-ID verification without a webcam?</a></li>
-<li><a href="#can-i-send-or-email-my-photos-for-id-verification"
-id="toc-can-i-send-or-email-my-photos-for-id-verification">Can I send or
-email my photos for ID verification?</a></li>
-<li><a
-href="#how-do-i-verify-my-identity-after-changing-the-name-on-my-account"
-id="toc-how-do-i-verify-my-identity-after-changing-the-name-on-my-account">How
-do I verify my identity after changing the name on my account?</a></li>
-<li><a href="#i-am-having-technical-difficulties-with-verification"
-id="toc-i-am-having-technical-difficulties-with-verification">I am
-having technical difficulties with verification</a></li>
-<li><a href="#is-my-verification-information-secure"
-id="toc-is-my-verification-information-secure">Is my verification
-information secure?</a></li>
-<li><a href="#why-was-my-id-verification-denied"
-id="toc-why-was-my-id-verification-denied">Why was my ID verification
-denied?</a></li>
-</ul></li>
+id="toc-about-identity-verification">About Identity
+Verification</a></li>
 <li><a href="#about-microbachelors" id="toc-about-microbachelors">About
-MicroBachelors</a>
-<ul>
-<li><a
-href="#does-enrolling-in-microbachelors-mean-im-enrolled-in-a-university"
-id="toc-does-enrolling-in-microbachelors-mean-im-enrolled-in-a-university">Does
-enrolling in MicroBachelors mean I’m enrolled in a university?</a></li>
-<li><a
-href="#is-there-an-application-or-prerequisites-for-microbachelors"
-id="toc-is-there-an-application-or-prerequisites-for-microbachelors">Is
-there an application or prerequisites for MicroBachelors?</a></li>
-</ul></li>
+MicroBachelors</a></li>
 <li><a href="#about-micromasters" id="toc-about-micromasters">About
-MicroMasters</a>
-<ul>
-<li><a href="#are-there-prerequisites-for-micromasters-programs"
-id="toc-are-there-prerequisites-for-micromasters-programs">Are there
-prerequisites for MicroMasters® programs?</a></li>
-<li><a
-href="#can-anyone-enroll-in-a-micromasters-program-are-there-any-eligibility-requirements"
-id="toc-can-anyone-enroll-in-a-micromasters-program-are-there-any-eligibility-requirements">Can
-anyone enroll in a MicroMasters® program? Are there any eligibility
-requirements?</a></li>
-<li><a
-href="#can-the-micromasters-credential-be-transferred-to-any-school-for-credit"
-id="toc-can-the-micromasters-credential-be-transferred-to-any-school-for-credit">Can
-the MicroMasters® credential be transferred to any school for
-credit?</a></li>
-<li><a
-href="#does-earning-a-micromasters-credential-guarantee-admission-to-a-university-masters-program"
-id="toc-does-earning-a-micromasters-credential-guarantee-admission-to-a-university-masters-program">Does
-earning a MicroMasters® credential guarantee admission to a university
-master’s program?</a></li>
-<li><a
-href="#how-many-credits-toward-a-degree-does-the-micromasters-offer"
-id="toc-how-many-credits-toward-a-degree-does-the-micromasters-offer">How
-many credits toward a degree does the MicroMasters® offer?</a></li>
-<li><a href="#how-much-does-a-micromasters-cost"
-id="toc-how-much-does-a-micromasters-cost">How much does a MicroMasters®
-cost?</a></li>
-<li><a href="#my-course-has-a-proctored-exam.-how-should-i-prepare"
-id="toc-my-course-has-a-proctored-exam.-how-should-i-prepare">My course
-has a proctored exam. How should I prepare?</a></li>
-<li><a href="#what-are-micromasters-programs"
-id="toc-what-are-micromasters-programs">What are MicroMasters®
-programs?</a></li>
-<li><a
-href="#will-the-micromasters-credential-help-me-get-a-job-or-interview-with-the-company-that-recognizes-the-program"
-id="toc-will-the-micromasters-credential-help-me-get-a-job-or-interview-with-the-company-that-recognizes-the-program">Will
-the MicroMasters® credential help me get a job or interview with the
-company that recognizes the program?</a></li>
-</ul></li>
-<li><a href="#accessibility" id="toc-accessibility">Accessibility</a>
-<ul>
-<li><a href="#are-courses-accessible-to-learners-with-disabilities"
-id="toc-are-courses-accessible-to-learners-with-disabilities">Are
-courses accessible to learners with disabilities?</a></li>
-<li><a href="#request-an-exception-accommodation-for-proctored-exams"
-id="toc-request-an-exception-accommodation-for-proctored-exams">Request
-an exception accommodation for proctored exams</a></li>
-<li><a
-href="#request-exception-for-room-scan-requirement-due-to-mobility-constraints"
-id="toc-request-exception-for-room-scan-requirement-due-to-mobility-constraints">Request
-exception for Room Scan requirement due to mobility constraints</a></li>
-</ul></li>
+MicroMasters</a></li>
+<li><a href="#accessibility"
+id="toc-accessibility">Accessibility</a></li>
 <li><a href="#accessing-course-content"
-id="toc-accessing-course-content">Accessing Course Content</a>
-<ul>
-<li><a href="#can-i-access-edx-courses-on-my-smartphone-or-tablet"
-id="toc-can-i-access-edx-courses-on-my-smartphone-or-tablet">Can I
-access edX courses on my smartphone or tablet?</a></li>
-<li><a href="#can-i-bookmark-a-place-in-a-course"
-id="toc-can-i-bookmark-a-place-in-a-course">Can I bookmark a place in a
-course?</a></li>
-<li><a href="#can-i-download-my-course-or-textbook"
-id="toc-can-i-download-my-course-or-textbook">Can I download my course
-or textbook?</a></li>
-<li><a href="#can-i-view-my-course-offline"
-id="toc-can-i-view-my-course-offline">Can I view my course
-offline?</a></li>
-<li><a href="#do-edx-course-videos-have-transcripts-or-captions"
-id="toc-do-edx-course-videos-have-transcripts-or-captions">Do edX course
-videos have transcripts or captions?</a></li>
-<li><a href="#how-do-i-get-help-with-my-course"
-id="toc-how-do-i-get-help-with-my-course">How do I get help with my
-course?</a></li>
-<li><a href="#how-do-i-start-my-course"
-id="toc-how-do-i-start-my-course">How do I start my course?</a></li>
-<li><a href="#how-many-assignments-are-in-a-course-are-there-exams"
-id="toc-how-many-assignments-are-in-a-course-are-there-exams">How many
-assignments are in a course? Are there exams?</a></li>
-<li><a href="#return-to-where-you-were-working-in-a-course"
-id="toc-return-to-where-you-were-working-in-a-course">Return to where
-you were working in a course</a></li>
-<li><a href="#watching-videos-on-the-edx-video-player"
-id="toc-watching-videos-on-the-edx-video-player">Watching videos on the
-edX video player</a></li>
-<li><a href="#whats-the-course-homepage"
-id="toc-whats-the-course-homepage">What’s the Course Homepage?</a></li>
-<li><a href="#where-are-the-course-handouts"
-id="toc-where-are-the-course-handouts">Where are the course
-handouts?</a></li>
-</ul></li>
+id="toc-accessing-course-content">Accessing Course Content</a></li>
 <li><a href="#certificate-payments-refunds"
 id="toc-certificate-payments-refunds">Certificate Payments &amp;
-Refunds</a>
-<ul>
-<li><a href="#can-i-get-a-receipt-for-my-enrollment-fee"
-id="toc-can-i-get-a-receipt-for-my-enrollment-fee">Can I get a receipt
-for my enrollment fee?</a></li>
-<li><a
-href="#does-edx-offer-financial-assistance-for-verified-certificates"
-id="toc-does-edx-offer-financial-assistance-for-verified-certificates">Does
-edX offer financial assistance for verified certificates?</a></li>
-<li><a href="#how-do-i-enter-my-coupon-code"
-id="toc-how-do-i-enter-my-coupon-code">How do I enter my coupon
-code?</a></li>
-<li><a href="#how-do-i-take-a-course-for-free"
-id="toc-how-do-i-take-a-course-for-free">How do I take a course for
-free?</a></li>
-</ul></li>
-<li><a href="#certificates" id="toc-certificates">Certificates</a>
-<ul>
-<li><a href="#can-i-earn-a-certificate-after-the-end"
-id="toc-can-i-earn-a-certificate-after-the-end">Can I earn a certificate
-after the end?</a></li>
-<li><a href="#can-i-get-a-paper-copy-of-my-certificate"
-id="toc-can-i-get-a-paper-copy-of-my-certificate">Can I get a paper copy
-of my certificate?</a></li>
-<li><a href="#can-i-get-a-transcript"
-id="toc-can-i-get-a-transcript">Can I get a transcript?</a></li>
-<li><a href="#can-i-get-an-ibm-badge"
-id="toc-can-i-get-an-ibm-badge">Can I get an IBM Badge?</a></li>
-<li><a
-href="#my-name-on-my-certificate-is-not-appearing-how-i-wanted.-can-i-change-it"
-id="toc-my-name-on-my-certificate-is-not-appearing-how-i-wanted.-can-i-change-it">My
-name on my certificate is not appearing how I wanted. Can I change
-it?</a></li>
-<li><a href="#what-is-a-verified-certificate"
-id="toc-what-is-a-verified-certificate">What is a verified
-certificate?</a></li>
-<li><a href="#what-types-of-certificates-does-edx-offer"
-id="toc-what-types-of-certificates-does-edx-offer">What types of
-certificates does edX offer?</a></li>
-<li><a href="#where-can-i-find-my-program-certificate"
-id="toc-where-can-i-find-my-program-certificate">Where can I find my
-program certificate?</a></li>
-<li><a
-href="#will-my-certificate-include-a-grade-andor-number-of-credit-hours"
-id="toc-will-my-certificate-include-a-grade-andor-number-of-credit-hours">Will
-my certificate include a grade and/or number of credit hours?</a></li>
-</ul></li>
+Refunds</a></li>
+<li><a href="#certificates" id="toc-certificates">Certificates</a></li>
 <li><a href="#checking-your-course-progress"
-id="toc-checking-your-course-progress">Checking Your Course Progress</a>
-<ul>
-<li><a href="#how-can-my-course-be-marked-as-completed"
-id="toc-how-can-my-course-be-marked-as-completed">How can my course be
-marked as completed?</a></li>
-<li><a href="#how-do-i-know-if-i-passed"
-id="toc-how-do-i-know-if-i-passed">How do I know if I passed?</a></li>
-<li><a href="#how-much-work-will-i-have-to-do-to-pass-my-course"
-id="toc-how-much-work-will-i-have-to-do-to-pass-my-course">How much work
-will I have to do to pass my course?</a></li>
-<li><a href="#if-i-fail-a-course-can-i-retake-it"
-id="toc-if-i-fail-a-course-can-i-retake-it">If I fail a course, can I
-retake it?</a></li>
-<li><a href="#view-your-grade-details"
-id="toc-view-your-grade-details">View your grade details</a></li>
-<li><a href="#what-if-i-have-a-question-about-course-grading"
-id="toc-what-if-i-have-a-question-about-course-grading">What if I have a
-question about course grading?</a></li>
-<li><a href="#why-are-the-averages-on-my-progress-page-low"
-id="toc-why-are-the-averages-on-my-progress-page-low">Why are the
-averages on my progress page low?</a></li>
-<li><a href="#why-does-my-proctored-or-timed-exam-score-show-zero"
-id="toc-why-does-my-proctored-or-timed-exam-score-show-zero">Why does my
-proctored or timed exam score show zero?</a></li>
-<li><a href="#why-doesnt-course-completion-show-100"
-id="toc-why-doesnt-course-completion-show-100">Why doesn’t Course
-Completion show 100%?</a></li>
-<li><a href="#why-doesnt-the-green-progress-checkmark-appear"
-id="toc-why-doesnt-the-green-progress-checkmark-appear">Why doesn’t the
-green progress checkmark appear?</a></li>
-</ul></li>
+id="toc-checking-your-course-progress">Checking Your Course
+Progress</a></li>
 <li><a href="#completing-assignments"
-id="toc-completing-assignments">Completing Assignments</a>
-<ul>
-<li><a href="#help-with-software-and-external-resource-sites"
-id="toc-help-with-software-and-external-resource-sites">Help with
-software and external resource sites</a></li>
-<li><a href="#i-cant-make-a-deadline-can-i-get-an-extension"
-id="toc-i-cant-make-a-deadline-can-i-get-an-extension">I can’t make a
-deadline; can I get an extension?</a></li>
-<li><a href="#why-does-this-assignment-i-completed-show-as-due"
-id="toc-why-does-this-assignment-i-completed-show-as-due">Why does this
-assignment I completed show as Due?</a></li>
-<li><a href="#why-doesnt-the-submit-button-work"
-id="toc-why-doesnt-the-submit-button-work">Why doesn’t the Submit button
-work?</a></li>
-</ul></li>
+id="toc-completing-assignments">Completing Assignments</a></li>
 <li><a href="#completing-essay-assignments"
-id="toc-completing-essay-assignments">Completing Essay Assignments</a>
-<ul>
-<li><a href="#assess-peer-responses"
-id="toc-assess-peer-responses">Assess peer responses</a></li>
-<li><a href="#assess-your-own-response"
-id="toc-assess-your-own-response">Assess your own response</a></li>
-<li><a href="#can-i-preview-or-practice-an-open-response-assessment"
-id="toc-can-i-preview-or-practice-an-open-response-assessment">Can I
-preview or practice an open response assessment?</a></li>
-<li><a href="#how-are-open-response-assessments-graded"
-id="toc-how-are-open-response-assessments-graded">How are open response
-assessments graded?</a></li>
-<li><a href="#how-are-peer-assessment-scores-calculated"
-id="toc-how-are-peer-assessment-scores-calculated">How are peer
-assessment scores calculated?</a></li>
-<li><a
-href="#how-do-i-submit-my-response-to-an-open-response-assessment"
-id="toc-how-do-i-submit-my-response-to-an-open-response-assessment">How
-do I submit my response to an open response assessment?</a></li>
-<li><a href="#learn-to-assess-responses"
-id="toc-learn-to-assess-responses">Learn to assess responses</a></li>
-<li><a href="#steps-in-an-open-response-assessment-ora-assignment"
-id="toc-steps-in-an-open-response-assessment-ora-assignment">Steps in an
-Open Response Assessment (ORA) assignment</a></li>
-<li><a href="#submit-a-file-with-your-ora-response"
-id="toc-submit-a-file-with-your-ora-response">Submit a file with your
-ORA response</a></li>
-<li><a href="#view-your-staff-grade" id="toc-view-your-staff-grade">View
-your staff grade</a></li>
-<li><a href="#view-your-submitted-response"
-id="toc-view-your-submitted-response">View your submitted
-response</a></li>
-<li><a href="#whats-an-open-response-assessment-ora"
-id="toc-whats-an-open-response-assessment-ora">What’s an open response
-assessment (ORA)?</a></li>
-<li><a href="#when-is-my-open-response-assessment-due"
-id="toc-when-is-my-open-response-assessment-due">When is my open
-response assessment due?</a></li>
-<li><a href="#when-will-i-get-my-grade"
-id="toc-when-will-i-get-my-grade">When will I get my grade?</a></li>
-</ul></li>
+id="toc-completing-essay-assignments">Completing Essay
+Assignments</a></li>
 <li><a href="#create-an-edx-account"
-id="toc-create-an-edx-account">Create an edX Account</a>
-<ul>
-<li><a href="#can-i-create-a-new-account-using-the-same-email-address"
-id="toc-can-i-create-a-new-account-using-the-same-email-address">Can I
-create a new account using the same email address?</a></li>
-<li><a href="#can-i-merge-accounts" id="toc-can-i-merge-accounts">Can I
-merge accounts?</a></li>
-<li><a href="#deleting-your-account-and-personal-data"
-id="toc-deleting-your-account-and-personal-data">Deleting Your Account
-and Personal Data</a></li>
-<li><a href="#how-do-i-confirm-my-email"
-id="toc-how-do-i-confirm-my-email">How do I confirm my email?</a></li>
-<li><a href="#how-do-i-join-edx" id="toc-how-do-i-join-edx">How do I
-join edX?</a></li>
-</ul></li>
-<li><a href="#earning-credit" id="toc-earning-credit">Earning Credit</a>
-<ul>
-<li><a href="#as-a-student-with-a-disability-who-do-i-contact-for-help"
-id="toc-as-a-student-with-a-disability-who-do-i-contact-for-help">As a
-student with a disability, who do I contact for help?</a></li>
-<li><a
-href="#can-i-receive-college-credit-or-credit-hours-for-my-course"
-id="toc-can-i-receive-college-credit-or-credit-hours-for-my-course">Can
-I receive college credit or credit hours for my course?</a></li>
-<li><a href="#undergraduate-credit-through-microbachelors-programs"
-id="toc-undergraduate-credit-through-microbachelors-programs">Undergraduate
-credit through MicroBachelors programs</a></li>
-</ul></li>
-<li><a href="#edx-basics" id="toc-edx-basics">edX Basics</a>
-<ul>
-<li><a href="#can-i-start-for-free-and-pay-later"
-id="toc-can-i-start-for-free-and-pay-later">Can I start for free and pay
-later?</a></li>
-<li><a href="#can-i-take-a-course-for-free"
-id="toc-can-i-take-a-course-for-free">Can I take a course for
-free?</a></li>
-<li><a href="#can-i-transfer-to-another-session"
-id="toc-can-i-transfer-to-another-session">Can I transfer to another
-session?</a></li>
-<li><a href="#edx.org-status" id="toc-edx.org-status">edx.org
-status</a></li>
-<li><a href="#frequently-asked-questions-faqs-about-data-protection"
-id="toc-frequently-asked-questions-faqs-about-data-protection">Frequently
-Asked Questions (FAQs) about Data Protection</a></li>
-<li><a
-href="#frequently-asked-questions-faqs-about-edx-service-providers"
-id="toc-frequently-asked-questions-faqs-about-edx-service-providers">Frequently
-Asked Questions (FAQs) about edX Service Providers</a></li>
-<li><a
-href="#i-am-worried-about-the-safety-of-a-learner-or-instructor-and-threats-of-suicide-or-self-harm---what-can-i-do"
-id="toc-i-am-worried-about-the-safety-of-a-learner-or-instructor-and-threats-of-suicide-or-self-harm---what-can-i-do">I
-am worried about the safety of a learner or instructor and threats of
-suicide or self harm - what can I do?</a></li>
-<li><a href="#a-learner-or-instructor-is-harassing-me---what-can-i-do"
-id="toc-a-learner-or-instructor-is-harassing-me---what-can-i-do">A
-learner or instructor is harassing me - what can I do?</a></li>
-<li><a href="#responding-to-inappropriate-learner-behavior"
-id="toc-responding-to-inappropriate-learner-behavior">Responding to
-Inappropriate Learner Behavior</a></li>
-<li><a href="#what-is-my-dashboard" id="toc-what-is-my-dashboard">What
-is my dashboard?</a></li>
-</ul></li>
+id="toc-create-an-edx-account">Create an edX Account</a></li>
+<li><a href="#earning-credit" id="toc-earning-credit">Earning
+Credit</a></li>
+<li><a href="#edx-basics" id="toc-edx-basics">edX Basics</a></li>
 <li><a href="#edx-for-business-additional"
-id="toc-edx-for-business-additional">edX for Business: Additional</a>
-<ul>
-<li><a href="#integrating-edx-with-360learning"
-id="toc-integrating-edx-with-360learning">Integrating edX with
-360Learning</a></li>
-<li><a href="#integrating-edx-with-disprz"
-id="toc-integrating-edx-with-disprz">Integrating edX with
-Disprz</a></li>
-<li><a href="#integrating-edx-with-ibm-yourlearning"
-id="toc-integrating-edx-with-ibm-yourlearning">Integrating edX with IBM
-YourLearning</a></li>
-<li><a href="#integrating-edx-with-linkedin-learning-hub"
-id="toc-integrating-edx-with-linkedin-learning-hub">Integrating edX with
-LinkedIn Learning Hub</a></li>
-<li><a href="#integrating-edx-with-microsoft-viva"
-id="toc-integrating-edx-with-microsoft-viva">Integrating edX with
-Microsoft Viva</a></li>
-<li><a href="#integrating-edx-with-territorium"
-id="toc-integrating-edx-with-territorium">Integrating edX with
-Territorium</a></li>
-<li><a href="#integrating-edx-with-valamis"
-id="toc-integrating-edx-with-valamis">Integrating edX with
-Valamis</a></li>
-<li><a href="#integrating-edx-with-workday"
-id="toc-integrating-edx-with-workday">Integrating edX with
-Workday</a></li>
-<li><a href="#my-system-isnt-listed" id="toc-my-system-isnt-listed">My
-system isn’t listed!</a></li>
-</ul></li>
+id="toc-edx-for-business-additional">edX for Business:
+Additional</a></li>
 <li><a href="#edx-for-business-admin-assigned-content"
 id="toc-edx-for-business-admin-assigned-content">edX for Business: Admin
-Assigned Content</a>
-<ul>
-<li><a
-href="#can-an-administrator-change-their-mind-about-an-assignment"
-id="toc-can-an-administrator-change-their-mind-about-an-assignment">Can
-an administrator change their mind about an assignment?</a></li>
-<li><a href="#how-do-i-assign-courses-with-learner-credit"
-id="toc-how-do-i-assign-courses-with-learner-credit">How do I assign
-courses with learner credit?</a></li>
-<li><a href="#how-does-learner-credit-handle-different-currencies"
-id="toc-how-does-learner-credit-handle-different-currencies">How does
-learner credit handle different currencies?</a></li>
-<li><a href="#how-many-learners-can-be-assigned-a-course-at-once"
-id="toc-how-many-learners-can-be-assigned-a-course-at-once">How many
-learners can be assigned a course at once?</a></li>
-<li><a
-href="#what-does-a-learner-need-to-do-in-response-to-an-assignment"
-id="toc-what-does-a-learner-need-to-do-in-response-to-an-assignment">What
-does a learner need to do in response to an assignment?</a></li>
-<li><a
-href="#what-happens-if-my-learner-never-enrolls-following-an-assignment"
-id="toc-what-happens-if-my-learner-never-enrolls-following-an-assignment">What
-happens if my learner never enrolls following an assignment?</a></li>
-<li><a
-href="#when-is-credit-deducted-from-a-learner-credit-budget-in-the-assignment-process"
-id="toc-when-is-credit-deducted-from-a-learner-credit-budget-in-the-assignment-process">When
-is credit deducted from a learner credit budget in the assignment
-process?</a></li>
-</ul></li>
+Assigned Content</a></li>
 <li><a href="#edx-for-business-admin-dashboard-set-up"
 id="toc-edx-for-business-admin-dashboard-set-up">edX for Business: Admin
-Dashboard Set up</a>
-<ul>
-<li><a
-href="#how-do-i-become-an-administrator-can-i-add-other-administrators"
-id="toc-how-do-i-become-an-administrator-can-i-add-other-administrators">How
-do I become an administrator? Can I add other administrators?</a></li>
-<li><a href="#i-cant-access-the-administrator-dashboard-why-is-that"
-id="toc-i-cant-access-the-administrator-dashboard-why-is-that">I can’t
-access the Administrator Dashboard, why is that?</a></li>
-</ul></li>
+Dashboard Set up</a></li>
 <li><a href="#edx-for-business-admin-guides"
 id="toc-edx-for-business-admin-guides">edX for Business: Admin
-Guides</a>
-<ul>
-<li><a href="#admin-portal---analytics"
-id="toc-admin-portal---analytics">Admin Portal - Analytics</a></li>
-<li><a href="#admin-portal---how-to-create-highlights"
-id="toc-admin-portal---how-to-create-highlights">Admin Portal - How to
-Create Highlights?</a></li>
-<li><a href="#admin-portal---learner-progress-report"
-id="toc-admin-portal---learner-progress-report">Admin Portal - Learner
-Progress Report</a></li>
-<li><a href="#admin-portal---the-learner-progress-report-cont."
-id="toc-admin-portal---the-learner-progress-report-cont.">Admin Portal -
-The Learner Progress Report (Cont.)</a></li>
-<li><a href="#enterprise-admin-portal"
-id="toc-enterprise-admin-portal">Enterprise Admin Portal</a></li>
-<li><a href="#how-to-use-browse-request"
-id="toc-how-to-use-browse-request">How to use Browse &amp;
-Request</a></li>
-</ul></li>
+Guides</a></li>
 <li><a href="#edx-for-business-analytics"
-id="toc-edx-for-business-analytics">edX for Business: Analytics</a>
-<ul>
-<li><a
-href="#can-i-see-only-a-specific-learners-of-daily-sessions-learning-hours-and-completions"
-id="toc-can-i-see-only-a-specific-learners-of-daily-sessions-learning-hours-and-completions">Can
-I see only a specific learner’s # of daily sessions, learning hours and
-completions?</a></li>
-<li><a
-href="#how-can-i-download-the-information-from-the-analytics-tab-for-internal-use"
-id="toc-how-can-i-download-the-information-from-the-analytics-tab-for-internal-use">How
-can I download the information from the Analytics tab for internal
-use?</a></li>
-<li><a href="#what-type-of-information-can-i-see-on-the-analytics-tab"
-id="toc-what-type-of-information-can-i-see-on-the-analytics-tab">What
-type of information can I see on the Analytics tab?</a></li>
-</ul></li>
+id="toc-edx-for-business-analytics">edX for Business: Analytics</a></li>
 <li><a href="#edx-for-business-blackboard"
-id="toc-edx-for-business-blackboard">edX for Business: Blackboard</a>
-<ul>
-<li><a href="#overview-blackboard-integration-with-edx-for-business"
-id="toc-overview-blackboard-integration-with-edx-for-business">1.
-Overview: Blackboard Integration with edX for Business</a></li>
-<li><a href="#blackboard-integration-configuration-steps"
-id="toc-blackboard-integration-configuration-steps">2. Blackboard
-Integration Configuration Steps</a></li>
-<li><a href="#register-a-rest-api-integration-in-blackboard"
-id="toc-register-a-rest-api-integration-in-blackboard">2.1 Register a
-REST API Integration in Blackboard</a></li>
-<li><a
-href="#configure-your-blackboard-integration-using-the-edx-admin-portal"
-id="toc-configure-your-blackboard-integration-using-the-edx-admin-portal">3.
-Configure your Blackboard integration using the edX Admin
-Portal</a></li>
-</ul></li>
+id="toc-edx-for-business-blackboard">edX for Business:
+Blackboard</a></li>
 <li><a href="#edx-for-business-canvas"
-id="toc-edx-for-business-canvas">edX for Business: Canvas</a>
-<ul>
-<li><a href="#video-canvas-integration"
-id="toc-video-canvas-integration">1. Video: Canvas Integration</a></li>
-<li><a href="#overview-canvas-integration-with-edx-for-business"
-id="toc-overview-canvas-integration-with-edx-for-business">2. Overview:
-Canvas Integration with edX for Business</a></li>
-<li><a href="#canvas-integration-configuration-steps"
-id="toc-canvas-integration-configuration-steps">3. Canvas Integration
-Configuration Steps</a></li>
-<li><a href="#obtain-oauth2-information-to-create-integration"
-id="toc-obtain-oauth2-information-to-create-integration">3.1 - Obtain
-OAuth2 information to create integration</a></li>
-<li><a href="#configure-your-canvas-integration-in-edx-admin-portal"
-id="toc-configure-your-canvas-integration-in-edx-admin-portal">3.2 -
-Configure your Canvas Integration in edX Admin Portal</a></li>
-<li><a href="#frequently-asked-questions-canvas"
-id="toc-frequently-asked-questions-canvas">Frequently Asked Questions:
-Canvas</a></li>
-</ul></li>
+id="toc-edx-for-business-canvas">edX for Business: Canvas</a></li>
 <li><a href="#edx-for-business-code-management"
 id="toc-edx-for-business-code-management">edX for Business: Code
-Management</a>
-<ul>
-<li><a
-href="#can-i-enroll-my-learners-in-a-complete-program-we-use-enrollment-codes."
-id="toc-can-i-enroll-my-learners-in-a-complete-program-we-use-enrollment-codes.">Can
-I enroll my learners in a complete program? We use enrollment
-codes.</a></li>
-<li><a
-href="#an-employee-has-left-our-company.-how-do-i-get-their-license-back"
-id="toc-an-employee-has-left-our-company.-how-do-i-get-their-license-back">An
-employee has left our company. How do I get their license back?</a></li>
-<li><a href="#how-do-i-assign-a-code"
-id="toc-how-do-i-assign-a-code">How do I assign a code?</a></li>
-<li><a href="#how-do-i-download-my-codes"
-id="toc-how-do-i-download-my-codes">How do I download my codes?</a></li>
-<li><a
-href="#how-do-i-know-if-a-learner-successfully-unenrolled-for-a-refund"
-id="toc-how-do-i-know-if-a-learner-successfully-unenrolled-for-a-refund">How
-do I know if a learner successfully unenrolled for a refund?</a></li>
-<li><a href="#how-do-i-make-and-use-a-template"
-id="toc-how-do-i-make-and-use-a-template">How do I make and use a
-template?</a></li>
-<li><a href="#how-do-i-revoke-a-code"
-id="toc-how-do-i-revoke-a-code">How do I revoke a code?</a></li>
-<li><a
-href="#if-a-learner-leaves-my-organization-or-company-can-we-get-their-code-back"
-id="toc-if-a-learner-leaves-my-organization-or-company-can-we-get-their-code-back">If
-a learner leaves my organization or company, can we get their code
-back?</a></li>
-<li><a
-href="#my-learner-reported-not-receiving-their-code-assignment-email.-how-do-i-know-if-it-was-sent"
-id="toc-my-learner-reported-not-receiving-their-code-assignment-email.-how-do-i-know-if-it-was-sent">My
-learner reported not receiving their code assignment email. How do I
-know if it was sent?</a></li>
-<li><a
-href="#what-happens-if-a-learner-unenrolls-from-a-course-in-the-verified-track"
-id="toc-what-happens-if-a-learner-unenrolls-from-a-course-in-the-verified-track">What
-happens if a learner unenrolls from a course in the Verified
-Track?</a></li>
-<li><a href="#what-happens-to-a-code-if-a-learner-changes-their-email"
-id="toc-what-happens-to-a-code-if-a-learner-changes-their-email">What
-happens to a code if a learner changes their email?</a></li>
-<li><a href="#why-doesnt-my-code-work"
-id="toc-why-doesnt-my-code-work">Why doesn’t my code work?</a></li>
-</ul></li>
+Management</a></li>
 <li><a href="#edx-for-business-cornerstone"
-id="toc-edx-for-business-cornerstone">edX for Business: Cornerstone</a>
-<ul>
-<li><a href="#video-cornerstone-integration"
-id="toc-video-cornerstone-integration">1. Video: Cornerstone
-Integration</a></li>
-<li><a href="#overview-cornerstone-integration-with-edx-for-business"
-id="toc-overview-cornerstone-integration-with-edx-for-business">2.
-Overview: Cornerstone Integration with edX for Business</a></li>
-<li><a href="#cornerstone-integration-configuration-steps"
-id="toc-cornerstone-integration-configuration-steps">3. Cornerstone
-Integration Configuration Steps</a></li>
-<li><a href="#configure-your-csod-integration-in-the-edx-admin-portal"
-id="toc-configure-your-csod-integration-in-the-edx-admin-portal">3.1 -
-Configure your CSOD Integration in the edX Admin Portal</a></li>
-<li><a
-href="#obtain-the-client-id-from-your-edx-customer-success-associate"
-id="toc-obtain-the-client-id-from-your-edx-customer-success-associate">3.2
-- Obtain the Client ID from your edX Customer Success Associate</a></li>
-<li><a
-href="#enable-edx-for-business-in-marketplace-edge-using-the-client-id"
-id="toc-enable-edx-for-business-in-marketplace-edge-using-the-client-id">3.3
-- Enable edX for Business in Marketplace Edge using the Client
-ID</a></li>
-<li><a href="#frequently-asked-questions-cornerstone"
-id="toc-frequently-asked-questions-cornerstone">Frequently Asked
-Questions: Cornerstone</a></li>
-</ul></li>
+id="toc-edx-for-business-cornerstone">edX for Business:
+Cornerstone</a></li>
 <li><a href="#edx-for-business-dashboard-setup"
 id="toc-edx-for-business-dashboard-setup">edX for Business: Dashboard
-Setup</a>
-<ul>
-<li><a href="#adding-an-administrator"
-id="toc-adding-an-administrator">Adding an administrator</a></li>
-<li><a href="#how-to-use-browse-request-video"
-id="toc-how-to-use-browse-request-video">How to use Browse &amp; Request
-(Video)</a></li>
-<li><a href="#why-havent-i-received-my-administrator-access"
-id="toc-why-havent-i-received-my-administrator-access">Why haven’t I
-received my Administrator access?</a></li>
-</ul></li>
+Setup</a></li>
 <li><a href="#edx-for-business-degreed"
-id="toc-edx-for-business-degreed">edX for Business: Degreed</a>
-<ul>
-<li><a href="#video-degreed-integration"
-id="toc-video-degreed-integration">1. Video: Degreed
-integration</a></li>
-<li><a href="#overview-degreed-integration-with-edx-for-business"
-id="toc-overview-degreed-integration-with-edx-for-business">2. Overview:
-Degreed Integration with edX for Business</a></li>
-<li><a href="#degreed-integration-configuration-steps"
-id="toc-degreed-integration-configuration-steps">3. Degreed Integration
-Configuration Steps</a></li>
-<li><a
-href="#configure-your-degreed-integration-in-the-edx-admin-portal"
-id="toc-configure-your-degreed-integration-in-the-edx-admin-portal">4.
-Configure your Degreed Integration in the edX Admin Portal</a></li>
-<li><a href="#import-edx-content-into-degreed-learning-items"
-id="toc-import-edx-content-into-degreed-learning-items">5. Import edX
-Content into Degreed Learning Items</a></li>
-</ul></li>
+id="toc-edx-for-business-degreed">edX for Business: Degreed</a></li>
 <li><a href="#edx-for-business-direct-integration"
 id="toc-edx-for-business-direct-integration">edX for Business: Direct
-Integration</a>
-<ul>
-<li><a href="#video-direct-integration"
-id="toc-video-direct-integration">1. Video: Direct integration</a></li>
-<li><a href="#overview-direct-integration-with-edx-for-business"
-id="toc-overview-direct-integration-with-edx-for-business">2. Overview:
-Direct integration with edX for Business</a></li>
-<li><a href="#integrating-with-edx-main-steps"
-id="toc-integrating-with-edx-main-steps">3. Integrating with edX: Main
-steps</a></li>
-<li><a href="#catalog-metadata-synchronization"
-id="toc-catalog-metadata-synchronization">3.1 Catalog Metadata
-Synchronization</a></li>
-<li><a href="#displaying-a-catalog-of-edx-courses"
-id="toc-displaying-a-catalog-of-edx-courses">4. Displaying a catalog of
-edX courses</a></li>
-<li><a href="#get-your-enterprise-api-credentials"
-id="toc-get-your-enterprise-api-credentials">4.1 Get your Enterprise API
-credentials</a></li>
-<li><a
-href="#using-the-enterprise-api-to-get-and-display-course-information"
-id="toc-using-the-enterprise-api-to-get-and-display-course-information">4.2
-Using the Enterprise API to get and display course information</a></li>
-</ul></li>
+Integration</a></li>
 <li><a href="#edx-for-business-edcast"
-id="toc-edx-for-business-edcast">edX for Business: EdCast</a>
-<ul>
-<li><a href="#overview-edcast-integration-with-edx-for-business"
-id="toc-overview-edcast-integration-with-edx-for-business">1. Overview:
-EdCast Integration with edX for Business</a></li>
-<li><a href="#edcast-integration-configuration-steps"
-id="toc-edcast-integration-configuration-steps">2. EdCast Integration
-Configuration Steps</a></li>
-<li><a href="#provide-edcast-integration-information-to-edx"
-id="toc-provide-edcast-integration-information-to-edx">3. Provide EdCast
-integration information to edX</a></li>
-<li><a href="#import-edx-content-into-edcast-content-items"
-id="toc-import-edx-content-into-edcast-content-items">4. Import edX
-Content into EdCast Content Items</a></li>
-<li><a href="#configure-saml-based-single-sign-on-sso-with-edcast"
-id="toc-configure-saml-based-single-sign-on-sso-with-edcast">5.
-Configure SAML-based Single Sign-on (SSO) with EdCast</a></li>
-</ul></li>
+id="toc-edx-for-business-edcast">edX for Business: EdCast</a></li>
 <li><a href="#edx-for-business-expired-announcements"
 id="toc-edx-for-business-expired-announcements">edX for Business:
-Expired Announcements</a>
-<ul>
-<li><a href="#notice-of-office-closure---december-2023"
-id="toc-notice-of-office-closure---december-2023">Notice of Office
-Closure - December 2023</a></li>
-<li><a href="#notice-of-office-closure---february-2024"
-id="toc-notice-of-office-closure---february-2024">Notice of Office
-Closure - February 2024</a></li>
-<li><a href="#notice-of-office-closure---january-2024"
-id="toc-notice-of-office-closure---january-2024">Notice of Office
-Closure - January 2024</a></li>
-<li><a href="#notice-of-office-closure---june-2024"
-id="toc-notice-of-office-closure---june-2024">Notice of Office Closure -
-June 2024</a></li>
-<li><a href="#notice-of-office-closure---may-2024"
-id="toc-notice-of-office-closure---may-2024">Notice of Office Closure -
-May 2024</a></li>
-<li><a href="#notice-of-planned-system-maintenance---march-2024"
-id="toc-notice-of-planned-system-maintenance---march-2024">Notice of
-Planned System Maintenance - March 2024</a></li>
-</ul></li>
+Expired Announcements</a></li>
 <li><a href="#edx-for-business-inviting-learner-credit-budget-members"
 id="toc-edx-for-business-inviting-learner-credit-budget-members">edX for
-Business: Inviting Learner Credit Budget Members</a>
-<ul>
-<li><a href="#can-i-see-a-list-of-members-that-i-removed"
-id="toc-can-i-see-a-list-of-members-that-i-removed">Can I see a list of
-members that I removed?</a></li>
-<li><a href="#how-can-i-change-my-budget-member-permissions"
-id="toc-how-can-i-change-my-budget-member-permissions">How can I change
-my budget member permissions?</a></li>
-<li><a href="#how-long-does-budget-membership-last"
-id="toc-how-long-does-budget-membership-last">How long does budget
-membership last?</a></li>
-<li><a
-href="#what-are-the-automated-email-reminders-that-are-sent-to-the-members"
-id="toc-what-are-the-automated-email-reminders-that-are-sent-to-the-members">What
-are the automated email reminders that are sent to the members?</a></li>
-<li><a
-href="#what-can-members-of-my-budget-do-and-see-in-their-learner-portals"
-id="toc-what-can-members-of-my-budget-do-and-see-in-their-learner-portals">What
-can members of my budget do and see in their Learner Portals?</a></li>
-<li><a href="#what-happens-when-i-remove-a-member"
-id="toc-what-happens-when-i-remove-a-member">What happens when I remove
-a member?</a></li>
-<li><a href="#what-if-a-member-does-not-accept-the-invitation"
-id="toc-what-if-a-member-does-not-accept-the-invitation">What if a
-member does not accept the invitation?</a></li>
-<li><a href="#why-are-there-members-missing-from-my-budget"
-id="toc-why-are-there-members-missing-from-my-budget">Why are there
-members missing from my budget?</a></li>
-</ul></li>
+Business: Inviting Learner Credit Budget Members</a></li>
 <li><a href="#edx-for-business-learner-credit"
 id="toc-edx-for-business-learner-credit">edX for Business: Learner
-Credit</a>
-<ul>
-<li><a href="#how-can-learner-credit-be-spent"
-id="toc-how-can-learner-credit-be-spent">How can learner credit be
-spent?</a></li>
-<li><a
-href="#what-courses-are-available-for-purchase-with-learner-credit"
-id="toc-what-courses-are-available-for-purchase-with-learner-credit">What
-courses are available for purchase with learner credit?</a></li>
-<li><a href="#what-is-a-learner-credit-spend-limit"
-id="toc-what-is-a-learner-credit-spend-limit">What is a learner credit
-spend limit?</a></li>
-<li><a href="#what-is-learner-credit"
-id="toc-what-is-learner-credit">What is learner credit?</a></li>
-</ul></li>
+Credit</a></li>
 <li><a href="#edx-for-business-learner-credit-faqs"
 id="toc-edx-for-business-learner-credit-faqs">edX for Business: Learner
-Credit FAQs</a>
-<ul>
-<li><a href="#can-learner-credit-be-refunded"
-id="toc-can-learner-credit-be-refunded">Can learner credit be
-refunded?</a></li>
-<li><a href="#enabling-access-via-link-aka-universal-invite-link"
-id="toc-enabling-access-via-link-aka-universal-invite-link">Enabling
-Access via Link (aka Universal Invite Link)</a></li>
-<li><a
-href="#a-learner-is-being-prompted-for-payment-even-though-they-are-under-the-cap-we-have-in-place-for-them.-whats-going-on"
-id="toc-a-learner-is-being-prompted-for-payment-even-though-they-are-under-the-cap-we-have-in-place-for-them.-whats-going-on">A
-learner is being prompted for payment even though they are under the cap
-we have in place for them. What’s going on?</a></li>
-<li><a
-href="#a-learner-unenrolled-for-a-refund-but-they-are-being-prompted-for-payment-in-their-enterprise-learner-credit.-whats-going-on"
-id="toc-a-learner-unenrolled-for-a-refund-but-they-are-being-prompted-for-payment-in-their-enterprise-learner-credit.-whats-going-on">A
-learner unenrolled for a refund but they are being prompted for payment
-in their enterprise learner credit. What’s going on?</a></li>
-<li><a
-href="#our-learner-enrolled-in-a-program-but-didnt-get-the-program-discount.-what-happened"
-id="toc-our-learner-enrolled-in-a-program-but-didnt-get-the-program-discount.-what-happened">Our
-learner enrolled in a program but didn’t get the program discount. What
-happened?</a></li>
-<li><a
-href="#what-are-the-ways-we-can-manage-our-investment-amount-with-enterprise-learner-credit"
-id="toc-what-are-the-ways-we-can-manage-our-investment-amount-with-enterprise-learner-credit">What
-are the ways we can manage our investment amount with enterprise learner
-credit?</a></li>
-<li><a href="#what-happens-when-my-learner-credit-budget-expires"
-id="toc-what-happens-when-my-learner-credit-budget-expires">What happens
-when my learner credit budget expires?</a></li>
-</ul></li>
+Credit FAQs</a></li>
 <li><a href="#edx-for-business-learner-experience"
 id="toc-edx-for-business-learner-experience">edX for Business: Learner
-Experience</a>
-<ul>
-<li><a href="#how-do-i-decide-what-courses-are-in-my-catalog"
-id="toc-how-do-i-decide-what-courses-are-in-my-catalog">How do I decide
-what courses are in my catalog?</a></li>
-<li><a href="#how-do-i-track-learner-progress-in-a-pathway"
-id="toc-how-do-i-track-learner-progress-in-a-pathway">How do I track
-learner progress in a Pathway?</a></li>
-<li><a
-href="#how-will-a-learner-be-notified-that-they-have-received-a-subsidy-code-license-or-learner-credit-assignment"
-id="toc-how-will-a-learner-be-notified-that-they-have-received-a-subsidy-code-license-or-learner-credit-assignment">How
-will a learner be notified that they have received a subsidy (code,
-license or learner credit assignment)?</a></li>
-<li><a
-href="#a-learner-is-unable-to-complete-my-course-now-and-would-like-to-transfer-to-a-new-session.-can-we-do-that"
-id="toc-a-learner-is-unable-to-complete-my-course-now-and-would-like-to-transfer-to-a-new-session.-can-we-do-that">A
-learner is unable to complete my course now and would like to transfer
-to a new session. Can we do that?</a></li>
-<li><a href="#my-enrollment-code-isnt-working.-why"
-id="toc-my-enrollment-code-isnt-working.-why">My enrollment code isn’t
-working. Why?</a></li>
-<li><a
-href="#what-is-proctoring-in-edx-courses-and-other-proctoring-faqs"
-id="toc-what-is-proctoring-in-edx-courses-and-other-proctoring-faqs">What
-is proctoring in edX courses and other proctoring FAQs</a></li>
-<li><a
-href="#what-steps-will-a-learner-need-to-take-in-order-to-get-started-with-a-subscription-license"
-id="toc-what-steps-will-a-learner-need-to-take-in-order-to-get-started-with-a-subscription-license">What
-steps will a learner need to take in order to get started with a
-subscription license?</a></li>
-</ul></li>
+Experience</a></li>
 <li><a href="#edx-for-business-learner-progress-report"
 id="toc-edx-for-business-learner-progress-report">edX for Business:
-Learner Progress Report</a>
-<ul>
-<li><a href="#can-our-learneremployee-retake-a-quizexam-in-their-course"
-id="toc-can-our-learneremployee-retake-a-quizexam-in-their-course">Can
-our learner/employee retake a quiz/exam in their course?</a></li>
-<li><a href="#configuring-reports-in-the-admin-dashboard"
-id="toc-configuring-reports-in-the-admin-dashboard">Configuring Reports
-in the Admin Dashboard</a></li>
-<li><a href="#how-can-i-see-who-has-completed-a-course"
-id="toc-how-can-i-see-who-has-completed-a-course">How can I see who has
-completed a course?</a></li>
-<li><a href="#how-can-i-support-a-learner-who-has-failed-a-course"
-id="toc-how-can-i-support-a-learner-who-has-failed-a-course">How can I
-support a learner who has failed a course?</a></li>
-<li><a
-href="#how-can-i-tell-if-a-learner-enrolled-with-a-code-a-subscription-license-or-something-else"
-id="toc-how-can-i-tell-if-a-learner-enrolled-with-a-code-a-subscription-license-or-something-else">How
-can I tell if a learner enrolled with a code, a subscription license, or
-something else?</a></li>
-<li><a href="#how-can-i-understand-learner-progress-at-the-course-level"
-id="toc-how-can-i-understand-learner-progress-at-the-course-level">How
-can I understand Learner Progress at the course level?</a></li>
-<li><a href="#how-do-i-know-if-a-learner-completed-a-course-assignment"
-id="toc-how-do-i-know-if-a-learner-completed-a-course-assignment">How do
-I know if a learner completed a course assignment?</a></li>
-<li><a href="#how-do-i-track-the-account-spend"
-id="toc-how-do-i-track-the-account-spend">How do I track the account
-spend?</a></li>
-<li><a href="#using-the-learner-progress-report"
-id="toc-using-the-learner-progress-report">Using the Learner Progress
-Report</a></li>
-<li><a
-href="#where-can-i-see-the-date-the-learner-enrolled-and-the-date-by-which-they-must-unenroll-for-a-refund"
-id="toc-where-can-i-see-the-date-the-learner-enrolled-and-the-date-by-which-they-must-unenroll-for-a-refund">Where
-can I see the date the learner enrolled and the date by which they must
-unenroll for a refund?</a></li>
-<li><a
-href="#why-are-there-blank-entries-on-the-learner-progress-report"
-id="toc-why-are-there-blank-entries-on-the-learner-progress-report">Why
-are there blank entries on the Learner Progress Report?</a></li>
-<li><a
-href="#why-dont-i-see-a-specific-learner-on-my-learner-progress-report"
-id="toc-why-dont-i-see-a-specific-learner-on-my-learner-progress-report">Why
-don’t I see a specific learner on my Learner Progress Report?</a></li>
-<li><a href="#working-with-learner-data"
-id="toc-working-with-learner-data">Working with learner data</a></li>
-</ul></li>
+Learner Progress Report</a></li>
 <li><a href="#edx-for-business-learner-selected-content"
 id="toc-edx-for-business-learner-selected-content">edX for Business:
-Learner Selected Content</a>
-<ul>
-<li><a
-href="#can-a-learner-enroll-in-courses-outside-of-those-that-have-been-assigned"
-id="toc-can-a-learner-enroll-in-courses-outside-of-those-that-have-been-assigned">Can
-a learner enroll in courses outside of those that have been
-assigned?</a></li>
-<li><a
-href="#how-can-we-allow-individual-learners-to-enroll-in-courses-beyond-the-cap-we-have-in-place"
-id="toc-how-can-we-allow-individual-learners-to-enroll-in-courses-beyond-the-cap-we-have-in-place">How
-can we allow individual learners to enroll in courses beyond the cap we
-have in place?</a></li>
-</ul></li>
+Learner Selected Content</a></li>
 <li><a href="#edx-for-business-learners"
-id="toc-edx-for-business-learners">edX for Business: Learners</a>
-<ul>
-<li><a href="#enrollment-and-spending-limits"
-id="toc-enrollment-and-spending-limits">Enrollment and Spending
-Limits</a></li>
-<li><a href="#how-can-i-see-what-my-learners-are-seeing"
-id="toc-how-can-i-see-what-my-learners-are-seeing">How can I see what my
-learners are seeing?</a></li>
-<li><a href="#how-do-i-enroll-in-a-complete-program"
-id="toc-how-do-i-enroll-in-a-complete-program">How do I enroll in a
-complete program?</a></li>
-<li><a href="#how-do-i-unenroll-from-a-course"
-id="toc-how-do-i-unenroll-from-a-course">How do I unenroll from a
-course?</a></li>
-<li><a
-href="#i-asked-the-edx-team-to-update-my-catalog-but-i-dont-see-it-reflected-in-the-learner-portal.-whats-going-on"
-id="toc-i-asked-the-edx-team-to-update-my-catalog-but-i-dont-see-it-reflected-in-the-learner-portal.-whats-going-on">I
-asked the edX team to update my catalog but I don’t see it reflected in
-the Learner Portal. What’s going on?</a></li>
-<li><a
-href="#i-dont-see-anything-show-up-when-i-search-a-course.-what-happened"
-id="toc-i-dont-see-anything-show-up-when-i-search-a-course.-what-happened">I
-don’t see anything show up when I search a course. What
-happened?</a></li>
-<li><a
-href="#why-do-i-have-a-limited-number-of-courses-under-all-courses-i-thought-edx-had-thousands-of-courses."
-id="toc-why-do-i-have-a-limited-number-of-courses-under-all-courses-i-thought-edx-had-thousands-of-courses.">Why
-do I have a limited number of courses under “All Courses”? I thought edX
-had thousands of courses.</a></li>
-<li><a href="#why-is-my-subscription-license-deactivated"
-id="toc-why-is-my-subscription-license-deactivated">Why is my
-subscription license deactivated?</a></li>
-</ul></li>
+id="toc-edx-for-business-learners">edX for Business: Learners</a></li>
 <li><a href="#edx-for-business-moodle"
-id="toc-edx-for-business-moodle">edX for Business: Moodle</a>
-<ul>
-<li><a href="#overview-moodle-integration-with-edx-for-business"
-id="toc-overview-moodle-integration-with-edx-for-business">1. Overview:
-Moodle Integration with edX for Business</a></li>
-<li><a href="#moodle-integration-configuration-steps"
-id="toc-moodle-integration-configuration-steps">2. Moodle Integration
-Configuration Steps</a></li>
-<li><a
-href="#enable-external-web-services-to-talk-to-your-moodle-system-over-rest-apis"
-id="toc-enable-external-web-services-to-talk-to-your-moodle-system-over-rest-apis">2.1
-- Enable external web services to talk to your Moodle system over REST
-APIs</a></li>
-<li><a
-href="#provide-your-moodle-url-and-token-to-edx-via-the-edx-admin-portal"
-id="toc-provide-your-moodle-url-and-token-to-edx-via-the-edx-admin-portal">2.10
-- Provide your Moodle URL and token to edX via the edX Admin
-Portal</a></li>
-<li><a href="#enable-protocols" id="toc-enable-protocols">2.2 - Enable
-protocols</a></li>
-<li><a href="#create-a-specific-moodle-user"
-id="toc-create-a-specific-moodle-user">2.3 - Create a specific Moodle
-user</a></li>
-<li><a
-href="#create-a-moodle-role-that-enables-all-the-permissions-needed-by-the-edx-moodle-integration"
-id="toc-create-a-moodle-role-that-enables-all-the-permissions-needed-by-the-edx-moodle-integration">2.4
-- Create a Moodle Role that enables all the permissions needed by the
-edX Moodle Integration</a></li>
-<li><a href="#add-the-edx-moodle-integration-web-service-to-moodle"
-id="toc-add-the-edx-moodle-integration-web-service-to-moodle">2.5 - Add
-the edX Moodle Integration web service to Moodle</a></li>
-<li><a href="#add-functions-to-the-web-service"
-id="toc-add-functions-to-the-web-service">2.6 - Add functions to the web
-service</a></li>
-<li><a
-href="#select-a-specific-user-as-the-authorised-user-for-the-web-service"
-id="toc-select-a-specific-user-as-the-authorised-user-for-the-web-service">2.7
-- Select a specific user (as the authorised user for the web
-service)</a></li>
-<li><a
-href="#create-a-token-for-the-web-services-user-that-allows-edx-to-act-as-the-moodle-user-created-in-step-3"
-id="toc-create-a-token-for-the-web-services-user-that-allows-edx-to-act-as-the-moodle-user-created-in-step-3">2.8
-- Create a token for the web services user (that allows edX to act as
-the Moodle User created in Step 3)</a></li>
-<li><a href="#enable-developer-documentation"
-id="toc-enable-developer-documentation">2.9 - Enable developer
-documentation</a></li>
-<li><a href="#additional-considerations-moodle"
-id="toc-additional-considerations-moodle">Additional Considerations:
-Moodle</a></li>
-</ul></li>
+id="toc-edx-for-business-moodle">edX for Business: Moodle</a></li>
 <li><a href="#edx-for-business-portal-appearance"
 id="toc-edx-for-business-portal-appearance">edX for Business: Portal
-Appearance</a>
-<ul>
-<li><a href="#highlights-faqs" id="toc-highlights-faqs">Highlights
-FAQs</a></li>
-<li><a
-href="#how-can-i-match-the-portals-theme-to-my-organizations-branding-colors"
-id="toc-how-can-i-match-the-portals-theme-to-my-organizations-branding-colors">How
-can I match the portal’s theme to my organization’s branding
-colors?</a></li>
-<li><a href="#how-do-i-customize-my-portal-appearance"
-id="toc-how-do-i-customize-my-portal-appearance">How do I customize my
-portal appearance?</a></li>
-</ul></li>
+Appearance</a></li>
 <li><a href="#edx-for-business-portal-use"
-id="toc-edx-for-business-portal-use">edX for Business: Portal Use</a>
-<ul>
-<li><a href="#how-do-i-submit-a-ticket-to-the-support-team"
-id="toc-how-do-i-submit-a-ticket-to-the-support-team">How do I submit a
-ticket to the support team?</a></li>
-<li><a href="#i-need-reports-emailed-to-me.-how-do-i-set-that-up"
-id="toc-i-need-reports-emailed-to-me.-how-do-i-set-that-up">I need
-reports emailed to me. How do I set that up?</a></li>
-<li><a href="#removing-licenses-in-bulk"
-id="toc-removing-licenses-in-bulk">Removing licenses in bulk</a></li>
-<li><a href="#what-is-a-learner-credit"
-id="toc-what-is-a-learner-credit">What is a Learner Credit?</a></li>
-</ul></li>
+id="toc-edx-for-business-portal-use">edX for Business: Portal
+Use</a></li>
 <li><a href="#edx-for-business-program-design"
 id="toc-edx-for-business-program-design">edX for Business: Program
-Design</a>
-<ul>
-<li><a
-href="#could-you-please-explain-what-is-meant-by-subsidy-or-license-code-and-learner-credit"
-id="toc-could-you-please-explain-what-is-meant-by-subsidy-or-license-code-and-learner-credit">Could
-you please explain what is meant by “subsidy” or license, code, and
-learner credit?</a></li>
-<li><a href="#how-do-i-know-which-codes-are-for-which-courses"
-id="toc-how-do-i-know-which-codes-are-for-which-courses">How do I know
-which codes are for which courses?</a></li>
-<li><a href="#learning-program-best-practices"
-id="toc-learning-program-best-practices">Learning Program Best
-Practices</a></li>
-<li><a href="#setting-up-a-successful-program"
-id="toc-setting-up-a-successful-program">Setting up a Successful
-Program</a></li>
-<li><a href="#template-learner-success-stories"
-id="toc-template-learner-success-stories">Template: Learner Success
-Stories</a></li>
-</ul></li>
+Design</a></li>
 <li><a href="#edx-for-business-program-kick-off"
 id="toc-edx-for-business-program-kick-off">edX for Business: Program
-Kick-Off</a>
-<ul>
-<li><a
-href="#do-you-have-documentation-i-can-use-to-communicate-about-the-program-internally"
-id="toc-do-you-have-documentation-i-can-use-to-communicate-about-the-program-internally">Do
-you have documentation I can use to communicate about the program
-internally?</a></li>
-<li><a href="#how-do-i-know-which-courses-are-available-for-enrollment"
-id="toc-how-do-i-know-which-courses-are-available-for-enrollment">How do
-I know which courses are available for enrollment?</a></li>
-</ul></li>
+Kick-Off</a></li>
 <li><a href="#edx-for-business-single-sign-on-sso"
 id="toc-edx-for-business-single-sign-on-sso">edX for Business: Single
-Sign-On (SSO)</a>
-<ul>
-<li><a href="#additional-resources-to-learn-about-sso"
-id="toc-additional-resources-to-learn-about-sso">Additional Resources to
-learn about SSO</a></li>
-<li><a
-href="#configuring-single-sign-on-sso-within-the-edx-admin-portal"
-id="toc-configuring-single-sign-on-sso-within-the-edx-admin-portal">Configuring
-Single Sign-on (SSO) within the edX Admin Portal</a></li>
-<li><a href="#single-sign-on-and-learner-identity-verification"
-id="toc-single-sign-on-and-learner-identity-verification">Single Sign-On
-and Learner Identity Verification</a></li>
-<li><a href="#video-three-tips-to-set-up-sso"
-id="toc-video-three-tips-to-set-up-sso">Video: Three Tips to set Up
-SSO</a></li>
-</ul></li>
+Sign-On (SSO)</a></li>
 <li><a href="#edx-for-business-student-guides"
 id="toc-edx-for-business-student-guides">edX for Business: Student
-Guides</a>
-<ul>
-<li><a
-href="#how-to-move-from-audit-to-verified-with-your-subscription-license"
-id="toc-how-to-move-from-audit-to-verified-with-your-subscription-license">How
-to Move from “Audit” to “Verified” with your Subscription
-License</a></li>
-<li><a href="#learner-portal-experience---academies"
-id="toc-learner-portal-experience---academies">Learner Portal Experience
-- Academies</a></li>
-<li><a href="#student-guide-how-to-use-a-subscription-license"
-id="toc-student-guide-how-to-use-a-subscription-license">Student Guide:
-How to Use a Subscription License</a></li>
-<li><a href="#student-guide-how-to-use-codescoupons"
-id="toc-student-guide-how-to-use-codescoupons">Student Guide: How to Use
-Codes/Coupons</a></li>
-<li><a href="#video-how-to-find-an-edx-course-via-learning-platform"
-id="toc-video-how-to-find-an-edx-course-via-learning-platform">Video:
-How to find an edX course via Learning Platform</a></li>
-<li><a href="#video-the-edx-learning-experience"
-id="toc-video-the-edx-learning-experience">Video: the edX Learning
-Experience</a></li>
-</ul></li>
+Guides</a></li>
 <li><a href="#edx-for-business-subscription-licenses"
 id="toc-edx-for-business-subscription-licenses">edX for Business:
-Subscription Licenses</a>
-<ul>
-<li><a href="#can-i-restrict-our-subscription-catalog"
-id="toc-can-i-restrict-our-subscription-catalog">Can I restrict our
-subscription catalog?</a></li>
-<li><a href="#how-do-i-assign-a-course-to-my-learners"
-id="toc-how-do-i-assign-a-course-to-my-learners">How do I assign a
-course to my learners?</a></li>
-<li><a href="#how-do-i-assign-a-license"
-id="toc-how-do-i-assign-a-license">How do I assign a license?</a></li>
-<li><a href="#how-long-do-pending-license-assignments-stay-active"
-id="toc-how-long-do-pending-license-assignments-stay-active">How long do
-pending license assignments stay active?</a></li>
-<li><a
-href="#is-there-a-limit-to-the-number-of-enrollments-an-administrator-can-make-using-the-bulk-enrollment-tool"
-id="toc-is-there-a-limit-to-the-number-of-enrollments-an-administrator-can-make-using-the-bulk-enrollment-tool">Is
-there a limit to the number of enrollments an Administrator can make
-using the Bulk Enrollment tool?</a></li>
-<li><a
-href="#my-learner-is-in-the-audit-track-even-though-the-course-is-included-in-the-license.-why-are-they-being-prompted-for-payment"
-id="toc-my-learner-is-in-the-audit-track-even-though-the-course-is-included-in-the-license.-why-are-they-being-prompted-for-payment">My
-learner is in the audit track even though the course is included in the
-license. Why are they being prompted for payment?</a></li>
-<li><a
-href="#one-of-my-learners-is-having-trouble-activating-their-subscription-license.-are-there-steps-to-troubleshoot"
-id="toc-one-of-my-learners-is-having-trouble-activating-their-subscription-license.-are-there-steps-to-troubleshoot">One
-of my learners is having trouble activating their subscription license.
-Are there steps to troubleshoot?</a></li>
-<li><a
-href="#what-happens-when-a-learner-no-longer-has-an-active-subscription-revocation-expiration"
-id="toc-what-happens-when-a-learner-no-longer-has-an-active-subscription-revocation-expiration">What
-happens when a learner no longer has an active subscription?
-(revocation, expiration)</a></li>
-<li><a href="#what-happens-when-i-revoke-a-license"
-id="toc-what-happens-when-i-revoke-a-license">What happens when I revoke
-a license?</a></li>
-</ul></li>
+Subscription Licenses</a></li>
 <li><a href="#edx-for-business-successfactors"
 id="toc-edx-for-business-successfactors">edX for Business:
-SuccessFactors</a>
-<ul>
-<li><a href="#video-sap-successfactors-integration"
-id="toc-video-sap-successfactors-integration">1. Video: SAP
-SuccessFactors Integration</a></li>
-<li><a href="#overview-sap-successfactors-integration"
-id="toc-overview-sap-successfactors-integration">2. Overview: SAP
-SuccessFactors integration</a></li>
-<li><a href="#sap-successfactors-integration-configuration-steps"
-id="toc-sap-successfactors-integration-configuration-steps">3. SAP
-SuccessFactors Integration Configuration Steps</a></li>
-<li><a href="#step-1.-configuration-requirements"
-id="toc-step-1.-configuration-requirements">Step 1. Configuration
-requirements</a></li>
-<li><a
-href="#step-2.-configuring-a-successfactors-integration-using-the-admin-portal"
-id="toc-step-2.-configuring-a-successfactors-integration-using-the-admin-portal">Step
-2. Configuring a SuccessFactors integration using the Admin
-Portal</a></li>
-<li><a href="#step-2.d-how-to-locate-your-successfactors-metadata-url"
-id="toc-step-2.d-how-to-locate-your-successfactors-metadata-url">Step
-2.D) How to locate your SuccessFactors metadata URL</a></li>
-<li><a href="#step-2.f-configuring-odata-api-access-in-successfactors"
-id="toc-step-2.f-configuring-odata-api-access-in-successfactors">Step
-2.F) Configuring OData API Access in SuccessFactors</a></li>
-<li><a href="#step-2.g-successfactors-api-configuration"
-id="toc-step-2.g-successfactors-api-configuration">Step 2.G)
-SuccessFactors API Configuration</a></li>
-<li><a
-href="#step-3.-configuring-saml-based-single-sign-on-with-successfactors"
-id="toc-step-3.-configuring-saml-based-single-sign-on-with-successfactors">Step
-3. Configuring SAML-based single sign-on with SuccessFactors</a></li>
-<li><a href="#step-4.-enabling-the-open-content-network"
-id="toc-step-4.-enabling-the-open-content-network">Step 4. Enabling the
-Open Content Network</a></li>
-<li><a
-href="#step-5.-importing-edx-content-to-successfactors-learning-items"
-id="toc-step-5.-importing-edx-content-to-successfactors-learning-items">Step
-5. Importing edX content to SuccessFactors learning items</a></li>
-<li><a href="#step-6.-learn-more-about-the-open-content-network-ocn"
-id="toc-step-6.-learn-more-about-the-open-content-network-ocn">Step 6.
-Learn More about the Open Content Network (OCN)</a></li>
-</ul></li>
+SuccessFactors</a></li>
 <li><a href="#enrolling-in-edx-courses-or-programs"
 id="toc-enrolling-in-edx-courses-or-programs">Enrolling in edX Courses
-or Programs</a>
-<ul>
-<li><a href="#are-there-prerequisites-for-my-course"
-id="toc-are-there-prerequisites-for-my-course">Are there prerequisites
-for my course?</a></li>
-<li><a href="#can-i-re-take-a-course"
-id="toc-can-i-re-take-a-course">Can I re-take a course?</a></li>
-<li><a href="#can-i-take-more-than-one-course-at-a-time"
-id="toc-can-i-take-more-than-one-course-at-a-time">Can I take more than
-one course at a time?</a></li>
-<li><a href="#can-you-help-me-choose-a-course"
-id="toc-can-you-help-me-choose-a-course">Can you help me choose a
-course?</a></li>
-<li><a
-href="#a-course-i-am-interested-in-has-already-started.-can-i-still-enroll"
-id="toc-a-course-i-am-interested-in-has-already-started.-can-i-still-enroll">A
-course I am interested in has already started. Can I still
-enroll?</a></li>
-<li><a href="#how-can-i-find-or-meet-other-learners"
-id="toc-how-can-i-find-or-meet-other-learners">How can I find or meet
-other learners?</a></li>
-<li><a href="#how-do-i-choose-a-course-session"
-id="toc-how-do-i-choose-a-course-session">How do I choose a course
-session?</a></li>
-<li><a href="#how-do-i-enroll-in-a-course"
-id="toc-how-do-i-enroll-in-a-course">How do I enroll in a
-course?</a></li>
-<li><a href="#how-do-i-unenroll" id="toc-how-do-i-unenroll">How do I
-unenroll?</a></li>
-<li><a href="#how-do-self-paced-courses-work"
-id="toc-how-do-self-paced-courses-work">How do self-paced courses
-work?</a></li>
-<li><a href="#what-does-archived-mean"
-id="toc-what-does-archived-mean">What does archived mean?</a></li>
-<li><a href="#what-happens-if-i-need-to-stop-taking-a-course"
-id="toc-what-happens-if-i-need-to-stop-taking-a-course">What happens if
-I need to stop taking a course?</a></li>
-<li><a href="#what-is-self-paced-or-instructor-paced-which-is-my-course"
-id="toc-what-is-self-paced-or-instructor-paced-which-is-my-course">What
-is self-paced or instructor-paced? Which is my course?</a></li>
-<li><a href="#what-languages-are-edx-courses-taught-in"
-id="toc-what-languages-are-edx-courses-taught-in">What languages are edX
-courses taught in?</a></li>
-<li><a href="#whats-the-course-enrollment-page"
-id="toc-whats-the-course-enrollment-page">What’s the course Enrollment
-page?</a></li>
-<li><a href="#where-can-i-find-my-course"
-id="toc-where-can-i-find-my-course">Where can I find my course?</a></li>
-<li><a
-href="#why-is-enrollment-listed-as-not-currently-available-for-a-course-can-i-still-get-access"
-id="toc-why-is-enrollment-listed-as-not-currently-available-for-a-course-can-i-still-get-access">Why
-is enrollment listed as “Not Currently Available” for a course? Can I
-still get access?</a></li>
-</ul></li>
+or Programs</a></li>
 <li><a href="#enterprise-learners"
-id="toc-enterprise-learners">Enterprise Learners</a>
-<ul>
-<li><a href="#enterprise-data-sharing-consent-questions"
-id="toc-enterprise-data-sharing-consent-questions">Enterprise Data
-Sharing Consent questions</a></li>
-<li><a href="#how-do-i-redeem-an-enrollment-code"
-id="toc-how-do-i-redeem-an-enrollment-code">How do I redeem an
-enrollment code?</a></li>
-<li><a href="#subscription-404-error"
-id="toc-subscription-404-error">Subscription 404 Error</a></li>
-</ul></li>
+id="toc-enterprise-learners">Enterprise Learners</a></li>
 <li><a href="#financial-assistance"
-id="toc-financial-assistance">Financial Assistance</a>
-<ul>
-<li><a href="#can-i-transfer-my-financial-assistance-to-a-new-course"
-id="toc-can-i-transfer-my-financial-assistance-to-a-new-course">Can I
-transfer my financial assistance to a new course?</a></li>
-<li><a href="#do-i-need-to-apply-for-assistance-for-each-course"
-id="toc-do-i-need-to-apply-for-assistance-for-each-course">Do I need to
-apply for assistance for each course?</a></li>
-<li><a href="#how-do-i-apply-for-financial-assistance-in-a-program"
-id="toc-how-do-i-apply-for-financial-assistance-in-a-program">How do I
-apply for Financial Assistance in a program?</a></li>
-<li><a href="#how-do-i-apply-for-financial-assistance"
-id="toc-how-do-i-apply-for-financial-assistance">How do I apply for
-Financial Assistance?</a></li>
-<li><a href="#how-do-i-complete-the-financial-assistance-application"
-id="toc-how-do-i-complete-the-financial-assistance-application">How do I
-complete the Financial Assistance application?</a></li>
-<li><a
-href="#how-long-do-i-have-to-wait-for-my-financial-assistance-decision"
-id="toc-how-long-do-i-have-to-wait-for-my-financial-assistance-decision">How
-long do I have to wait for my Financial Assistance decision?</a></li>
-<li><a href="#what-courses-offer-edx-financial-assistance"
-id="toc-what-courses-offer-edx-financial-assistance">What courses offer
-edX financial assistance?</a></li>
-<li><a href="#what-is-the-deadline-to-apply-for-financial-assistance"
-id="toc-what-is-the-deadline-to-apply-for-financial-assistance">What is
-the deadline to apply for financial assistance?</a></li>
-<li><a
-href="#why-dont-i-see-my-course-in-the-drop-down-when-i-apply-for-financial-assistance"
-id="toc-why-dont-i-see-my-course-in-the-drop-down-when-i-apply-for-financial-assistance">Why
-don’t I see my course in the drop down when I apply for Financial
-Assistance?</a></li>
-</ul></li>
-<li><a href="#general" id="toc-general">General</a>
-<ul>
-<li><a href="#do-i-have-to-take-all-of-the-courses-in-a-program-at-once"
-id="toc-do-i-have-to-take-all-of-the-courses-in-a-program-at-once">Do I
-have to take all of the courses in a program at once?</a></li>
-<li><a href="#error-when-selecting-session"
-id="toc-error-when-selecting-session">Error when selecting
-session</a></li>
-<li><a href="#how-do-i-enroll-in-a-program"
-id="toc-how-do-i-enroll-in-a-program">How do I enroll in a
-program?</a></li>
-<li><a
-href="#mits-micromasters-program-in-data-economics-and-development-policy-dedp-moved"
-id="toc-mits-micromasters-program-in-data-economics-and-development-policy-dedp-moved">MIT’s
-MicroMasters Program in Data, Economics, and Development Policy (DEDP)
-Moved</a></li>
-<li><a href="#options-for-purchasing-a-program"
-id="toc-options-for-purchasing-a-program">Options for purchasing a
-program</a></li>
-<li><a href="#what-does-a-program-certificate-look-like"
-id="toc-what-does-a-program-certificate-look-like">What does a program
-certificate look like?</a></li>
-<li><a href="#whats-a-program-how-is-a-program-different-from-a-course"
-id="toc-whats-a-program-how-is-a-program-different-from-a-course">What’s
-a program? How is a program different from a course?</a></li>
-<li><a href="#whats-the-program-enrollment-page"
-id="toc-whats-the-program-enrollment-page">What’s the Program Enrollment
-page?</a></li>
-</ul></li>
+id="toc-financial-assistance">Financial Assistance</a></li>
+<li><a href="#general" id="toc-general">General</a></li>
 <li><a href="#getting-started-1" id="toc-getting-started-1">Getting
-Started</a>
-<ul>
-<li><a href="#can-anyone-use-edx" id="toc-can-anyone-use-edx">Can anyone
-use edX?</a></li>
-<li><a href="#how-can-i-get-help-with-my-course"
-id="toc-how-can-i-get-help-with-my-course">How can I get help with my
-course?</a></li>
-<li><a href="#is-there-a-walk-through-of-a-sample-course"
-id="toc-is-there-a-walk-through-of-a-sample-course">Is there a
-walk-through of a sample course?</a></li>
-<li><a href="#jumpstarting-your-edx-experience"
-id="toc-jumpstarting-your-edx-experience">Jumpstarting your edX
-experience</a></li>
-<li><a
-href="#what-are-the-system-requirements-and-supported-browsers-on-edx"
-id="toc-what-are-the-system-requirements-and-supported-browsers-on-edx">What
-are the system requirements and supported browsers on edX?</a></li>
-<li><a href="#what-does-it-cost-to-take-a-course"
-id="toc-what-does-it-cost-to-take-a-course">What does it cost to take a
-course?</a></li>
-<li><a
-href="#what-if-i-have-a-technical-problem-viewing-a-page-on-edx.org"
-id="toc-what-if-i-have-a-technical-problem-viewing-a-page-on-edx.org">What
-if I have a technical problem viewing a page on edX.org?</a></li>
-<li><a href="#what-is-edx" id="toc-what-is-edx">What is edX?</a></li>
-<li><a href="#what-is-the-edx-honor-code"
-id="toc-what-is-the-edx-honor-code">What is the edX Honor Code?</a></li>
-<li><a href="#where-are-edx-certificates-recognized"
-id="toc-where-are-edx-certificates-recognized">Where are edX
-certificates recognized?</a></li>
-</ul></li>
+Started</a></li>
 <li><a href="#getting-support" id="toc-getting-support">Getting
-support</a>
-<ul>
-<li><a href="#assistance-with-courses-hosted-outside-of-edx.org"
-id="toc-assistance-with-courses-hosted-outside-of-edx.org">Assistance
-with courses hosted outside of edx.org</a></li>
-<li><a href="#how-to-take-a-screenshot"
-id="toc-how-to-take-a-screenshot">How to take a screenshot</a></li>
-<li><a href="#what-if-my-question-isnt-answered-here"
-id="toc-what-if-my-question-isnt-answered-here">What if my question
-isn’t answered here?</a></li>
-<li><a href="#why-cant-i-play-the-videos-in-my-course"
-id="toc-why-cant-i-play-the-videos-in-my-course">Why can’t I play the
-videos in my course?</a></li>
-</ul></li>
+support</a></li>
 <li><a href="#learner-records" id="toc-learner-records">Learner
-records</a>
-<ul>
-<li><a href="#viewing-and-sharing-your-program-record"
-id="toc-viewing-and-sharing-your-program-record">Viewing and sharing
-your program record</a></li>
-<li><a href="#when-i-share-my-program-record-what-information-is-shared"
-id="toc-when-i-share-my-program-record-what-information-is-shared">When
-I share my program record, what information is shared?</a></li>
-</ul></li>
+records</a></li>
 <li><a href="#manage-your-account-settings"
-id="toc-manage-your-account-settings">Manage Your Account Settings</a>
-<ul>
-<li><a href="#changing-your-local-time-zone"
-id="toc-changing-your-local-time-zone">Changing your local time
-zone</a></li>
-<li><a href="#how-can-i-change-the-language"
-id="toc-how-can-i-change-the-language">How can I change the
-language?</a></li>
-<li><a href="#how-do-i-access-my-personal-data"
-id="toc-how-do-i-access-my-personal-data">How do I access my personal
-data?</a></li>
-<li><a href="#how-do-i-add-a-recovery-email-address"
-id="toc-how-do-i-add-a-recovery-email-address">How do I add a recovery
-email address?</a></li>
-<li><a href="#how-do-i-change-my-account-settings"
-id="toc-how-do-i-change-my-account-settings">How do I change my account
-settings?</a></li>
-<li><a href="#how-do-i-change-my-email-address"
-id="toc-how-do-i-change-my-email-address">How do I change my email
-address?</a></li>
-<li><a href="#how-do-i-change-my-name-on-my-account"
-id="toc-how-do-i-change-my-name-on-my-account">How do I change my name
-on my account?</a></li>
-<li><a
-href="#how-do-i-link-or-unlink-my-edx-account-to-a-social-media-account"
-id="toc-how-do-i-link-or-unlink-my-edx-account-to-a-social-media-account">How
-do I link or unlink my edX account to a social media account?</a></li>
-<li><a href="#how-do-i-unsubscribe-from-email"
-id="toc-how-do-i-unsubscribe-from-email">How do I unsubscribe from
-email?</a></li>
-<li><a href="#information-deletion-requests-for-non-registered-users"
-id="toc-information-deletion-requests-for-non-registered-users">Information
-Deletion Requests for non-registered users</a></li>
-<li><a
-href="#why-cant-i-unlink-my-edx-account-from-a-social-media-account"
-id="toc-why-cant-i-unlink-my-edx-account-from-a-social-media-account">Why
-can’t I unlink my edX account from a social media account?</a></li>
-</ul></li>
+id="toc-manage-your-account-settings">Manage Your Account
+Settings</a></li>
 <li><a href="#participating-in-course-discussions"
 id="toc-participating-in-course-discussions">Participating in Course
-Discussions</a>
-<ul>
-<li><a href="#adding-responses-or-comments-in-a-discussion"
-id="toc-adding-responses-or-comments-in-a-discussion">Adding responses
-or comments in a discussion</a></li>
-<li><a href="#answering-questions-in-discussion-posts"
-id="toc-answering-questions-in-discussion-posts">Answering questions in
-discussion posts</a></li>
-<li><a href="#editing-or-deleting-posts-responses-or-comments"
-id="toc-editing-or-deleting-posts-responses-or-comments">Editing or
-deleting posts, responses, or comments</a></li>
-<li><a href="#flagging-inappropriate-discussion-posts"
-id="toc-flagging-inappropriate-discussion-posts">Flagging inappropriate
-discussion posts</a></li>
-<li><a href="#how-can-i-find-my-own-discussion-posts"
-id="toc-how-can-i-find-my-own-discussion-posts">How can I find my own
-discussion posts?</a></li>
-<li><a href="#how-do-i-add-a-post-in-the-discussion-forum"
-id="toc-how-do-i-add-a-post-in-the-discussion-forum">How do I add a post
-in the discussion forum?</a></li>
-<li><a href="#how-do-i-follow-discussion-forum-posts"
-id="toc-how-do-i-follow-discussion-forum-posts">How do I follow
-discussion forum posts?</a></li>
-<li><a href="#how-do-i-like-a-discussion-post"
-id="toc-how-do-i-like-a-discussion-post">How do I like a discussion
-post?</a></li>
-<li><a href="#how-to-join-course-discussions"
-id="toc-how-to-join-course-discussions">How to join course
-discussions</a></li>
-<li><a href="#searching-sorting-and-filtering-discussions"
-id="toc-searching-sorting-and-filtering-discussions">Searching, sorting,
-and filtering discussions</a></li>
-</ul></li>
-<li><a href="#payments" id="toc-payments">Payments</a>
-<ul>
-<li><a href="#how-can-i-pay" id="toc-how-can-i-pay">How can I
-pay?</a></li>
-<li><a href="#what-is-the-security-code-on-the-payment-form"
-id="toc-what-is-the-security-code-on-the-payment-form">What is the
-Security Code on the payment form?</a></li>
-<li><a href="#why-is-my-payment-failing"
-id="toc-why-is-my-payment-failing">Why is my payment failing?</a></li>
-<li><a href="#will-i-receive-a-tax-form"
-id="toc-will-i-receive-a-tax-form">Will I receive a tax form?</a></li>
-</ul></li>
-<li><a href="#proctortrack" id="toc-proctortrack">Proctortrack</a>
-<ul>
-<li><a href="#allowing-proctortrack-on-macos-catalina-10.15-and-above"
-id="toc-allowing-proctortrack-on-macos-catalina-10.15-and-above">Allowing
-Proctortrack on MacOS Catalina 10.15 and Above</a></li>
-<li><a
-href="#checking-your-onboarding-status-and-resetting-your-onboarding-exam"
-id="toc-checking-your-onboarding-status-and-resetting-your-onboarding-exam">Checking
-Your Onboarding Status and Resetting Your Onboarding Exam</a></li>
-<li><a href="#completing-a-proctortrack-room-scan"
-id="toc-completing-a-proctortrack-room-scan">Completing a Proctortrack
-Room Scan</a></li>
-<li><a
-href="#proctortrack-waiting-for-the-system-check-to-finish-error-message"
-id="toc-proctortrack-waiting-for-the-system-check-to-finish-error-message">Proctortrack
-‘Waiting for the system check to finish’ Error Message</a></li>
-<li><a href="#proctortrack-error-message"
-id="toc-proctortrack-error-message">Proctortrack Error Message</a></li>
-<li><a href="#proctortrack-system-requirements"
-id="toc-proctortrack-system-requirements">Proctortrack System
-Requirements</a></li>
-<li><a href="#taking-a-graded-proctortrack-exam"
-id="toc-taking-a-graded-proctortrack-exam">Taking a Graded Proctortrack
-Exam</a></li>
-<li><a href="#taking-a-proctortrack-exam-in-mainland-china"
-id="toc-taking-a-proctortrack-exam-in-mainland-china">Taking a
-Proctortrack Exam in Mainland China</a></li>
-<li><a href="#taking-a-proctortrack-onboarding-exam"
-id="toc-taking-a-proctortrack-onboarding-exam">Taking a Proctortrack
-Onboarding Exam</a></li>
-</ul></li>
+Discussions</a></li>
+<li><a href="#payments" id="toc-payments">Payments</a></li>
+<li><a href="#proctortrack" id="toc-proctortrack">Proctortrack</a></li>
 <li><a href="#purchasing-academic-credit"
-id="toc-purchasing-academic-credit">Purchasing Academic Credit</a>
-<ul>
-<li><a
-href="#completing-the-credit-process-for-asu-or-charter-oak-courses"
-id="toc-completing-the-credit-process-for-asu-or-charter-oak-courses">Completing
-the credit process For ASU or Charter Oak courses</a></li>
-<li><a href="#how-do-i-transfer-the-credits-that-i-earn-through-asu"
-id="toc-how-do-i-transfer-the-credits-that-i-earn-through-asu">How do I
-transfer the credits that I earn through ASU?</a></li>
-<li><a
-href="#how-long-after-a-course-can-i-pay-for-the-credit-through-asu"
-id="toc-how-long-after-a-course-can-i-pay-for-the-credit-through-asu">How
-long after a course can I pay for the credit through ASU?</a></li>
-<li><a href="#purchasing-academic-credit-through-asu-or-charter-oak"
-id="toc-purchasing-academic-credit-through-asu-or-charter-oak">Purchasing
-academic credit through ASU or Charter Oak</a></li>
-<li><a href="#will-my-university-accept-my-edx-coursework-for-credit"
-id="toc-will-my-university-accept-my-edx-coursework-for-credit">Will my
-university accept my edX coursework for credit?</a></li>
-</ul></li>
+id="toc-purchasing-academic-credit">Purchasing Academic Credit</a></li>
 <li><a href="#receive-and-share-edx-certificates"
 id="toc-receive-and-share-edx-certificates">Receive and Share edX
-Certificates</a>
-<ul>
-<li><a href="#how-are-edx-certificates-delivered"
-id="toc-how-are-edx-certificates-delivered">How are edX certificates
-delivered?</a></li>
-<li><a href="#how-can-i-add-my-certificate-to-my-linkedin-profile"
-id="toc-how-can-i-add-my-certificate-to-my-linkedin-profile">How can I
-add my certificate to my LinkedIn profile?</a></li>
-<li><a href="#how-do-i-download-my-certificate"
-id="toc-how-do-i-download-my-certificate">How do I download my
-certificate?</a></li>
-<li><a href="#where-can-i-find-my-certificate"
-id="toc-where-can-i-find-my-certificate">Where can I find my
-certificate?</a></li>
-</ul></li>
-<li><a href="#refunds" id="toc-refunds">Refunds</a>
-<ul>
-<li><a href="#can-i-get-a-refund" id="toc-can-i-get-a-refund">Can I get
-a refund?</a></li>
-<li><a href="#mobile-payment-refunds"
-id="toc-mobile-payment-refunds">Mobile Payment refunds</a></li>
-</ul></li>
+Certificates</a></li>
+<li><a href="#refunds" id="toc-refunds">Refunds</a></li>
 <li><a href="#solve-a-sign-in-problem"
-id="toc-solve-a-sign-in-problem">Solve a Sign in Problem</a>
-<ul>
-<li><a href="#what-if-i-am-having-login-problems-or-forgot-my-password"
-id="toc-what-if-i-am-having-login-problems-or-forgot-my-password">What
-if I am having login problems or forgot my password?</a></li>
-<li><a href="#what-if-i-did-not-receive-a-password-reset-message"
-id="toc-what-if-i-did-not-receive-a-password-reset-message">What if I
-did not receive a password reset message?</a></li>
-<li><a
-href="#why-am-i-getting-a-message-too-many-failed-login-attempts-in-firefox"
-id="toc-why-am-i-getting-a-message-too-many-failed-login-attempts-in-firefox">Why
-am I getting a message ‘Too Many Failed Login Attempts’ in
-Firefox?</a></li>
-<li><a href="#why-havent-i-received-my-confirmation-email"
-id="toc-why-havent-i-received-my-confirmation-email">Why haven’t I
-received my confirmation email?</a></li>
-<li><a href="#why-is-my-account-locked"
-id="toc-why-is-my-account-locked">Why is my account locked?</a></li>
-</ul></li>
+id="toc-solve-a-sign-in-problem">Solve a Sign in Problem</a></li>
 <li><a href="#taking-timed-and-proctored-exams"
 id="toc-taking-timed-and-proctored-exams">Taking Timed and Proctored
-Exams</a>
-<ul>
-<li><a href="#guide-get-ready-for-a-proctored-exam"
-id="toc-guide-get-ready-for-a-proctored-exam">Guide: Get Ready for a
-Proctored Exam</a></li>
-<li><a href="#how-do-i-take-a-timed-exam"
-id="toc-how-do-i-take-a-timed-exam">How do I take a timed exam?</a></li>
-<li><a href="#how-do-proctored-exams-work"
-id="toc-how-do-proctored-exams-work">How do proctored exams
-work?</a></li>
-<li><a href="#proctored-exam-rules-and-requirements"
-id="toc-proctored-exam-rules-and-requirements">Proctored exam rules and
-requirements</a></li>
-</ul></li>
+Exams</a></li>
 <li><a href="#upgrade-to-the-verified-track"
-id="toc-upgrade-to-the-verified-track">Upgrade to the Verified Track</a>
-<ul>
-<li><a href="#can-i-upgrade-to-the-verified-track-after-the-course-ends"
-id="toc-can-i-upgrade-to-the-verified-track-after-the-course-ends">Can I
-upgrade to the verified track after the course ends?</a></li>
-<li><a href="#how-do-i-know-if-im-enrolled-in-the-verified-track"
-id="toc-how-do-i-know-if-im-enrolled-in-the-verified-track">How do I
-know if I’m enrolled in the verified track?</a></li>
-<li><a href="#how-do-i-pay-and-upgrade-to-access-assignments"
-id="toc-how-do-i-pay-and-upgrade-to-access-assignments">How do I pay and
-upgrade to access assignments?</a></li>
-<li><a href="#what-is-the-deadline-to-upgrade-to-a-verified-certificate"
-id="toc-what-is-the-deadline-to-upgrade-to-a-verified-certificate">What
-is the deadline to upgrade to a verified certificate?</a></li>
-<li><a href="#why-is-there-no-option-to-upgrade"
-id="toc-why-is-there-no-option-to-upgrade">Why is there no option to
-upgrade?</a></li>
-</ul></li>
+id="toc-upgrade-to-the-verified-track">Upgrade to the Verified
+Track</a></li>
 <li><a href="#using-the-edx-mobile-app"
-id="toc-using-the-edx-mobile-app">Using the edX Mobile App</a>
-<ul>
-<li><a href="#downloading-videos-in-the-edx-app"
-id="toc-downloading-videos-in-the-edx-app">Downloading videos in the edX
-App</a></li>
-<li><a href="#finding-and-enrolling-in-courses-in-the-edx-app"
-id="toc-finding-and-enrolling-in-courses-in-the-edx-app">Finding and
-enrolling in courses in the edX app</a></li>
-<li><a
-href="#how-do-i-post-questions-on-the-discussion-board-in-the-app"
-id="toc-how-do-i-post-questions-on-the-discussion-board-in-the-app">How
-do I post questions on the discussion board in the app?</a></li>
-<li><a href="#what-can-i-do-on-the-edx-app"
-id="toc-what-can-i-do-on-the-edx-app">What can I do on the edX
-app?</a></li>
-<li><a
-href="#what-if-im-experiencing-a-calendar-sync-problem-in-the-mobile-app"
-id="toc-what-if-im-experiencing-a-calendar-sync-problem-in-the-mobile-app">What
-if I’m experiencing a Calendar Sync problem in the mobile app?</a></li>
-<li><a href="#what-if-im-experiencing-a-problem-in-the-mobile-app"
-id="toc-what-if-im-experiencing-a-problem-in-the-mobile-app">What if I’m
-experiencing a problem in the mobile app?</a></li>
-<li><a href="#what-types-of-assignments-can-be-done-in-the-edx-app"
-id="toc-what-types-of-assignments-can-be-done-in-the-edx-app">What types
-of assignments can be done in the edX app?</a></li>
-</ul></li>
-<li><a href="#miscellaneous" id="toc-miscellaneous">Miscellaneous</a>
-<ul>
-<li><a href="#notice-of-office-closure---july-2024"
-id="toc-notice-of-office-closure---july-2024">Notice of Office Closure -
-July 2024</a></li>
-<li><a
-href="#step-by-step-guide-how-to-redeem-your-microbachelors-certificate-for-credit"
-id="toc-step-by-step-guide-how-to-redeem-your-microbachelors-certificate-for-credit">Step
-by Step Guide: How to Redeem your MicroBachelors Certificate for
-credit</a></li>
-<li><a href="#what-is-a-professional-certificate-program"
-id="toc-what-is-a-professional-certificate-program">What is a
-Professional Certificate program?</a></li>
-<li><a href="#what-is-an-xseries-program"
-id="toc-what-is-an-xseries-program">What is an XSeries program?</a></li>
-</ul></li>
+id="toc-using-the-edx-mobile-app">Using the edX Mobile App</a></li>
+<li><a href="#miscellaneous"
+id="toc-miscellaneous">Miscellaneous</a></li>
 </ul></li>
 </ul>
 </nav>
@@ -8355,9 +6912,6 @@ our learner/employee retake a quiz/exam in their course?</h3>
 <p>We are not able to offer individual exam or assignment retakes, or
 extend deadlines of graded material. The course team has a fixed course
 schedule and grading policy.</p>
-<p>We are not able to offer individual exam or assignment retakes, or
-extend deadlines of graded material. The course team has a fixed course
-schedule and grading policy.</p>
 <p>Each course team sets a fixed number of attempts on each graded
 assignment. Once a learner has used up all available attempts on an
 assignment, it isn’t possible to retake the assignment. It’s also not
@@ -10309,38 +8863,40 @@ SSO configuration, course launches will fail.</p>
 <p>To create an OCN admin profile in SuccessFactors, take the following
 steps:</p>
 <ul>
-<li><p>Log in to the SuccessFactors Learning Administration environment
-and go to System Administration &gt; Security &gt; Role
-Management.</p></li>
-<li><p>Click Add New.</p></li>
-<li><p>In the Role ID field, enter “OCN_ADMIN”.</p></li>
-<li><p>Click Add.</p></li>
-<li><p>Select Permissions, then click the link under Add Permissions to
-the Role.</p></li>
-<li><p>Under Add Permissions to Roles, enable Learning Activities,
-Search, and People Management. :</p></li>
-<li><p>Set Status Restriction to “Active” for each activity under
-Permission Restrictions:</p></li>
-<li><p>Add Item</p></li>
-<li><p>Add Item Libraries</p></li>
-<li><p>Edit Item</p></li>
-<li><p>Edit item Libraries</p></li>
-<li><p>Edit Item Finance</p></li>
-<li><p>Edit Item Cost/Price</p></li>
-<li><p>Edit Item Custom Fields</p></li>
-<li><p>Edit Item State</p></li>
-<li><p>Open Content Network Import</p></li>
-<li><p>View Item</p></li>
-<li><p>View Item Libraries</p></li>
-<li><p>View Item Finance</p></li>
-<li><p>View Item Cost/Price</p></li>
-<li><p>View Item Custom Fields</p></li>
-<li><p>Search User</p></li>
-<li><p>Add History Record</p></li>
-<li><p>Add Learning History (<a
+<li>Log in to the SuccessFactors Learning Administration environment and
+go to System Administration &gt; Security &gt; Role Management.</li>
+<li>Click Add New.</li>
+<li>In the Role ID field, enter “OCN_ADMIN”.</li>
+<li>Click Add.</li>
+<li>Select Permissions, then click the link under Add Permissions to the
+Role.</li>
+<li>Under Add Permissions to Roles, enable Learning Activities, Search,
+and People Management.</li>
+</ul>
+<p>:</p>
+<ul>
+<li>Set Status Restriction to “Active” for each activity under
+Permission Restrictions:</li>
+<li>Add Item</li>
+<li>Add Item Libraries</li>
+<li>Edit Item</li>
+<li>Edit item Libraries</li>
+<li>Edit Item Finance</li>
+<li>Edit Item Cost/Price</li>
+<li>Edit Item Custom Fields</li>
+<li>Edit Item State</li>
+<li>Open Content Network Import</li>
+<li>View Item</li>
+<li>View Item Libraries</li>
+<li>View Item Finance</li>
+<li>View Item Cost/Price</li>
+<li>View Item Custom Fields</li>
+<li>Search User</li>
+<li>Add History Record</li>
+<li>Add Learning History (<a
 href="https://help.sap.com/viewer/9d4c9e0d04304afdbe8f1b4480d71403/2011/en-US/9248a69d391a45898b3b29ec3fcfa0c2.html">more
-info in SAP’s Help Center</a>)</p></li>
-<li><p>Click Apply Changes.</p></li>
+info in SAP’s Help Center</a>)</li>
+<li>Click Apply Changes.</li>
 </ul>
 <h4 id="create-system-admin-user">Create System Admin User</h4>
 <p>To create a system admin user in SuccessFactors, take the following

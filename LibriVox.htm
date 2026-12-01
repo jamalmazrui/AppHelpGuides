@@ -2,13 +2,19 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en-US" xml:lang="en-US">
 <head>
   <meta charset="utf-8" />
-  <meta name="generator" content="pandoc" />
+  <meta name="generator" content="pandoc 3.14" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
   <title>LibriVox help</title>
   <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
     html {
       color: #1a1a1a;
+      color: light-dark(#1a1a1a, #fdfdfd);
       background-color: #fdfdfd;
+      background-color: light-dark(#fdfdfd, #1a1a1a);
+      color-scheme: light dark;
     }
     body {
       margin: 0 auto;
@@ -31,33 +37,17 @@
         font-size: 1.8em;
       }
     }
-    @media print {
-      html {
-        background-color: white;
-      }
-      body {
-        background-color: transparent;
-        color: black;
-        font-size: 12pt;
-      }
-      p, h2, h3 {
-        orphans: 3;
-        widows: 3;
-      }
-      h2, h3, h4 {
-        page-break-after: avoid;
-      }
-    }
     p {
       margin: 1em 0;
     }
-    a {
-      color: #1a1a1a;
-    }
-    a:visited {
-      color: #1a1a1a;
+    a, a:visited {
+      color: inherit;
     }
     img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
       max-width: 100%;
     }
     h1, h2, h3, h4, h5, h6 {
@@ -80,10 +70,14 @@
     blockquote {
       margin: 1em 0 1em 1.7em;
       padding-left: 1em;
-      border-left: 2px solid #e6e6e6;
+      border-left: 2px solid;
+      border-color: #e6e6e6;
+      border-color: light-dark(#e6e6e6, #4c4c4c);
       color: #606060;
+      color: light-dark(#606060, #b6b6b6);
     }
     code {
+      white-space: pre-wrap;
       font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
       font-size: 85%;
       margin: 0;
@@ -103,8 +97,8 @@
      overflow: visible;
     }
     hr {
-      background-color: #1a1a1a;
       border: none;
+      border-top: 1px solid currentColor;
       height: 1px;
       margin: 1em 0;
     }
@@ -121,11 +115,11 @@
     }
     tbody {
       margin-top: 0.5em;
-      border-top: 1px solid #1a1a1a;
-      border-bottom: 1px solid #1a1a1a;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
     }
     th {
-      border-top: 1px solid #1a1a1a;
+      border-top: 1px solid currentColor;
       padding: 0.25em 0.5em 0.25em 0.5em;
     }
     td {
@@ -147,10 +141,19 @@
     #TOC a:not(:hover) {
       text-decoration: none;
     }
-    code{white-space: pre-wrap;}
     span.smallcaps{font-variant: small-caps;}
-    div.columns{display: flex; gap: min(4vw, 1.5em);}
-    div.column{flex: auto; overflow-x: auto;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
     div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
     /* The extra [class] is a hack that increases specificity enough to
        override a similar rule in reveal.js */
@@ -161,8 +164,27 @@
       margin: 0 0.8em 0.2em -1.6em;
       vertical-align: middle;
     }
-    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
-  </style>
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
 </head>
 <body>
 <nav id="TOC" role="doc-toc" aria-label="Contents">
@@ -181,9 +203,6 @@ readings</a></li>
 audio</a></li>
 <li><a href="#listening-to-librivox"
 id="toc-listening-to-librivox">Listening to LibriVox</a></li>
-</ul></li>
-<li>
-<ul>
 <li><a href="#proof-listening-1"
 id="toc-proof-listening-1">Proof-listening</a></li>
 <li><a href="#recording-for-librivox"
@@ -3339,17 +3358,13 @@ OK.</p>
 <p>Now your recording should be set to the optimum of 89 dB.</p>
 <pre><code>* Optional: If you choose Normalize from the drop-down menu, Audacity will amplify it for you, providing it doesn&#39;t cause clipping.</code></pre>
 <ul>
-<li><ol start="2" type="1">
-<li><a href="http://mp3gain.sourceforge.net/">MP3Gain</a> for Windows or
-<a href="http://projects.sappharad.com/mp3gain/">MP3Gain Express</a> for
-Mac: these are simple free programs which will tell you the decibel
+<li>2. <a href="http://mp3gain.sourceforge.net/">MP3Gain</a> for Windows
+or <a href="http://projects.sappharad.com/mp3gain/">MP3Gain Express</a>
+for Mac: these are simple free programs which will tell you the decibel
 level of your MP3.</li>
-</ol></li>
-<li><ol start="3" type="1">
-<li>Our own Checker program: this requires Java to be installed on your
-computer. It has been reported that it does not work on the latest
+<li>3. Our own Checker program: this requires Java to be installed on
+your computer. It has been reported that it does not work on the latest
 version of MacOS.</li>
-</ol></li>
 </ul>
 <h4 id="recording-is-off-centre">Recording is Off-centre</h4>
 <p>Q: My whole recording is not centred on the middle line. Does it
@@ -9097,12 +9112,10 @@ throughout.</p></li>
 <li>You may find gaps between those short segments and you’ll have to
 readjust everything, closing up the gaps.</li>
 </ol></li>
-<li><ol start="2" type="1">
-<li>If you’ve made changes, those changes will no longer line up with
-any individual volume settings you’ve made. You’ll have to do all of
-them over again. <a
-href="http://librivox.drakesdoor.org/images/gb156mins.png">librivox.drakesdoor.org</a></li>
-</ol></li>
+<li><p>2. If you’ve made changes, those changes will no longer line up
+with any individual volume settings you’ve made. You’ll have to do all
+of them over again. <a
+href="http://librivox.drakesdoor.org/images/gb156mins.png">librivox.drakesdoor.org</a></p></li>
 </ul>
 <p>MORE TO COME on in a future edit. (Most recent edit: 30 Aug 06)</p>
 <h4 id="hints-on-dealing-with-gbs-missing-insert-command">Hints on
@@ -11098,11 +11111,9 @@ MP3 version of each recording in a book/project.</li>
 <li>If you have a high-speed internet connection (broadband, ADSL), you
 can listen directly via streaming audio.</li>
 </ol></li>
-<li><ol start="2" type="1">
-<li>Most people like to download the files for an audio book before they
-listen. We have a guide which explains How To Get LibriVox Audio Files.
-Come back here after you finish it.</li>
-</ol></li>
+<li>2. Most people like to download the files for an audio book before
+they listen. We have a guide which explains How To Get LibriVox Audio
+Files. Come back here after you finish it.</li>
 </ul>
 <h4 id="how-to-listen-to-librivox-audio-files">How to listen to LibriVox
 audio files</h4>
@@ -11625,7 +11636,7 @@ archive.org:</p>
 aggregator <a
 href="http://feeds.feedburner.com/LibrivoxCommunityPodcast">feeds.feedburner.com</a></p>
 <h4 id="podcasters">Podcasters</h4>
-<h2 id="section"></h2>
+<p>#</p>
 <p>Date</p>
 <p>Podcaster</p>
 <p>Summary and link to download file (right/apple click and
@@ -12614,8 +12625,8 @@ href="http://wiki.librivox.org/index.php/Promotional_Material#Audio_.2F_Librivox
 wiki page</a></p>
 <p>Retrieved from “<a
 href="https://wiki.librivox.org/index.php?title=Librivox_Community_Podcast&amp;oldid=33315">wiki.librivox.org</a>”</p>
-<h4 id="podcast">Podcast</h4>
-<h5 id="contents-46">Contents</h5>
+<h3 id="podcast">Podcast</h3>
+<h4 id="contents-46">Contents</h4>
 <ul>
 <li>1 Introduction</li>
 <li>2 New to Podcasts?</li>
@@ -12627,7 +12638,7 @@ href="https://wiki.librivox.org/index.php?title=Librivox_Community_Podcast&amp;o
 </ul></li>
 <li>5 See Also</li>
 </ul>
-<h5 id="introduction-2">Introduction</h5>
+<h4 id="introduction-2">Introduction</h4>
 <p>One of many ways to listen to LibriVox books is to download them as
 podcasts! Each book or project has its own podcast feed, with each
 chapter or audio section as its own “episode”. <a
@@ -12638,7 +12649,7 @@ news and discussion amongst LibriVox volunteers. You can find more
 information on the <a
 href="https://librivox.org/pages/podcast-page/">Librivox.org podcast
 page</a>.</p>
-<h5 id="new-to-podcasts">New to Podcasts?</h5>
+<h4 id="new-to-podcasts">New to Podcasts?</h4>
 <p>A podcast is a news feed full of audio files, which can be listened
 to from any device using a podcast app or feed reader (e.g., Feedly,
 Inoreader, iTunes, Juice, Castbox, etc.). Most of these apps have the
@@ -12657,7 +12668,7 @@ likely to use, and they support a wide variety of features.</li>
 “RSS feed”). You’ll enter this URL into your podcast receiver, in order
 to “subscribe” to the feed.</li>
 </ul>
-<h5 id="finding-rss-feeds">Finding RSS Feeds</h5>
+<h4 id="finding-rss-feeds">Finding RSS Feeds</h4>
 <p>Every page in the catalog has a short set of links just below the
 description. Two of them are related to podcasting and RSS feeds,
 labeled, “RSS Feed” and “Subscribe in iTunes.”</p>
@@ -12675,15 +12686,15 @@ button and select Copy Link Address. Paste this link into your podcast
 app and search/subscribe (the terms they use will differ). Each section
 will show as an episode in the podcast/show. Click subscribe to
 automatically download, listen and enjoy!</p>
-<h5 id="instructions-for-specific-apps">Instructions for Specific
-Apps</h5>
-<h6 id="ipodder">ipodder</h6>
+<h4 id="instructions-for-specific-apps">Instructions for Specific
+Apps</h4>
+<h5 id="ipodder">ipodder</h5>
 <p>After copying the RSS feed URL as described above, open ipodder,
 choose “tools” then “add a feed” and paste the link into the “url”
 field. You will be able to download past podcast episodes and
 automatically receive future episodes (if subscribing to the Community
 Podcast, rather than a completed work in the catalog).</p>
-<h6 id="itunes-may-be-outdated">iTunes (may be outdated)</h6>
+<h5 id="itunes-may-be-outdated">iTunes (may be outdated)</h5>
 <p>To subscribe using iTunes, you may copy the LibriVox Podcast Feed
 link in the same way, then in iTunes choose “advanced” then “subscribe
 to podcast” and paste the link into the “url” field. Or, you can simply
@@ -12694,7 +12705,7 @@ computer, and the LibriVox podcast page will appear. Click the
 automatically receive future podcasts.</p>
 <p>You can find more detailed instructions for subscribing via iTunes
 elsewhere in our wiki.</p>
-<h5 id="see-also-7">See Also</h5>
+<h4 id="see-also-7">See Also</h4>
 <p>For more listening options, see How To Get LibriVox Audio Files -
 including manual downloads of MP3s, .zip archives, .M4B complete audio
 books, and downloading via BitTorrent. There are also several
@@ -12704,8 +12715,8 @@ LibriVox, and usually include ads, whose proceeds go to the app
 developers or channel maintainers.</p>
 <p>Retrieved from “<a
 href="https://wiki.librivox.org/index.php?title=Podcast&amp;oldid=33242">wiki.librivox.org</a>”</p>
-<h4 id="podcasting-and-streaming-audio">Podcasting and Streaming
-Audio</h4>
+<h3 id="podcasting-and-streaming-audio">Podcasting and Streaming
+Audio</h3>
 <p>Streaming audio and podcasting are different ways to provide the same
 audio files to users.</p>
 <p>Streaming is when you want to starting listening right away without
@@ -12720,7 +12731,7 @@ downloading them as new broadcasts become available. Some programs have
 built-in podcatchers, such as iTunes (a multi-function audio program)
 and Firefox (a Web browser).</p>
 <p>Streaming is older, so we will cover it in detail first.</p>
-<h5 id="contents-47">Contents</h5>
+<h4 id="contents-47">Contents</h4>
 <ul>
 <li>1 Streaming
 <ul>
@@ -12736,14 +12747,14 @@ and Firefox (a Web browser).</p>
 <li>2.2 Example</li>
 </ul></li>
 </ul>
-<h5 id="streaming-1">Streaming</h5>
-<h6 id="reference">Reference</h6>
+<h4 id="streaming-1">Streaming</h4>
+<h5 id="reference">Reference</h5>
 <p><a href="http://en.wikipedia.org/wiki/Streaming_media">Streaming
 media</a> – from Wikipedia</p>
 <p><a
 href="http://www.spartanicus.utvinternet.ie/streaming.htm">Streaming
 audio/video from a web server</a> – a how-to guide with examples</p>
-<h6 id="streaming-server">Streaming Server</h6>
+<h5 id="streaming-server">Streaming Server</h5>
 <p>There are two ways to do streaming. The full-fledged way is with a
 streaming server. Taking RealAudio as an example, as the content
 provider, you create a RealAudio file (.ra or .rm) which contains
@@ -12762,7 +12773,7 @@ conditions. Notice that this “highest quality” may change more than once
 before the end of the file or broadcast.</p>
 <p>A drawback is that this method often costs extra money or may not
 available from your Web hosting service.</p>
-<h6 id="streaming-without-a-server">Streaming Without a Server</h6>
+<h5 id="streaming-without-a-server">Streaming Without a Server</h5>
 <p>The “simple” way to do streaming is possible because most modern
 media players can do a form of streaming on their own. That is, they can
 start playing an audio file without having to download the entire file
@@ -12780,7 +12791,7 @@ contains might be, for example,
 support different connection speeds, you have to provide them
 separately, with separate links, labeled so the user can distinguish
 them.</p>
-<h6 id="problems-with-both-methods">Problems with Both Methods</h6>
+<h5 id="problems-with-both-methods">Problems with Both Methods</h5>
 <p>Whether or not either of the methods works for the user depends on
 how they have their computer and browser configured. Three real-life
 examples:</p>
@@ -12794,7 +12805,7 @@ which streams the MP3 file.</li>
 <li>On a third, apparently misconfigured PC, when the owner clicks on an
 m3u link in IE, they get an error message.</li>
 </ul>
-<h6 id="examples">Examples</h6>
+<h5 id="examples">Examples</h5>
 <p>If you want to see concrete examples, here are links to two sites.
 The <a href="http://www.fbcboise.org/sermons/">first site</a> contains
 MP3 files of speech and associated PDF files, and is updated weekly.
@@ -12802,8 +12813,8 @@ MP3 files of speech and associated PDF files, and is updated weekly.
 href="http://www.newhopemedia.org/tv_commercials.html">second site</a>
 has ReadVideo files in two resolutions, for low and high-bandwidth
 connections.</p>
-<h5 id="podcasting">Podcasting</h5>
-<h6 id="reference-1">Reference</h6>
+<h4 id="podcasting">Podcasting</h4>
+<h5 id="reference-1">Reference</h5>
 <p><a href="http://en.wikipedia.org/wiki/Podcast">Podcasting</a> – from
 Wikipedia</p>
 <p><a href="http://www.podcast411.com/howto_1.html">How to Create RSS /
@@ -12814,7 +12825,7 @@ that your RSS feed uses valid XML</p>
 upon a time, this contained useful tutorial instructions, but, as of the
 end of September 2006, it has been replaced by an “under construction”
 sign.</p>
-<h6 id="example">Example</h6>
+<h5 id="example">Example</h5>
 <p>Same as the first example above for streaming. The site contains MP3
 files of sermons and associated PDF files with notes for the sermons,
 and it is updated weekly. These are also podcast. The information about
@@ -12827,8 +12838,8 @@ update automatically, since the database already existed when he added
 podcasting to the site.</p>
 <p>Retrieved from “<a
 href="https://wiki.librivox.org/index.php?title=Podcasting_and_Streaming_Audio&amp;oldid=1879">wiki.librivox.org</a>”</p>
-<h4 id="what-is-id3">What is ID3</h4>
-<h5 id="what-is-id3-what-is-id3">What is ID3?</h5>
+<h3 id="what-is-id3">What is ID3</h3>
+<h4 id="what-is-id3-what-is-id3">What is ID3?</h4>
 <p>An audio file has additional information that describes it. Usually
 that is at least an artist and a title. But there could be more:
 recording date, track number on a CD, the CD or collection that
@@ -12851,8 +12862,8 @@ the ID3 tag fields. The tags used by LibriVox are:</p>
 <li>Album</li>
 <li>Genre (“speech”)</li>
 </ul>
-<h6 id="why-does-librivox-add-id3-tags-to-cataloged-files">Why does
-LibriVox add ID3 tags to cataloged files?</h6>
+<h5 id="why-does-librivox-add-id3-tags-to-cataloged-files">Why does
+LibriVox add ID3 tags to cataloged files?</h5>
 <ul>
 <li>Simple answer: Using MP3 files with ID3 tags is a lot easier than
 using files without it.</li>
@@ -12871,8 +12882,8 @@ or are part of the same audio book)</p></li>
 <p>Further possible uses would be: automatic database creation (since
 the information is already present in the file); search for specific
 information like title, year recorded, author and so on.</p>
-<h6 id="id3v1-id3v2-id3v2-2.2-2.3-2.4-etc---whats-that-all-about">ID3v1,
-ID3v2, ID3v2 2.2 2.3 2.4 etc - What’s that all about?</h6>
+<h5 id="id3v1-id3v2-id3v2-2.2-2.3-2.4-etc---whats-that-all-about">ID3v1,
+ID3v2, ID3v2 2.2 2.3 2.4 etc - What’s that all about?</h5>
 <p>When the MP3 file format was still young, computers were slow and
 storage space scarce, a very simple way of storing metadata was
 developed - this was the ID3v1 standard. Within that scheme, the size of
@@ -12890,9 +12901,9 @@ specified fields. However, ID3v2.4 tags are not recognized by many media
 players/taggers/encoders and Windows media applications.</p>
 <p>Retrieved from “<a
 href="https://wiki.librivox.org/index.php?title=What_is_ID3&amp;oldid=32670">wiki.librivox.org</a>”</p>
-<h3 id="proof-listening-1">Proof-listening</h3>
-<h4 id="checker">Checker</h4>
-<h5 id="contents-48">Contents</h5>
+<h2 id="proof-listening-1">Proof-listening</h2>
+<h3 id="checker">Checker</h3>
+<h4 id="contents-48">Contents</h4>
 <ul>
 <li>1 Checker: An Audio File Validator for LibriVox Contributions
 <ul>
@@ -12901,9 +12912,9 @@ href="https://wiki.librivox.org/index.php?title=What_is_ID3&amp;oldid=32670">wik
 <li>1.3 Installation</li>
 </ul></li>
 </ul>
-<h5
+<h4
 id="checker-an-audio-file-validator-for-librivox-contributions">Checker:
-An Audio File Validator for LibriVox Contributions</h5>
+An Audio File Validator for LibriVox Contributions</h4>
 <p>Checker, showing validation of an audio file</p>
 <p>Checker is an open source tool that looks for common problems with
 Librivox recordings.</p>
@@ -12922,7 +12933,7 @@ monthly</li>
 selected</li>
 <li>updated code for Java 8+, dated 11 January 2019.</li>
 </ul>
-<h6 id="what-does-checker-do">What does Checker do?</h6>
+<h5 id="what-does-checker-do">What does Checker do?</h5>
 <p>Checker looks for common problems with your Librivox audio
 recordings. It can save you time by checking your file for common
 technical issues before you go to the trouble of uploading it.</p>
@@ -12931,7 +12942,7 @@ problems with volume, MP3 encoding options, audio format, metadata (ID3
 tags), and file naming conventions.</p>
 <p>It does not check the content of the recording (such as reading the
 wrong word), nor the quality of your performance.</p>
-<h6 id="how-to-use-checker">How to use Checker</h6>
+<h5 id="how-to-use-checker">How to use Checker</h5>
 <p>To use Checker, either</p>
 <ul>
 <li>drag-and-drop MP3 files (or a folder or ZIP archive) onto the
@@ -12953,7 +12964,7 @@ potential problem that Checker is not sure about.</p>
 <a
 href="http://www.youtube.com/watch?v=kkhk0megqHE&amp;feature=youtu.be">click
 here</a></p>
-<h6 id="installation">Installation</h6>
+<h5 id="installation">Installation</h5>
 <p>Checker is written in Java, and runs on many popular platforms
 including Windows, MacOS and Linux. Instructions for installing the
 program on all of those platforms (and others) are on the <a
@@ -12966,11 +12977,11 @@ but if that fails you can also install it yourself.</p>
 your browser.</p>
 <p>Retrieved from “<a
 href="https://wiki.librivox.org/index.php?title=Checker&amp;oldid=32148">wiki.librivox.org</a>”</p>
-<h4 id="guide-for-proof-listeners">Guide for Proof-listeners</h4>
+<h3 id="guide-for-proof-listeners">Guide for Proof-listeners</h3>
 <p>Before a project enters the <a
 href="http://librivox.org/search">LibriVox Catalog</a>, usually all its
 audio files are proof-listened.</p>
-<h5 id="contents-49">Contents</h5>
+<h4 id="contents-49">Contents</h4>
 <ul>
 <li>1 What is proof-listening?</li>
 <li>2 What is a Dedicated Proof-Listener?</li>
@@ -12986,7 +12997,7 @@ audio files are proof-listened.</p>
 <li>7 More Information for DPLs</li>
 <li>8 See Also</li>
 </ul>
-<h5 id="what-is-proof-listening">What is proof-listening?</h5>
+<h4 id="what-is-proof-listening">What is proof-listening?</h4>
 <p>Proof-listening is the process of listening to a recording in order
 to catch recording mistakes, and verify that the file meets the
 technical requirements. All recordings are “prooflistened” to catch
@@ -12998,8 +13009,8 @@ in the file.</p>
 recorded by volunteers using their own voices. If you PL a section that
 sounds like it may be computer-generated, please PM the MC for the
 project for a second opinion before marking the section as PL OK.</p>
-<h5 id="what-is-a-dedicated-proof-listener">What is a Dedicated
-Proof-Listener?</h5>
+<h4 id="what-is-a-dedicated-proof-listener">What is a Dedicated
+Proof-Listener?</h4>
 <p>A Dedicated Proof-Listener (DPL) is a volunteer who commits to PL-ing
 all the files in a project. Being a DPL can be a big commitment if the
 project is a very large one. If you are not the DPL of the project,
@@ -13009,13 +13020,13 @@ specifically asked for help with the PLing.</p>
 page, clicking on Reader Section Details, then clicking on PL View. This
 lists their DPL projects and which stage of PL each section is currently
 in.</p>
-<h5 id="how-to-proof-listen">How to Proof-listen</h5>
+<h4 id="how-to-proof-listen">How to Proof-listen</h4>
 <p>The topmost thread of the <a
 href="https://forum.librivox.org/viewforum.php?f=61">ProofListeners and
 Editors Wanted Forum</a> has a lot of information: <a
 href="https://forum.librivox.org/viewtopic.php?t=17680">Listeners &amp;
 Editors Wanted FAQs</a></p>
-<h6 id="find-a-project">Find a project</h6>
+<h5 id="find-a-project">Find a project</h5>
 <p>In order to proof-listen (PL), you must first find a project in need
 of a PLer. There are many ways to do this.</p>
 <ul>
@@ -13029,7 +13040,7 @@ line do not have a DPL.</li>
 href="https://forum.librivox.org/viewforum.php?f=28">Launch Pad</a>.
 Some of the new projects are looking for a Dedicated PLer.</li>
 </ul>
-<h6 id="levels-of-proof-listening">Levels of Proof-listening</h6>
+<h5 id="levels-of-proof-listening">Levels of Proof-listening</h5>
 <p>Always check the first post for the level of proof-listening
 requested, or post in the thread to ask. Please do not offer feedback
 beyond the level requested.</p>
@@ -13071,7 +13082,7 @@ subject line and post details in the top post about what type of
 feedback they want.</li>
 </ul></li>
 </ul>
-<h6 id="proof-listener-notes">Proof-listener Notes</h6>
+<h5 id="proof-listener-notes">Proof-listener Notes</h5>
 <p>A good proof-listener note gives the minute and second at which a gap
 or repeat or whatever other mistake occurred. It’s good to give some
 context if needed to make searching in the text easy:</p>
@@ -13089,8 +13100,8 @@ open the saved audio file in it, you will see time code.</p>
 <p>Folks quickly learn to edit any errors in their file from last to
 first – that way the time code notes stay accurate during
 correction.</p>
-<h5 id="important-process-note-for-all-proof-listeners">Important
-Process Note for All Proof-listeners</h5>
+<h4 id="important-process-note-for-all-proof-listeners">Important
+Process Note for All Proof-listeners</h4>
 <p>Always use/download the file links posted in the Magic Window to
 proof-listen, not the links posted in the thread. Several reasons to
 follow this best practice:</p>
@@ -13104,7 +13115,7 @@ project.</li>
 spaces or leaves out bits of links and then doesn’t test that new link
 from the MW, there will be broken links in the final upload.</li>
 </ul>
-<h5 id="feedback-and-fine-lines">Feedback and Fine Lines</h5>
+<h4 id="feedback-and-fine-lines">Feedback and Fine Lines</h4>
 <p>Please see <a
 href="http://librivox.org/pages/feedback/">Feedback</a>, a LibriVox web
 page explaining the function of feedback in a kind and productive
@@ -13126,25 +13137,25 @@ RECORDINGS.</p>
 to the Book Coordinator or Meta Coordinator (MC) or to any admin you’re
 comfortable talking to. (*Private Message – use the PM button at the
 bottom of a post by the person you want to message)</p>
-<h5 id="test-yourself">Test Yourself</h5>
+<h4 id="test-yourself">Test Yourself</h4>
 <p>Now that you’ve read through this guide, try our PL quiz</p>
-<h5 id="more-information-for-dpls">More Information for DPLs</h5>
+<h4 id="more-information-for-dpls">More Information for DPLs</h4>
 <p>For more information on the mechanics of DPL’ing, see DPLs: How to
 Update the Magic Window</p>
-<h5 id="see-also-8">See Also</h5>
+<h4 id="see-also-8">See Also</h4>
 <ul>
 <li>Thanking A Reader</li>
 <li>LibriVox Forum Policies Retrieved from “<a
 href="https://wiki.librivox.org/index.php?title=Guide_for_Proof-listeners&amp;oldid=33347">wiki.librivox.org</a>”</li>
 </ul>
-<h4 id="an-introduction-to-proof-listening-a-dramatic-work">An
-Introduction to Proof-listening a Dramatic Work</h4>
+<h3 id="an-introduction-to-proof-listening-a-dramatic-work">An
+Introduction to Proof-listening a Dramatic Work</h3>
 <p>Welcome, new proof-listener!</p>
 <p>Proof-listening for a dramatic work is similar to proof-listening for
 a regular project, so before you read this page, please read our <a
 href="http://wiki.librivox.org/index.php/Guide_for_Proof-listeners">Guide
 for Proof-Listeners</a>.</p>
-<h5 id="contents-50">Contents</h5>
+<h4 id="contents-50">Contents</h4>
 <ul>
 <li>1 Differences between Proof-listening a Regular Project and a
 Dramatic Work
@@ -13158,9 +13169,9 @@ Dramatic Work
 <li>4 How to Get Started</li>
 <li>5 See Also</li>
 </ul>
-<h5
+<h4
 id="differences-between-proof-listening-a-regular-project-and-a-dramatic-work">Differences
-between Proof-listening a Regular Project and a Dramatic Work</h5>
+between Proof-listening a Regular Project and a Dramatic Work</h4>
 <p>While they are similar, there are a few key differences to know about
 before agreeing to become a dedicated proof-listener (DPL) for a
 dramatic work.</p>
@@ -13168,8 +13179,8 @@ dramatic work.</p>
 parts-PL (of all individual roles, reading along with the scripts) and
 final PL (of the edited chapters/acts, reading along with the source
 text).</p>
-<h6 id="dpling-a-dramatic-work-is-a-bigger-commitment">DPLing a Dramatic
-Work Is a Bigger Commitment</h6>
+<h5 id="dpling-a-dramatic-work-is-a-bigger-commitment">DPLing a Dramatic
+Work Is a Bigger Commitment</h5>
 <p>If you offer to DPL a dramatic work, you are committing to listening
 to every individual role in the drama (the “Dedicated” part of being a
 DPL), as well as the finished edited acts/chapters. This will take more
@@ -13187,8 +13198,8 @@ as quickly as possible. Because readers come and go from LibriVox
 frequently, any delay in PLing the roles could leave the coordinator
 with a role that will need to be scrapped and redone because the
 original reader is no longer available to make corrections.</p>
-<h6 id="most-dramatic-works-require-special-pl">Most Dramatic Works
-Require “Special” PL</h6>
+<h5 id="most-dramatic-works-require-special-pl">Most Dramatic Works
+Require “Special” PL</h5>
 <p>Each BC may have slightly different requirements for their DPL. When
 you first start, you may have to ask some questions. Make sure you’re
 clear on what the requirements are before you start.</p>
@@ -13200,8 +13211,8 @@ it. Still others may be satisfied with Standard PL, but even that will
 be slightly different than it is for regular projects, because you can’t
 just sit back and listen without the text. You have to make sure no
 lines are missing.</p>
-<h6 id="you-must-follow-along-with-the-text">You Must Follow Along with
-the Text</h6>
+<h5 id="you-must-follow-along-with-the-text">You Must Follow Along with
+the Text</h5>
 <p>This is the most important difference in DPLing a dramatic work
 (making sure that no lines are missing). This is probably one of the
 most important steps in the entire dramatic production process, as
@@ -13209,9 +13220,9 @@ people come and go from LibriVox and some dramatic productions take
 years to complete. It can be very difficult for a BC to contact someone
 who’s been away from LibriVox for a year to chase down one missing line
 that wasn’t caught earlier!</p>
-<h5
+<h4
 id="important-process-note-for-all-dramatic-work-proof-listeners">Important
-Process Note for All Dramatic Work Proof-listeners</h5>
+Process Note for All Dramatic Work Proof-listeners</h4>
 <p>Always use/download the file links posted in the Magic Window to
 proof-listen, not the links posted in the thread. Several reasons to
 follow this best practice:</p>
@@ -13229,7 +13240,7 @@ makes corrections after PL and accidentally changes the filename but
 doesn’t change the MW link, and the DPL spot-PLs it from the thread, the
 wrong version could end up in the final published files.</li>
 </ul>
-<h5 id="why-pl-a-dramatic-work">Why PL a Dramatic Work?</h5>
+<h4 id="why-pl-a-dramatic-work">Why PL a Dramatic Work?</h4>
 <p>One experienced LibriVox DPL explains it this way: “I began DPLing
 dramatic works for my love of the plays and appreciation of the
 performers. Before joining LibriVox, I listened to every play I could
@@ -13240,7 +13251,7 @@ then getting to hear the finished product before anyone else and finding
 how perfectly it has gone! There is no feeling that quite compares to
 it! And there is no job on LibriVox that is quite as rewarding as DPLing
 drama.”</p>
-<h5 id="how-to-get-started">How to Get Started</h5>
+<h4 id="how-to-get-started">How to Get Started</h4>
 <p>Easy one! There are a few options. If you want to start small, check
 the current <a
 href="https://forum.librivox.org/viewtopic.php?t=101842">DR Scene &amp;
@@ -13267,7 +13278,7 @@ Suggestions</a> or <a
 href="https://forum.librivox.org/viewtopic.php?t=57028">Play
 Suggestions</a> forums and make some suggestions about dramatic works
 you’d like to participate in, and hope someone will jump on them!</p>
-<h5 id="see-also-9">See Also</h5>
+<h4 id="see-also-9">See Also</h4>
 <ul>
 <li>An Introduction to Dramatic Readings and Plays for New Readers</li>
 <li>How to Edit a Dramatic Work</li>
@@ -13277,7 +13288,7 @@ catrose; edited by Winnifred (October 2024)</li>
 </ul>
 <p>Retrieved from “<a
 href="https://wiki.librivox.org/index.php?title=An_Introduction_to_Proof-listening_a_Dramatic_Work&amp;oldid=33345">wiki.librivox.org</a>”</p>
-<h4 id="prooflistening-tips-and-quiz">ProofListening tips and quiz</h4>
+<h3 id="prooflistening-tips-and-quiz">ProofListening tips and quiz</h3>
 <p>Do you want to help out as a PL (prooflistener) or a DPL (dedicated
 prooflistener) and want a little practice? Especially as a fresh PL/DPL,
 I have often wondered whether I commented too little or too much, so I
@@ -13287,7 +13298,7 @@ DPLing, you can always PM (send a private message) to the BC (book
 coordinator) or MC (meta coordinator).</p>
 <p>Before you do more, please read this wiki-page[[1]]. It mostly
 explains what to do (and not do).</p>
-<h5 id="contents-51">Contents</h5>
+<h4 id="contents-51">Contents</h4>
 <ul>
 <li>1 Encouragement</li>
 <li>2 PLing Dramatic Works</li>
@@ -13296,7 +13307,7 @@ explains what to do (and not do).</p>
 <li>5 Compare your PL notes here</li>
 <li>6 Answers to the quiz</li>
 </ul>
-<h5 id="encouragement">Encouragement</h5>
+<h4 id="encouragement">Encouragement</h4>
 <p>Of course, it is nice to add some supportive, encouraging comments to
 the reader as well. Also, when PLs or DPLs make notes, readers
 understand that to mean “fix this, please.” Sometimes it might be
@@ -13317,7 +13328,7 @@ improve, however, is practice. In other words, focus on getting the
 recording you are listening to as good as you can with a not
 unreasonable amount of PL notes. The reader will get smoother and better
 in good time.</p>
-<h5 id="pling-dramatic-works">PLing Dramatic Works</h5>
+<h4 id="pling-dramatic-works">PLing Dramatic Works</h4>
 <p>A note on PLing Dramatic Readings and Plays (in the Dramatic Works
 forum): A DPL/PL for a Dramatic Reading/Play might have to read along
 while listening to indvidual files (especially before all the parts are
@@ -13326,8 +13337,8 @@ character… It might be a good idea to ask the BC (book coordinator) or
 editor what you should focus on as you listen. That way you can make
 sure to be on the same page.</p>
 <p>OK, that is enough talk.</p>
-<h5 id="practice-making-pl-notes-here">Practice making PL notes
-here</h5>
+<h4 id="practice-making-pl-notes-here">Practice making PL notes
+here</h4>
 <p>This little snippet is from the very start of a recording. When I PL,
 I pay extra attention to the intro disclaimer - it is soooo easy to zone
 out and not hear what the reader actually says. And mistakes in the
@@ -13399,7 +13410,7 @@ address]”</p>
 <p>“End of Lives of the Most Eminent Painters, Sculptors and Architects
 Volume 5, by Giorgio Vasari. Translated by Gaston du C. de Vere ( -
 1955)”</p>
-<h5 id="pl-quiz">PL Quiz</h5>
+<h4 id="pl-quiz">PL Quiz</h4>
 <p>And now: a final challenge! Answer these questions for yourself. My
 suggestions are below.</p>
 <p>You prefer to listen to readers who read a bit faster. Do you comment
@@ -13422,7 +13433,7 @@ it?</p>
 <p>The volume of the recording sounds very low. What to do?</p>
 <p>The recording sounds like it was computer generated using a
 text-to-speech program. What to do?</p>
-<h5 id="compare-your-pl-notes-here">Compare your PL notes here</h5>
+<h4 id="compare-your-pl-notes-here">Compare your PL notes here</h4>
 <p>PL notes section 1:</p>
 <p>00:00 - please reduce the silence at the start of the recording. It
 should be no more than 1 second.</p>
@@ -13449,7 +13460,7 @@ he was”</p>
 [number]”</p>
 <p>00:34 - please add 5 seconds of silence at the end of the
 recording.</p>
-<h5 id="answers-to-the-quiz">Answers to the quiz</h5>
+<h4 id="answers-to-the-quiz">Answers to the quiz</h4>
 <p>Answers to the final challenge questions:</p>
 <p>You prefer to listen to readers who read a bit faster. Do you comment
 on that?</p>
@@ -13521,15 +13532,15 @@ computer-generated, please PM the MC for the project for a second
 opinion before marking the section as PL OK.</p>
 <p>Retrieved from “<a
 href="https://wiki.librivox.org/index.php?title=ProofListening_tips_and_quiz&amp;oldid=31693">wiki.librivox.org</a>”</p>
-<h3 id="recording-for-librivox">Recording for LibriVox</h3>
-<h4 id="minute-test">1-Minute Test</h4>
+<h2 id="recording-for-librivox">Recording for LibriVox</h2>
+<h3 id="minute-test">1-Minute Test</h3>
 <p>Ce test en français: Test 1 minute</p>
 <p>Esta prueba en español: Prueba de 1 minuto</p>
 <p>Dieser Test auf Deutsch: 1-Minuten-Probe</p>
 <p>Questo test in italiano: Test di 1 minuto</p>
 <p>Este teste em portugues: Teste_de_1_minuto</p>
 <p>中文版测试指南: 一分钟测试</p>
-<h5 id="check-your-settings">Check your settings</h5>
+<h4 id="check-your-settings">Check your settings</h4>
 <p>If you have read the Newbie Guide to Recording, you should have your
 recording hardware and software set up correctly.</p>
 <p>Summary of Tech Specs</p>
@@ -13546,7 +13557,7 @@ Specs in Audacity - made easy</a></p>
 <p>You should also be comfortable with using your recording software. If
 not, please consult Audacity 1-2-3.</p>
 <p>If you are using GarageBand, see this page.</p>
-<h5 id="ready-to-record">Ready to record?</h5>
+<h4 id="ready-to-record">Ready to record?</h4>
 <p>You should now be ready to record a 1-minute test. Record something
 like this. This is designed to make sure that some of the tricky
 consonants don’t cause trouble with you and your mic.</p>
@@ -13589,8 +13600,8 @@ into the habit of using all lower case letters, as this is needed for
 real recordings.</li>
 </ul></li>
 </ul>
-<h5 id="upload-your-file-and-get-feedback">Upload your file and get
-feedback</h5>
+<h4 id="upload-your-file-and-get-feedback">Upload your file and get
+feedback</h4>
 <p>Please Read These Instructions Very Carefully and Follow Them Very
 Carefully!</p>
 <p>Note: If you are using Adobe Audition, please remove all ID tags
@@ -13660,7 +13671,7 @@ use to submit files to projects. So it’s a good way to practice with our
 system, too. Good luck!</p>
 <p>Retrieved from “<a
 href="https://wiki.librivox.org/index.php?title=1-Minute_Test&amp;oldid=33254">wiki.librivox.org</a>”</p>
-<h4 id="accents-table">Accents Table</h4>
+<h3 id="accents-table">Accents Table</h3>
 <p>This table sorts readers by LOCATION. Please note that location does
 not always represent the reader’s actual accent.</p>
 <p>Note: Readers add their names to this list on a voluntary basis, and
@@ -13678,7 +13689,7 @@ change - it can be tricky to get right!</p>
 | ACCENT
 | OTHER INFO
 | SAMPLE</code></pre>
-<h5 id="contents-52">Contents</h5>
+<h4 id="contents-52">Contents</h4>
 <ul>
 <li>1 UK</li>
 <li>2 Canada</li>
@@ -13691,7 +13702,7 @@ change - it can be tricky to get right!</p>
 <li>5.3 South America</li>
 </ul></li>
 </ul>
-<h5 id="uk">UK</h5>
+<h4 id="uk">UK</h4>
 <p>Reader</p>
 <p>Location</p>
 <p>Accent</p>
@@ -13845,7 +13856,7 @@ Morgan)</p>
 <p>English RP</p>
 <p>Also reads Latin, French, a little Classical Greek and Mandarin
 (Pinyin only so far)</p>
-<h5 id="canada">Canada</h5>
+<h4 id="canada">Canada</h4>
 <p>Reader</p>
 <p>Location</p>
 <p>Accent</p>
@@ -13885,7 +13896,7 @@ Paula)</p>
 <p>EN: Canadian</p>
 <p>FR: Québécois</p>
 <p>Also reads in Spanish, Mandarin, and German (French accent).</p>
-<h5 id="us">US</h5>
+<h4 id="us">US</h4>
 <p>Reader</p>
 <p>Location</p>
 <p>Accent</p>
@@ -14152,7 +14163,7 @@ Smith)</p>
 <p>USA &gt; Southeast</p>
 <p>Gen Am</p>
 <p>Bass/Baritone</p>
-<h5 id="australia-nz">Australia &amp; NZ</h5>
+<h4 id="australia-nz">Australia &amp; NZ</h4>
 <p>Reader</p>
 <p>Location</p>
 <p>Accent</p>
@@ -14209,8 +14220,8 @@ href="http://www.archive.org/download/war_letters_young_queenslander_1504_libriv
 <p>Australian</p>
 <p>Can range from Sydney eastern-suburbs-tertiary-educated to colourful
 larrikin inflected.</p>
-<h5 id="other-countries">Other Countries</h5>
-<h6 id="europe">Europe</h6>
+<h4 id="other-countries">Other Countries</h4>
+<h5 id="europe">Europe</h5>
 <p>Country</p>
 <p>Reader</p>
 <p>Location</p>
@@ -14343,7 +14354,7 @@ Rolander)</p>
 <p>in English: Fairly neutral, like to play with voices though:</p>
 <p>in German: Maybe a bit influenced by Hessen, but fairly neutral:</p>
 <p>in Swedish: No particular accent, but can do several dialects</p>
-<h6 id="asia">Asia</h6>
+<h5 id="asia">Asia</h5>
 <p>Country</p>
 <p>Reader</p>
 <p>Location</p>
@@ -14386,7 +14397,7 @@ Yun)</p>
 <p>American, British, and Korean(Hangul)</p>
 <p>Taiwan</p>
 <p><a href="http://librivox.org/reader/3887">Semantic Nuance</a></p>
-<h6 id="south-america">South America</h6>
+<h5 id="south-america">South America</h5>
 <p>Country</p>
 <p>Reader</p>
 <p>Location</p>
@@ -14401,12 +14412,12 @@ Yun)</p>
 <p>In Portuguese: “carioca” (Rio de Janeiro)</p>
 <p>Retrieved from “<a
 href="https://wiki.librivox.org/index.php?title=Accents_Table&amp;oldid=33187">wiki.librivox.org</a>”</p>
-<h4 id="basic-principles-of-audio-recording">Basic Principles of Audio
-Recording</h4>
+<h3 id="basic-principles-of-audio-recording">Basic Principles of Audio
+Recording</h3>
 <p>This is the first part of a series of short articles written by a
 sound engineer with many years’ experience. The idea is to explain in
 plain language how to make a quality sound file.</p>
-<h5 id="contents-53">Contents</h5>
+<h4 id="contents-53">Contents</h4>
 <ul>
 <li>1 Digital recording, a brief overview
 <ul>
@@ -14432,8 +14443,8 @@ plain language how to make a quality sound file.</p>
 <li>3.4 Setting up the signal chain, when using a mixer</li>
 </ul></li>
 </ul>
-<h5 id="digital-recording-a-brief-overview">Digital recording, a brief
-overview</h5>
+<h4 id="digital-recording-a-brief-overview">Digital recording, a brief
+overview</h4>
 <p>Recording to a computer these days is cheap and relatively easy. In
 1997 recording software cost cost me 150 Pounds. These days there are
 much better free and open source applications to cover all that one can
@@ -14441,7 +14452,7 @@ do in a studio. Audacity is one of the best. I’ll try to refer to
 Audacity as much as I can so that what I write can be tried by all those
 who have the inclination.</p>
 <p>Digital and tape, what’s the difference?</p>
-<h6 id="tape">Tape</h6>
+<h5 id="tape">Tape</h5>
 <ul>
 <li>Magnetic tape records sound as a continuously variable magnetic
 field along the length of the tape; all of us over teenage are familiar
@@ -14460,7 +14471,7 @@ when tape is over-saturated it makes music sound nicer, so much so that
 in studios it is deliberately over-driven to achieve this richly
 pleasing effect.</li>
 </ul>
-<h6 id="digital-1">Digital</h6>
+<h5 id="digital-1">Digital</h5>
 <p>Where the waves on tape are stored as field strength, digital
 recordings are stored as a long series of numbers, which is what
 computers excel at. In fact storing and shifting numbers is the only
@@ -14528,7 +14539,7 @@ resultant record sounded extremely clean and nice explains why a decent
 analogue studio costs a million pounds, but an equivalent <a
 href="http://en.wikipedia.org/wiki/Pro_Tools">Pro Tools</a> set up costs
 fourteen thousand.</p>
-<h6 id="decibels-db-an-explanation">Decibels (dB) an explanation</h6>
+<h5 id="decibels-db-an-explanation">Decibels (dB) an explanation</h5>
 <p>Audio, whether floating through the air or as an electrical voltage,
 is measured in decibels, which is one tenth of a bel. When processing
 sound it is useful to understand decibels, which are not like other
@@ -14570,7 +14581,7 @@ and consumer equipment has a line level of -10dB V.</p>
 <p>Confused? I am, but the important bit is the part about logarithmic
 hearing, just remember that part and you’ll have a feel for what
 decibels measure.</p>
-<h5 id="noise-prevention">Noise Prevention</h5>
+<h4 id="noise-prevention">Noise Prevention</h4>
 <p>There are many effective ways of removing background noise once you
 have got it, but of course, it is better if you can avoid the noise in
 the first place.</p>
@@ -14593,7 +14604,7 @@ through two isolation doors into another room to open the CD drawer.</p>
 <p>At home we can’t go that far, but if we do have an identifiable
 intrusion on a test recording we can go some way to tracking it down and
 curing the problem before making a whole book’s worth of recordings.</p>
-<h6 id="electrical-mains-hum">Electrical mains hum</h6>
+<h5 id="electrical-mains-hum">Electrical mains hum</h5>
 <p>There is often only one kind of hum, that produced by the mains power
 supply. In America it is 60Hz, in Europe 50Hz. So how does the mains get
 into our recordings? In a very similar way to the way that generators
@@ -14621,8 +14632,8 @@ not, it might be in the stuff that has to stay on, such as the computer
 itself. Now don’t even bother. It’s probably cheaper and less stressful
 to buy a noise-free computer than to modify one that isn’t.</p>
 <p>But there are two things that can be done at this point.</p>
-<h6 id="microphone-to-sound-card-noise">Microphone to sound card
-noise</h6>
+<h5 id="microphone-to-sound-card-noise">Microphone to sound card
+noise</h5>
 <p>If, and only if, you’re using a mic that goes straight into the mic
 socket, you can gain a 200-fold improvement by reading <a
 href="http://wiki.librivox.org/index.php/Basic_Principles_of_Audio_Recording#Digital_recording:_How_to_do_it_from_scratch">Digital
@@ -14641,7 +14652,7 @@ random dirt and only take in the information.</p>
 <p>A lot of Librivox readers use USB mics for this reason and for
 reasons of simplicity: it’s a lot less fuss than messing about with
 mixers.</p>
-<h6 id="computer-fan-noise">Computer fan noise</h6>
+<h5 id="computer-fan-noise">Computer fan noise</h5>
 <p>If you find an unacceptable level of random white noise on your
 recordings, amplify a bit of it and have a good listen. If it’s got a
 good random spread of frequency that sounds like hiss, it is likely to
@@ -14662,8 +14673,8 @@ put my machine under the desk on the left and the noise would be down to
 acceptable levels. Feel free to experiment.</p>
 <p>This short article does not in any way have all the answers, but it
 may help you on your way. Good luck and good hunting!</p>
-<h5 id="digital-recording-how-to-do-it-from-scratch">Digital recording:
-How to do it from scratch</h5>
+<h4 id="digital-recording-how-to-do-it-from-scratch">Digital recording:
+How to do it from scratch</h4>
 <p>To make decent recordings for LibriVox is easy. If you know that
 LibriVox exists you already have the most expensive bit of kit you’ll
 need.</p>
@@ -14677,7 +14688,7 @@ for the microphone. (Look up Behringer mixers, best value in the
 business)</li>
 <li>A pop shield</li>
 </ul>
-<h6 id="microphones">Microphones</h6>
+<h5 id="microphones">Microphones</h5>
 <p>There are condenser mics and dynamic mics.</p>
 <p>If you have a condenser microphone it needs power: either it has a
 battery compartment or it doesn’t. USB mics will provide the necessary
@@ -14699,7 +14710,7 @@ into the sound card on your computer.</li>
 method of getting interference in the mic cable to cancel itself out.
 The USB mic is particularly useful for LibriVox purposes, as it is Plug
 and Play and suffers less from background noise.</p>
-<h6 id="mixer">Mixer</h6>
+<h5 id="mixer">Mixer</h5>
 <p>Note: it is entirely possible that you won’t need a mixer. I know of
 at least one laptop which could record a nice clean signal through the
 mic socket but in my experience the mic socket in my desktop machine was
@@ -14719,7 +14730,7 @@ output, in which case get a cable to suit those. (RCA connectors are
 also known as phonos and are to be found on the back of CD players and
 on Playstations, one red, one white, the yellow on a Playstation is
 video.)</p>
-<h6 id="pop-shield">Pop shield</h6>
+<h5 id="pop-shield">Pop shield</h5>
 <p>This is not essential but if you’re close to the mic it will prevent
 popping on Bs and Ps. Say “Buh” and “Puh” to the palm of your hand and
 feel the blast of air. That blast is not sound it is wind and wind plays
@@ -14731,8 +14742,8 @@ can’t.</p>
 front of the mic, you can make one with a pop sock and a wire
 coat-hanger. Hey, maybe that’s why they’re called pop socks, they stop
 your mic popping.</p>
-<h6 id="setting-up-the-signal-chain-when-using-a-mixer">Setting up the
-signal chain, when using a mixer</h6>
+<h5 id="setting-up-the-signal-chain-when-using-a-mixer">Setting up the
+signal chain, when using a mixer</h5>
 <p>Put your mic cable in your mic channel. Connect your mixer output to
 the sound card and you’re ready to set the signal.</p>
 <p>There are at least three level controls on your mixer and there’s a
@@ -14791,7 +14802,7 @@ easy.</p>
 <p>The rest of it is a breeze, just click off the pause and yap.</p>
 <p>Retrieved from “<a
 href="https://wiki.librivox.org/index.php?title=Basic_Principles_of_Audio_Recording&amp;oldid=31900">wiki.librivox.org</a>”</p>
-<h4 id="english-pronunciation-guides">English Pronunciation Guides</h4>
+<h3 id="english-pronunciation-guides">English Pronunciation Guides</h3>
 <p>If you’re new to LibriVox, you might be worried about pronouncing the
 words in your recording correctly. Even if you’re not new, you might
 have trouble finding the pronunciation of an obscure or foreign word, or
@@ -14800,7 +14811,7 @@ guide is here to provide a variety of resources for both newcomers and
 veteran LibriVoxers. This page is long, but you don’t need to worry
 about reading through all of it, because most of it is just here for
 easy reference.</p>
-<h5 id="contents-54">Contents</h5>
+<h4 id="contents-54">Contents</h4>
 <ul>
 <li>1 First Rule of Thumb: Don’t Sweat It!</li>
 <li>2 Asking Other LibriVox Volunteers for Help</li>
@@ -14824,8 +14835,8 @@ easy reference.</p>
 <li>5.4 Character Voices and Accents</li>
 </ul></li>
 </ul>
-<h5 id="first-rule-of-thumb-dont-sweat-it">First Rule of Thumb: Don’t
-Sweat It!</h5>
+<h4 id="first-rule-of-thumb-dont-sweat-it">First Rule of Thumb: Don’t
+Sweat It!</h4>
 <p>The first thing to keep in mind, if you’re stressed out about
 pronouncing every word in your recording perfectly, is: don’t be!
 Everybody at LibriVox is a volunteer, working on their free time, so we
@@ -14855,8 +14866,8 @@ sound like you know what you’re talking about, most folks will believe
 you. Even if you’re dead wrong, most folks who know”the right way” to
 pronounce a word will pause and consider if possibly YOU are right if
 you speak the word with easy conviction.”</p>
-<h5 id="asking-other-librivox-volunteers-for-help">Asking Other LibriVox
-Volunteers for Help</h5>
+<h4 id="asking-other-librivox-volunteers-for-help">Asking Other LibriVox
+Volunteers for Help</h4>
 <p>One of the places you can go for help is the LibriVox community
 itself. LibriVox volunteers are very friendly, and there are volunteers
 all over the world, speaking a wide variety of different languages in
@@ -14880,9 +14891,9 @@ their recording directly into your file. Asking other volunteers is
 especially convenient for words in languages other than English, but you
 can, of course, ask for help on any word. In any case, make sure you
 thank the person who helped you!</p>
-<h5
+<h4
 id="pronunciation-resources-for-the-majority-of-english-words">Pronunciation
-Resources for the Majority of English Words</h5>
+Resources for the Majority of English Words</h4>
 <p>If you run across an English word that you are unsure how to
 pronounce, it is usually quick and convenient to look it up in an online
 dictionary. Most of the sites below have free audio pronunciations of
@@ -14936,9 +14947,9 @@ Most Often Mispronounced Words and Phrases in English.</a> Some are
 misheard-then-repeated phrases; many are accepted, but wrongly
 pronounced words.</li>
 </ul>
-<h5
+<h4
 id="pronunciation-resources-for-uncommon-english-words">Pronunciation
-Resources for Uncommon English Words</h5>
+Resources for Uncommon English Words</h4>
 <p>There are a large number of words that are too uncommonly used to be
 included in a general dictionary, but which sometimes show up in the
 text you are recording. These include, among other things, archaic and
@@ -14948,8 +14959,8 @@ find many proper names at Answers.com, for example, or at least names
 that are similar to what you need to pronounce. For ones you cannot
 find, consult these sources. (If you have any resources to add to this
 list, please post a link and a short description)</p>
-<h6 id="archaic-and-obsolete-english-words">Archaic and Obsolete English
-Words</h6>
+<h5 id="archaic-and-obsolete-english-words">Archaic and Obsolete English
+Words</h5>
 <ul>
 <li><a
 href="http://books.google.com/books?id=GJwRAAAAIAAJ&amp;pg=PT171&amp;lpg=PT171&amp;dq=apostemation+pronunciation&amp;source=web&amp;ots=pRLdfSv5t-&amp;sig=uizkyhMdK7SgYJSkqFWZRZ5b-io#PPP1,M1">A
@@ -14969,7 +14980,7 @@ href="https://archive.org/details/universaldiction03hunt">Volume 3</a>,
 4</a> Internet Archive has several editions of them, the scans linked
 here may not be good on specific pages.</li>
 </ul>
-<h6 id="biblical-names">Biblical Names</h6>
+<h5 id="biblical-names">Biblical Names</h5>
 <ul>
 <li><a href="http://netministries.org/bbasics/bbwords.htm">Biblical
 Words Pronunciation Guide</a> Has audio files and phonetic spelling for
@@ -14990,8 +15001,8 @@ includes every proper name in the Bible, so it’s included here for
 comprehensiveness. There’s a search function on the right side of the
 screen.</li>
 </ul>
-<h6 id="business-and-product-brand-names">Business and Product Brand
-Names</h6>
+<h5 id="business-and-product-brand-names">Business and Product Brand
+Names</h5>
 <p>There probably aren’t many occasions when we’ll need to pronounce the
 names of companies or their products for LibriVox, but they are included
 just because the information’s out there.</p>
@@ -15005,7 +15016,7 @@ occasionally useful for geographical and personal names, but it is
 really good for product and business names, because you can find a TV
 commercial for almost everything.</li>
 </ul>
-<h6 id="medical-terms">Medical Terms</h6>
+<h5 id="medical-terms">Medical Terms</h5>
 <ul>
 <li><a
 href="http://books.google.com/books?id=wIzeMSxD_iYC&amp;pg=PA17&amp;dq=pronunciation#PPA142,M1">The
@@ -15022,7 +15033,7 @@ Dictionary</a> Includes some 50,000 medical terms. Does not have audio
 pronunciations, and the pronunciation guide is IPA (e.g. the
 pronunciation for “tracheotomy” is listed as trā’kē-ŏt’ə-mē).</li>
 </ul>
-<h6 id="musical-terms">Musical Terms</h6>
+<h5 id="musical-terms">Musical Terms</h5>
 <ul>
 <li><a href="http://iowapublicradio.org/dictionary/">Pronouncing
 Dictionary of Music and Musicians</a> This is a dictionary of over
@@ -15043,8 +15054,8 @@ available to all users in other countries. The text uses IPA style
 pronunciation (e.g. a capella is listed as ä’ kə-pĕl’ə). There’s a
 search function on the right side of the screen.</li>
 </ul>
-<h6 id="proper-nouns-geographical-first-and-last-names">Proper Nouns
-(Geographical; First and Last Names)</h6>
+<h5 id="proper-nouns-geographical-first-and-last-names">Proper Nouns
+(Geographical; First and Last Names)</h5>
 <p>The pronunciation of many proper nouns, such as first names, last
 names, and names of cities, can be difficult to find and, if they are in
 a language foreign to you, they can be very difficult to sound out. If
@@ -15211,7 +15222,7 @@ the right side of the screen.</li>
 <li><a href="http://babynames.net/all/starts-with/a">First names</a>
 List of over 20,000 first names, both English and foreign language.</li>
 </ul>
-<h6 id="shakespearean-terms">Shakespearean Terms</h6>
+<h5 id="shakespearean-terms">Shakespearean Terms</h5>
 <ul>
 <li><a
 href="http://books.google.com/books?id=HOoUAAAAMAAJ&amp;pg=PR13&amp;dq=pronunciation#PRA1-PA174,M1">How
@@ -15224,8 +15235,8 @@ plays that could possibly be mispronounced. It uses IPA pronunciation
 (e.g. Romeo is listed as rō’mē-ō’). There’s a search function on the
 right side of the screen.</li>
 </ul>
-<h6 id="science-terms-including-species-names">Science Terms (Including
-Species Names)</h6>
+<h5 id="science-terms-including-species-names">Science Terms (Including
+Species Names)</h5>
 <ul>
 <li><a
 href="http://books.google.com/books?id=7Y0DAAAAQAAJ&amp;pg=PA1&amp;dq=A+DICTIONARY+of+SCIENTIFIC+TERMS#PPA16,M1">An
@@ -15262,9 +15273,9 @@ Lapidary Pronunciation (aka Rocks for Dummies)</a> from the Santa Rosa
 enunciate some difficult terms, and impress your friends and family with
 all your mineral knowledge.”</li>
 </ul>
-<h5 id="other-weird-things-to-read-aloud">Other Weird Things to Read
-Aloud</h5>
-<h6 id="pronunciation-of-librivox">Pronunciation of “LibriVox”</h6>
+<h4 id="other-weird-things-to-read-aloud">Other Weird Things to Read
+Aloud</h4>
+<h5 id="pronunciation-of-librivox">Pronunciation of “LibriVox”</h5>
 <p>As you can see from <a
 href="https://forum.librivox.org/viewtopic.php?f=24&amp;t=9292">this
 thread</a>, there is no “standard” pronunciation of LibriVox. Some
@@ -15274,7 +15285,7 @@ the second; others put it on the third. Some say Vox with a short o;
 others with a long o. There’s really no right or wrong way to say it.
 And as LibriVox volunteer Cori said, “If you can think of a new way,
 that’s still understandable, then you’re welcome to use that too.”</p>
-<h6 id="footnotes">Footnotes</h6>
+<h5 id="footnotes">Footnotes</h5>
 <p>What do you do if you’re reading a nonfiction work, and the author
 has written footnotes? Should you read them? How do you read them?
 LibriVox doesn’t really have a standard policy on these issues, and
@@ -15323,8 +15334,8 @@ say, “Footnote following the sentence (then read the sentence before the
 footnote) (then read the footnote) End footnote.” Again, it’s up to you
 how you want to read footnotes. The main thing to aim for is clarity for
 the listener.</p>
-<h6 id="mathematical-equations-and-notations">Mathematical Equations and
-Notations</h6>
+<h5 id="mathematical-equations-and-notations">Mathematical Equations and
+Notations</h5>
 <ul>
 <li><a
 href="https://librivox.org/uploads/xx-nonproject/Handbook%20for%20Spoken%20Mathematics.pdf">Handbook
@@ -15360,7 +15371,7 @@ href="http://www.statisticshowto.com/how-to-read-symbols-and-equations-in-calcul
 to read Symbols and Equations in Calculus</a> A very short list on how
 to speak expressions that could come up in calculus.</li>
 </ul>
-<h6 id="character-voices-and-accents">Character Voices and Accents</h6>
+<h5 id="character-voices-and-accents">Character Voices and Accents</h5>
 <p>If you are reading a work of fiction, you may be considering whether
 you should come up with different voices for each of the characters in
 your piece.</p>
@@ -15395,8 +15406,8 @@ thread</a>.</p>
 to add them to this page!</p>
 <p>Retrieved from “<a
 href="https://wiki.librivox.org/index.php?title=English_Pronunciation_Guides&amp;oldid=31530">wiki.librivox.org</a>”</p>
-<h4 id="foreign-words-pronunciation">Foreign Words Pronunciation</h4>
-<h5 id="contents-55">Contents</h5>
+<h3 id="foreign-words-pronunciation">Foreign Words Pronunciation</h3>
+<h4 id="contents-55">Contents</h4>
 <ul>
 <li>1 Text-to-Speech Software</li>
 <li>2 Audio Dictionaries</li>
@@ -15405,7 +15416,7 @@ href="https://wiki.librivox.org/index.php?title=English_Pronunciation_Guides&amp
 <li>5 Table of Pronunciation Guides (Over 30 Languages)</li>
 <li>6 Adding Your Own Pronunciation Guides</li>
 </ul>
-<h5 id="text-to-speech-software">Text-to-Speech Software</h5>
+<h4 id="text-to-speech-software">Text-to-Speech Software</h4>
 <p>Text-to-Speech softwares are not dictionaries, but produce an audio
 rendering of the words that you input. Some text-to-spech software
 support many languages, while others support only one. They are not 100%
@@ -15446,7 +15457,7 @@ US), Finnish, French (Belgian, Canadian, French), German, Greek,
 Italian, Norwegian, Polish, Portuguese (Brazilian, Portuguese), Russian,
 Spanish (US, Spain), Swedish, Turkish.</li>
 </ul>
-<h5 id="audio-dictionaries">Audio Dictionaries</h5>
+<h4 id="audio-dictionaries">Audio Dictionaries</h4>
 <p>Unfortunately, there are not very many audio dictionaries like
 Merriam-Webster for languages other than English. If you know of any,
 please post a link on here!</p>
@@ -15495,8 +15506,8 @@ Provides pronunciation of Italian words.</li>
 and upload the pronunciation of words that others have asked to hear in
 a multitude of languages.</li>
 </ul>
-<h5 id="general-guides-to-other-languages">General Guides to Other
-Languages</h5>
+<h4 id="general-guides-to-other-languages">General Guides to Other
+Languages</h4>
 <p>If you are reading a text with a lot of unfamiliar non-English words,
 it might be worth your while to learn some of the basic principles
 behind the pronunciation of the language. For example, in a text on
@@ -15524,8 +15535,8 @@ Just don’t expect to speak it like a native!</p>
 languages, written for the non-speaker. It is very incomplete, so if you
 know of any good online pronunciation guides, or would like to write one
 yourself, please post them here!</p>
-<h5 id="if-youre-not-sure-what-language-your-words-are-in">If You’re Not
-Sure What Language Your Words Are In</h5>
+<h4 id="if-youre-not-sure-what-language-your-words-are-in">If You’re Not
+Sure What Language Your Words Are In</h4>
 <p>Sometimes it’s not difficult to tell what language your words are in.
 Even if you don’t speak a word of the language, you might recognize
 “Participer à LibriVox, c’est très facile” as French. Other times it’s
@@ -15533,8 +15544,8 @@ more difficult. If you’re not sure what language your text is in, you
 can always ask the LibriVox volunteers, or you can use a search engine
 like Google. You can sometimes find a web page that tells you, or figure
 it out from the context the words are in.</p>
-<h5 id="table-of-pronunciation-guides-over-30-languages">Table of
-Pronunciation Guides (Over 30 Languages)</h5>
+<h4 id="table-of-pronunciation-guides-over-30-languages">Table of
+Pronunciation Guides (Over 30 Languages)</h4>
 <p>This table below has links to guides for the pronunciation of words
 in several different languages. For the most part, they are concise and
 easy for a non-native to follow. They give a list of all the consonants,
@@ -15612,8 +15623,8 @@ href="http://everything2.com/index.pl?node_id=846783">Norwegian</a></p>
 <p><a href="http://www.pronunciationguide.org/Czech.html">Slovak</a></p>
 <p><a
 href="http://www.suite101.com/article.cfm/welsh_language/61915">Welsh</a></p>
-<h5 id="adding-your-own-pronunciation-guides">Adding Your Own
-Pronunciation Guides</h5>
+<h4 id="adding-your-own-pronunciation-guides">Adding Your Own
+Pronunciation Guides</h4>
 <p>If you know of a good online pronunciation guide to any language
 (including English), you are welcome to post it in the table above.
 Alternatively, if you speak the language well, you can write your own.
@@ -15631,11 +15642,11 @@ very big. Your fellow LibriVox volunteers would greatly appreciate
 it!</p>
 <p>Retrieved from “<a
 href="https://wiki.librivox.org/index.php?title=Foreign_Words_Pronunciation&amp;oldid=28393">wiki.librivox.org</a>”</p>
-<h4 id="help-what-if-i-suck">Help! What if I Suck</h4>
+<h3 id="help-what-if-i-suck">Help! What if I Suck</h3>
 <p>Often, new volunteers are afraid to record for LibriVox. A few of our
 experienced volunteers offer tips for getting the most out of your
 talents.</p>
-<h5 id="contents-56">Contents</h5>
+<h4 id="contents-56">Contents</h4>
 <ul>
 <li>1 Advice from GordMackenzie
 <ul>
@@ -15655,7 +15666,7 @@ attached.</li>
 <li>4 Document your mistakes for the enjoyment of the LibriVox
 Community</li>
 </ul>
-<h5 id="advice-from-gordmackenzie">Advice from GordMackenzie</h5>
+<h4 id="advice-from-gordmackenzie">Advice from GordMackenzie</h4>
 <p>I think that anyone who cares about quality is likely to be overly
 critical of their own work. I know that when I listen to my own voice,
 it is very hard to get out of “critical” mode. When I listen to other
@@ -15671,8 +15682,8 @@ tired of starving, and went out and got myself a “real” job</p>
 pondered it for many more, I’ve come up with some thoughts on the
 subject that I will inflict on you. So here are some thoughts on reading
 for listeners from a reformed actor:</p>
-<h6 id="enjoy-the-sound-of-your-own-voice.">Enjoy the sound of your own
-voice.</h6>
+<h5 id="enjoy-the-sound-of-your-own-voice.">Enjoy the sound of your own
+voice.</h5>
 <p>Ok, this one sounds like an insult … “that guy loves the sound of his
 own voice, blah blah blah”. But seriously, we probably all remember the
 first time we heard our own voice recorded … “argh! Is that me??! I
@@ -15694,8 +15705,8 @@ his voice is not “perfect”.</p>
 <p>To be a singer worth listening to, you don’t have to sound like you
 stepped out of American Idol, and to be a “good” reader, you don’t have
 to sound like Don Pardo.</p>
-<h6 id="go-on-a-journey-and-take-your-listeners-with-you.">Go on a
-journey (and take your listeners with you!).</h6>
+<h5 id="go-on-a-journey-and-take-your-listeners-with-you.">Go on a
+journey (and take your listeners with you!).</h5>
 <p>My guess is that most of the people volunteering for LibriVox are
 probably people that love literature, stories and reading. Every reader
 knows that a good book is a journey. This journey is not physical,
@@ -15719,8 +15730,8 @@ pronunciations, or whether you’re breathing too loudly, etc. etc.</p>
 emotional journey of the book just as you did when you first read it.
 You don’t have to force emotion into your voice, it will be there
 automatically.</p>
-<h6 id="what-you-bring-with-you-is-your-gift-to-the-listener">What you
-bring with you is your gift to the listener</h6>
+<h5 id="what-you-bring-with-you-is-your-gift-to-the-listener">What you
+bring with you is your gift to the listener</h5>
 <p>I like listening to people read aloud.</p>
 <p>If you are involved in this project, chances are that you do too… so,
 what is it that we like about it? It may be simply the convenience of
@@ -15738,7 +15749,7 @@ little bit of yourself. No one else on earth has lived your life, and no
 one else on earth can communicate your experience.</p>
 <p>So, if you are honestly experiencing the story and giving of yourself
 in a reading … then it’s not really possible to “suck”, is it?</p>
-<h6 id="its-all-there-in-the-text">It’s all there in the Text</h6>
+<h5 id="its-all-there-in-the-text">It’s all there in the Text</h5>
 <p>One of the great advantages to being able to read for the LibriVox
 project is that you have a chance to read some of the greatest works of
 literature in the English language! What a great honor! These are works
@@ -15754,14 +15765,14 @@ paradox. The more you remove yourself and let the words speak, the more
 you will actually be giving to the reading.</p>
 <p>… ok, these 4 points are pretty esoteric. Here’s my last one, and the
 only one that counts:</p>
-<h6
+<h5
 id="forget-all-the-b.s.-and-start-reading-into-the-microphone">Forget
-all the B.S. and start reading into the microphone!</h6>
-<h5 id="advice-from-betsie-aka-thistlechick">Advice from Betsie (aka
-thistlechick)</h5>
-<h6
+all the B.S. and start reading into the microphone!</h5>
+<h4 id="advice-from-betsie-aka-thistlechick">Advice from Betsie (aka
+thistlechick)</h4>
+<h5
 id="begin-with-a-work-to-which-you-are-not-emotionally-attached.">Begin
-with a work to which you are not emotionally attached.</h6>
+with a work to which you are not emotionally attached.</h5>
 <p>While the reason you are probably here is because you are passionate
 about books… often specific books or authors, you might find it easier
 to begin by recording a work that you feel neutral about… this way you
@@ -15769,8 +15780,8 @@ won’t feel so bad or be as critical of yourself if you think you are
 slaughtering it (even though you really aren’t slaughtering it at all)…
 and after some practice and your comfort level increases go and tackle
 your favorite titles or authors.</p>
-<h6 id="pretend-youre-listening-to-someone-else.">Pretend you’re
-listening to someone else.</h6>
+<h5 id="pretend-youre-listening-to-someone-else.">Pretend you’re
+listening to someone else.</h5>
 <p>If you are uncomfortable with the sound of our own voice, but still
 want to edit your own recordings, try pretending that you are really
 editing someone else’s recording. We tend to be a lot less critical of
@@ -15779,7 +15790,7 @@ volunteering to help edit someone else’s recording in the <a
 href="http://librivox.org/forum/viewforum.php?f=21">Listeners &amp;
 Editors Wanted</a> forum and notice how much quicker you are able to
 edit when it isn’t your own recording.</p>
-<h5 id="advice-from-cori-with-audio">Advice from Cori (with audio)</h5>
+<h4 id="advice-from-cori-with-audio">Advice from Cori (with audio)</h4>
 <p>There was a week in the forums where it seemed like all I did was
 post encouragement to people … “Everyone has a first recording, just get
 yours over and done with, it WILL be fine. I hope it’s the first of
@@ -15793,9 +15804,9 @@ And how not to!</a> I hope it’s fun to listen to; ongoing feedback is
 always welcome. And if you’ve a story of your own about this subject,
 please do tell me – perhaps it can be in a future podcast, to encourage
 ever more people to take the plunge and Read For LibriVox.</p>
-<h5
+<h4
 id="document-your-mistakes-for-the-enjoyment-of-the-librivox-community">Document
-your mistakes for the enjoyment of the LibriVox Community</h5>
+your mistakes for the enjoyment of the LibriVox Community</h4>
 <p>Don’t delete your mistakes! Those things are gold! We have a whole
 thread dedicated to <a
 href="https://forum.librivox.org/viewtopic.php?t=28787">bloopers</a>
@@ -15803,14 +15814,14 @@ that our readers have made. It reminds us that we’re not the only ones
 who occasionally get tongue-tied.</p>
 <p>Retrieved from “<a
 href="https://wiki.librivox.org/index.php?title=Help!_What_if_I_Suck&amp;oldid=32596">wiki.librivox.org</a>”</p>
-<h4 id="how-to-send-your-recording">How to Send Your Recording</h4>
+<h3 id="how-to-send-your-recording">How to Send Your Recording</h3>
 <p>(Please ask in the <a href="https://forum.librivox.org">forum</a>
 with questions and/or make changes right into the page)</p>
 <p>VIDEO Here is a video explaining <a
 href="https://www.youtube.com/watch?v=S8GFQCnDrqg">How To Upload A
 Recording to LibriVox</a> that was done August 2013 and uses the
 LibriVox uploader.</p>
-<h5 id="contents-57">Contents</h5>
+<h4 id="contents-57">Contents</h4>
 <ul>
 <li>1 How to Send Your Recording</li>
 <li>2 Recommended uploader</li>
@@ -15818,8 +15829,8 @@ LibriVox uploader.</p>
 <li>4 Back-up advice</li>
 <li>5 Want to help VoxForge?</li>
 </ul>
-<h6 id="how-to-send-your-recording-how-to-send-your-recording">How to
-Send Your Recording</h6>
+<h5 id="how-to-send-your-recording-how-to-send-your-recording">How to
+Send Your Recording</h5>
 <ul>
 <li>Read instructions in the top post for your project (usually 8.
 “Transfer of files”)</li>
@@ -15829,7 +15840,7 @@ below)</li>
 it from there); if you don’t know the link, post to the project thread
 and explain what you’ve done, and you’ll get help figuring it out.</li>
 </ul>
-<h6 id="recommended-uploader">Recommended uploader</h6>
+<h5 id="recommended-uploader">Recommended uploader</h5>
 <p>Please use the LibriVox Uploader. This uploader uses the same server
 used for cataloguing and speeds the process. This uploader is for
 LibriVox projects only.</p>
@@ -15839,7 +15850,7 @@ LibriVox projects only.</p>
 <li>The uploader displays a long-term link when the upload is
 complete</li>
 </ul>
-<h6 id="overview-of-the-process">Overview of the process</h6>
+<h5 id="overview-of-the-process">Overview of the process</h5>
 <p>If you look in the project threads, you’ll see folks making posts
 like:</p>
 <p>“Here’s chapter 3: <a
@@ -15871,7 +15882,7 @@ project files into the catalog server (archive.org), where they’re
 stored forever; when folks download an LV audiobook, they’re downloading
 it from archive.org.</li>
 </ul>
-<h6 id="back-up-advice">Back-up advice</h6>
+<h5 id="back-up-advice">Back-up advice</h5>
 <p>When convenient for you, make a high-quality back-up your file by
 exporting/saving it as a .flac or .wav file on your computer; for
 convenience, keep only your .mp3 and your .flac/.wav file, and free up
@@ -15885,7 +15896,7 @@ like Xeroxing a Xerox – you lose quality (although 2 or 3 resaves will
 be okay, so don’t fret much). See this <a
 href="https://forum.librivox.org/viewtopic.php?f=23&amp;t=9084&amp;p=132793">forum
 thread</a> for more discussion on the “Xerox effect”!</p>
-<h6 id="want-to-help-voxforge">Want to help VoxForge?</h6>
+<h5 id="want-to-help-voxforge">Want to help VoxForge?</h5>
 <p>Please consider helping out our friends at VoxForge (open source
 speech recognition): send them your .wav or .aiff along with text. Find
 out how to <a
@@ -15893,10 +15904,10 @@ href="http://www.voxforge.org/home/submit/audiobooks">upload for
 VoxForge</a>.</p>
 <p>Retrieved from “<a
 href="https://wiki.librivox.org/index.php?title=How_to_Send_Your_Recording&amp;oldid=30142">wiki.librivox.org</a>”</p>
-<h4 id="how-to-volunteer">How to Volunteer</h4>
+<h3 id="how-to-volunteer">How to Volunteer</h3>
 <p>This guide is also available in: French / Ce guide est également
 disponible en Français.</p>
-<h5 id="types-of-projects">Types of Projects</h5>
+<h4 id="types-of-projects">Types of Projects</h4>
 <p>LibriVox volunteers read and record chapters of books that are in the
 public domain in the US (meaning out of copyright - sorry, no Harry
 Potter, no Lord of the Rings, and no Da Vinci Code, though we’d love to
@@ -15910,7 +15921,7 @@ sections of a long text</li>
 <li>solo projects: one volunteer reads an entire book (we prefer if you
 contribute to some collaborative projects first)</li>
 </ul>
-<h5 id="where-to-start">Where to Start</h5>
+<h4 id="where-to-start">Where to Start</h4>
 <p>Most of what you need to know about LibriVox can be found on the <a
 href="https://forum.librivox.org">LibriVox Forum</a> and the <a
 href="https://forum.librivox.org/viewforum.php?f=18">FAQ</a>. LibriVox
@@ -15972,7 +15983,7 @@ friendly bunch, and you’ll receive an answer pretty quickly.</li>
 </ul>
 <p>For an outline of the recording process, please see this section.</p>
 <p>For more on recording, see the Newbie Guide to Recording.</p>
-<h5 id="listeners-editors">Listeners &amp; Editors</h5>
+<h4 id="listeners-editors">Listeners &amp; Editors</h4>
 <p>Not all volunteers read for LibriVox. If you would prefer not to lend
 your voice to LibriVox, you could lend us your ears instead!</p>
 <p>All of our projects, whether short works, collaboratives or solos, go
@@ -16002,14 +16013,14 @@ Editors Wanted</a> forum also has posts asking for help with
 editing.</p>
 <p>Retrieved from “<a
 href="https://wiki.librivox.org/index.php?title=How_to_Volunteer&amp;oldid=33338">wiki.librivox.org</a>”</p>
-<h4 id="improve-your-recording">Improve Your Recording</h4>
+<h3 id="improve-your-recording">Improve Your Recording</h3>
 <p>Below you will find some advice about how to improve your recording.
 The page is separated into two sections: Technical, which deals with
 recording set-ups, common problems, and editing solutions; and Style,
 which discusses reading techniques to help you improve your reading
 style. Please feel free to add any hints &amp; suggestions to this
 page.</p>
-<h5 id="contents-58">Contents</h5>
+<h4 id="contents-58">Contents</h4>
 <ul>
 <li>1 Technical
 <ul>
@@ -16026,10 +16037,10 @@ page.</p>
 <li>2.2 Voice Characterizations</li>
 </ul></li>
 </ul>
-<h5 id="technical">Technical</h5>
+<h4 id="technical">Technical</h4>
 <p>This section covers specific problems and solutions for technical
 issues in your recording.</p>
-<h6 id="plosives-popping-ps">Plosives: popping P’s</h6>
+<h5 id="plosives-popping-ps">Plosives: popping P’s</h5>
 <p>A common problem with audio recordings is the “exploding p,” called a
 plosive, sounds which create a pop in the microphone. Usually plosives
 are created by the letter “p,” but “t,” and “s” and other letters can be
@@ -16045,7 +16056,7 @@ across the top or to the side of the mic, and NOT directly at it.).</li>
 <li>If you’re using a headset mic, put the mike down below your chin, or
 above your nose.</li>
 </ul>
-<h6 id="sibilants-harsh-ssss">Sibilants: harsh Ssss</h6>
+<h5 id="sibilants-harsh-ssss">Sibilants: harsh Ssss</h5>
 <p>Some readers find that they have problems with very harsh and loud S
 sounds. This problem does not respond well to shields or microphone
 angles, but there are a couple of things you can do:</p>
@@ -16063,8 +16074,8 @@ problem is a fault in your microphone that makes it is too sensitive to
 the S sounds. Electret microphones often need an equaliser to help them
 produce a good sound.</li>
 </ul>
-<h6 id="variations-in-loudness-and-voice-tone">Variations in loudness
-and voice tone</h6>
+<h5 id="variations-in-loudness-and-voice-tone">Variations in loudness
+and voice tone</h5>
 <p>The most common reason for a recording to vary in loudness is that
 the reader is unconsciously swaying or moving about while reading, often
 because the reader is so caught up in the story that they forget to keep
@@ -16110,9 +16121,9 @@ easier to keep a constant distance between your mouth and the
 microphone. If the mesh is very fine and the mounting separate from the
 microphone you can even speak with your lips lightly brushing the filter
 material itself.</p>
-<h6
+<h5
 id="variation-in-loudness-and-tone-between-recording-sessions">Variation
-in loudness and tone between recording sessions</h6>
+in loudness and tone between recording sessions</h5>
 <p>Again, assuming that you have set the recording levels the same and
 are using the same microphone, the most likely cause of loudness and
 tone change is variation in the distance and direction of the mouth
@@ -16138,7 +16149,7 @@ different rooms and even at different places within one room, so try to
 record from the same place every session. Keep windows and doors in the
 same position for each session, as these can alter the reflected sound
 as well.</p>
-<h6 id="room-echo">Room Echo</h6>
+<h5 id="room-echo">Room Echo</h5>
 <p>Unless you are lucky enough to own a recording studio, all of your
 voice recordings are going to contain a small amount of room echo. If
 you are using a mouth to microphone distance of 6” or more your
@@ -16189,7 +16200,7 @@ noise!). If that doesn’t work you can try hanging up blankets and duvets
 on the walls or over drying racks to try and reduce the echo.</p>
 <p>If you are still stuck you could consider building a cheap portable
 sound booth. There are instructions here.[1]</p>
-<h6 id="background-noise-1">Background Noise</h6>
+<h5 id="background-noise-1">Background Noise</h5>
 <ul>
 <li>Get the right equipment. The best choice for a mic is something that
 plugs into your USB port. This means that the audio goes straight
@@ -16228,7 +16239,7 @@ recording help, visit the Advice forums for ideas, or create a post
 there for noise removal. There is also a Noise Cleaning page which
 explains the use of various software programs.</li>
 </ul>
-<h5 id="style">Style</h5>
+<h4 id="style">Style</h4>
 <p>The key to developing a good reading style is to become comfortable
 with your reading. Let your body relax as you’re reading, and don’t get
 frustrated over mistakes. If you are tense you’re more likely to read
@@ -16243,7 +16254,7 @@ to relax and not worry so much about any stumbles you do make. It is
 important that you do read aloud when rehearsing - it forces you to read
 every word and only then will you discover the unfamiliar combinations
 of words that can cause stumbles.</p>
-<h6 id="voice">Voice</h6>
+<h5 id="voice">Voice</h5>
 <p>Some use nasal sprays, mint-drops, brushing their teeth and chamomile
 tea, to clear the throat, to be able to breath well and also to get rid
 of “mouth-noise”, these little clicking noises the tongue may produce. A
@@ -16261,7 +16272,7 @@ like singers do it in the recording studio. Just like radio moderators
 have their mic slightly above them. Of course it’s not easy to hold your
 script very long there but if you like the effect, hopefully you will
 find a way to keep it there.</p>
-<h6 id="voice-characterizations">Voice Characterizations</h6>
+<h5 id="voice-characterizations">Voice Characterizations</h5>
 <p>Using different voices in dialog is certainly not necessary in your
 recordings. It may even be better to avoid them in certain
 circumstances. However, some people will want to create different voices
@@ -16273,12 +16284,12 @@ page.</p>
 <p>There is also the excellent Storyteller’s Recording Guide.</p>
 <p>Retrieved from “<a
 href="https://wiki.librivox.org/index.php?title=Improve_Your_Recording&amp;oldid=31595">wiki.librivox.org</a>”</p>
-<h4 id="improving-computer-performance">Improving Computer
-Performance</h4>
+<h3 id="improving-computer-performance">Improving Computer
+Performance</h3>
 <p>Recording uses a lot of resources. If your computer is a little slow,
 this will help you free up some memory, in order to improve your
 computer’s capacity to handle the recording software.</p>
-<h5 id="ms-windows-startup">MS Windows Startup</h5>
+<h4 id="ms-windows-startup">MS Windows Startup</h4>
 <p>MS Windows comes with lots of bells and whistles, some of which are
 intended to increase convenience. These include such things as
 automatically indexing files so searches will find them faster and
@@ -16332,7 +16343,7 @@ you that the system has been reconfigured. There is a checkbox on the
 dialog not to show this warning again; check that. You are offered the
 choice between starting up in either diagnostic or normal modes: Choose
 normal.</p>
-<h5 id="ms-windows-automatic-updates">MS Windows Automatic Updates</h5>
+<h4 id="ms-windows-automatic-updates">MS Windows Automatic Updates</h4>
 <p>MS Windows XP, at least starting with Service Pack 2, comes
 configured to automatically download and install updates for Windows.
 The sizes of some updates are quite large, ranging from scores to
@@ -16381,7 +16392,7 @@ installed.</p></li>
 </ul>
 <p>Retrieved from “<a
 href="https://wiki.librivox.org/index.php?title=Improving_Computer_Performance&amp;oldid=1801">wiki.librivox.org</a>”</p>
-<h4 id="make-a-portable-vocal-booth">Make a Portable Vocal Booth</h4>
+<h3 id="make-a-portable-vocal-booth">Make a Portable Vocal Booth</h3>
 <p>Many Librivox readers want to improve the technical quality of their
 recordings. Although buying a better microphone can often make a
 dramatic improvement to the recorded voice tone, there is no point in
@@ -16530,7 +16541,7 @@ script! This set-up is adjustable and so easy to store away that now I
 use it far more often than the plywood booth.</p>
 <p>Retrieved from “<a
 href="https://wiki.librivox.org/index.php?title=Make_a_Portable_Vocal_Booth&amp;oldid=30803">wiki.librivox.org</a>”</p>
-<h4 id="newbie-guide-for-soloists">Newbie Guide for Soloists</h4>
+<h3 id="newbie-guide-for-soloists">Newbie Guide for Soloists</h3>
 <p>Work in progress - please do not yet edit this page until this
 message disappears! Thank you.</p>
 <p>Gesine (PM me if you have questions)</p>
@@ -16540,15 +16551,15 @@ have any questions, please ask anyone from the LibriVox admin team, or
 post a new topic in the <a
 href="http://librivox.org/forum/viewforum.php?f=23">Need help
 forum</a>.</p>
-<h5 id="contents-59">Contents</h5>
+<h4 id="contents-59">Contents</h4>
 <ul>
 <li>1 Who can record a book for LibriVox?</li>
 <li>2 Choosing a book to read</li>
 <li>3 Start the project: Post in the New Projects Launch Pad</li>
 <li>4 Wait for a Meta-Coordinator (MC)</li>
 </ul>
-<h5 id="who-can-record-a-book-for-librivox">Who can record a book for
-LibriVox?</h5>
+<h4 id="who-can-record-a-book-for-librivox">Who can record a book for
+LibriVox?</h4>
 <p>LibriVox is a completely open project. Anyone who can meet our
 technical requirements (basically, that’s anyone with a computer and
 internet access, and a low-cost microphone) is welcome to record for
@@ -16562,7 +16573,7 @@ files to LibriVox.</li>
 <li>Languages other than English: You’re welcome to record in whatever
 language you choose, even if it is not your native language.</li>
 </ul>
-<h5 id="choosing-a-book-to-read">Choosing a book to read</h5>
+<h4 id="choosing-a-book-to-read">Choosing a book to read</h4>
 <p>Make sure that the book you want to read is in the <a
 href="http://wiki.librivox.org/index.php/Copyright_and_Public_Domain">public
 domain</a>.</p>
@@ -16576,13 +16587,13 @@ always add something new, and offer more choice to our listeners.</li>
 href="http://librivox.org/forum/viewforum.php?f=1">Book Suggestions
 forum</a> for works people would like to listen to.</li>
 </ul>
-<h5 id="start-the-project-post-in-the-new-projects-launch-pad">Start the
-project: Post in the New Projects Launch Pad</h5>
+<h4 id="start-the-project-post-in-the-new-projects-launch-pad">Start the
+project: Post in the New Projects Launch Pad</h4>
 <p>This is a little fiddly if you’ve never done it before. Here is a <a
 href="http://wiki.librivox.org/index.php?title=Start_a_new_solo_project">detailed
 description with lots of pictures</a> to make this easier for you.</p>
-<h5 id="wait-for-a-meta-coordinator-mc">Wait for a Meta-Coordinator
-(MC)</h5>
+<h4 id="wait-for-a-meta-coordinator-mc">Wait for a Meta-Coordinator
+(MC)</h4>
 <p>When you have posted your project in the <a
 href="http://librivox.org/forum/viewforum.php?f=28">New Projects Launch
 Pad</a>, please wait for an MC to come along and ‘claim’ your project.
@@ -16602,7 +16613,7 @@ any member of the LibriVox admin team via PM (private message) and you
 should get an answer straight away.</p>
 <p>Retrieved from “<a
 href="https://wiki.librivox.org/index.php?title=Newbie_Guide_for_Soloists&amp;oldid=2682">wiki.librivox.org</a>”</p>
-<h4 id="newbie-guide-to-recording">Newbie Guide to Recording</h4>
+<h3 id="newbie-guide-to-recording">Newbie Guide to Recording</h3>
 <p>This guide is also available in: Portuguese / Este guia também está
 disponível em português</p>
 <p>This guide is also available in: Spanish / Esta guía tambien existe
@@ -16619,7 +16630,7 @@ mababasa din mula sa : Tagalog</p>
 process. We understand that technical knowledge among volunteers vary,
 so we have tried to make this guide as clear and comprehensive as
 possible.</p>
-<h5 id="contents-60">Contents</h5>
+<h4 id="contents-60">Contents</h4>
 <ul>
 <li>1 Getting Ready
 <ul>
@@ -16641,12 +16652,12 @@ possible.</p>
 <li>9 Editing After Prooflistening</li>
 <li>10 After Your First Contribution</li>
 </ul>
-<h5 id="getting-ready">Getting Ready</h5>
+<h4 id="getting-ready">Getting Ready</h4>
 <p>In order to be able to record, you will need a microphone and a
 recording software. The typical recording setup used by most volunteers
 at LibriVox is a USB mic plugged into a computer running the free audio
 program, Audacity.</p>
-<h6 id="hardware">Hardware</h6>
+<h5 id="hardware">Hardware</h5>
 <p>Main article: User-Recommended Equipment</p>
 <p>In order to record, you will need a computer and a recording device,
 which can either be a microphone that plugs into your computer or a
@@ -16696,7 +16707,7 @@ the files into a audio editor for editing, you should make sure that the
 formats are supported by your editing software. Also, the recorder
 should be able to provide a reasonable audio quality.</li>
 </ul>
-<h6 id="software">Software</h6>
+<h5 id="software">Software</h5>
 <p>Main article: Audacity 1-2-3</p>
 <p>Most LV volunteers use Audacity.</p>
 <ul>
@@ -16716,7 +16727,7 @@ volunteers do not have a technical background.</p>
 <p>Some folks use other recording setups, but this guide focuses on the
 most direct route to recording for LibriVox – recording into a computer,
 editing on a computer, and sending files over the Internet.</p>
-<h5 id="preliminary-test">Preliminary Test</h5>
+<h4 id="preliminary-test">Preliminary Test</h4>
 <p>Main article: 1-Minute Test</p>
 <p>Before you make your first long recording, we suggest you either
 record a 1-minute test, or post a contribution to the Weekly Poetry, or
@@ -16726,7 +16737,7 @@ feedback, to make sure everything is correct.</p>
 a good idea to start by submitting a 1-Minute Test to the <a
 href="https://forum.librivox.org/viewforum.php?f=21">Post Your 1-Minute
 Test Recording Here</a> subforum for constructive criticism (CC).</p>
-<h5 id="signing-up">Signing Up</h5>
+<h4 id="signing-up">Signing Up</h4>
 <p>Related topics: Forum Guide</p>
 <ul>
 <li><p>Read through the sub-fora in the section “Books (Volunteer for
@@ -16769,9 +16780,9 @@ not need to ‘claim’ anything. Just follow the instructions in the first
 post, and pick a poem, story or essay you like (as long as it’s in the
 public domain).</p></li>
 </ul>
-<h5 id="recording">Recording</h5>
-<h6 id="double-check-your-recording-setup">Double check your recording
-setup</h6>
+<h4 id="recording">Recording</h4>
+<h5 id="double-check-your-recording-setup">Double check your recording
+setup</h5>
 <p>Take a minute (please) at the beginning of each recording session to
 check your setup. Computers return to defaults (wah!) and microphones
 move. Usually you have to adjust something a little to get back to your
@@ -16797,8 +16808,8 @@ causes distorted sound)</li>
 above/below/side)</li>
 </ul></li>
 </ul>
-<h6 id="prepare-all-your-text-to-be-recorded">Prepare all your text to
-be recorded</h6>
+<h5 id="prepare-all-your-text-to-be-recorded">Prepare all your text to
+be recorded</h5>
 <p>We recommend you download the text from its online link given in the
 project’s top post. It helps to save the text to your computer and add
 any information you need to read; it’s all in the top post in your
@@ -16819,7 +16830,7 @@ the Book Coordinator (BC) or Meta Coordinator (MC).</li>
 <p>If you would like to spruce up text from Gutenberg (most of our
 projects use Gutenberg text), you might like this: <a
 href="http://www.sandroid.org/GutenMark/">Guten Mark</a></p>
-<h6 id="record">Record</h6>
+<h5 id="record">Record</h5>
 <p>Get a glass of warm water or herbal tea, and enjoy yourself. (Thanks
 for recording for LibriVox!) If you’ve followed the steps above, you
 should have everything you need: all the text and intros and outros and
@@ -16851,7 +16862,7 @@ later, it will probably be obvious to the listener that you stopped and
 started again later. Follow this link for more tips to Improve Your
 Recording.</p></li>
 </ul>
-<h5 id="editing-1">Editing</h5>
+<h4 id="editing-1">Editing</h4>
 <p>Main article: Editing Audio</p>
 <p>Also check out: Audacity Tutorials and Audacity FAQ for tutorials on
 editing.</p>
@@ -16871,7 +16882,7 @@ the more you record and edit, the more (almost unconsciously) you’ll
 find yourself making little adjustments to your reading style and to
 your recording setup that make the whole process more enjoyable.</li>
 </ul>
-<h5 id="exporting">Exporting</h5>
+<h4 id="exporting">Exporting</h4>
 <p>In Audacity, exporting is done by going through the following
 steps:</p>
 <ul>
@@ -16924,7 +16935,7 @@ P)</li>
 </ul></li>
 <li>Click “OK”</li>
 </ul>
-<h5 id="uploading-1">Uploading</h5>
+<h4 id="uploading-1">Uploading</h4>
 <p>Main article: How to Send Your Recording</p>
 <p>Note: If you are using Adobe Audition, please remove all ID tags
 before uploading. For reasons unknown, the uploader will reject any MP3
@@ -16947,7 +16958,7 @@ drop-down list of MCs (in this example: “gypsygirl - gypsygirl”)</li>
 </ul></li>
 <li>When the upload is complete, a link to your file will appear.</li>
 </ul>
-<h5 id="posting-1">Posting</h5>
+<h4 id="posting-1">Posting</h4>
 <p>After the uploader gives you the link to your recording, you should
 copy the link and post it (as a reply) in the project thread to let your
 Book Coordinator know you’re done. Please avoid sending the link to the
@@ -16958,7 +16969,7 @@ sections) and the length in minutes:seconds of your recording.</p>
 <p>If this is your first contribution, let the BC know how you would
 like to be credited on the Catalog page, and your Web site if you would
 like that with your credit.</p>
-<h5 id="editing-after-prooflistening">Editing After Prooflistening</h5>
+<h4 id="editing-after-prooflistening">Editing After Prooflistening</h4>
 <p>Main page: Guide for Proof-listeners</p>
 <p>All recordings are “prooflistened” to catch repeats, big stumbles or
 long pauses. For some specific projects, the recording is even checked
@@ -16980,8 +16991,8 @@ accurate during correction.</li>
 know what will happen to your file when you’ve sent it to your
 coordinator! Here’s an overview of the LibriVox recording process and
 some other useful information.</p>
-<h5 id="after-your-first-contribution">After Your First
-Contribution</h5>
+<h4 id="after-your-first-contribution">After Your First
+Contribution</h4>
 <p>You have done it! You have contributed a recording! If you enjoyed
 doing that, please come back for more. You have several options now:</p>
 <ul>
@@ -17001,7 +17012,7 @@ Retrieved from “<a
 href="https://wiki.librivox.org/index.php?title=Newbie_Guide_to_Recording&amp;oldid=32335">wiki.librivox.org</a>”</li>
 </ul></li>
 </ul>
-<h4 id="recording-text-policies">Recording &amp; Text Policies</h4>
+<h3 id="recording-text-policies">Recording &amp; Text Policies</h3>
 <p>Our objective is to record texts as they were published. This
 means:</p>
 <ul>
@@ -17016,7 +17027,7 @@ artificial (nonhuman) intelligence technology (computer-generated
 content, machine learning, language models, and similar technology).
 LibriVox recordings are made by volunteers using their own voices.</li>
 </ul>
-<h5 id="contents-61">Contents</h5>
+<h4 id="contents-61">Contents</h4>
 <ul>
 <li>1 Texts that can be recorded for LibriVox include the
 following:</li>
@@ -17032,9 +17043,9 @@ following:</li>
 <li>10 I’d like to record a book that’s already in the LibriVox catalog.
 Is that OK?</li>
 </ul>
-<h6
+<h5
 id="texts-that-can-be-recorded-for-librivox-include-the-following">Texts
-that can be recorded for LibriVox include the following:</h6>
+that can be recorded for LibriVox include the following:</h5>
 <p>Traditionally published books that are in the public domain in the
 USA</p>
 <p>Traditionally published short works that are in the public domain in
@@ -17042,13 +17053,13 @@ the USA (essays, newspaper articles, short stories, poems, etc)</p>
 <p>US government documents that are in the public domain in the USA</p>
 <p>Texts of notable speeches that are in the public domain in the
 USA</p>
-<h6
+<h5
 id="texts-that-cannot-be-recorded-for-librivox-include-the-following">Texts
-that CANNOT be recorded for LibriVox include the following:</h6>
+that CANNOT be recorded for LibriVox include the following:</h5>
 <p>Texts that are still under copyright in the USA</p>
 <p>Self-published novels, short stories, poems, essays, etc</p>
 <p>AI-generated texts</p>
-<h6 id="our-policy-on-text-sources">Our policy on text sources:</h6>
+<h5 id="our-policy-on-text-sources">Our policy on text sources:</h5>
 <p>The fact that a text was published more than 95 years ago doesn’t
 mean that all internet versions of it are acceptable for our use. Some
 sites slap restrictions on texts; others do not state clearly what
@@ -17074,8 +17085,8 @@ restrict use of the texts with a CC license.</li>
 <p>Note also that HathiTrust restricts views on many of their works for
 out-of-USA viewers. So if you can, please use Gutenberg or Internet
 Archive first, and Hathi as a later option.</p>
-<h6 id="how-are-books-selected-for-librivox">How are books selected for
-LibriVox?</h6>
+<h5 id="how-are-books-selected-for-librivox">How are books selected for
+LibriVox?</h5>
 <p>All works recorded for LibriVox are selected by volunteers.</p>
 <p>There are several ways:</p>
 <ul>
@@ -17096,28 +17107,28 @@ books they’ve always wanted to read or think sound interesting.</li>
 </ul>
 <p>Since LibriVox’s lofty goal is to record all books in the public
 domain, everything will be recorded eventually!</p>
-<h6 id="can-all-books-be-recorded-for-librivox">Can all books be
-recorded for LibriVox?</h6>
+<h5 id="can-all-books-be-recorded-for-librivox">Can all books be
+recorded for LibriVox?</h5>
 <p>No. At LibriVox, we can only read books that are in the public
 domain, i.e.. free of copyright.</p>
-<h6 id="how-can-i-tell-if-a-book-is-in-the-public-domain">How can I tell
-if a book is in the public domain?</h6>
+<h5 id="how-can-i-tell-if-a-book-is-in-the-public-domain">How can I tell
+if a book is in the public domain?</h5>
 <p>Project Gutenberg has a huge catalog of public domain e-books, and
 they do extensive legal checking before releasing their titles.
 Generally, if it was published more than 95 full calendar years ago,
 it’s public domain in the U.S., which is good enough for us. After that,
 it gets more complicated.</p>
 <p>For more information, see Copyright and Public Domain.</p>
-<h6 id="i-wrote-an-unpublished-book-will-librivox-record-it">I wrote an
-unpublished book! Will LibriVox record it?</h6>
+<h5 id="i-wrote-an-unpublished-book-will-librivox-record-it">I wrote an
+unpublished book! Will LibriVox record it?</h5>
 <p>Unfortunately, no. We are focused on producing audio recordings of
 published public domain books. However, we encourage you to publish an
 audio version over at scribl.com, or upload them directly to
 archive.org. And if you hang out on the forums here, and do some
 recordings, you might find some willing volunteers to help you record
 yours too.</p>
-<h6 id="librivox-and-sensitive-topics">LibriVox and “Sensitive”
-Topics</h6>
+<h5 id="librivox-and-sensitive-topics">LibriVox and “Sensitive”
+Topics</h5>
 <p>Every work included in the LibriVox collection is potentially a
 sensitive and sacred text…depending on the reader or listener. We
 approach every work with respect, but we will not exclude a work because
@@ -17130,7 +17141,7 @@ society, treatment of indigenous peoples, etc.)</p>
 presented may be offensive, or even just plain incorrect, but we’re
 preserving history as presented by people of a specific time period
 without making judgements or statements about these perspectives.</p>
-<h6 id="may-i-change-the-text">May I change the text?</h6>
+<h5 id="may-i-change-the-text">May I change the text?</h5>
 <p>Occasionally people ask if they can change the published text, for
 instance by omitting or substituting offensive words or ideas.</p>
 <p>The answer is No. We present the text as it is written: no additions,
@@ -17140,10 +17151,10 @@ available to record! No need to cause yourself discomfort.) If you wish
 to make an “editorial comment” about the content of the text, you may do
 so in the written catalog summary, but you may not add it to the
 recording.</p>
-<h6
+<h5
 id="id-like-to-record-a-book-thats-already-in-the-librivox-catalog.-is-that-ok">I’d
 like to record a book that’s already in the LibriVox catalog. Is that
-OK?</h6>
+OK?</h5>
 <p>Yes! As long as the book is in the US public domain, you can record
 it for LibriVox, even if we have other versions.</p>
 <p>Please note that we do not allow the same recording to be used in
@@ -17153,21 +17164,21 @@ that includes the same poem, you must make a new recording of that
 poem.</p>
 <p>Retrieved from “<a
 href="https://wiki.librivox.org/index.php?title=Recording_%26_Text_Policies&amp;oldid=33399">wiki.librivox.org</a>”</p>
-<h4 id="recording-troubleshooter">Recording Troubleshooter</h4>
-<h5 id="contents-62">Contents</h5>
+<h3 id="recording-troubleshooter">Recording Troubleshooter</h3>
+<h4 id="contents-62">Contents</h4>
 <ul>
 <li>1 Muffled recording</li>
 <li>2 Static with USB Mic on MacBook Pro</li>
 <li>3 My recording has missing segments, it skips.</li>
 <li>4 My recording has a very noticeable background buzz</li>
 </ul>
-<h5 id="muffled-recording">Muffled recording</h5>
+<h4 id="muffled-recording">Muffled recording</h4>
 <p>Is your mic plugged in properly?</p>
 <p>Yesterday I started recording and my test recording sounded muffled.
 I almost panicked..I need a new mic!! I have no money! However, when I
 unplugged and re-plugged the mic in, the recording was fine.</p>
-<h5 id="static-with-usb-mic-on-macbook-pro">Static with USB Mic on
-MacBook Pro</h5>
+<h4 id="static-with-usb-mic-on-macbook-pro">Static with USB Mic on
+MacBook Pro</h4>
 <p>Oooh, ooooh! I solved my static problem! I think the difference is,
 on other computers (like our Mac mini at home) Garage Band is smart
 enough to figure out that if you’ve set a USB mic as your audio input in
@@ -17187,8 +17198,8 @@ record what I was saying, and the built-in mic is static-y.</p>
 that’s fixed! More recordings coming soon…</li>
 </ul>
 <p>Meredith</p>
-<h5 id="my-recording-has-missing-segments-it-skips.">My recording has
-missing segments, it skips.</h5>
+<h4 id="my-recording-has-missing-segments-it-skips.">My recording has
+missing segments, it skips.</h4>
 <p>One cause is that your hard disk drive is too slow to keep up with
 the data flow rate from the recording software. That is, your recording
 program is shoving data at the drive faster than the drive can write it
@@ -17204,15 +17215,15 @@ say, MP3 format at 32 Kbps.</p>
 <p>Another cause may be that your hard drive is not configured to use
 DMA (Direct Memory Access), which allows faster data transfer to the
 drive. This is something you can check and configure.</p>
-<h5 id="my-recording-has-a-very-noticeable-background-buzz">My recording
-has a very noticeable background buzz</h5>
+<h4 id="my-recording-has-a-very-noticeable-background-buzz">My recording
+has a very noticeable background buzz</h4>
 <p>If you are recording with a laptop, make sure that you are on battery
 power while recording. Sometimes, being on AC causes an electronic buzz
 while recording.</p>
 <p>Retrieved from “<a
 href="https://wiki.librivox.org/index.php?title=Recording_Troubleshooter&amp;oldid=1803">wiki.librivox.org</a>”</p>
-<h4 id="setting-recording-input-level">Setting Recording Input
-Level</h4>
+<h3 id="setting-recording-input-level">Setting Recording Input
+Level</h3>
 <p>Or, How to Be Certain Your Recording Is Loud Enough</p>
 <p>An important aspect of the technical side of getting a good recording
 is to properly set the volume level of the recording input. This is the
@@ -17224,7 +17235,7 @@ amplified to a standardized level.</p>
 <p>In addition, this guide was originally written by a user who works on
 MS Windows. While some of the details are specific to MS Windows, the
 concepts apply generally.</p>
-<h5 id="contents-63">Contents</h5>
+<h4 id="contents-63">Contents</h4>
 <ul>
 <li>1 Adjusting the Recording Volume, Take 1
 <ul>
@@ -17240,9 +17251,9 @@ concepts apply generally.</p>
 <li>4 On Linux</li>
 <li>5 A More Detailed Explanation of Recording</li>
 </ul>
-<h5 id="adjusting-the-recording-volume-take-1">Adjusting the Recording
-Volume, Take 1</h5>
-<h6 id="testing">Testing</h6>
+<h4 id="adjusting-the-recording-volume-take-1">Adjusting the Recording
+Volume, Take 1</h4>
+<h5 id="testing">Testing</h5>
 <p>You will need to test the input volume on your recording set-up to
 make certain it is neither too loud nor too soft. Make sure to test
 after you have changed your settings as well, to be certain your volume
@@ -17278,7 +17289,7 @@ common recording set-up used by LibriVox volunteers is a computer with
 an external microphone, along with recording software. But other options
 include digital audio players, video cameras and camcorders, and audio
 tape recorders. See [FIX: link] for details.</p>
-<h6 id="peaking-clipping">Peaking (Clipping)</h6>
+<h5 id="peaking-clipping">Peaking (Clipping)</h5>
 <p>If the volume level of the input signal (your voice) is too high
 during the recording process, the loudest peaks will get clipped, that
 is, chopped off. Too much clipping and the recording sounds distorted.
@@ -17297,7 +17308,7 @@ display):</li>
 </ul>
 <p>Cool Edit 2000 (shows the lower portion of the wave form
 display):</p>
-<h5 id="sound-under-ms-windows">Sound under MS Windows</h5>
+<h4 id="sound-under-ms-windows">Sound under MS Windows</h4>
 <p>Under MS Windows, sound levels – for both recording and play-back –
 are set in several places. How you do this depends on your recording
 software; your PC; and, in particular, its sound card. If the sound card
@@ -17379,8 +17390,8 @@ example, relevant to recording for !LibriVox, is that you can have the
 Microphone channel on Volume Control muted but still be able to record
 if the Microphone channel is selected and the volume control is up on
 Recording Control.</p>
-<h6 id="accessing-ms-windows-volume-control">Accessing MS Windows
-“Volume Control”</h6>
+<h5 id="accessing-ms-windows-volume-control">Accessing MS Windows
+“Volume Control”</h5>
 <p>There are several ways to open the system mixer (under Windows XP;
 earlier versions will differ to some degree):</p>
 <ul>
@@ -17409,7 +17420,7 @@ from one of the recording program’s own menus. For example,
 Interfaces</li>
 </ul></li>
 </ul>
-<h6 id="sound-with-realtek-audio">Sound with Realtek audio</h6>
+<h5 id="sound-with-realtek-audio">Sound with Realtek audio</h5>
 <p>A user reports that Realtek Audio may override normal windows
 controls, not allowing normal volume control.</p>
 <p>If you have Realtek audio on your computer and have low microphone
@@ -17420,7 +17431,7 @@ volume slider bar and at the bottom two little dots. Clicking on these
 dots allows you to choose to enable the boost that makes a wonderful
 20db difference in mike output.</p>
 <p>N.B. Different versions of Realtek software vary.</p>
-<h5 id="specific-software">Specific Software</h5>
+<h4 id="specific-software">Specific Software</h4>
 <p>On MS Windows</p>
 <p>Some recording programs let you directly select the microphone
 channel for input and set the volume level for that input, without
@@ -17431,7 +17442,7 @@ slider in either window and see the corresponding slider move in the
 other. That means there’s no need to open the Recording Control since
 you have control of its functions from within Audacity. The same is true
 for Total Recorder.</p>
-<h5 id="on-linux">On Linux</h5>
+<h4 id="on-linux">On Linux</h4>
 <p>Increasing input volume using Linux <a
 href="http://www.alsa-project.org/main/index.php/Main_Page">ALSA</a>:</p>
 <p>$ uname -a Linux kitchawank 3.2.1-gentoo-r2 #3 SMP PREEMPT Thu Feb 23
@@ -17447,8 +17458,8 @@ subdevice #1</p>
 Subdevices: 1/1 Subdevice #0: subdevice #0</p>
 <p>$ alsamixer -c 1 # set input level on card 1, the USB mic. When
 alsamixer opens press &lt;F4&gt;</p>
-<h5 id="a-more-detailed-explanation-of-recording">A More Detailed
-Explanation of Recording</h5>
+<h4 id="a-more-detailed-explanation-of-recording">A More Detailed
+Explanation of Recording</h4>
 <p>Let’s explore this a bit more.</p>
 <p>Part of getting a good recording is to set the volume level properly.
 You want to avoid having it too low or two high. A level set too high
@@ -17550,13 +17561,13 @@ wide variety of types of equipment</p>
 <p>[to be continued]</p>
 <p>Retrieved from “<a
 href="https://wiki.librivox.org/index.php?title=Setting_Recording_Input_Level&amp;oldid=33293">wiki.librivox.org</a>”</p>
-<h4 id="software-we-use">Software We Use</h4>
+<h3 id="software-we-use">Software We Use</h3>
 <p>This page lists software used or recommended by our volunteers. Here
 you will find programs to record, edit, or playback audio. There are
 also encoders, ID3 tag editors, and more. Many of these programs do more
 than one of these tasks. If you know of related software that would be
 useful, please let us know.</p>
-<h5 id="contents-64">Contents</h5>
+<h4 id="contents-64">Contents</h4>
 <ul>
 <li>1 Comparison Chart
 <ul>
@@ -17568,11 +17579,11 @@ useful, please let us know.</p>
 <li>2 Gord’s list of freeware audio tools (including a bunch of tag
 editors)</li>
 </ul>
-<h5 id="comparison-chart">Comparison Chart</h5>
+<h4 id="comparison-chart">Comparison Chart</h4>
 <p>Please notice this table is based on what LibriVox volunteers know
 about these programs, so it is certainly incomplete and, in part, based
 on opinion.</p>
-<h6 id="chart-legend">Chart Legend</h6>
+<h5 id="chart-legend">Chart Legend</h5>
 <p>Feature list</p>
 <p>Mac = Apple Macintosh.</p>
 <p>Win = MS Windows.</p>
@@ -17600,7 +17611,7 @@ do).</p>
 designed to do that task (but that doesn’t mean other programs with the
 same feature which are not bold are bad at that task).</p>
 <p>A blank cell generally means “we don’t know”.</p>
-<h6 id="recording-1">Recording</h6>
+<h5 id="recording-1">Recording</h5>
 <p>Mac</p>
 <p>Win</p>
 <p>Lin</p>
@@ -17627,13 +17638,9 @@ same feature which are not bold are bad at that task).</p>
 available. Audacity FAQ.</p>
 <p><a href="http://www.adobe.com/products/audition/main.html">Adobe
 Audition 3</a></p>
-<ul>
-<li></li>
-</ul>
+<p>-</p>
 <p>Y</p>
-<ul>
-<li></li>
-</ul>
+<p>-</p>
 <p>$$</p>
 <p>Y</p>
 <p>Y</p>
@@ -17648,10 +17655,8 @@ plugins included.</p>
 <p><a href="http://www.bias-inc.com/products/peakPro5/">Bias
 Peak</a></p>
 <p>Y</p>
-<ul>
-<li></li>
-<li></li>
-</ul>
+<p>-</p>
+<p>-</p>
 <p>$$</p>
 <p>Y</p>
 <p>Y</p>
@@ -17659,29 +17664,21 @@ Peak</a></p>
 <p>pay - Professional sound/editing package. Limited to single stereo
 track.</p>
 <p>Cool Edit</p>
-<ul>
-<li></li>
-</ul>
+<p>-</p>
 <p>Y</p>
-<ul>
-<li></li>
-</ul>
+<p>-</p>
 <p>0</p>
 <p>Y</p>
 <p>Y</p>
 <p>WC</p>
 <p>Y</p>
-<ul>
-<li></li>
-</ul>
+<p>-</p>
 <p>(not available commercially) - Very good program, noise reduction
 filter works especially well.</p>
 <p><a href="http://www.apple.com/ilife/garageband/">GarageBand</a></p>
 <p>Y</p>
-<ul>
-<li></li>
-<li></li>
-</ul>
+<p>-</p>
+<p>-</p>
 <p>0$</p>
 <p>Y</p>
 <p>Y</p>
@@ -17694,10 +17691,8 @@ not yet know the exact settings to use to do this.</p>
 <p>Librivox’s GarageBand FAQ .</p>
 <p><a href="http://www.motu.com/products/software/dp/">MOTU</a></p>
 <p>Y</p>
-<ul>
-<li></li>
-<li></li>
-</ul>
+<p>-</p>
+<p>-</p>
 <p>$$$</p>
 <p>Y</p>
 <p>Y</p>
@@ -17729,13 +17724,9 @@ than is needed for Librivox.</p>
 <p><a
 href="http://www.sonymediasoftware.com/products/soundforgefamily.asp">Sound
 Forge</a></p>
-<ul>
-<li></li>
-</ul>
+<p>-</p>
 <p>Y</p>
-<ul>
-<li></li>
-</ul>
+<p>-</p>
 <p>$</p>
 <p>Y</p>
 <p>Y</p>
@@ -17744,10 +17735,8 @@ Forge</a></p>
 for LibriVox recording.</p>
 <p><a href="http://www.freeverse.com/soundstudio/">Sound Studio</a></p>
 <p>Y</p>
-<ul>
-<li></li>
-<li></li>
-</ul>
+<p>-</p>
+<p>-</p>
 <p>$</p>
 <p>Y</p>
 <p>Y</p>
@@ -17757,23 +17746,17 @@ for LibriVox recording.</p>
 <p>pay - Costs around $80. Extremely intuitive and easy-to-use interface
 for recording and editing.</p>
 <p><a href="http://www.highcriteria.com/">Total Recorder</a></p>
-<ul>
-<li></li>
-</ul>
+<p>-</p>
 <p>Y</p>
-<ul>
-<li></li>
-</ul>
+<p>-</p>
 <p>$</p>
 <p>Y</p>
 <p>Y</p>
 <p>WM</p>
 <p>E</p>
-<ul>
-<li></li>
-<li></li>
-<li></li>
-</ul>
+<p>-</p>
+<p>-</p>
+<p>-</p>
 <p>pay - Inexpensive. Standard or Pro. <a
 href="http://www.highcriteria.com/AddOnMain.htm">Plugins</a>, including
 for <a href="http://www.highcriteria.com/AddOnAGC.htm">speech
@@ -17783,10 +17766,8 @@ versions available; pro would be better for LibriVox because of superior
 editing capabilities.</p>
 <p><a href="https://twistedwave.com/">Twisted Wave</a></p>
 <p>Y</p>
-<ul>
-<li></li>
-<li></li>
-</ul>
+<p>-</p>
+<p>-</p>
 <p>$$</p>
 <p>Y</p>
 <p>Y</p>
@@ -17804,12 +17785,10 @@ subscription $5 to $200.</p>
 <p>Y</p>
 <p>WAM</p>
 <p>Y</p>
-<ul>
-<li></li>
-</ul>
+<p>-</p>
 <p>free/pay - Free demo edition that does most things. Update to full
 Masters edition costs around $40.</p>
-<h6 id="playback">Playback</h6>
+<h5 id="playback">Playback</h5>
 <p>Mac</p>
 <p>Win</p>
 <p>Lin</p>
@@ -17840,18 +17819,12 @@ Masters edition costs around $40.</p>
 <p>Y</p>
 <p>free - Now available for both Mac and Linux.</p>
 <p><a href="http://www.winamp.com/">Winamp</a></p>
-<ul>
-<li></li>
-</ul>
+<p>-</p>
 <p>Y</p>
-<ul>
-<li></li>
-</ul>
+<p>-</p>
 <p>0$</p>
-<ul>
-<li></li>
-<li></li>
-</ul>
+<p>-</p>
+<p>-</p>
 <p>Y</p>
 <p>Y</p>
 <p>Y</p>
@@ -17862,23 +17835,17 @@ convert between formats. Supports skins and third-party plugins.</p>
 <p><a
 href="http://www.microsoft.com/windows/windowsmedia/default.mspx">Windows
 Media Player</a></p>
-<ul>
-<li></li>
-</ul>
+<p>-</p>
 <p>Y</p>
-<ul>
-<li></li>
-</ul>
+<p>-</p>
 <ol start="0" type="1">
 <li></li>
 </ol>
-<ul>
-<li></li>
-</ul>
+<p>-</p>
 <p>Y</p>
 <p>Y</p>
 <p>free</p>
-<h6 id="others">Others</h6>
+<h5 id="others">Others</h5>
 <p>Mac</p>
 <p>Win</p>
 <p>Lin</p>
@@ -17896,27 +17863,19 @@ Media Player</a></p>
 <p>Y</p>
 <p>Y</p>
 <p>0</p>
-<ul>
-<li></li>
-<li></li>
-<li></li>
-<li></li>
-</ul>
+<p>-</p>
+<p>-</p>
+<p>-</p>
+<p>-</p>
 <p>Y</p>
-<ul>
-<li></li>
-<li></li>
-</ul>
+<p>-</p>
+<p>-</p>
 <p>free - Checks tech specs, volume, background noise, ID tags on an
 MP3. Uses LibriVox’s standards. Ability to change ID tags.</p>
 <p><a href="http://www.exactaudiocopy.de/">Exact Audio Copy</a></p>
-<ul>
-<li></li>
-</ul>
+<p>-</p>
 <p>Y</p>
-<ul>
-<li></li>
-</ul>
+<p>-</p>
 <p>0</p>
 <p>Y</p>
 <p>Y</p>
@@ -17935,17 +17894,13 @@ href="http://audacity.sourceforge.net/help/faq?s=install&amp;item=lame-mp3">LAME
 <p>Y</p>
 <p>Y</p>
 <p>0</p>
-<ul>
-<li></li>
-<li></li>
-<li></li>
-</ul>
+<p>-</p>
+<p>-</p>
+<p>-</p>
 <p>Y</p>
-<ul>
-<li></li>
-<li></li>
-<li></li>
-</ul>
+<p>-</p>
+<p>-</p>
+<p>-</p>
 <p>free - One of the two best MP3 encoders. Windows version is
 command-line, but mostly used with other programs.</p>
 <p><a href="http://mp3splt.sourceforge.net/">MP3 Splt</a></p>
@@ -17953,58 +17908,44 @@ command-line, but mostly used with other programs.</p>
 <p>Y</p>
 <p>Y</p>
 <p>0</p>
-<ul>
-<li></li>
-<li></li>
-<li></li>
-<li></li>
-<li></li>
-<li></li>
-<li></li>
-</ul>
+<p>-</p>
+<p>-</p>
+<p>-</p>
+<p>-</p>
+<p>-</p>
+<p>-</p>
+<p>-</p>
 <p>free - Splits MP3 and Ogg Vorbis files without decoding. Set split
 points by fixed-time length, with option to adjust split points to occur
 in silent gaps. Use the command-line version for batch processing of
 multiple files. Very fast.</p>
 <p><a href="http://mp3gain.sourceforge.net/">MP3Gain</a></p>
-<ul>
-<li></li>
-</ul>
+<p>-</p>
 <p>Y</p>
 <p>Y</p>
 <p>0</p>
-<ul>
-<li></li>
-<li></li>
-<li></li>
-<li></li>
-<li></li>
-<li></li>
-<li></li>
-</ul>
+<p>-</p>
+<p>-</p>
+<p>-</p>
+<p>-</p>
+<p>-</p>
+<p>-</p>
+<p>-</p>
 <p>free - Measure the volume of multiple MP3 files. Do NOT use it to
 adjust the volume. Mac version does not measure the volume but only
 adjusts it.</p>
 <p><a href="http://www.dors.de/razorlame/">RazorLame</a></p>
-<ul>
-<li></li>
-</ul>
+<p>-</p>
 <p>Y</p>
-<ul>
-<li></li>
-</ul>
+<p>-</p>
 <p>0</p>
-<ul>
-<li></li>
-<li></li>
-<li></li>
-</ul>
+<p>-</p>
+<p>-</p>
+<p>-</p>
 <p>E</p>
-<ul>
-<li></li>
-<li></li>
-<li></li>
-</ul>
+<p>-</p>
+<p>-</p>
+<p>-</p>
 <p>free - Graphical user interface for the LAME encoder.</p>
 <p>Encodes one or more Wave files at a time to MP3 format. Also decodes
 MP3 to Wave.</p>
@@ -18015,15 +17956,13 @@ batch.</p>
 <p>Y</p>
 <p>Y</p>
 <p>0</p>
-<ul>
-<li></li>
-<li></li>
-<li></li>
-<li></li>
-<li></li>
-<li></li>
-<li></li>
-</ul>
+<p>-</p>
+<p>-</p>
+<p>-</p>
+<p>-</p>
+<p>-</p>
+<p>-</p>
+<p>-</p>
 <p>free - Audacity plug-in used to measure and adjust volume. See
 ReplayGain for installation and use.</p>
 <p><a href="https://karikarito.com/wordcount">WordCount</a></p>
@@ -18031,15 +17970,13 @@ ReplayGain for installation and use.</p>
 <p>Y</p>
 <p>Y</p>
 <p>0</p>
-<ul>
-<li></li>
-<li></li>
-<li></li>
-<li></li>
-<li></li>
-<li></li>
-<li></li>
-</ul>
+<p>-</p>
+<p>-</p>
+<p>-</p>
+<p>-</p>
+<p>-</p>
+<p>-</p>
+<p>-</p>
 <p>free - Tool for checking word counts on Gutenberg texts. Counts each
 chapter separately.</p>
 <p>Other software to edit ID3 (Windows only):</p>
@@ -18057,9 +17994,9 @@ href="http://gnuwin.epfl.ch/apps/cdex/en/install/cdex_151.exe">CDex</a>
 - free - A great tool for ripping CDs but also changing the sample rate
 for MP3s</p></li>
 </ul>
-<h5
+<h4
 id="gords-list-of-freeware-audio-tools-including-a-bunch-of-tag-editors">Gord’s
-list of freeware audio tools (including a bunch of tag editors)</h5>
+list of freeware audio tools (including a bunch of tag editors)</h4>
 <p>These applications were recommended on Slashdot as being free of
 spyware/adware … but, of course, you have to be the final judge.</p>
 <ul>
@@ -18106,9 +18043,9 @@ href="http://users.otenet.gr/~jtcliper/tgf/">users.otenet.gr</a>
 [otenet.gr] Retrieved from “<a
 href="https://wiki.librivox.org/index.php?title=Software_We_Use&amp;oldid=31339">wiki.librivox.org</a>”</li>
 </ul>
-<h4 id="storytellers-recording-guide">Storyteller’s Recording Guide</h4>
+<h3 id="storytellers-recording-guide">Storyteller’s Recording Guide</h3>
 <p>By LibriVox member: Gregg Margarite</p>
-<h5 id="contents-65">Contents</h5>
+<h4 id="contents-65">Contents</h4>
 <ul>
 <li>1 Introduction</li>
 <li>2 Reading Volume and Acoustics</li>
@@ -18121,7 +18058,7 @@ href="https://wiki.librivox.org/index.php?title=Software_We_Use&amp;oldid=31339"
 <li>9 Final Words</li>
 <li>10 Epilogue - Denial of Omniscience</li>
 </ul>
-<h5 id="introduction-3">Introduction</h5>
+<h4 id="introduction-3">Introduction</h4>
 <p>Many competent LibriVox readers have little experience telling a
 story to a microphone. They just want to read, but the recording part
 keeps getting in the way. When they try to learn about recording they’re
@@ -18145,7 +18082,7 @@ MP3s. This means your recording skills only need to reach the level of a
 good MP3 file. And that’s what this guide will try to help you do; make
 passable MP3 recordings of a single speaker. Do not use this advice to
 make high fidelity multi-track recordings.</p>
-<h5 id="reading-volume-and-acoustics">Reading Volume and Acoustics</h5>
+<h4 id="reading-volume-and-acoustics">Reading Volume and Acoustics</h4>
 <p>The first thing to do is decide if you are going to read loudly or
 softly. This determines your distance from the microphone, which in turn
 determines your acoustic needs.</p>
@@ -18199,7 +18136,7 @@ resonant frequencies and accentuate them until your voice is as warm as
 possible. Remember these frequencies and their settings. The profile you
 develop here will be applied to future recordings. This is your
 “sound”.</p>
-<h5 id="modifying-room-geometry">Modifying Room Geometry</h5>
+<h4 id="modifying-room-geometry">Modifying Room Geometry</h4>
 <p>If your reading style requires you to have any real distance between
 your mouth and the microphone then you’re going to be able to hear
 reflections of your voice as it bounces off the walls and objects in
@@ -18274,7 +18211,7 @@ produces fewer waves whose crests are further apart.</p>
 reflectors can bounce some frequencies better than others. However,
 given the goals and circumstances it probably isn’t necessary for you to
 address this level of complexity for your LibriVox recordings.</p>
-<h5 id="signal-processing">Signal Processing</h5>
+<h4 id="signal-processing">Signal Processing</h4>
 <p>There are many things you can do to your voice to make it sound
 different. There are catalogs full of black boxes and software plug-ins
 that apply all kinds of effects to your recordings. However most folks
@@ -18304,7 +18241,7 @@ LibriVox recordings are simplistic enough to allow consideration of
 otherwise un-recommended practices. You are only recording one track of
 one voice that has consistent total settings. This means you can record
 a pre-processed signal without too much risk.</p>
-<h5 id="at-the-microphone">At the Microphone</h5>
+<h4 id="at-the-microphone">At the Microphone</h4>
 <p>If we assume most LibriVoxers just want to record books, we can also
 assume they don’t have professional resources or budgets. If we
 concentrate on only those things critical to good recordings surely one
@@ -18346,7 +18283,7 @@ flexible boom mounted on one of the earpieces. This keeps the microphone
 at a constant distance from your mouth and frees you to turn your head
 without affecting the recording. These combination devices cost around
 $50 to $60 US.</p>
-<h5 id="at-the-computer">At the Computer</h5>
+<h4 id="at-the-computer">At the Computer</h4>
 <p>There are dozens of software programs that record digital audio. Many
 LibriVoxers use a free program called Audacity; however many of your
 computers probably came with some form of recording software.</p>
@@ -18402,7 +18339,7 @@ CD Quality (44.1 KHz – 16 bits – 1411.2 Kbps). This will allow some
 editing and processors to be more precise. When you’re done you can
 export the recording to a smaller MP3 file which you upload to
 Libivox.</p>
-<h5 id="recording-parameters">Recording Parameters</h5>
+<h4 id="recording-parameters">Recording Parameters</h4>
 <p>When you make a digital recording two of the parameters that
 determine the quality of the recording are the sample rate and the bit
 rate. LibriVox recordings use a sample rate of 44.1 kilohertz and a bit
@@ -18443,7 +18380,7 @@ recordings use 16 bits. This is the same as audio CD quality.</p>
 take up less space than stereo recordings. Since most LibriVox files
 contain a single voice mono is sufficient, and the smaller file size
 further speeds the download process.</p>
-<h5 id="reading-style">Reading Style</h5>
+<h4 id="reading-style">Reading Style</h4>
 <p>The author of this guide has received a number of questions from
 LibriVoxers regarding recording techniques, and also reading style. The
 answers to those questions were compiled into this guide.</p>
@@ -18507,7 +18444,7 @@ to hide anything.</p>
 <p>Have fun – Relax. If you’re not having fun when you read listeners
 will hear it in your delivery. Besides, what are you doing this for
 anyway?</p>
-<h5 id="final-words">Final Words</h5>
+<h4 id="final-words">Final Words</h4>
 <p>You record a story, play it back, and decide it could be better. The
 previous sentence is true of all readers regardless of skill. There will
 always be room for improvement in your recordings no matter how many
@@ -18521,8 +18458,8 @@ professionalism ranks below your conception of perfection. Recordings
 that meet your level of professionalism should be posted, even though
 they’re not perfect. No one will point and laugh, and if they do… <span
 class="citation" data-cites="*">@*</span>#% them!</p>
-<h5 id="epilogue---denial-of-omniscience">Epilogue - Denial of
-Omniscience</h5>
+<h4 id="epilogue---denial-of-omniscience">Epilogue - Denial of
+Omniscience</h4>
 <p>The subjects mentioned here are presented in a way that simplifies
 some very complex concepts. There is an assumption the average reader of
 this guide doesn’t have a particular interest in acoustics or recording
@@ -18533,8 +18470,8 @@ skimmed, and issues have been pared down, dodged, fudged, or entirely
 ignored.</p>
 <p>Retrieved from “<a
 href="https://wiki.librivox.org/index.php?title=Storyteller%27s_Recording_Guide&amp;oldid=2241">wiki.librivox.org</a>”</p>
-<h4 id="tech-specs">Tech Specs</h4>
-<h5 id="contents-66">Contents</h5>
+<h3 id="tech-specs">Tech Specs</h3>
+<h4 id="contents-66">Contents</h4>
 <ul>
 <li>1 Quick Facts!</li>
 <li>2 Why do we require specific technical settings?
@@ -18554,7 +18491,7 @@ voice recording, isn’t it?</li>
 <li>4 Further information (WWW Links)</li>
 <li>5 Primer on PC Audio</li>
 </ul>
-<h5 id="quick-facts">Quick Facts!</h5>
+<h4 id="quick-facts">Quick Facts!</h4>
 <p>Please submit final contributions with the following parameters:</p>
 <ul>
 <li>Sample Frequency: 44.1 kHz (44,100 Hz)</li>
@@ -18572,8 +18509,8 @@ the <a href="https://forum.librivox.org/viewforum.php?f=21">Listeners
 and Editors wanted</a> forum, or tell the book coordinator that you are
 unsure so s/he can check. In most cases the files will be fine! :-)</p>
 <p>Record a test if you’re uncertain.</p>
-<h5 id="why-do-we-require-specific-technical-settings">Why do we require
-specific technical settings?</h5>
+<h4 id="why-do-we-require-specific-technical-settings">Why do we require
+specific technical settings?</h4>
 <p>The list of parameters when recording audio and subsequently
 converting it to MP3 is long. The list of possible combinations is even
 longer. Even though all these techniques and file formats are
@@ -18588,10 +18525,10 @@ distinguishable from a CD.</p>
 <p>Finally, archive.org requires these specifications to derive other
 file formats for us. Using different specifications would limit or
 prevent that.</p>
-<h6
+<h5
 id="but-using-other-sample-rates-than-44.1-khz-is-better-suited-to-voice-recording-isnt-it">But
 using other sample rates than 44.1 kHz is better suited to voice
-recording, isn’t it?</h6>
+recording, isn’t it?</h5>
 <p>There has been a lot of discussion, since there are tempting reasons
 to use other sample rates. Therefore the complete official version is
 the following:</p>
@@ -18604,12 +18541,12 @@ send us something at these rates, our catalogers will resample it for
 you and advise you on how to record at a sample rate we can use. Don’t
 worry, your work will never be wasted!</li>
 </ul>
-<h5 id="what-do-the-specifications-mean">What do the specifications
-mean?</h5>
+<h4 id="what-do-the-specifications-mean">What do the specifications
+mean?</h4>
 <p>The following will be technical and only explain the prominent
 parameters mentioned above. For questions on other terms you might want
 to visit the Glossary.</p>
-<h6 id="file-format">File Format</h6>
+<h5 id="file-format">File Format</h5>
 <p>In the beginning of PC based multimedia, all computer makers were
 happy if their system could store and playback audio data. Nobody
 thought about exchanging audio with other users. This is why every
@@ -18624,7 +18561,7 @@ data.</p>
 the audio data may change significantly. This creates the need for a own
 file format to hold data that was compressed using a particular
 technique, like MP3, AAC, OggVorbis or RealMedia.</p>
-<h6 id="sampling">Sampling</h6>
+<h5 id="sampling">Sampling</h5>
 <p>We can hear because sound waves enter the ear and are transmitted to
 the brain. During that whole process the wave is analogue, or with
 another word, continuous. That means at every possible point in time the
@@ -18690,8 +18627,8 @@ has been properly balanced. If you plan to do audio manipulation like
 amplification, normalizing or compressing you should use the highest
 sample size available from your hard and software. After all editing is
 done, you can lower the sample size again.</p>
-<h5 id="further-information-www-links">Further information (WWW
-Links)</h5>
+<h4 id="further-information-www-links">Further information (WWW
+Links)</h4>
 <ul>
 <li><a href="http://www.mp3-tech.org/">mp3-tech</a>: a lot of technical
 information about the MP3 file format</li>
@@ -18699,7 +18636,7 @@ information about the MP3 file format</li>
 Digital sampling</a> Good article about how analogue signals are
 converted to digital signals.</li>
 </ul>
-<h5 id="primer-on-pc-audio">Primer on PC Audio</h5>
+<h4 id="primer-on-pc-audio">Primer on PC Audio</h4>
 <p>The <a href="http://www.totalrecorder.com/PrimerPC.htm">Primer on PC
 Audio</a> (by High Criteria, the producer of Total Recorder) covers much
 of the same material as the Short Course above, but in written form. It
@@ -18708,10 +18645,10 @@ also discusses compression formats, such as MP3.</p>
 LPs and Cassettes to CDs) which is not relevant to LibriVox.</p>
 <p>Retrieved from “<a
 href="https://wiki.librivox.org/index.php?title=Tech_Specs&amp;oldid=32089">wiki.librivox.org</a>”</p>
-<h4 id="user-recommended-equipment">User-Recommended Equipment</h4>
+<h3 id="user-recommended-equipment">User-Recommended Equipment</h3>
 <p>Please note that much of this information is out of date. This page
 is currently being updated. 12 Nov 2015</p>
-<h5 id="contents-67">Contents</h5>
+<h4 id="contents-67">Contents</h4>
 <ul>
 <li>1 Microphones
 <ul>
@@ -18727,7 +18664,7 @@ is currently being updated. 12 Nov 2015</p>
 <li>2.5 A few Notes on Alternatives</li>
 </ul></li>
 </ul>
-<h5 id="microphones-1">Microphones</h5>
+<h4 id="microphones-1">Microphones</h4>
 <p>In order to record, you will need a computer and a recording device,
 which can either be a microphone that plugs into your computer or a
 digital recorder.</p>
@@ -18738,7 +18675,7 @@ or gaming, but as it removes all the frequencies of the background noise
 (including those which your voice uses) you will never get the best
 quality for audiobook recording with noise-cancelling enabled. Use
 Audacity’s excellent noise removal features instead.</p>
-<h6 id="types-of-recording-devices">Types of Recording Devices</h6>
+<h5 id="types-of-recording-devices">Types of Recording Devices</h5>
 <ul>
 <li>Microphones: Microphones can be analog or digital. An analog mic
 will plug into the soundcard (plug goes into the pink round jack), the
@@ -18821,8 +18758,8 @@ microphone and puff some air out of your nose, then out of your mouth.
 If your finger’s out of the breeze, the mic is, too, and the recording
 will be fine. If you use a desk mic, you may make or buy a “pop screen”
 to avoid plosives.</p>
-<h6 id="additional-microphone-resources">Additional Microphone
-resources:</h6>
+<h5 id="additional-microphone-resources">Additional Microphone
+resources:</h5>
 <ul>
 <li><p>Review of Samson CO1U, <a
 href="http://www.oreillynet.com/mac/blog/2005/09/samson_c01u_the_ultimate_podca.html">“The
@@ -18873,9 +18810,9 @@ noise-cancelling kills the finer tones of the voice, and it is far
 preferable to eliminate the noise at source, if possible, or to use
 Audacity’s various noise-cleaning features.</p></li>
 </ul>
-<h5 id="alternative-recording-equipment">Alternative Recording
-Equipment</h5>
-<h6 id="analog-to-digital-converters">Analog to Digital Converters</h6>
+<h4 id="alternative-recording-equipment">Alternative Recording
+Equipment</h4>
+<h5 id="analog-to-digital-converters">Analog to Digital Converters</h5>
 <ul>
 <li><a
 href="http://www.griffintechnology.com/products/imic2/index.php">Griffin
@@ -18884,7 +18821,7 @@ iMic</a></li>
 href="http://www.maudio.co.uk/products/en_gb/MobilePreUSB-main.html">M-Audio
 Mobile Pre USB</a></li>
 </ul>
-<h6 id="portable-recording-devices">Portable Recording Devices</h6>
+<h5 id="portable-recording-devices">Portable Recording Devices</h5>
 <p>Samples of <a
 href="http://librivox.org/recordings-on-mp3-players-and-other-portable-devices/">recordings
 on MP3 players and other portable devices</a></p>
@@ -18920,7 +18857,7 @@ TIPS</a></li>
 href="http://www.samsontech.com/products/productpage.cfm?prodID=2053&amp;brandID=4">Zoom
 H1</a></li>
 </ul>
-<h6 id="mp3-players">MP3 Players</h6>
+<h5 id="mp3-players">MP3 Players</h5>
 <ul>
 <li><a
 href="http://archos.com/products/pc_centric/gmini_402/index.html?country=global&amp;lang=en">Archos
@@ -18941,8 +18878,8 @@ connection to your computer.</li>
 G3</a></li>
 <li><a href="http://www.apple.com/ipod/ipod.html">Apple iPod</a></li>
 </ul>
-<h6 id="recording-with-a-video-camera-or-camcorder">Recording with a
-Video Camera or Camcorder</h6>
+<h5 id="recording-with-a-video-camera-or-camcorder">Recording with a
+Video Camera or Camcorder</h5>
 <p>Your video camera – unless it’s a very strange model – records sound
 as well as picture. Therefore, it can be used to record you reading for
 LibriVox. You can even leave the lens cap on while you read. After you
@@ -18976,7 +18913,7 @@ camera set to the proper level: moderately loud, but not really
 loud.Notice that much of the above also applies to using a tape
 recorder. It gets connected to the computer through its headphones jack,
 too; even better would be the line-out jack if it has one.</p>
-<h6 id="a-few-notes-on-alternatives">A few Notes on Alternatives</h6>
+<h5 id="a-few-notes-on-alternatives">A few Notes on Alternatives</h5>
 <p>For those of you who are not comfortable sitting at computer to
 record, relax. There are other alternatives. If the computer just isn’t
 your thing, rest assured, You can even go out to your favorite bar and

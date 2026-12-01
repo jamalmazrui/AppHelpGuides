@@ -1,8 +1,8 @@
 ﻿<!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US" xml:lang="en-US">
 <head>
   <meta charset="utf-8" />
-  <meta name="generator" content="pandoc 3.12.1" />
+  <meta name="generator" content="pandoc 3.14" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
   <meta name="dcterms.date" content="2026-07-30" />
   <title>Notepad++ Help Guide</title>
@@ -36,27 +36,6 @@
       }
       h1 {
         font-size: 1.8em;
-      }
-    }
-    @media print {
-      html {
-        color-scheme: light only;
-      }
-      html, body, pre, code {
-        background-color: transparent;
-      }
-      body, a, a:visited, blockquote {
-        color: black;
-      }
-      pre, code {
-        padding: 0;
-      }
-      p, h2, h3 {
-        orphans: 3;
-        widows: 3;
-      }
-      h2, h3, h4 {
-        page-break-after: avoid;
       }
     }
     p {
@@ -164,6 +143,12 @@
       text-decoration: none;
     }
     span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
     div.columns{display: flex; gap: 1.5em;}
     div.column{flex: auto;}
     @media screen {
@@ -245,7 +230,27 @@
     code span.va { color: #19177c; } /* Variable */
     code span.vs { color: #4070a0; } /* VerbatimString */
     code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
-  </style>
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
 </head>
 <body>
 <header id="title-block-header">
@@ -14628,9 +14633,9 @@ been already defined.</p>
 bring up a dialog box (which can be docked as a pane in the Notepad++
 Window, or can be a floating dialog box).</p>
 <p>The main pulldowns and buttons are available, whichever configuration
-tab is active: <em> </em> <strong>User Language</strong> pulldown lists
-all the existing UDL will allow you to select the UDL you would like to
-edit or examine. There is a special entry for the default UDL, called
+tab is active: * * <strong>User Language</strong> pulldown lists all the
+existing UDL will allow you to select the UDL you would like to edit or
+examine. There is a special entry for the default UDL, called
 <strong>User Defined Language</strong> here (though it shows up in the
 Notepad++ <strong>Languages</strong> menu as
 <strong>User-Defined</strong>), which can be used as a template for
@@ -14656,19 +14661,16 @@ uncheck the box.</p>
 <p>When a UDL other than the default <strong>User Defined
 Language</strong> is selected in the pulldown, the following will also
 be available:</p>
-<ul>
-<li></li>
-<li><strong>Rename</strong> will rename the currently-selected UDL.</li>
-<li><strong>Remove</strong> will delete the currently-selected UDL.</li>
-<li><strong>Ext.: ____</strong> will accept a list of zero or more
+<p>* * <strong>Rename</strong> will rename the currently-selected UDL. *
+<strong>Remove</strong> will delete the currently-selected UDL. *
+<strong>Ext.: ____</strong> will accept a list of zero or more
 extensions (without the period). Files that match these extensions will
 be interpreted as belonging to the currently-selected UDL, and will be
 styled appropriately. These extensions override the default extensions
 for pre-defined <strong>Languages</strong>, so if your UDL’s extension
 conflicts with another language’s extension, the UDL will take priority.
 For example <strong>Ext.: 0</strong> will associate 1 or 2 with your
-selected UDL.</li>
-</ul>
+selected UDL.</p>
 <h4 id="udl-configuration-tabs">UDL Configuration Tabs</h4>
 <p>The “Details” links throughout this section will give additional
 information on how each of the fields in the UDL dialog will affect the

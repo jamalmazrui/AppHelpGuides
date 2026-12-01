@@ -2,13 +2,19 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en-US" xml:lang="en-US">
 <head>
   <meta charset="utf-8" />
-  <meta name="generator" content="pandoc" />
+  <meta name="generator" content="pandoc 3.14" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
   <title>Google Keep help</title>
   <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
     html {
       color: #1a1a1a;
+      color: light-dark(#1a1a1a, #fdfdfd);
       background-color: #fdfdfd;
+      background-color: light-dark(#fdfdfd, #1a1a1a);
+      color-scheme: light dark;
     }
     body {
       margin: 0 auto;
@@ -31,33 +37,17 @@
         font-size: 1.8em;
       }
     }
-    @media print {
-      html {
-        background-color: white;
-      }
-      body {
-        background-color: transparent;
-        color: black;
-        font-size: 12pt;
-      }
-      p, h2, h3 {
-        orphans: 3;
-        widows: 3;
-      }
-      h2, h3, h4 {
-        page-break-after: avoid;
-      }
-    }
     p {
       margin: 1em 0;
     }
-    a {
-      color: #1a1a1a;
-    }
-    a:visited {
-      color: #1a1a1a;
+    a, a:visited {
+      color: inherit;
     }
     img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
       max-width: 100%;
     }
     h1, h2, h3, h4, h5, h6 {
@@ -80,10 +70,14 @@
     blockquote {
       margin: 1em 0 1em 1.7em;
       padding-left: 1em;
-      border-left: 2px solid #e6e6e6;
+      border-left: 2px solid;
+      border-color: #e6e6e6;
+      border-color: light-dark(#e6e6e6, #4c4c4c);
       color: #606060;
+      color: light-dark(#606060, #b6b6b6);
     }
     code {
+      white-space: pre-wrap;
       font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
       font-size: 85%;
       margin: 0;
@@ -103,8 +97,8 @@
      overflow: visible;
     }
     hr {
-      background-color: #1a1a1a;
       border: none;
+      border-top: 1px solid currentColor;
       height: 1px;
       margin: 1em 0;
     }
@@ -121,11 +115,11 @@
     }
     tbody {
       margin-top: 0.5em;
-      border-top: 1px solid #1a1a1a;
-      border-bottom: 1px solid #1a1a1a;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
     }
     th {
-      border-top: 1px solid #1a1a1a;
+      border-top: 1px solid currentColor;
       padding: 0.25em 0.5em 0.25em 0.5em;
     }
     td {
@@ -147,10 +141,19 @@
     #TOC a:not(:hover) {
       text-decoration: none;
     }
-    code{white-space: pre-wrap;}
     span.smallcaps{font-variant: small-caps;}
-    div.columns{display: flex; gap: min(4vw, 1.5em);}
-    div.column{flex: auto; overflow-x: auto;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
     div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
     /* The extra [class] is a hack that increases specificity enough to
        override a similar rule in reveal.js */
@@ -161,8 +164,27 @@
       margin: 0 0.8em 0.2em -1.6em;
       vertical-align: middle;
     }
-    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
-  </style>
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
 </head>
 <body>
 <nav id="TOC" role="doc-toc" aria-label="Contents">
@@ -188,12 +210,6 @@ lists</a></li>
 reminders</a></li>
 <li><a href="#tools-troubleshooting"
 id="toc-tools-troubleshooting">Tools &amp; troubleshooting</a></li>
-</ul></li>
-<li></li>
-<li></li>
-<li></li>
-<li>
-<ul>
 <li><a href="#miscellaneous"
 id="toc-miscellaneous">Miscellaneous</a></li>
 </ul></li>
@@ -4994,13 +5010,12 @@ right, click Settings Keyboard shortcuts.</p>
 <p>Ctrl + a</p>
 <p>Open keyboard shortcut help</p>
 <p>?</p>
-<p>Send feedback</p>
 <p>@</p>
 <p>Actions</p>
 <p>Archive note</p>
 <p>e</p>
 <p>Trash note</p>
-<h2 id="section"></h2>
+<p>#</p>
 <p>Pin or unpin notes</p>
 <p>f</p>
 <p>Select note</p>
@@ -5017,7 +5032,7 @@ right, click Settings Keyboard shortcuts.</p>
 <p>Ctrl + Shift + 8</p>
 <p>Indent / dedent list item</p>
 <p>Ctrl + ] / [</p>
-<h5 id="mac-shortcuts">Mac shortcuts</h5>
+<h4 id="mac-shortcuts">Mac shortcuts</h4>
 <p>Navigation</p>
 <p>Navigate to next/previous note</p>
 <p>j / k</p>
@@ -5038,13 +5053,12 @@ right, click Settings Keyboard shortcuts.</p>
 <p>⌘ + a</p>
 <p>Open keyboard shortcut help</p>
 <p>?</p>
-<p>Send feedback</p>
 <p>@</p>
 <p>Actions</p>
 <p>Archive note</p>
 <p>e</p>
 <p>Trash note</p>
-<h2 id="section-1"></h2>
+<p>#</p>
 <p>Pin or unpin notes</p>
 <p>f</p>
 <p>Select note</p>
@@ -5061,15 +5075,15 @@ right, click Settings Keyboard shortcuts.</p>
 <p>⌘ + Shift + 8</p>
 <p>Indent / dedent list item</p>
 <p>⌘ + ] / [</p>
-<h4 id="keyboard-shortcuts-for-google-keep-computer">Keyboard shortcuts
-for Google Keep (Computer)</h4>
+<h3 id="keyboard-shortcuts-for-google-keep-computer">Keyboard shortcuts
+for Google Keep (Computer)</h3>
 <p>Use keyboard shortcuts in Google Keep to navigate and edit.</p>
 <p>Note: Some shortcuts might not work for all languages or
 keyboards.</p>
 <p>Below, you’ll find a list of keyboard shortcuts for Google Keep.</p>
 <p>To open a list of keyboard shortcuts in Google Keep, at the top
 right, click Settings Keyboard shortcuts.</p>
-<h5 id="pc-shortcuts-1">PC shortcuts</h5>
+<h4 id="pc-shortcuts-1">PC shortcuts</h4>
 <p>Navigation</p>
 <p>Navigate to next/previous note</p>
 <p>j / k</p>
@@ -5090,13 +5104,12 @@ right, click Settings Keyboard shortcuts.</p>
 <p>Ctrl + a</p>
 <p>Open keyboard shortcut help</p>
 <p>?</p>
-<p>Send feedback</p>
 <p>@</p>
 <p>Actions</p>
 <p>Archive note</p>
 <p>e</p>
 <p>Trash note</p>
-<h2 id="section-2"></h2>
+<p>#</p>
 <p>Pin or unpin notes</p>
 <p>f</p>
 <p>Select note</p>
@@ -5113,7 +5126,7 @@ right, click Settings Keyboard shortcuts.</p>
 <p>Ctrl + Shift + 8</p>
 <p>Indent / dedent list item</p>
 <p>Ctrl + ] / [</p>
-<h5 id="mac-shortcuts-1">Mac shortcuts</h5>
+<h4 id="mac-shortcuts-1">Mac shortcuts</h4>
 <p>Navigation</p>
 <p>Navigate to next/previous note</p>
 <p>j / k</p>
@@ -5134,13 +5147,12 @@ right, click Settings Keyboard shortcuts.</p>
 <p>⌘ + a</p>
 <p>Open keyboard shortcut help</p>
 <p>?</p>
-<p>Send feedback</p>
 <p>@</p>
 <p>Actions</p>
 <p>Archive note</p>
 <p>e</p>
 <p>Trash note</p>
-<h2 id="section-3"></h2>
+<p>#</p>
 <p>Pin or unpin notes</p>
 <p>f</p>
 <p>Select note</p>
@@ -5157,12 +5169,12 @@ right, click Settings Keyboard shortcuts.</p>
 <p>⌘ + Shift + 8</p>
 <p>Indent / dedent list item</p>
 <p>⌘ + ] / [</p>
-<h3 id="miscellaneous">Miscellaneous</h3>
-<h4 id="create-or-edit-a-note-miscellaneous">Create or edit a note
-(Miscellaneous)</h4>
+<h2 id="miscellaneous">Miscellaneous</h2>
+<h3 id="create-or-edit-a-note-miscellaneous">Create or edit a note
+(Miscellaneous)</h3>
 <p>You can write or say notes in Keep and find them from any device.
 Learn how to create and edit notes using your Google Assistant.</p>
-<h5 id="write-a-note-2">Write a note</h5>
+<h4 id="write-a-note-2">Write a note</h4>
 <ul>
 <li>On your computer, go to <a href="https://keep.google.com/">Google
 Keep</a>.</li>
@@ -5170,7 +5182,7 @@ Keep</a>.</li>
 <li>Add a note and a title.</li>
 <li>Click Done.</li>
 </ul>
-<h5 id="edit-a-note-3">Edit a note</h5>
+<h4 id="edit-a-note-3">Edit a note</h4>
 <ul>
 <li>On your computer, go to <a href="https://keep.google.com/">Google
 Keep</a>.</li>
@@ -5182,8 +5194,8 @@ Keep</a>.</li>
 </ul></li>
 <li>Click Done.</li>
 </ul>
-<h5 id="write-a-note-with-formatted-text-2">Write a note with formatted
-text</h5>
+<h4 id="write-a-note-with-formatted-text-2">Write a note with formatted
+text</h4>
 <ul>
 <li>On your computer, go to <a href="http://keep.google.com">Google
 Keep</a>.</li>
@@ -5200,7 +5212,7 @@ in formatted text in Keep, click one text format first, and anything you
 type afterward automatically follows that format.</li>
 </ul></li>
 </ul>
-<h5 id="create-a-new-list-5">Create a new list</h5>
+<h4 id="create-a-new-list-5">Create a new list</h4>
 <ul>
 <li>On your computer, go to <a href="http://keep.google.com">Google
 Keep</a>.</li>
@@ -5210,7 +5222,7 @@ Keep</a>.</li>
 <li>To add a new list item, click List item .</li>
 <li>Click Close.</li>
 </ul>
-<h5 id="remove-formatting-3">Remove formatting</h5>
+<h4 id="remove-formatting-3">Remove formatting</h4>
 <ul>
 <li><p>On your computer, go to <a href="http://keep.google.com">Google
 Keep</a>.</p></li>
@@ -5221,13 +5233,13 @@ style:</p></li>
 <li><p>Click the paragraph with a heading style.</p></li>
 <li><p>Click Format .</p></li>
 </ul>
-<h6 id="related-articles-6">Related articles</h6>
+<h5 id="related-articles-6">Related articles</h5>
 <ul>
 <li>Create notes &amp; lists with your voice</li>
 <li>Make a list</li>
 </ul>
-<h4 id="migrate-from-the-keep-chrome-app">Migrate from the Keep Chrome
-app</h4>
+<h3 id="migrate-from-the-keep-chrome-app">Migrate from the Keep Chrome
+app</h3>
 <p>Support ended for the Google Keep Chrome app in early 2021. We have
 moved <a
 href="https://blog.chromium.org/2016/08/from-chrome-apps-to-web.html">Chrome
@@ -5241,7 +5253,7 @@ available.</li>
 Tip: We encourage you to use the web version of Keep at <a
 href="http://keep.google.com/">keep.google.com</a>.</li>
 </ul>
-<h5 id="use-keep.google.com">Use keep.google.com</h5>
+<h4 id="use-keep.google.com">Use keep.google.com</h4>
 <p>You can use Google Keep on the Web.</p>
 <ul>
 <li>On your computer, go to <a
@@ -5266,8 +5278,8 @@ href="http://keep.google.com/">keep.google.com</a>.</li>
 <li>Select Open as window.</li>
 <li>Click Create.</li>
 </ul>
-<h5 id="create-a-bookmark-to-keep.google.com">Create a bookmark to
-keep.google.com</h5>
+<h4 id="create-a-bookmark-to-keep.google.com">Create a bookmark to
+keep.google.com</h4>
 <p>On your Chrome browser, create a bookmark to Google Keep:</p>
 <ul>
 <li>On your computer, go to <a
@@ -5280,12 +5292,12 @@ href="https://keep.google.com/">keep.google.com</a>.</li>
 </ul></li>
 <li>Click Done.</li>
 </ul>
-<h4 id="use-google-keep-with-a-screen-reader">Use Google Keep with a
-screen reader</h4>
-<h5 id="introduction">Introduction</h5>
+<h3 id="use-google-keep-with-a-screen-reader">Use Google Keep with a
+screen reader</h3>
+<h4 id="introduction">Introduction</h4>
 <p>You can use Google Keep to create, edit, share, and organize notes
 and checklists.</p>
-<h5 id="topics">Topics</h5>
+<h4 id="topics">Topics</h4>
 <ul>
 <li>Quick start</li>
 <li>Getting started
@@ -5312,7 +5324,7 @@ and checklists.</p>
 </ul></li>
 <li>Related resources</li>
 </ul>
-<h5 id="quick-start">Quick start</h5>
+<h4 id="quick-start">Quick start</h4>
 <p>To create a new note:</p>
 <ul>
 <li><p>On your computer, open <a href="https://keep.google.com/">Google
@@ -5334,9 +5346,9 @@ the focus isn’t in edit field:</p>
 <li><p>To display the keyboard shortcuts, press Ctrl + Slash (Command +
 Slash on Mac).</p></li>
 </ul>
-<h5 id="getting-started">Getting started</h5>
-<h6 id="recommended-browser-screen-readers">Recommended browser &amp;
-screen readers</h6>
+<h4 id="getting-started">Getting started</h4>
+<h5 id="recommended-browser-screen-readers">Recommended browser &amp;
+screen readers</h5>
 <p>To access Google Keep with a screen reader, it’s recommended to use
 Chrome and:</p>
 <ul>
@@ -5344,8 +5356,8 @@ Chrome and:</p>
 <li>ChromeVox on ChromeOS</li>
 <li>VoiceOver on MacOS</li>
 </ul>
-<h6 id="use-keep-as-a-web-application">Use Keep as a web
-application</h6>
+<h5 id="use-keep-as-a-web-application">Use Keep as a web
+application</h5>
 <p>To use Keep as a web application:</p>
 <ul>
 <li>Turn off the screen reader web browsing shortcuts. For details, go
@@ -5356,7 +5368,7 @@ Use keyboard shortcuts. Tip: Occasionally, you’ll need to use Keep as a
 web page and employ screen reader browser commands. We’ll indicate these
 instances as they occur.</li>
 </ul>
-<h6 id="set-up-your-screen-reader">Set up your screen reader</h6>
+<h5 id="set-up-your-screen-reader">Set up your screen reader</h5>
 <p>To use Keep as a web application, turn off [toggle name].</p>
 <ul>
 <li>JAWS:
@@ -5381,7 +5393,7 @@ keyboard.</li>
 <li>Press Left + Right arrow until you hear “Quicknav off.”</li>
 </ul></li>
 </ul>
-<h6 id="about-the-ui">About the UI</h6>
+<h5 id="about-the-ui">About the UI</h5>
 <p>There are no groups of UI exposed to the screen reader and keyboard
 user, but there are 3 displayed groups that are focused as you press
 “Tab” from the start of the page:</p>
@@ -5443,7 +5455,7 @@ section that receives initial focus</li>
 <li>Six buttons to organize the note</li>
 </ul></li>
 </ul>
-<h6 id="take-a-note">Take a note</h6>
+<h5 id="take-a-note">Take a note</h5>
 <p>To create a new note, you can:</p>
 <ul>
 <li>Type at the initial focus or press Tab and select:
@@ -5465,8 +5477,8 @@ your note to the “Title” edit field.</li>
 <li>Press Enter.</li>
 </ul></li>
 </ul>
-<h5 id="navigate-the-ui">Navigate the UI</h5>
-<h6 id="use-keyboard-shortcuts">Use keyboard shortcuts</h6>
+<h4 id="navigate-the-ui">Navigate the UI</h4>
+<h5 id="use-keyboard-shortcuts">Use keyboard shortcuts</h5>
 <p>To navigate your notes in the current tab, use the keyboard
 shortcuts.</p>
 <ul>
@@ -5503,12 +5515,12 @@ top.</li>
 <li>To close the dialog, press Escape. Tip: To review shortcuts in a
 browser tab, go to Keyboard shortcuts for Google Keep.</li>
 </ul>
-<h6 id="read-lists">Read lists</h6>
+<h5 id="read-lists">Read lists</h5>
 <p>Lists are unique in Keep. They are presented as check boxes followed
 by the name. You should use your screen reader “next item” command to
 read the checked state, then perform “next item” again to read the
 name.</p>
-<h6 id="open-label-tabs">Open label tabs</h6>
+<h5 id="open-label-tabs">Open label tabs</h5>
 <p>You can navigate to label tabs by keyboard, screen reader navigation,
 or the browser address bar.</p>
 <h6 id="keyboard-shortcuts">Keyboard shortcuts</h6>
@@ -5544,8 +5556,8 @@ Tips:</p></li>
 <li><p>To return to previous label tabs in Keep, use the browser back
 shortcut.</p></li>
 </ul>
-<h5 id="complete-common-tasks">Complete common tasks</h5>
-<h6 id="search">Search</h6>
+<h4 id="complete-common-tasks">Complete common tasks</h4>
+<h5 id="search">Search</h5>
 <p>To search your current notes:</p>
 <ul>
 <li><p>On your computer, open <a href="https://keep.google.com/">Google
@@ -5559,7 +5571,7 @@ shortcut.</p></li>
 <li><p>Frequently used search results can be saved in your web browser
 since it’s a unique URL.</p></li>
 </ul>
-<h6 id="change-settings-2">Change settings</h6>
+<h5 id="change-settings-2">Change settings</h5>
 <p>To change Keep settings:</p>
 <ul>
 <li>On your computer, open <a href="https://keep.google.com/">Google
@@ -5580,7 +5592,7 @@ checklist items after they’re checked, uncheck the “Move checked items
 to the bottom” setting.</li>
 </ul></li>
 </ul>
-<h6 id="edit-a-note-4">Edit a note</h6>
+<h5 id="edit-a-note-4">Edit a note</h5>
 <p>To edit a note:</p>
 <ul>
 <li>On your computer, open <a href="https://keep.google.com/">Google
@@ -5603,7 +5615,7 @@ on Mac).</li>
 shown” or “Checkboxes hidden.”</p>
 <p>To stop editing, press Escape. Your changes are automatically
 saved.</p>
-<h6 id="organize-notes">Organize notes</h6>
+<h5 id="organize-notes">Organize notes</h5>
 <h6 id="move">Move</h6>
 <p>You can move notes next to other notes:</p>
 <ul>
@@ -5680,7 +5692,7 @@ reminder.</li>
 </ul></li>
 <li>Optional: To cancel, press keyboard shortcut Escape.</li>
 </ul>
-<h6 id="share-a-note-3">Share a note</h6>
+<h5 id="share-a-note-3">Share a note</h5>
 <p>To share a note:</p>
 <ul>
 <li>On your computer, go to <a href="https://keep.google.com/">Google
@@ -5716,7 +5728,7 @@ email is sent to you with the owner of the note.
 they can modify and share the note without your permission.</li>
 <li>The dialog box also has buttons that can delete collaborators.</li>
 </ul>
-<h5 id="related-resources-10">Related resources</h5>
+<h4 id="related-resources-10">Related resources</h4>
 <ul>
 <li>Keyboard shortcuts for Google Keep</li>
 <li>Create or edit a note</li>

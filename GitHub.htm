@@ -1,8 +1,8 @@
 ﻿<!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US" xml:lang="en-US">
 <head>
   <meta charset="utf-8" />
-  <meta name="generator" content="pandoc 3.12.1" />
+  <meta name="generator" content="pandoc 3.14" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
   <meta name="dcterms.date" content="2026-07-28" />
   <title>GitHub Help Compendium</title>
@@ -36,27 +36,6 @@
       }
       h1 {
         font-size: 1.8em;
-      }
-    }
-    @media print {
-      html {
-        color-scheme: light only;
-      }
-      html, body, pre, code {
-        background-color: transparent;
-      }
-      body, a, a:visited, blockquote {
-        color: black;
-      }
-      pre, code {
-        padding: 0;
-      }
-      p, h2, h3 {
-        orphans: 3;
-        widows: 3;
-      }
-      h2, h3, h4 {
-        page-break-after: avoid;
       }
     }
     p {
@@ -164,6 +143,12 @@
       text-decoration: none;
     }
     span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
     div.columns{display: flex; gap: 1.5em;}
     div.column{flex: auto;}
     @media screen {
@@ -180,7 +165,27 @@
       margin: 0 0.8em 0.2em -1.6em;
       vertical-align: middle;
     }
-  </style>
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
 </head>
 <body>
 <header id="title-block-header">
@@ -2774,7 +2779,6 @@ command and note the output.</p>
 <p>Shell</p>
 <pre><code>git config --get credential.helper
 
-
 git config --get credential.helper</code></pre></li>
 <li><p>If the output confirms that you’re using a credential manager,
 clear the stored credentials for the credential manager.</p>
@@ -2800,7 +2804,6 @@ each repository you access on GitHub, enter the following command.</p>
 <p>Shell</p>
 <pre><code>git config --global credential.https://github.com.useHttpPath true
 
-
 git config --global credential.https://github.com.useHttpPath true</code></pre></li>
 <li><p>For each of your accounts, create a dedicated personal access
 token (classic) with 0 scope. Or, for each of your accounts and for each
@@ -2822,7 +2825,6 @@ command and note the output.</p>
 <p>Shell</p>
 <pre><code>git config --get credential.helper
 
-
 git config --get credential.helper</code></pre></li>
 <li><p>If the output confirms that you’re using a credential manager,
 clear the stored credentials for the credential manager.</p>
@@ -2837,7 +2839,6 @@ command.</li>
 <p>Shell</p>
 <pre><code>echo &quot;protocol=https`nhost=github.com&quot; | git credential-manager erase
 
-
 echo &quot;protocol=https`nhost=github.com&quot; | git credential-manager erase</code></pre>
 <ul>
 <li><p>If the output is 0, you’re using the Windows Credential Manager.
@@ -2849,7 +2850,6 @@ To clear the credentials, enter the following command. Shell</p>
 each repository you access on GitHub, enter the following command.</p>
 <p>Shell</p>
 <pre><code>git config --global credential.https://github.com.useHttpPath true
-
 
 git config --global credential.https://github.com.useHttpPath true</code></pre></li>
 <li><p>For each of your accounts, create a dedicated personal access
@@ -2872,7 +2872,6 @@ command and note the output.</p>
 <p>Shell</p>
 <pre><code>git config --get credential.helper
 
-
 git config --get credential.helper</code></pre></li>
 <li><p>If the output confirms that you’re using a credential manager,
 clear the stored credentials for the credential manager.</p>
@@ -2887,13 +2886,11 @@ command.</li>
 <p>Shell</p>
 <pre><code>echo &quot;protocol=https\nhost=github.com&quot; | git credential-manager erase
 
-
 echo &quot;protocol=https\nhost=github.com&quot; | git credential-manager erase</code></pre></li>
 <li><p>To configure Git to cache credentials for the full remote URL of
 each repository you access on GitHub, enter the following command.</p>
 <p>Shell</p>
 <pre><code>git config --global credential.https://github.com.useHttpPath true
-
 
 git config --global credential.https://github.com.useHttpPath true</code></pre></li>
 <li><p>For each of your accounts, create a dedicated personal access
@@ -2936,7 +2933,6 @@ GitHub.com.</li>
 <p>Shell</p>
 <pre><code>GIT_SSH_COMMAND=&#39;ssh -i PATH/TO/KEY/FILE -o IdentitiesOnly=yes&#39; git clone git@github.com:OWNER/REPOSITORY
 
-
 GIT_SSH_COMMAND=&#39;ssh -i PATH/TO/KEY/FILE -o IdentitiesOnly=yes&#39; git clone git@github.com:OWNER/REPOSITORY</code></pre>
 <h4
 id="contributing-to-multiple-accounts-using-ssh-and-multiple-keys">Contributing
@@ -2973,7 +2969,6 @@ Host github-emu.com
     IdentityFile ~/.ssh/id_ed25519-emu
     IdentitiesOnly yes
 
-
 Host github.com
     IdentityFile ~/.ssh/id_ed25519
     IdentitiesOnly yes
@@ -2992,13 +2987,11 @@ further details</p>
 <p>Shell</p>
 <pre><code>ssh -T git@github.com
 
-
 ssh -T git@github.com</code></pre>
 <p>Test to see if you can connect to (GitHub) using your enterprise with
 managed users SSH key</p>
 <p>Shell</p>
 <pre><code>ssh -T git@github-emu.com
-
 
 ssh -T git@github-emu.com</code></pre></li>
 <li><p>Tell 0 to use the correct key when downloading or uploading a
@@ -3013,7 +3006,6 @@ if one of your organizations is called 0 then to tell 1 to use the host
 </ol>
 <p>Shell</p>
 <pre><code>git config --global url.&quot;git@github-emu.com:octocat-emu/&quot;.insteadOf &quot;git@github.com:octocat-emu/&quot;
-
 
 git config --global url.&quot;git@github-emu.com:octocat-emu/&quot;.insteadOf &quot;git@github.com:octocat-emu/&quot;</code></pre></li>
 </ol>
@@ -6962,7 +6954,6 @@ signing commits or tags.</p>
 <p>Shell</p>
 <pre><code>gpg --list-secret-keys --keyid-format=long
 
-
 gpg --list-secret-keys --keyid-format=long</code></pre>
 <p>Note</p>
 <p>Some GPG installations on Linux may require you to use 0 to view a
@@ -6977,7 +6968,6 @@ you’d like to use. In this example, the GPG key ID is 0:</p>
 sec   4096R/3AA5C34371567BD2 2016-03-10 [expires: 2017-03-10]
 uid                          Hubot &lt;hubot@example.com&gt;
 ssb   4096R/4BB6D45482678BE3 2016-03-10
-
 
 $ gpg --list-secret-keys --keyid-format=long
 /Users/hubot/.gnupg/secring.gpg
@@ -7377,7 +7367,6 @@ you have both a public and private key. A private key is required for
 signing commits or tags.</p>
 <p>Shell</p>
 <pre><code>gpg --list-secret-keys --keyid-format=long
-
 
 gpg --list-secret-keys --keyid-format=long</code></pre>
 <p>Note</p>
@@ -8324,7 +8313,6 @@ the following command:</p>
 <p>Shell</p>
 <pre><code>ssh -vT git@github.com
 
-
 ssh -vT git@github.com</code></pre>
 <p>You should see this output:</p>
 <pre><code>&gt; OpenSSH_8.1p1, LibreSSL 2.7.3
@@ -8347,7 +8335,6 @@ the remote URL to use the “git” user</a>.</p>
 <p>You should verify your connection by typing:</p>
 <p>Shell</p>
 <pre><code>ssh -T git@github.com
-
 
 ssh -T git@github.com</code></pre>
 <p>You should see this output:</p>
@@ -8407,7 +8394,6 @@ unless you override the file name when you generate a key.</p>
 0:</p>
 <p>Shell</p>
 <pre><code>ssh -vT git@github.com
-
 
 ssh -vT git@github.com</code></pre>
 <p>You’ll see output like this:</p>
@@ -8747,9 +8733,7 @@ custom-named SSH key. To do so, type the default file location and
 replace id_ALGORITHM with your custom key name.</p>
 <pre><code>&gt; Enter a file in which to save the key (/Users/YOU/.ssh/id_ALGORITHM): [Press enter]
 
-
 &gt; Enter file in which to save the key (/c/Users/YOU/.ssh/id_ALGORITHM):[Press enter]
-
 
 &gt; Enter a file in which to save the key (/home/YOU/.ssh/id_ALGORITHM):[Press enter]</code></pre></li>
 <li><p>At the prompt, type a secure passphrase. For more information,
@@ -8899,9 +8883,7 @@ Unknown key type</a>.</p>
 with the email address associated with your GitHub account.</p>
 <pre><code>ssh-keygen -t ed25519-sk -C &quot;your_email@example.com&quot;
 
-
 ssh-keygen -t ed25519-sk -C &quot;your_email@example.com&quot;
-
 
 ssh-keygen -t ed25519-sk -C &quot;your_email@example.com&quot;</code></pre>
 <p>Note</p>
@@ -8915,9 +8897,7 @@ key.</p></li>
 press Enter to accept the default file location.</p>
 <pre><code>&gt; Enter a file in which to save the key (/Users/YOU/.ssh/id_ed25519_sk): [Press enter]
 
-
 &gt; Enter a file in which to save the key (c:\Users\YOU\.ssh\id_ed25519_sk):[Press enter]
-
 
 &gt; Enter a file in which to save the key (/home/YOU/.ssh/id_ed25519_sk):[Press enter]</code></pre></li>
 <li><p>When you are prompted to type a passphrase, press
@@ -9640,7 +9620,6 @@ sense.</p>
   &amp;expires_in=45
   &amp;contents=read
 
-
 https://github.com/settings/personal-access-tokens/new
   ?name=Repo-reading+token
   &amp;description=Just+contents:read
@@ -10231,12 +10210,6 @@ password</strong>.</li>
 the “Keychain Access” dialog box.</li>
 <li>Your password will be revealed.</li>
 </ol>
-<p>If you lose your SSH key passphrase, there’s no way to recover it.
-You’ll need to <a
-href="#generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent">generate
-a brand new SSH keypair</a> or <a
-href="https://docs.github.com/en/get-started/git-basics/about-remote-repositories#cloning-with-https-urls">switch
-to HTTPS cloning</a> so you can use a personal access token instead.</p>
 <p>If you lose your SSH key passphrase, there’s no way to recover it.
 You’ll need to <a
 href="#generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent">generate
@@ -15815,7 +15788,6 @@ signing commits or tags.</p>
 <p>Shell</p>
 <pre><code>gpg --list-secret-keys --keyid-format=long
 
-
 gpg --list-secret-keys --keyid-format=long</code></pre>
 <p>Note</p>
 <p>Some GPG installations on Linux may require you to use 0 to view a
@@ -15830,7 +15802,6 @@ you’d like to use. In this example, the GPG key ID is 0:</p>
 sec   4096R/3AA5C34371567BD2 2016-03-10 [expires: 2017-03-10]
 uid                          Hubot &lt;hubot@example.com&gt;
 ssb   4096R/4BB6D45482678BE3 2016-03-10
-
 
 $ gpg --list-secret-keys --keyid-format=long
 /Users/hubot/.gnupg/secring.gpg
@@ -15892,7 +15863,6 @@ signing commits or tags.</p>
 <p>Shell</p>
 <pre><code>gpg --list-secret-keys --keyid-format=long
 
-
 gpg --list-secret-keys --keyid-format=long</code></pre>
 <p>Note</p>
 <p>Some GPG installations on Linux may require you to use 0 to view a
@@ -15907,7 +15877,6 @@ you’d like to use. In this example, the GPG key ID is 0:</p>
 sec   4096R/3AA5C34371567BD2 2016-03-10 [expires: 2017-03-10]
 uid                          Hubot &lt;hubot@example.com&gt;
 ssb   4096R/4BB6D45482678BE3 2016-03-10
-
 
 $ gpg --list-secret-keys --keyid-format=long
 /Users/hubot/.gnupg/secring.gpg
@@ -15955,7 +15924,6 @@ signing commits or tags.</p>
 <p>Shell</p>
 <pre><code>gpg --list-secret-keys --keyid-format=long
 
-
 gpg --list-secret-keys --keyid-format=long</code></pre>
 <p>Note</p>
 <p>Some GPG installations on Linux may require you to use 0 to view a
@@ -15970,7 +15938,6 @@ you’d like to use. In this example, the GPG key ID is 0:</p>
 sec   4096R/3AA5C34371567BD2 2016-03-10 [expires: 2017-03-10]
 uid                          Hubot &lt;hubot@example.com&gt;
 ssb   4096R/4BB6D45482678BE3 2016-03-10
-
 
 $ gpg --list-secret-keys --keyid-format=long
 /Users/hubot/.gnupg/secring.gpg
@@ -16151,7 +16118,6 @@ passphrases</a>.</p>
 <p>Shell</p>
 <pre><code>ssh -T git@github.com
 # Attempts to ssh to GitHub
-
 
 ssh -T git@github.com
 # Attempts to ssh to GitHub</code></pre>
@@ -18853,7 +18819,6 @@ slug of your enterprise.</p>
   -H &quot;X-GitHub-Api-Version: 2022-11-28&quot; \
   /enterprises/ENTERPRISE/settings/billing/cost-centers
 
-
 gh api \
   -H &quot;Accept: application/vnd.github+json&quot; \
   -H &quot;X-GitHub-Api-Version: 2022-11-28&quot; \
@@ -18898,7 +18863,6 @@ appropriate values.</p>
   /enterprises/ENTERPRISE/settings/billing/cost-centers \
    -f &#39;name=NAME&#39;
 
-
 gh api \
   --method POST \
   -H &quot;Accept: application/vnd.github+json&quot; \
@@ -18935,7 +18899,6 @@ values.</p>
     &quot;ORG-1&quot;
   ]
 }&#39;
-
 
 gh api \
   --method POST \
@@ -18992,7 +18955,6 @@ with appropriate values.</p>
   -F budget_amount=1000.0 \
   -F prevent_further_usage=true \
   -f budget_alerting=&#39;{&quot;will_alert&quot;:true,&quot;alert_recipients&quot;:[&quot;USERNAME&quot;]}&#39;
-
 
 gh api \
   --method POST \
@@ -27130,7 +27092,6 @@ body:
     validations:
       required: false
 
-
 name: Bug Report
 description: File a bug report.
 title: &quot;[Bug]: &quot;
@@ -27249,7 +27210,6 @@ contact_links:
   - name: GitHub Security Bug Bounty
     url: https://bounty.github.com/
     about: Please report security vulnerabilities here.
-
 
 blank_issues_enabled: false
 contact_links:
@@ -28368,7 +28328,6 @@ the user for completing the form.</p>
   attributes:
     value: &quot;Thanks for completing our form!&quot;
 
-
 - type: textarea
   attributes:
     label: Operating System
@@ -28461,7 +28420,6 @@ Markdown headers, wrap your text in quotes.</p>
     value: |
       Thanks for taking the time to fill out this bug report.
 
-
 body:
 - type: markdown
   attributes:
@@ -28516,7 +28474,6 @@ false</li>
   validations:
     required: true
 
-
 body:
 - type: textarea
   id: repro
@@ -28565,7 +28522,6 @@ false</li>
     placeholder: &quot;Example: Whenever I visit the personal account page (1-2 times a week)&quot;
   validations:
     required: true
-
 
 body:
 - type: input
@@ -28617,7 +28573,6 @@ false</li>
     default: 0
   validations:
     required: true
-
 
 body:
 - type: dropdown
@@ -28674,7 +28629,6 @@ false</li>
       - label: macOS
       - label: Windows
       - label: Linux
-
 
 body:
 - type: checkboxes
@@ -28733,7 +28687,6 @@ String</li>
   validations:
     required: false
     accept: &quot;.png,.jpg,.gif,.log,.txt,.zip&quot;
-
 
 body:
 - type: upload
@@ -28842,7 +28795,6 @@ body:
     validations:
       required: false
 
-
 name: Bug Report
 description: File a bug report.
 title: &quot;[Bug]: &quot;
@@ -28922,7 +28874,6 @@ key-value pairs.</p>
 <pre><code>name:
 description:
 body:
-
 
 name:
 description:
@@ -29014,7 +28965,6 @@ Example:
 &lt;!--
 Links? References? Anything that will give us more context about the issue that you are encountering!
 --&gt;
-
 
 ---
 name: 🐞 Bug
@@ -29112,7 +29062,6 @@ body:
       Tip: You can attach images or log files by clicking this area to highlight it and then dragging files in.
   validations:
     required: false
-
 
 name: 🐞 Bug
 description: File a bug/issue
@@ -30789,7 +30738,6 @@ body:
         ### The thrilling conclusion
         _to our template_
 
-
 title: &quot;[General] &quot;
 labels: [&quot;General Introduction&quot;]
 body:
@@ -30858,7 +30806,6 @@ body:
     placeholder: &quot;Adding a CODE_OF_CONDUCT.md file would be a great idea.&quot;
   validations:
     required: true
-
 
 body:
 - type: input
@@ -33141,7 +33088,6 @@ commands.</p>
 <pre><code>git add . -u
 git commit -m &quot;Saving files before refreshing line endings&quot;
 
-
 git add . -u
 git commit -m &quot;Saving files before refreshing line endings&quot;</code></pre></li>
 <li><p>To update all files on the current branch to reflect the new
@@ -33149,20 +33095,17 @@ configuration, run the following command.</p>
 <p>Shell</p>
 <pre><code>git add --renormalize .
 
-
 git add --renormalize .</code></pre></li>
 <li><p>To display the rewritten, normalized files, run the following
 command.</p>
 <p>Shell</p>
 <pre><code>git status
 
-
 git status</code></pre></li>
 <li><p>Optionally, to commit any outstanding changes in your repository,
 run the following command.</p>
 <p>Shell</p>
 <pre><code>git commit -m &quot;Normalize all the line endings&quot;
-
 
 git commit -m &quot;Normalize all the line endings&quot;</code></pre></li>
 </ol>
@@ -33669,7 +33612,6 @@ prompt box, enter the following prompt:</p>
 <p>Text</p>
 <pre><code>   Can you summarize the key points and next steps from this issue?
 
-
    Can you summarize the key points and next steps from this issue?</code></pre>
 <ol start="5" type="1">
 <li>Read through the context Copilot provided, along with the comments
@@ -33732,7 +33674,6 @@ like this, with your GitHub username instead of 1:</p>
 <p>Shell</p>
 <pre><code>git clone https://github.com/YOUR-USERNAME/docs
 
-
 git clone https://github.com/YOUR-USERNAME/docs</code></pre></li>
 <li><p>Press <strong>Enter</strong>. Your local clone will be
 created.</p></li>
@@ -33745,7 +33686,6 @@ name</strong> in your fork. Using a topic branch lets you keep your work
 separate from the default branch of the repository.</p>
 <p>Shell</p>
 <pre><code>git checkout -b YOUR_TOPIC_BRANCH
-
 
 git checkout -b YOUR_TOPIC_BRANCH</code></pre>
 <p>After switching to your topic branch, open your favorite text editor
@@ -33773,7 +33713,6 @@ changes in separate commits.</p>
 <pre><code>git add .
 git commit -m &quot;a short description of the change&quot;
 
-
 git add .
 git commit -m &quot;a short description of the change&quot;</code></pre>
 <p>Try to keep commit description lines under 72 characters for better
@@ -33781,7 +33720,6 @@ readability. When you’ve finished committing your local changes and are
 ready to push them to GitHub, push your changes to the remote.</p>
 <p>Shell</p>
 <pre><code>git push
-
 
 git push</code></pre>
 <h4 id="submitting-a-pull-request">Submitting a pull request</h4>
@@ -33960,7 +33898,6 @@ following starter content.</p>
        A log of the repositories I&#39;ve starred.
      &lt;/body&gt;
    &lt;/html&gt;
-
 
    &lt;!DOCTYPE html&gt;
    &lt;html lang=&quot;en&quot;&gt;
@@ -34432,7 +34369,6 @@ Add the following workflow content.</p>
            id: deployment
            uses: actions/deploy-pages@v4
 
-
    name: Deploy to GitHub Pages
 
    on:
@@ -34580,7 +34516,6 @@ prompt.</p>
 <p>Text</p>
 <pre><code>What do I need to install to develop this project locally?
 
-
 What do I need to install to develop this project locally?</code></pre>
 <p>For this example, Copilot will say that this project needs Node.js.
 Node.js allows you to run JavaScript code on your computer and provides
@@ -34608,7 +34543,6 @@ dependencies using npm, the Node.js package manager.</p>
 <li><p>In the terminal tab, paste the following command.</p>
 <p>Bash</p>
 <pre><code>npm install
-
 
 npm install</code></pre></li>
 </ol>
@@ -34638,7 +34572,6 @@ command. Enter the following command in your terminal.</p>
 <p>Bash</p>
 <pre><code>npm start
 
-
 npm start</code></pre></li>
 <li><p>To identify where the local server is available, review the
 terminal output. You’ll see that the local server is available on <a
@@ -34659,7 +34592,6 @@ configuration files for available commands. You can also ask Copilot Chat with t
 prompt.</p>
 <p>Text</p>
 <pre><code>How do I start this project locally?
-
 
 How do I start this project locally?</code></pre>
 <h4 id="whats-next">What’s next?</h4>
@@ -35506,7 +35438,6 @@ source projects written in the Python programming language.</p>
 <p>Text</p>
 <pre><code> I&#39;m looking for a list of open source projects written in Python that are accepting new contributors. Narrow down the list to repositories that use the 0 or 1 labels and have over 100 stars on GitHub.
 
-
  I&#39;m looking for a list of open source projects written in Python that are accepting new contributors. Narrow down the list to repositories that use the 0 or 1 labels and have over 100 stars on GitHub.</code></pre>
 <p>Using the 0 and 1 labels in the search will help Copilot filter for
 repositories that open for first-time contributors. After searching,
@@ -35793,7 +35724,6 @@ list.</p></li>
    cell.classes.add(&quot;black&quot;);
 }
 
-
 if (Math.random() &lt; INVERT_PROBABILITY) {
    cell.classes.add(&quot;black&quot;);
 }</code></pre>
@@ -35961,7 +35891,6 @@ changes:</p>
 
 This is a demo project for learning how to use Git.
 
-
 Hello, World!
 
 This is a demo project for learning how to use Git.</code></pre></li>
@@ -36034,7 +35963,6 @@ command:</p>
 <p>Shell</p>
 <pre><code>gh auth login
 
-
 gh auth login</code></pre>
 <p>Choose to authenticate with <strong>GitHub.com</strong>, then follow
 the on-screen prompts.</p></li>
@@ -36052,14 +35980,12 @@ Copilot to explain it with the following command:</p>
 <p>Shell</p>
 <pre><code>gh copilot explain &quot;git blame&quot;
 
-
 gh copilot explain &quot;git blame&quot;</code></pre>
 <p>Copilot will tell us that 0 provides a detailed history of a file,
 showing the author and commit that last modified each line in the file.
 Try it yourself with the following command:</p>
 <p>Shell</p>
 <pre><code>git blame README.md
-
 
 git blame README.md</code></pre>
 <p>This is a great tool, but as you can imagine, the blame for a file
@@ -36069,14 +35995,12 @@ the right command:</p>
 <p>Shell</p>
 <pre><code>gh copilot suggest &quot;Show me the blame for line 1 of README.md&quot;
 
-
 gh copilot suggest &quot;Show me the blame for line 1 of README.md&quot;</code></pre>
 <p>When Copilot asks what kind of command you’re looking for, use your
 arrow keys to choose <strong>git command</strong>, then press 0. Copilot
 will then suggest the following command:</p>
 <p>Shell</p>
 <pre><code>git blame -L 1,1 README.md
-
 
 git blame -L 1,1 README.md</code></pre>
 <p>Use your arrow keys to choose <strong>Execute command</strong>, then
@@ -39545,12 +39469,10 @@ file. This program simulates a dice battle between two players.</p>
 <p>Shell</p>
 <pre><code>py bugged_dice_battle.py
 
-
 py bugged_dice_battle.py</code></pre>
 <p>Mac or Linux:</p>
 <p>Shell</p>
 <pre><code>python bugged_dice_battle.py
-
 
 python bugged_dice_battle.py</code></pre></li>
 <li><p>Press 0 to run the program.</p></li>
@@ -39567,7 +39489,6 @@ then paste and send the following prompt:</p>
 <pre><code>Explain in depth why my code produces the following error and how I can fix it:
 
 TypeError: can only concatenate str (not &quot;int&quot;) to str
-
 
 Explain in depth why my code produces the following error and how I can fix it:
 
@@ -39597,12 +39518,10 @@ Windows:</p>
 <p>Shell</p>
 <pre><code>py bugged_factorial_finder.py
 
-
 py bugged_factorial_finder.py</code></pre>
 <p>Mac or Linux:</p>
 <p>Shell</p>
 <pre><code>python bugged_factorial_finder.py
-
 
 python bugged_factorial_finder.py</code></pre></li>
 <li><p>Press 0 to run the program. Unfortunately, the code isn’t working
@@ -39614,7 +39533,6 @@ but the output is much higher than that.</p></li>
 following prompt:</p>
 <p>Text</p>
 <pre><code>Why is the output of this code so much higher than expected? Please explain in depth and suggest a solution.
-
 
 Why is the output of this code so much higher than expected? Please explain in depth and suggest a solution.</code></pre>
 <p>Copilot will point out that, because we’re using the 0 operator,
@@ -39633,7 +39551,6 @@ Copilot the following prompt:</p>
 <pre><code>Explain in depth why my code produces the following error and how I can fix it:
 
 YOUR-ERROR-MESSAGE
-
 
 Explain in depth why my code produces the following error and how I can fix it:
 
@@ -40243,7 +40160,6 @@ href="#managing-your-theme-settings">Managing your theme settings</a>.
     &lt;img alt=&quot;YOUR-ALT-TEXT&quot; src=&quot;YOUR-DEFAULT-IMAGE&quot;&gt;
    &lt;/picture&gt;
 
-
    &lt;picture&gt;
 
     &lt;img alt=&quot;YOUR-ALT-TEXT&quot; src=&quot;YOUR-DEFAULT-IMAGE&quot;&gt;
@@ -40335,7 +40251,6 @@ example.</p>
 <pre><code>   My top THINGS-TO-RANK
 
    YOUR TABLE
-
 
    My top THINGS-TO-RANK
 
@@ -40596,7 +40511,6 @@ the top of the file view.]</p>
 <p>Text</p>
 <pre><code>Explain this program.
 
-
 Explain this program.</code></pre>
 <h5 id="understanding-project-licensing">2. Understanding project
 licensing</h5>
@@ -40634,7 +40548,6 @@ window, followed by this prompt:</p>
 <p>Text</p>
 <pre><code>Wrap the Python code above in a function.
 
-
 Wrap the Python code above in a function.</code></pre>
 <p>Copilot will generate code that looks something like this:</p>
 <p>Python</p>
@@ -40647,7 +40560,6 @@ Wrap the Python code above in a function.</code></pre>
         factorial *= i
 
     return factorial
-
 
 def calculate_factorial(number):
     # Initialize the factorial result to 1
@@ -40666,7 +40578,6 @@ Python program:</p>
 print(calculate_factorial(7))
 print(calculate_factorial(9))
 print(calculate_factorial(10))
-
 
 print(calculate_factorial(5))
 print(calculate_factorial(7))
@@ -40700,7 +40611,6 @@ print(calculate_factorial(7))
 print(calculate_factorial(9))
 print(calculate_factorial(10))
 
-
 def calculate_factorial(number):
     # Initialize the factorial result to 1
     factorial = 1
@@ -40726,7 +40636,6 @@ href="https://github.com/copilot">Copilot Chat</a>, then ask:</p>
 <p>Text</p>
 <pre><code>Is there a Python library with a function for calculating a factorial?
 
-
 Is there a Python library with a function for calculating a factorial?</code></pre>
 <p>Copilot will tell us a factorial function is included in the <a
 href="https://docs.python.org/3/library/math.html">0</a> module from the
@@ -40750,7 +40659,6 @@ Copilot for help.</p>
 ask:</p>
 <p>Text</p>
 <pre><code>Find the GitHub repository containing the code for the math module in Python.
-
 
 Find the GitHub repository containing the code for the math module in Python.</code></pre>
 <p>Copilot will tell you that the 0 module is defined in <a
@@ -40778,7 +40686,6 @@ ask:</p>
 <p>Text</p>
 <pre><code>How do I use the factorial function of the math module in my Python project?
 
-
 How do I use the factorial function of the math module in my Python project?</code></pre>
 <p>Copilot will then suggest a version of the following code:</p>
 <p>Python</p>
@@ -40789,7 +40696,6 @@ number = 5
 result = math.factorial(number)
 
 print(f&quot;The factorial of {number} is {result}&quot;)
-
 
 import math
 
@@ -40857,7 +40763,6 @@ changes and offer a second perspective.</p>
 following.</p>
 <p>Text</p>
 <pre><code>Review my changes for bugs, missing error handling, and accessibility issues.
-
 
 Review my changes for bugs, missing error handling, and accessibility issues.</code></pre></li>
 <li><p>Read the suggestions and decide which ones improve your feature.
@@ -41242,7 +41147,6 @@ writing more code yourself.</p>
     }
 }
 
-
 {
     &quot;github.copilot.enable&quot;: {
         &quot;*&quot;: false
@@ -41268,7 +41172,6 @@ Do not provide code snippets, even if I ask you for implementation advice in my 
 Whenever possible, share links to relevant external documentation and sources of truth.
 
 At the end of every response, add &quot;Always check the correctness of AI-generated responses.&quot;
-
 
 I am learning to code. You are to act as a tutor; assume I am a beginning coder. Teach me coding concepts and best practices, but do not provide solutions. Explain code conceptually and help me understand what is happening in the code without giving answers.
 
@@ -42541,7 +42444,6 @@ a prompt like the following.</p>
 
 Use the code written in https://docs.github.com/get-started/start-your-journey/creating-and-changing-your-code.
 
-
 Create a starred repositories page for my software project. Add:
 - events.json with sample data for a few starred repositories
 - style.css to style a simple list
@@ -42562,7 +42464,6 @@ sample data. Save the file.</p>
      { &quot;name&quot;: &quot;github/docs&quot;, &quot;starred&quot;: &quot;2024-02-02&quot; },
      { &quot;name&quot;: &quot;octo-org/octo-repo&quot;, &quot;starred&quot;: &quot;2024-03-21&quot; }
    ]
-
 
    [
      { &quot;name&quot;: &quot;octocat/Hello-World&quot;, &quot;starred&quot;: &quot;2024-01-15&quot; },
@@ -42587,7 +42488,6 @@ li {
   padding: 0.5rem 0;
   border-bottom: 1px solid #ddd;
 }
-
 
 body {
   font-family: sans-serif;
@@ -42616,7 +42516,6 @@ li {
     });
   });
 
-
 fetch(&quot;events.json&quot;)
   .then((response) =&gt; response.json())
   .then((events) =&gt; {
@@ -42644,7 +42543,6 @@ file.</p>
     &lt;script src=&quot;script.js&quot;&gt;&lt;/script&gt;
   &lt;/body&gt;
 &lt;/html&gt;
-
 
 &lt;!DOCTYPE html&gt;
 &lt;html lang=&quot;en&quot;&gt;
@@ -44457,8 +44355,6 @@ Desktop will direct you to a blank issue on GitHub.</p>
 <li><p>Click <strong>Preview Pull Request</strong>. GitHub Desktop will
 open a preview dialog showing the diff of the changes between your
 current branch and the base branch.</p>
-<p>[Image: Screenshot of the “No local changes” view. A button, labeled
-“Preview Pull Request”, is highlighted with an orange outline.]</p>
 <p>[Image: Screenshot of the “No local changes” view. A button, labeled
 “Preview Pull Request”, is highlighted with an orange outline.]</p>
 <p>Alternatively, to go straight to GitHub to create your pull request,
@@ -51720,9 +51616,7 @@ jobs:
               }
             }&#39; -f project=$PROJECT_ID -f item=$ITEM_ID -f status_field=$STATUS_FIELD_ID -f status_value=${{ env.TODO_OPTION_ID }} -f date_field=$DATE_FIELD_ID -f date_value=$DATE --silent
 
-
 name: Add PR to project
-
 
 on:
   pull_request:
@@ -52142,7 +52036,6 @@ jobs:
                 }
               }
             }&#39; -f project=$PROJECT_ID -f item=$ITEM_ID -f status_field=$STATUS_FIELD_ID -f status_value=${{ env.TODO_OPTION_ID }} -f date_field=$DATE_FIELD_ID -f date_value=$DATE --silent
-
 
 name: Add PR to project
 on:
@@ -57203,7 +57096,6 @@ project number of 5.</p>
   --header &#39;Authorization: Bearer TOKEN&#39; \
   --data &#39;{&quot;query&quot;:&quot;query{organization(login: \&quot;ORGANIZATION\&quot;) {projectV2(number: NUMBER){id}}}&quot;}&#39;
 
-
 gh api graphql -f query=&#39;
   query{
     organization(login: &quot;ORGANIZATION&quot;){
@@ -57220,7 +57112,6 @@ organization. For example, 1.</p>
   --url 0 \
   --header &#39;Authorization: Bearer TOKEN&#39; \
   --data &#39;{&quot;query&quot;:&quot;{organization(login: \&quot;ORGANIZATION\&quot;) {projectsV2(first: 20) {nodes {id title}}}}&quot;}&#39;
-
 
 gh api graphql -f query=&#39;
   query{
@@ -57246,7 +57137,6 @@ URL. For example, 3 has a project number of 5.</p>
   --header &#39;Authorization: Bearer TOKEN&#39; \
   --data &#39;{&quot;query&quot;:&quot;query{user(login: \&quot;USER\&quot;) {projectV2(number: NUMBER){id}}}&quot;}&#39;
 
-
 gh api graphql -f query=&#39;
   query{
     user(login: &quot;USER&quot;){
@@ -57262,7 +57152,6 @@ Replace 0 with your username. For example, 1.</p>
   --url 0 \
   --header &#39;Authorization: Bearer TOKEN&#39; \
   --data &#39;{&quot;query&quot;:&quot;{user(login: \&quot;USER\&quot;) {projectsV2(first: 20) {nodes {id title}}}}&quot;}&#39;
-
 
 gh api graphql -f query=&#39;
   query{
@@ -57288,7 +57177,6 @@ node ID of your project.</p>
   --url 0 \
   --header &#39;Authorization: Bearer TOKEN&#39; \
   --data &#39;{&quot;query&quot;:&quot;query{ node(id: \&quot;PROJECT_ID\&quot;) { ... on ProjectV2 { fields(first: 20) { nodes { ... on ProjectV2Field { id name } ... on ProjectV2IterationField { id name configuration { iterations { startDate id }}} ... on ProjectV2SingleSelectField { id name options { id name }}}}}}}&quot;}&#39;
-
 
 gh api graphql -f query=&#39;
   query{
@@ -57384,7 +57272,6 @@ field’s options, you can make use of the 0 object.</p>
   --header &#39;Authorization: Bearer TOKEN&#39; \
   --data &#39;{&quot;query&quot;:&quot;query{ node(id: \&quot;PROJECT_ID\&quot;) { ... on ProjectV2 { fields(first: 20) { nodes { ... on ProjectV2FieldCommon { id name }}}}}}&quot;}&#39;
 
-
 gh api graphql -f query=&#39;
   query{
   node(id: &quot;PROJECT_ID&quot;) {
@@ -57446,7 +57333,6 @@ fields of the project. Replace 0 with the node ID of your project.</p>
   --url 0 \
   --header &#39;Authorization: Bearer TOKEN&#39; \
   --data &#39;{&quot;query&quot;:&quot;query{ node(id: \&quot;PROJECT_ID\&quot;) { ... on ProjectV2 { items(first: 20) { nodes{ id fieldValues(first: 8) { nodes{ ... on ProjectV2ItemFieldTextValue { text field { ... on ProjectV2FieldCommon { name }}} ... on ProjectV2ItemFieldDateValue { date field { ... on ProjectV2FieldCommon { name } } } ... on ProjectV2ItemFieldSingleSelectValue { name field { ... on ProjectV2FieldCommon { name }}}}} content{ ... on DraftIssue { title body } ...on Issue { title assignees(first: 10) { nodes{ login }}} ...on PullRequest { title assignees(first: 10) { nodes{ login }}}}}}}}}&quot;}&#39;
-
 
 gh api graphql -f query=&#39;
   query{
@@ -57528,7 +57414,6 @@ node ID of the issue or pull request that you want to add.</p>
   --header &#39;Authorization: Bearer TOKEN&#39; \
   --data &#39;{&quot;query&quot;:&quot;mutation {addProjectV2ItemById(input: {projectId: \&quot;PROJECT_ID\&quot; contentId: \&quot;CONTENT_ID\&quot;}) {item {id}}}&quot;}&#39;
 
-
 gh api graphql -f query=&#39;
   mutation {
     addProjectV2ItemById(input: {projectId: &quot;PROJECT_ID&quot; contentId: &quot;CONTENT_ID&quot;}) {
@@ -57559,7 +57444,6 @@ want for the new draft issue.</p>
   --header &#39;Authorization: Bearer TOKEN&#39; \
   --data &#39;{&quot;query&quot;:&quot;mutation {addProjectV2DraftIssue(input: {projectId: \&quot;PROJECT_ID\&quot; title: \&quot;TITLE\&quot; body: \&quot;BODY\&quot;}) {projectItem {id}}}&quot;}&#39;
 
-
 gh api graphql -f query=&#39;
   mutation {
     addProjectV2DraftIssue(input: {projectId: &quot;PROJECT_ID&quot; title: &quot;TITLE&quot; body: &quot;BODY&quot;}) {
@@ -57587,7 +57471,6 @@ on GitHub. Modify 3 to make changes to your project’s README.</p>
 --url 0 \
 --header &#39;Authorization: Bearer TOKEN&#39; \
 --data &#39;{&quot;query&quot;:&quot;mutation { updateProjectV2(input: { projectId: \&quot;PROJECT_ID\&quot;, title: \&quot;Project title\&quot;, public: false, readme: \&quot;# Project README\n\nA long description\&quot;, shortDescription: \&quot;A short description\&quot;}) { projectV2 { id, title, readme, shortDescription }}}&quot;}&#39;
-
 
 gh api graphql -f query=&#39;
   mutation {
@@ -57618,7 +57501,6 @@ field that you want to update.</p>
   --url 0 \
   --header &#39;Authorization: Bearer TOKEN&#39; \
   --data &#39;{&quot;query&quot;:&quot;mutation {updateProjectV2ItemFieldValue( input: { projectId: \&quot;PROJECT_ID\&quot; itemId: \&quot;ITEM_ID\&quot; fieldId: \&quot;FIELD_ID\&quot; value: { text: \&quot;Updated text\&quot; }}) { projectV2Item { id }}}&quot;}&#39;
-
 
 gh api graphql -f query=&#39;
   mutation {
@@ -57712,7 +57594,6 @@ you want to delete.</p>
   --header &#39;Authorization: Bearer TOKEN&#39; \
   --data &#39;{&quot;query&quot;:&quot;mutation {deleteProjectV2Item(input: {projectId: \&quot;PROJECT_ID\&quot; itemId: \&quot;ITEM_ID\&quot;}) {deletedItemId}}&quot;}&#39;
 
-
 gh api graphql -f query=&#39;
   mutation {
     deleteProjectV2Item(
@@ -57741,7 +57622,6 @@ owner.</p>
   --header &#39;Authorization: token TOKEN&#39; \
   --header &#39;Accept: application/vnd.github+json&#39;
 
-
 gh api -H &quot;Accept: application/vnd.github+json&quot; /users/GITHUB_OWNER</code></pre>
 <p>To create the project, replace 0 with the node ID of the new project
 owner and replace 1 with a name for the project.</p>
@@ -57749,7 +57629,6 @@ owner and replace 1 with a name for the project.</p>
   --url 0 \
   --header &#39;Authorization: token TOKEN&#39; \
   --data &#39;{&quot;query&quot;:&quot;mutation {createProjectV2(input: {ownerId: \&quot;OWNER_ID\&quot; title: \&quot;PROJECT_NAME\&quot;}) {projectV2 {id}}}&quot;}&#39;
-
 
 gh api graphql -f query=&#39;
   mutation{
@@ -69559,7 +69438,6 @@ resource actions_NSG &#39;Microsoft.Network/networkSecurityGroups@2017-06-01&#39
   }
 }
 
-
 @description(&#39;NSG for outbound rules&#39;)
 param location string
 param nsgName string = &#39;actions_NSG&#39;
@@ -69789,7 +69667,6 @@ databaseId } } ’ Variables { “login”: “ORGANIZATION_LOGIN” }</p></li>
       }&#39; \
 0
 
-
 curl -H &quot;Authorization: Bearer BEARER_TOKEN&quot; -X POST \
   -d &#39;{ &quot;query&quot;: &quot;query($login: String!) { organization (login: $login) { login databaseId } }&quot; ,
         &quot;variables&quot;: {
@@ -69888,7 +69765,6 @@ echo Create network settings resource $NETWORK_SETTINGS_RESOURCE_NAME
 echo
 echo To clean up and delete resources run the following command:
 echo az group delete --resource-group $RESOURCE_GROUP_NAME
-
 
 #!/bin/bash
 
@@ -70168,7 +70044,6 @@ Interface (CLI)</a> documentation.</p>
 <p>Bash</p>
 <pre><code>az account set --subscription $SUBSCRIPTION_ID
 az resource delete -g $RESOURCE_GROUP_NAME --name $NETWORK_SETTINGS_RESOURCE_NAME --resource-type &#39;GitHub.Network/networkSettings&#39; --api-version $API_VERSION
-
 
 az account set --subscription $SUBSCRIPTION_ID
 az resource delete -g $RESOURCE_GROUP_NAME --name $NETWORK_SETTINGS_RESOURCE_NAME --resource-type &#39;GitHub.Network/networkSettings&#39; --api-version $API_VERSION</code></pre></li>
@@ -85002,10 +84877,6 @@ a codespace for a repository</a>.</p>
 make it easier to fix merge conflicts, add or remove files, and push
 larger commits. When you clone a repository, you copy the repository
 from GitHub.com to your local machine.</p>
-<p>You can clone a repository from GitHub.com to your local computer to
-make it easier to fix merge conflicts, add or remove files, and push
-larger commits. When you clone a repository, you copy the repository
-from GitHub.com to your local machine.</p>
 <p>Cloning a repository pulls down a full copy of all the repository
 data that GitHub.com has at that point in time, including all versions
 of every file and folder for the project. You can push your changes to
@@ -90783,11 +90654,9 @@ access to the repository.</p>
 &gt; https://github.com/USER/REPO.git/info/refs?service=git-receive-pack
 &gt; fatal: HTTP request failed
 
-
 &gt; Error: The requested URL returned error: 403 while accessing
 &gt; https://github.com/USER/REPO.git/info/refs
 &gt; fatal: HTTP request failed
-
 
 &gt; Error: https://github.com/USER/REPO.git/info/refs not found: did you run git
 &gt; update-server-info on the server?</code></pre>

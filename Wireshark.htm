@@ -2,13 +2,19 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en-US" xml:lang="en-US">
 <head>
   <meta charset="utf-8" />
-  <meta name="generator" content="pandoc" />
+  <meta name="generator" content="pandoc 3.14" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
   <title>Wireshark user's guide</title>
   <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
     html {
       color: #1a1a1a;
+      color: light-dark(#1a1a1a, #fdfdfd);
       background-color: #fdfdfd;
+      background-color: light-dark(#fdfdfd, #1a1a1a);
+      color-scheme: light dark;
     }
     body {
       margin: 0 auto;
@@ -31,33 +37,17 @@
         font-size: 1.8em;
       }
     }
-    @media print {
-      html {
-        background-color: white;
-      }
-      body {
-        background-color: transparent;
-        color: black;
-        font-size: 12pt;
-      }
-      p, h2, h3 {
-        orphans: 3;
-        widows: 3;
-      }
-      h2, h3, h4 {
-        page-break-after: avoid;
-      }
-    }
     p {
       margin: 1em 0;
     }
-    a {
-      color: #1a1a1a;
-    }
-    a:visited {
-      color: #1a1a1a;
+    a, a:visited {
+      color: inherit;
     }
     img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
       max-width: 100%;
     }
     h1, h2, h3, h4, h5, h6 {
@@ -80,10 +70,14 @@
     blockquote {
       margin: 1em 0 1em 1.7em;
       padding-left: 1em;
-      border-left: 2px solid #e6e6e6;
+      border-left: 2px solid;
+      border-color: #e6e6e6;
+      border-color: light-dark(#e6e6e6, #4c4c4c);
       color: #606060;
+      color: light-dark(#606060, #b6b6b6);
     }
     code {
+      white-space: pre-wrap;
       font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
       font-size: 85%;
       margin: 0;
@@ -103,8 +97,8 @@
      overflow: visible;
     }
     hr {
-      background-color: #1a1a1a;
       border: none;
+      border-top: 1px solid currentColor;
       height: 1px;
       margin: 1em 0;
     }
@@ -121,11 +115,11 @@
     }
     tbody {
       margin-top: 0.5em;
-      border-top: 1px solid #1a1a1a;
-      border-bottom: 1px solid #1a1a1a;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
     }
     th {
-      border-top: 1px solid #1a1a1a;
+      border-top: 1px solid currentColor;
       padding: 0.25em 0.5em 0.25em 0.5em;
     }
     td {
@@ -147,10 +141,19 @@
     #TOC a:not(:hover) {
       text-decoration: none;
     }
-    code{white-space: pre-wrap;}
     span.smallcaps{font-variant: small-caps;}
-    div.columns{display: flex; gap: min(4vw, 1.5em);}
-    div.column{flex: auto; overflow-x: auto;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
     div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
     /* The extra [class] is a hack that increases specificity enough to
        override a similar rule in reveal.js */
@@ -161,8 +164,27 @@
       margin: 0 0.8em 0.2em -1.6em;
       vertical-align: middle;
     }
-    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
-  </style>
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
 </head>
 <body>
 <nav id="TOC" role="doc-toc" aria-label="Contents">
@@ -2478,11 +2500,9 @@ Section A.2.4, “[Stream setup by PROTOCOL (frame 123)]”.</p>
 <p>“Use a ring buffer…​”</p>
 <p>Mode</p>
 <p>Resulting filename(s) used</p>
-<ul>
-<li></li>
-<li></li>
-<li></li>
-</ul>
+<p>-</p>
+<p>-</p>
+<p>-</p>
 <p>Single temporary file</p>
 <p>wireshark_&lt;interface name&gt;XXXXXX.pcap[ng] (&lt;interface
 name&gt; is the “friendly name” of the capture interface if available
@@ -2491,17 +2511,13 @@ and the system name if not, when capturing on a single interface, and
 multiple interfaces; XXXXXX is a unique 6 character alphanumeric
 sequence.)</p>
 <p>foo.cap</p>
-<ul>
-<li></li>
-<li></li>
-</ul>
+<p>-</p>
+<p>-</p>
 <p>Single named file</p>
 <p>foo.cap</p>
 <p>foo.cap</p>
 <p>x</p>
-<ul>
-<li></li>
-</ul>
+<p>-</p>
 <p>Multiple files, continuous</p>
 <p>foo_00001_20260714110102.cap, foo_00002_20260714110318.cap, …​</p>
 <p>foo.cap</p>
@@ -3440,7 +3456,7 @@ Accessible Tables”, with the following fields:</p>
 <p>One of the user dlts.</p>
 <p>Payload dissector</p>
 <p>This is the name of the payload dissector (the lowest layer in the
-packet data). (e.g., “eth_withfcs,”eth_withoutfcs”, and “eth_maybefcs”
+packet data). (e.g., “eth_withfcs, “eth_withoutfcs”, and”eth_maybefcs”
 respectively for Ethernet frames that do, do not, or might possibly
 include the FCS at the end, “ip” for trying IPv4 then IPv6)</p>
 <p>Header size</p>
@@ -3716,13 +3732,9 @@ buttons on the left.</p>
 based on the currently selected packet.</p>
 <p>These settings will be lost if you quit Wireshark or change profile
 unless you save the entries.</p>
-<ul>
-<li></li>
-</ul>
+<p>+</p>
 <p>Add new entry for selected packet</p>
-<ul>
-<li></li>
-</ul>
+<p>-</p>
 <p>Remove the selected entry.</p>
 <p>Copy</p>
 <p>Copy the selected entry.</p>
@@ -3828,13 +3840,9 @@ being English.</li>
 <p>These preferences give you the option to control the definition of
 the columns shown in the packet list, once a capture file is loaded.</p>
 <p>Figure 11.7. Column preferences</p>
-<ul>
-<li></li>
-</ul>
+<p>+</p>
 <p>Add new entry to the list.</p>
-<ul>
-<li></li>
-</ul>
+<p>-</p>
 <p>Remove the selected entry.</p>
 <p>Selecting Show displayed columns only hides all non-displayed columns
 from the list, possibly making navigating the list easier.</p>
@@ -4011,13 +4019,9 @@ the same frame key appear in the same row. For example, on a CAN bus,
 you can use the CAN ID as the frame key. This way, all frames with the
 same CAN ID are grouped together, and the Aggregation View will show the
 most recently received frame for each CAN ID.</p>
-<ul>
-<li></li>
-</ul>
+<p>+</p>
 <p>Add new entry to the list.</p>
-<ul>
-<li></li>
-</ul>
+<p>-</p>
 <p>Remove the selected entry.</p>
 <p>Copy</p>
 <p>Copy the selected entry.</p>
@@ -4041,13 +4045,9 @@ Get the Field name from selecting the field in the packet details pane,
 then observe the name shown in the status bar. This is the name you
 enter on a new line in the list, while setting the desired Severity in
 the next column.</p>
-<ul>
-<li></li>
-</ul>
+<p>+</p>
 <p>Add new entry to the list.</p>
-<ul>
-<li></li>
-</ul>
+<p>-</p>
 <p>Remove the selected entry.</p>
 <p>Copy</p>
 <p>Copy the selected entry.</p>
@@ -4065,13 +4065,9 @@ profile.</p>
 be a real productivity boost. Here you can define your own display
 filter buttons.</p>
 <p>Figure 11.13. Filter buttons</p>
-<ul>
-<li></li>
-</ul>
+<p>+</p>
 <p>Add new entry to the list.</p>
-<ul>
-<li></li>
-</ul>
+<p>-</p>
 <p>Remove the selected entry.</p>
 <p>Copy</p>
 <p>Copy the selected entry.</p>
@@ -11570,13 +11566,9 @@ e.g. to graph bits if the “Y Field” contains bytes, or to present
 multiple graphs at a similar scale.</p>
 <p>The chart as a whole can be configured using the controls under the
 graph list:</p>
-<ul>
-<li></li>
-</ul>
+<p>+</p>
 <p>Add a new graph.</p>
-<ul>
-<li></li>
-</ul>
+<p>-</p>
 <p>Remove the selected graph(s).</p>
 <p>Copy</p>
 <p>Copy the selected graph(s).</p>
@@ -11664,13 +11656,9 @@ axis.</p>
 e.g. to present multiple plots at a similar scale.</p>
 <p>The plot as a whole can be configured using the controls under the
 plot list:</p>
-<ul>
-<li></li>
-</ul>
+<p>+</p>
 <p>Add a new plot.</p>
-<ul>
-<li></li>
-</ul>
+<p>-</p>
 <p>Remove the selected plot(s).</p>
 <p>Copy</p>
 <p>Copy the selected plot(s).</p>
@@ -15114,9 +15102,7 @@ to one another. Both are described here, and the differences are noted
 as needed.</p>
 <p>Figure 6.10. The “Capture Filters” and “Display Filters” dialog
 boxes</p>
-<ul>
-<li></li>
-</ul>
+<p>+</p>
 <p>Adds a new filter to the list. You can edit the filter name or
 expression by double-clicking on it.</p>
 <p>The filter name is used in this dialog to identify the filter for
@@ -15125,9 +15111,7 @@ filters with the same name, but this is not very useful.</p>
 <p>When typing in a filter string, the background color will change
 depending on the validity of the filter similar to the main capture and
 display filter toolbars.</p>
-<ul>
-<li></li>
-</ul>
+<p>-</p>
 <p>Delete the selected filter. This will be greyed out if no filter is
 selected.</p>
 <p>Copy</p>

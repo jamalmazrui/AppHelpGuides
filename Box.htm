@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en-US" xml:lang="en-US">
 <head>
   <meta charset="utf-8" />
-  <meta name="generator" content="pandoc 3.13" />
+  <meta name="generator" content="pandoc 3.14" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
   <title>Box help</title>
   <style>
@@ -35,27 +35,6 @@
       }
       h1 {
         font-size: 1.8em;
-      }
-    }
-    @media print {
-      html {
-        color-scheme: light only;
-      }
-      html, body, pre, code {
-        background-color: transparent;
-      }
-      body, a, a:visited, blockquote {
-        color: black;
-      }
-      pre, code {
-        padding: 0;
-      }
-      p, h2, h3 {
-        orphans: 3;
-        widows: 3;
-      }
-      h2, h3, h4 {
-        page-break-after: avoid;
       }
     }
     p {
@@ -163,6 +142,12 @@
       text-decoration: none;
     }
     span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
     div.columns{display: flex; gap: 1.5em;}
     div.column{flex: auto;}
     @media screen {
@@ -179,7 +164,27 @@
       margin: 0 0.8em 0.2em -1.6em;
       vertical-align: middle;
     }
-  </style>
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
 </head>
 <body>
 <nav id="TOC" role="doc-toc" aria-label="Contents">
@@ -7057,27 +7062,19 @@ words in the tag. For example, <code>{{first name}}</code> or
 <p>Input data</p>
 <p>Output data</p>
 <p><code>{{invoice.customerName}}</code></p>
-<ul>
-<li></li>
-</ul>
+<p>-</p>
 <p>{{invoice.customerName}}</p>
 <p><code>{{invoice.customerName :: optional}}</code></p>
-<ul>
-<li></li>
-</ul>
+<p>-</p>
 <h5 id="default-values">Default values</h5>
 <p>Input format</p>
 <p>Input data</p>
 <p>Output data</p>
 <p><code>{{invoice.customerName}}</code></p>
-<ul>
-<li></li>
-</ul>
+<p>-</p>
 <p>{{invoice.customerName}}</p>
 <p><code>{{invoice.customerName :: default(“Box Inc”)}}</code></p>
-<ul>
-<li></li>
-</ul>
+<p>-</p>
 <p>Box Inc</p>
 <h5 id="formatting-text-tags">Formatting text tags</h5>
 <p>Input format</p>
@@ -7693,17 +7690,11 @@ items.</li>
 <p>Aggregation operations</p>
 <p>%</p>
 <p>Percent</p>
-<ul>
-<li></li>
-</ul>
+<p>+</p>
 <p>SUM</p>
-<ul>
-<li></li>
-</ul>
+<p>*</p>
 <p>AVERAGE</p>
-<ul>
-<li></li>
-</ul>
+<p>-</p>
 <p>COUNT</p>
 <p>The following JSON serves as input for adding calculations to the
 document template.</p>
@@ -9808,8 +9799,6 @@ after it is uploaded to Box.</p>
 after it is uploaded to Box.</p>
 <p>File locked by a collaborator</p>
 <p>When users open a locked Word/Excel/PowerPoint file.</p>
-<p>User is notified that the file is locked by a collaborator, and the
-file will open in read-only mode.</p>
 <p>User is notified that the file is locked by a collaborator, and the
 file will open in read-only mode.</p>
 <h3 id="enabling-known-folder-redirection-on-windows">Enabling Known
@@ -26816,9 +26805,7 @@ below:</li>
 <p>✓</p>
 <p>✓</p>
 <p>Unlimited Box Sign templates</p>
-<ul>
-<li></li>
-</ul>
+<p>-</p>
 <p>✓</p>
 <p>✓</p>
 <p>✓</p>
@@ -26827,9 +26814,7 @@ below:</li>
 <p>✓</p>
 <p>✓</p>
 <p>Signer verification via SMS</p>
-<ul>
-<li></li>
-</ul>
+<p>-</p>
 <p>✓</p>
 <p>✓</p>
 <p>✓</p>
@@ -26838,9 +26823,7 @@ below:</li>
 <p>✓</p>
 <p>✓</p>
 <p>Password protection of docs</p>
-<ul>
-<li></li>
-</ul>
+<p>-</p>
 <p>✓</p>
 <p>✓</p>
 <p>✓</p>
@@ -26849,10 +26832,8 @@ below:</li>
 <p>✓</p>
 <p>✓</p>
 <p>User controls for Admins</p>
-<ul>
-<li></li>
-<li></li>
-</ul>
+<p>-</p>
+<p>-</p>
 <p>✓</p>
 <p>✓</p>
 <p>✓</p>
@@ -26860,10 +26841,8 @@ below:</li>
 <p>✓</p>
 <p>✓</p>
 <p>Shared signature requests</p>
-<ul>
-<li></li>
-<li></li>
-</ul>
+<p>-</p>
+<p>-</p>
 <p>✓</p>
 <p>✓</p>
 <p>✓</p>
@@ -26871,10 +26850,8 @@ below:</li>
 <p>✓</p>
 <p>✓</p>
 <p>Customize embedded signer disclosure</p>
-<ul>
-<li></li>
-<li></li>
-</ul>
+<p>-</p>
+<p>-</p>
 <p>✓</p>
 <p>✓</p>
 <p>✓</p>
@@ -26882,158 +26859,128 @@ below:</li>
 <p>✓</p>
 <p>✓</p>
 <p>Sign-Relay integration</p>
-<ul>
-<li></li>
-<li></li>
-<li></li>
-</ul>
+<p>-</p>
+<p>-</p>
+<p>-</p>
 <p>✓</p>
 <p>✓</p>
 <p>✓</p>
 <p>✓</p>
 <p>✓</p>
 <p>Custom branding for signature requests</p>
-<ul>
-<li></li>
-<li></li>
-<li></li>
-</ul>
+<p>-</p>
+<p>-</p>
+<p>-</p>
 <p>✓</p>
 <p>✓</p>
 <p>✓</p>
 <p>✓</p>
 <p>✓</p>
 <p>Text input field validation</p>
-<ul>
-<li></li>
-<li></li>
-<li></li>
-</ul>
+<p>-</p>
+<p>-</p>
+<p>-</p>
 <p>✓</p>
 <p>✓</p>
 <p>✓</p>
 <p>✓</p>
 <p>✓</p>
 <p>Signer attachments field</p>
-<ul>
-<li></li>
-<li></li>
-<li></li>
-<li></li>
-<li></li>
-</ul>
+<p>-</p>
+<p>-</p>
+<p>-</p>
+<p>-</p>
+<p>-</p>
 <p>✓</p>
 <p>✓</p>
 <p>✓</p>
 <p>Sign-Shield integration</p>
-<ul>
-<li></li>
-<li></li>
-<li></li>
-<li></li>
-<li></li>
-</ul>
+<p>-</p>
+<p>-</p>
+<p>-</p>
+<p>-</p>
+<p>-</p>
 <p>✓ 1</p>
 <p>✓</p>
 <p>✓</p>
 <p>Recipient groups</p>
-<ul>
-<li></li>
-<li></li>
-<li></li>
-<li></li>
-<li></li>
-</ul>
+<p>-</p>
+<p>-</p>
+<p>-</p>
+<p>-</p>
+<p>-</p>
 <p>✓</p>
 <p>✓</p>
 <p>✓</p>
 <p>Batch send</p>
-<ul>
-<li></li>
-<li></li>
-<li></li>
-<li></li>
-<li></li>
-<li></li>
-</ul>
+<p>-</p>
+<p>-</p>
+<p>-</p>
+<p>-</p>
+<p>-</p>
+<p>-</p>
 <p>✓</p>
 <p>✓</p>
 <p>Support for 21 CFR Part 11</p>
 <p>e-signatures</p>
-<ul>
-<li></li>
-<li></li>
-<li></li>
-<li></li>
-<li></li>
-<li></li>
-</ul>
+<p>-</p>
+<p>-</p>
+<p>-</p>
+<p>-</p>
+<p>-</p>
+<p>-</p>
 <p>✓ 3</p>
 <p>✓ 3</p>
 <p>Ready-sign links</p>
-<ul>
-<li></li>
-<li></li>
-<li></li>
-<li></li>
-<li></li>
-<li></li>
-</ul>
+<p>-</p>
+<p>-</p>
+<p>-</p>
+<p>-</p>
+<p>-</p>
+<p>-</p>
 <p>✓</p>
 <p>✓</p>
 <p>Signer verification via Box account login</p>
-<ul>
-<li></li>
-<li></li>
-<li></li>
-<li></li>
-<li></li>
-<li></li>
-</ul>
+<p>-</p>
+<p>-</p>
+<p>-</p>
+<p>-</p>
+<p>-</p>
+<p>-</p>
 <p>✓</p>
 <p>✓</p>
 <p>Conditional fields</p>
-<ul>
-<li></li>
-<li></li>
-<li></li>
-<li></li>
-<li></li>
-<li></li>
-</ul>
+<p>-</p>
+<p>-</p>
+<p>-</p>
+<p>-</p>
+<p>-</p>
+<p>-</p>
 <p>✓</p>
 <p>✓</p>
 <p>CAC/PIV smart card signer authentication</p>
-<ul>
-<li></li>
-<li></li>
-<li></li>
-<li></li>
-<li></li>
-<li></li>
-</ul>
+<p>-</p>
+<p>-</p>
+<p>-</p>
+<p>-</p>
+<p>-</p>
+<p>-</p>
 <p>$</p>
 <p>$</p>
 <p>Number of signature requests sent for e-sign via 3rd party and custom
 integrations (requests/customer/year)</p>
-<ul>
-<li></li>
-<li></li>
-<li></li>
-</ul>
+<p>-</p>
+<p>-</p>
+<p>-</p>
 <p>100</p>
 <p>150</p>
 <p>250</p>
 <p>Unlimited (3rd party)</p>
-<ul>
-<li></li>
-</ul>
+<p>-</p>
 <p>10002</p>
 <p>(custom)</p>
 <p>Unlimited (3rd party)</p>
-<ul>
-<li></li>
-</ul>
+<p>-</p>
 <p>20002</p>
 <p>(custom)</p>
 <p>1 Box Sign-Shield integration for the Enterprise plan requires
@@ -27076,9 +27023,7 @@ authentication feature.</p>
 <p>✓</p>
 <p>✓</p>
 <p>In-person signatures</p>
-<ul>
-<li></li>
-</ul>
+<p>-</p>
 <p>✓</p>
 <p>✓</p>
 <p>✓</p>

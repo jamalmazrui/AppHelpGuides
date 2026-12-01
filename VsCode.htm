@@ -1,8 +1,8 @@
 ﻿<!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US" xml:lang="en-US">
 <head>
   <meta charset="utf-8" />
-  <meta name="generator" content="pandoc 3.12.1" />
+  <meta name="generator" content="pandoc 3.14" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
   <meta name="dcterms.date" content="2026-07-24" />
   <title>VS Code Help Compendium</title>
@@ -36,27 +36,6 @@
       }
       h1 {
         font-size: 1.8em;
-      }
-    }
-    @media print {
-      html {
-        color-scheme: light only;
-      }
-      html, body, pre, code {
-        background-color: transparent;
-      }
-      body, a, a:visited, blockquote {
-        color: black;
-      }
-      pre, code {
-        padding: 0;
-      }
-      p, h2, h3 {
-        orphans: 3;
-        widows: 3;
-      }
-      h2, h3, h4 {
-        page-break-after: avoid;
       }
     }
     p {
@@ -164,6 +143,12 @@
       text-decoration: none;
     }
     span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
     div.columns{display: flex; gap: 1.5em;}
     div.column{flex: auto;}
     @media screen {
@@ -245,7 +230,27 @@
     code span.va { color: #19177c; } /* Variable */
     code span.vs { color: #4070a0; } /* VerbatimString */
     code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
-  </style>
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
 </head>
 <body>
 <header id="title-block-header">
@@ -69156,6 +69161,7 @@ about 0.</p>
 <p>[Image: Debug session stopped at breakpoint]</p></li>
 </ol>
 <!--
+
 ##### Using launch.json
 
 For more complicated debugging scenarios, you can create a 0 [debugging configuration](https://code.visualstudio.com/docs/debugtest/debugging.md/#launch-configurations) file. A 1 file lets you pass arguments to your program, run pre-launch tasks, set environment variables, and much more.
@@ -76681,8 +76687,7 @@ class="sourceCode python"><code class="sourceCode python"><span id="cb1104-1"><s
 <li><p>In the 0 folder, create a file 1 with the following contents:</p>
 <div class="sourceCode" id="cb1105"><pre
 class="sourceCode python"><code class="sourceCode python"><span id="cb1105-1"><span class="im">import</span> flask</span>
-<span id="cb1105-2">app <span class="op">=</span> flask.Flask(<span class="va">__name__</span>)</span></code></pre></div></li>
-<li><p>In the 0 folder, create a file 1 with the following contents:</p>
+<span id="cb1105-2">app <span class="op">=</span> flask.Flask(<span class="va">__name__</span>)</span></code></pre></div>
 <div class="sourceCode" id="cb1106"><pre
 class="sourceCode python"><code class="sourceCode python"><span id="cb1106-1"><span class="co"># Entry point for the application.</span></span>
 <span id="cb1106-2"><span class="im">from</span> . <span class="im">import</span> app    <span class="co"># For application discovery by the &#39;flask&#39; command.</span></span>
@@ -93530,14 +93535,18 @@ reinitialize your shell environment.</p>
 launching an inner login shell within your operating system’s built-in
 terminal:</p>
 <div class="sourceCode" id="cb1303"><pre
-class="sourceCode sh"><code class="sourceCode bash"><span id="cb1303-1"><span class="co">#### Add /test to the beginning of $PATH</span></span>
-<span id="cb1303-2"><span class="bu">export</span> <span class="va">PATH</span><span class="op">=</span>/test:<span class="va">$PATH</span></span>
-<span id="cb1303-3"><span class="co">#### Echo $PATH, /test should be at the beginning</span></span>
-<span id="cb1303-4"><span class="bu">echo</span> <span class="va">$PATH</span></span>
-<span id="cb1303-5"><span class="co">#### Run bash as a login shell</span></span>
-<span id="cb1303-6"><span class="fu">bash</span> <span class="at">-l</span></span>
-<span id="cb1303-7"><span class="co">#### Echo $PATH, the values should be jumbled</span></span>
-<span id="cb1303-8"><span class="bu">echo</span> <span class="va">$PATH</span></span></code></pre></div>
+class="sourceCode sh"><code class="sourceCode bash"><span id="cb1303-1"></span>
+<span id="cb1303-2"><span class="co">#### Add /test to the beginning of $PATH</span></span>
+<span id="cb1303-3"><span class="bu">export</span> <span class="va">PATH</span><span class="op">=</span>/test:<span class="va">$PATH</span></span>
+<span id="cb1303-4"></span>
+<span id="cb1303-5"><span class="co">#### Echo $PATH, /test should be at the beginning</span></span>
+<span id="cb1303-6"><span class="bu">echo</span> <span class="va">$PATH</span></span>
+<span id="cb1303-7"></span>
+<span id="cb1303-8"><span class="co">#### Run bash as a login shell</span></span>
+<span id="cb1303-9"><span class="fu">bash</span> <span class="at">-l</span></span>
+<span id="cb1303-10"></span>
+<span id="cb1303-11"><span class="co">#### Echo $PATH, the values should be jumbled</span></span>
+<span id="cb1303-12"><span class="bu">echo</span> <span class="va">$PATH</span></span></code></pre></div>
 <p>Unfortunately, unlike in Linux, standalone macOS terminals all run as
 login shells by default, since macOS does not run a login shell when the
 user logs into the system. This encourages “bad behavior,” like
@@ -93652,11 +93661,12 @@ fetch the script path, leading to a slight delay in shell startup. To
 mitigate this delay, inline the script above by resolving the path ahead
 of time and adding it directly into your init script.</p>
 <div class="sourceCode" id="cb1310"><pre
-class="sourceCode sh"><code class="sourceCode bash"><span id="cb1310-1"><span class="co">#### Output the executable&#39;s path first:</span></span>
-<span id="cb1310-2"><span class="ex">code</span> <span class="at">--locate-shell-integration-path</span> bash</span>
-<span id="cb1310-3"></span>
-<span id="cb1310-4"><span class="co">#### Add the result of the above to the source statement:</span></span>
-<span id="cb1310-5"><span class="kw">[[</span> <span class="st">&quot;</span><span class="va">$TERM_PROGRAM</span><span class="st">&quot;</span> <span class="ot">==</span> <span class="st">&quot;vscode&quot;</span> <span class="kw">]]</span> <span class="kw">&amp;&amp;</span> <span class="bu">.</span> <span class="st">&quot;/path/to/shell/integration/script.sh&quot;</span></span></code></pre></div>
+class="sourceCode sh"><code class="sourceCode bash"><span id="cb1310-1"></span>
+<span id="cb1310-2"><span class="co">#### Output the executable&#39;s path first:</span></span>
+<span id="cb1310-3"><span class="ex">code</span> <span class="at">--locate-shell-integration-path</span> bash</span>
+<span id="cb1310-4"></span>
+<span id="cb1310-5"><span class="co">#### Add the result of the above to the source statement:</span></span>
+<span id="cb1310-6"><span class="kw">[[</span> <span class="st">&quot;</span><span class="va">$TERM_PROGRAM</span><span class="st">&quot;</span> <span class="ot">==</span> <span class="st">&quot;vscode&quot;</span> <span class="kw">]]</span> <span class="kw">&amp;&amp;</span> <span class="bu">.</span> <span class="st">&quot;/path/to/shell/integration/script.sh&quot;</span></span></code></pre></div>
 <h4 id="shell-integration-quality">Shell integration quality</h4>
 <p>When using shell integration, it has a “quality” associated with it
 that declares the capabilities of it. These qualities are determined by

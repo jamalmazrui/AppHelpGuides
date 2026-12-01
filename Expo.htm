@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en-US" xml:lang="en-US">
 <head>
   <meta charset="utf-8" />
-  <meta name="generator" content="pandoc 3.13" />
+  <meta name="generator" content="pandoc 3.14" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
   <title>Expo help</title>
   <style>
@@ -35,27 +35,6 @@
       }
       h1 {
         font-size: 1.8em;
-      }
-    }
-    @media print {
-      html {
-        color-scheme: light only;
-      }
-      html, body, pre, code {
-        background-color: transparent;
-      }
-      body, a, a:visited, blockquote {
-        color: black;
-      }
-      pre, code {
-        padding: 0;
-      }
-      p, h2, h3 {
-        orphans: 3;
-        widows: 3;
-      }
-      h2, h3, h4 {
-        page-break-after: avoid;
       }
     }
     p {
@@ -163,6 +142,12 @@
       text-decoration: none;
     }
     span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
     div.columns{display: flex; gap: 1.5em;}
     div.column{flex: auto;}
     @media screen {
@@ -244,7 +229,27 @@
     code span.va { color: #19177c; } /* Variable */
     code span.vs { color: #4070a0; } /* VerbatimString */
     code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
-  </style>
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
 </head>
 <body>
 <nav id="TOC" role="doc-toc" aria-label="Contents">
@@ -337,19 +342,29 @@ id="toc-eas-workflows-examples">EAS Workflows: Examples</a></li>
 <li><a href="#expo-router-1" id="toc-expo-router-1">Expo Router</a></li>
 <li><a href="#expo-router-advanced" id="toc-expo-router-advanced">Expo
 Router: Advanced</a></li>
+<li><a href="#customize-router-behavior"
+id="toc-customize-router-behavior">Customize router behavior</a></li>
 <li><a href="#expo-router-migration" id="toc-expo-router-migration">Expo
 Router: Migration</a></li>
 <li><a href="#expo-router-navigation-patterns"
 id="toc-expo-router-navigation-patterns">Expo Router: Navigation
 patterns</a></li>
+<li><a href="#example-authentication-context-1"
+id="toc-example-authentication-context-1">Example authentication
+context</a></li>
+<li><a href="#removing-stack-screens"
+id="toc-removing-stack-screens">Removing stack screens</a></li>
 <li><a href="#expo-router-reference" id="toc-expo-router-reference">Expo
 Router: Reference</a></li>
+<li><a href="#hash-support" id="toc-hash-support">Hash support</a></li>
 <li><a href="#expo-router-router-101"
 id="toc-expo-router-router-101">Expo Router: Router 101</a></li>
 <li><a href="#expo-router-web" id="toc-expo-router-web">Expo Router:
 Web</a></li>
 <li><a href="#expo-tutorial" id="toc-expo-tutorial">Expo
 tutorial</a></li>
+<li><a href="#install-expovector-icons"
+id="toc-install-expovector-icons">Install @expo/vector-icons</a></li>
 <li><a href="#get-started-18" id="toc-get-started-18">Get
 started</a></li>
 <li><a href="#integrations-analytics-and-error-reports"
@@ -38253,7 +38268,7 @@ class="sourceCode bash"><code class="sourceCode bash"><span id="cb995-1"><span c
 <span id="cb995-5"><span class="co"># Real origin URL is lost during the packaging process, so if your</span></span>
 <span id="cb995-6"><span class="co"># submodules are defined using relative urls in .gitmodules then</span></span>
 <span id="cb995-7"><span class="co"># you need to restore it with:</span></span>
-<span id="cb995-8"><span class="co">#</span></span>
+<span id="cb995-8"><span class="ex">\#</span></span>
 <span id="cb995-9"><span class="co"># git remote set-url origin git@github.com:example/repo.git</span></span>
 <span id="cb995-10"></span>
 <span id="cb995-11"><span class="co"># restore private key from env variable and generate public key</span></span>
@@ -62836,7 +62851,7 @@ you maintain the navigator logic in one place.</p>
 <p><a href="https://reactnavigation.org/docs/standard-navigator/">React
 Navigation integration</a> — Learn how to integrate the same standard
 navigator with React Navigation.</p>
-<h4 id="customize-router-behavior">Customize router behavior</h4>
+<h2 id="customize-router-behavior">Customize router behavior</h2>
 <blockquote>
 <p><code>extendRouter</code> and <code>extendRouterActions</code> are
 available in <strong>SDK 58 and later</strong>.</p>
@@ -67221,8 +67236,8 @@ provider</a> that can expose an authentication session to the entire
 app. You can implement your custom authentication session provider or
 use the one from the <strong>Example authentication context</strong>
 below.</p>
-<h5 id="example-authentication-context-1">Example authentication
-context</h5>
+<h2 id="example-authentication-context-1">Example authentication
+context</h2>
 <p>This provider uses a mock implementation. You can replace it with
 your own <a
 href="#authentication-with-oauth-or-openid-providers">authentication
@@ -67432,7 +67447,7 @@ the initial authentication state and redirects to the sign-in screen if
 the user is not authenticated. If a user visits a deep link to any
 routes with the authentication check, they’ll be redirected to the
 sign-in screen.</p>
-<h4 id="alternative-loading-states">Alternative loading states</h4>
+<h3 id="alternative-loading-states">Alternative loading states</h3>
 <p>With Expo Router, something must be rendered to the screen while
 loading the initial auth state. In the example above, the app layout
 renders a loading message. Alternatively, you can make the
@@ -71720,10 +71735,10 @@ export default function Layout() {
     &lt;/Stack&gt;
   );
 }</code></pre>
-<h4 id="removing-stack-screens">Removing stack screens</h4>
+<h2 id="removing-stack-screens">Removing stack screens</h2>
 <p>There are different actions you can use to dismiss and remove one or
 many routes from a stack.</p>
-<h5 id="dismiss-action"><code>dismiss</code> action</h5>
+<h3 id="dismiss-action"><code>dismiss</code> action</h3>
 <p>Dismisses the last screen in the closest stack. If the current screen
 is the only route in the stack, it will dismiss the entire stack.</p>
 <p>You can optionally pass a positive number to dismiss up to that
@@ -71747,7 +71762,7 @@ export default function Settings() {
     &lt;/View&gt;
   );
 }</code></pre>
-<h5 id="dismissto-action"><code>dismissTo</code> action</h5>
+<h4 id="dismissto-action"><code>dismissTo</code> action</h4>
 <blockquote>
 <p><code>dismissTo</code> was added in Expo Router <code>4.0.8</code>.
 It operates similarly to the <code>navigation</code> function in Expo
@@ -73642,7 +73657,7 @@ export default function User() {
     &lt;/&gt;
   );
 }</code></pre>
-<h4 id="hash-support">Hash support</h4>
+<h2 id="hash-support">Hash support</h2>
 <p>The URL <a
 href="https://developer.mozilla.org/en-US/docs/Web/API/URL/hash">hash</a>
 is a string that follows the <code>#</code> symbol in a URL. It is
@@ -73666,7 +73681,7 @@ export default function User() {
     &lt;/&gt;
   );
 }</code></pre>
-<h4 id="reserved-parameters">Reserved parameters</h4>
+<h3 id="reserved-parameters">Reserved parameters</h3>
 <p>Certain URL parameters are reserved for internal use by Expo Router
 and React Navigation. Avoid using the following names for your own
 parameters to prevent conflicts:</p>
@@ -78565,7 +78580,7 @@ export default function TabLayout() {
 }</code></pre>
 <p>Let’s take a look at our app now to see the new bottom tabs:</p>
 <p>Image: Bottom tab navigator shown on all platforms</p>
-<h4 id="install-expovector-icons">Install @expo/vector-icons</h4>
+<h2 id="install-expovector-icons">Install @expo/vector-icons</h2>
 <p>To install the <code>@expo/vector-icons</code> library, stop the
 development server by pressing Ctrl + C in the terminal, then run the
 following command:</p>
@@ -78583,8 +78598,8 @@ class="sourceCode sh"><code class="sourceCode bash"><span id="cb2118-1"><span cl
 <span id="cb2118-11"><span class="ex">bun</span> expo install @expo/vector-icons</span></code></pre></div>
 <p>After the installation completes, start the development server again
 by running <code>npx expo start</code>.</p>
-<h4 id="update-bottom-tab-navigator-appearance">Update bottom tab
-navigator appearance</h4>
+<h3 id="update-bottom-tab-navigator-appearance">Update bottom tab
+navigator appearance</h3>
 <p>Right now, the bottom tab navigator looks the same on all platforms
 but doesn’t match the style of our app. For example, the tab bar or
 header doesn’t display a custom icon, and the bottom tab background

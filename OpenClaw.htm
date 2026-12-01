@@ -1,8 +1,8 @@
 ﻿<!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US" xml:lang="en-US">
 <head>
   <meta charset="utf-8" />
-  <meta name="generator" content="pandoc 3.12.1" />
+  <meta name="generator" content="pandoc 3.14" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
   <meta name="dcterms.date" content="2026-07-31" />
   <title>OpenClaw Help Guide</title>
@@ -36,27 +36,6 @@
       }
       h1 {
         font-size: 1.8em;
-      }
-    }
-    @media print {
-      html {
-        color-scheme: light only;
-      }
-      html, body, pre, code {
-        background-color: transparent;
-      }
-      body, a, a:visited, blockquote {
-        color: black;
-      }
-      pre, code {
-        padding: 0;
-      }
-      p, h2, h3 {
-        orphans: 3;
-        widows: 3;
-      }
-      h2, h3, h4 {
-        page-break-after: avoid;
       }
     }
     p {
@@ -164,6 +143,12 @@
       text-decoration: none;
     }
     span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
     div.columns{display: flex; gap: 1.5em;}
     div.column{flex: auto;}
     @media screen {
@@ -245,7 +230,27 @@
     code span.va { color: #19177c; } /* Variable */
     code span.vs { color: #4070a0; } /* VerbatimString */
     code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
-  </style>
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
 </head>
 <body>
 <header id="title-block-header">
@@ -95287,9 +95292,7 @@ className=“rounded-lg” /&gt;</p>
     iwr -useb https://openclaw.ai/install.ps1 | iex
     ```
 
-
 Other install methods (Docker, Nix, npm): [Install](#install).
-
 
 ```bash
 openclaw onboard --install-daemon
@@ -95303,20 +95306,17 @@ steps and return later with 0.
 
 See [Onboarding (CLI)](/start/wizard) for the full reference.
 
-
 ```bash
 openclaw gateway status
 ```
 
 You should see the Gateway listening on port 18789.
 
-
 ```bash
 openclaw dashboard
 ```
 
 This opens the Control UI in your browser. If it loads, everything is working.
-
 
 Type a message in the Control UI chat and you should get an AI reply.
 
@@ -95345,12 +95345,9 @@ class="sourceCode bash"><code class="sourceCode bash"><span id="cb2924-1"><span 
 <h4 id="what-to-do-next">What to do next</h4>
 <pre><code>Discord, Feishu, iMessage, Matrix, Microsoft Teams, Signal, Slack, Telegram, WhatsApp, Zalo, and more.
 
-
 Control who can message your agent.
 
-
 Models, tools, sandbox, and advanced settings.
-
 
 Browser, exec, web search, skills, and plugins.</code></pre>
 <p>If you run OpenClaw as a service account or want custom paths:</p>
