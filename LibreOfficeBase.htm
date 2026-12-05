@@ -238,6 +238,9 @@ href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA
 <li><a href="#queries">Queries</a></li>
 <li><a href="#query-design">Query Design</a></li>
 <li><a href="#relations">Relations</a></li>
+<li><a
+href="#relations-allows-you-to-define-and-edit-a-relation-between-two-tables">Relations
+– Allows you to define and edit a relation between two tables</a></li>
 <li><a href="#report-builder">Report Builder</a></li>
 <li><a href="#save">Save</a></li>
 <li><a href="#sorting-and-grouping">Sorting and Grouping</a></li>
@@ -331,8 +334,8 @@ table in the Contents box and leave that box.</p>
 <p>Add Field icon on the toolbar.</p>
 <ul>
 <li>Select the field in the Add Field dialog and click Insert. You can
-select multiple fields pressing the CommandCtrl key while clicking on
-the fields name or using the Shift key while pressing the mouse button.
+select multiple fields pressing the Ctrl key while clicking on the
+fields name or using the Shift key while pressing the mouse button.
 Click Insert in the toolbar to add the fields to the report.</li>
 <li>Drag and drop the field names one by one from the Add Field window
 into the Detail area of the report. Position the fields as you like. Use
@@ -770,7 +773,7 @@ then click Create Query in Design View.</p>
 define a query, specify the database field names to include and the
 criteria for displaying the fields. To rearrange the columns in the
 lower pane of the Design View, drag a column header to a new location,
-or select the column and press Command Ctrl+arrow key.</p>
+or select the column and press Ctrl+arrow key.</p>
 <p>In the top of the query Design View window, the <a
 href="https://help.libreoffice.org/latest/en-US/text/shared/main0214.html">icons</a>
 of the Query Design Bar and the Design bar are displayed.</p>
@@ -778,14 +781,11 @@ of the Query Design Bar and the Design bar are displayed.</p>
 database document. The query result is displayed in a table similar to
 the Data Source View. Note: the table displayed is only temporary.</p>
 <h5 id="keys-in-query-design-view">Keys in Query Design View</h5>
-<p>Key</p>
-<p>Function</p>
-<p>F4</p>
-<p>Preview</p>
-<p>F5</p>
-<p>Run Query</p>
-<p>F7</p>
-<p>Add Table or Query</p>
+<ul>
+<li>F4: Preview.</li>
+<li>F5: Run Query.</li>
+<li>F7: Add Table or Query.</li>
+</ul>
 <h4 id="browse">Browse</h4>
 <p>When you open the query design for the first time, you see a dialog
 in which you must first select the table or query that will be the basis
@@ -922,42 +922,29 @@ function:</p>
 the database engine.</p>
 <p>If you are working with the embedded HSQL database, the list box in
 the Function row offers you the following options:</p>
-<p>Option</p>
-<p>SQL</p>
-<p>Effect</p>
-<p>No function</p>
-<p>No function will be executed.</p>
-<p>Average</p>
-<p>AVG</p>
-<p>Calculates the arithmetic mean of a field.</p>
-<p>Count</p>
-<p>COUNT</p>
-<p>Determines the number of records in the table. Empty fields can
-either be counted (a) or excluded (b).</p>
-<ol type="a">
-<li><p>COUNT(*): Passing an asterisk as the argument counts all records
-in the table.</p></li>
-<li><p>COUNT(column): Passing a field name as an argument counts only
+<ul>
+<li>No function: Effect: No function will be executed.</li>
+<li>Average: SQL: AVG; Effect: Calculates the arithmetic mean of a
+field.</li>
+<li>Count: SQL: COUNT; Effect: Determines the number of records in the
+table. Empty fields can either be counted (a) or excluded (b). a)
+COUNT(*): Passing an asterisk as the argument counts all records in the
+table. b) COUNT(column): Passing a field name as an argument counts only
 the records in which the specified field contains a value. Records in
 which the field has a Null value (i.e. contains no textual or numeric
-value) will not be counted.</p></li>
-</ol>
-<p>Maximum</p>
-<p>MAX</p>
-<p>Determines the highest value of a record for that field.</p>
-<p>Minimum</p>
-<p>MIN</p>
-<p>Determines the lowest value of a record for that field.</p>
-<p>Sum</p>
-<p>SUM</p>
-<p>Calculates the sum of the values of records for the associated
-fields.</p>
-<p>Group</p>
-<p>GROUP BY</p>
-<p>Groups query data according to the selected field name. Functions are
-executed according to the specified groups. In SQL, this option
-corresponds to the GROUP BY clause. If a criterion is added, this entry
-appears in the SQL HAVING sub-clause.</p>
+value) will not be counted.</li>
+<li>Maximum: SQL: MAX; Effect: Determines the highest value of a record
+for that field.</li>
+<li>Minimum: SQL: MIN; Effect: Determines the lowest value of a record
+for that field.</li>
+<li>Sum: SQL: SUM; Effect: Calculates the sum of the values of records
+for the associated fields.</li>
+<li>Group: SQL: GROUP BY; Effect: Groups query data according to the
+selected field name. Functions are executed according to the specified
+groups. In SQL, this option corresponds to the GROUP BY clause. If a
+criterion is added, this entry appears in the SQL HAVING
+sub-clause.</li>
+</ul>
 <p>You can also enter function calls directly into the SQL statement.
 The syntax is:</p>
 <p>SELECT FUNCTION(column) FROM table.</p>
@@ -1053,123 +1040,90 @@ converts these into the corresponding SQL syntax via an internal parser.
 You can also enter the SQL command directly and bypass the internal
 parser. The following tables give an overview of the operators and
 commands:</p>
-<p>Operator</p>
-<p>Meaning</p>
-<p>Condition is satisfied if…</p>
-<p>=</p>
-<p>equal to</p>
-<p>… the content of the field is identical to the indicated
+<ul>
+<li><p>=: Meaning: equal to; Condition is satisfied if…: … the content
+of the field is identical to the indicated expression. The operator =
+will not be displayed in the query fields. If you enter a value without
+any operator, the = operator is automatically assumed.</p></li>
+<li><p>&lt;&gt;: Meaning: not equal to; Condition is satisfied if…: …
+the content of the field does not correspond to the specified
+expression.</p></li>
+<li><blockquote>
+<p>: Meaning: greater than; Condition is satisfied if…: … the content of
+the field is greater than the specified expression.</p>
+</blockquote></li>
+<li><p>&lt;: Meaning: less than; Condition is satisfied if…: … the
+content of the field is less than the specified expression.</p></li>
+<li><blockquote>
+<p>=: Meaning: greater than or equal to; Condition is satisfied if…: …
+the content of the field is greater than or equal to the specified
 expression.</p>
-<p>The operator = will not be displayed in the query fields. If you
-enter a value without any operator, the = operator is automatically
-assumed.</p>
-<p>&lt;&gt;</p>
-<p>not equal to</p>
-<p>… the content of the field does not correspond to the specified
-expression.</p>
-<blockquote>
-
-</blockquote>
-<p>greater than</p>
-<p>… the content of the field is greater than the specified
-expression.</p>
-<p>&lt;</p>
-<p>less than</p>
-<p>… the content of the field is less than the specified expression.</p>
-<blockquote>
-<p>=</p>
-</blockquote>
-<p>greater than or equal to</p>
-<p>… the content of the field is greater than or equal to the specified
-expression.</p>
-<p>&lt;=</p>
-<p>less than or equal to</p>
-<p>… the content of the field is less than or equal to the specified
-expression.</p>
-<p>LibreOffice command</p>
-<p>SQL command</p>
-<p>Meaning</p>
-<p>Condition is satisfied if…</p>
-<p>IS EMPTY</p>
-<p>IS NULL</p>
-<p>is null</p>
-<p>… the field contains no data. For Yes/No fields with three possible
-states, this command automatically queries the undetermined state
-(neither Yes nor No).</p>
-<p>IS NOT EMPTY</p>
-<p>IS NOT NULL</p>
-<p>is not empty</p>
-<p>… the field is not empty, i.e it contains data.</p>
-<p>LIKE</p>
-<p>placeholder (*) for any number of characters</p>
-<p>placeholder (?) for exactly one character</p>
-<p>LIKE</p>
-<p>placeholder (%) for any number of characters</p>
-<p>Placeholder (_) for exactly one character</p>
-<p>is an element of</p>
-<p>… the data field contains the indicated expression. The (<em>)
-placeholder indicates whether the expression x occurs at the beginning
-of (x</em>), at the end of (<em>x) or inside the field content
-(</em>x<em>). You can enter as a placeholder in SQL queries either the
-SQL % character or the familiar (</em>) file system placeholder in the
-LibreOffice interface.</p>
-<p>The (*) or (%) placeholder stands for any number of characters. The
-question mark (?) in the LibreOffice interface or the underscore (_) in
-SQL queries is used to represent exactly one character.</p>
-<p>NOT LIKE</p>
-<p>NOT LIKE</p>
-<p>Is not an element of</p>
-<p>… the field does not contain data having the specified
-expression.</p>
-<p>BETWEEN x AND y</p>
-<p>BETWEEN x AND y</p>
-<p>falls within the interval [x,y]</p>
-<p>… the field contains a data value that lies between the two values x
-and y.</p>
-<p>NOT BETWEEN x AND y</p>
-<p>NOT BETWEEN x AND y</p>
-<p>Does not fall within the interval [x,y]</p>
-<p>… the field contains a data value that does not lie between the two
-values x and y.</p>
-<p>IN (a; b; c…)</p>
-<p>Note that semicolons are used as separators in all value lists!</p>
-<p>IN (a, b, c…)</p>
-<p>contains a, b, c…</p>
-<p>… the field name contains one of the specified expressions a, b, c,…
-Any number of expressions can be specified, and the result of the query
-is determined by a boolean OR operator. The expressions a, b, c… can be
-either numbers or characters</p>
-<p>NOT IN (a; b; c…)</p>
-<p>NOT IN (a, b, c…)</p>
-<p>does not contain a, b, c…</p>
-<p>… the field does not contain one of the specified expressions a, b,
-c,…</p>
-<p>= TRUE</p>
-<p>= TRUE</p>
-<p>has the value True</p>
-<p>… the field name has the value True.</p>
-<p>= FALSE</p>
-<p>= FALSE</p>
-<p>has the value false</p>
-<p>… the field data value is set to false.</p>
+</blockquote></li>
+<li><p>&lt;=: Meaning: less than or equal to; Condition is satisfied
+if…: … the content of the field is less than or equal to the specified
+expression.</p></li>
+<li><p>IS EMPTY: SQL command: IS NULL; Meaning: is null; Condition is
+satisfied if…: … the field contains no data. For Yes/No fields with
+three possible states, this command automatically queries the
+undetermined state (neither Yes nor No).</p></li>
+<li><p>IS NOT EMPTY: SQL command: IS NOT NULL; Meaning: is not empty;
+Condition is satisfied if…: … the field is not empty, i.e it contains
+data.</p></li>
+<li><p>LIKE placeholder (*) for any number of characters placeholder (?)
+for exactly one character: SQL command: LIKE placeholder (%) for any
+number of characters Placeholder (_) for exactly one character; Meaning:
+is an element of; Condition is satisfied if…: … the data field contains
+the indicated expression. The (<em>) placeholder indicates whether the
+expression x occurs at the beginning of (x</em>), at the end of (<em>x)
+or inside the field content (</em>x<em>). You can enter as a placeholder
+in SQL queries either the SQL % character or the familiar (</em>) file
+system placeholder in the LibreOffice interface. The (*) or (%)
+placeholder stands for any number of characters. The question mark (?)
+in the LibreOffice interface or the underscore (_) in SQL queries is
+used to represent exactly one character.</p></li>
+<li><p>NOT LIKE: SQL command: NOT LIKE; Meaning: Is not an element of;
+Condition is satisfied if…: … the field does not contain data having the
+specified expression.</p></li>
+<li><p>BETWEEN x AND y: SQL command: BETWEEN x AND y; Meaning: falls
+within the interval [x,y]; Condition is satisfied if…: … the field
+contains a data value that lies between the two values x and y.</p></li>
+<li><p>NOT BETWEEN x AND y: SQL command: NOT BETWEEN x AND y; Meaning:
+Does not fall within the interval [x,y]; Condition is satisfied if…: …
+the field contains a data value that does not lie between the two values
+x and y.</p></li>
+<li><p>IN (a; b; c…) Note that semicolons are used as separators in all
+value lists!: SQL command: IN (a, b, c…); Meaning: contains a, b, c…;
+Condition is satisfied if…: … the field name contains one of the
+specified expressions a, b, c,… Any number of expressions can be
+specified, and the result of the query is determined by a boolean OR
+operator. The expressions a, b, c… can be either numbers or
+characters.</p></li>
+<li><p>NOT IN (a; b; c…): SQL command: NOT IN (a, b, c…); Meaning: does
+not contain a, b, c…; Condition is satisfied if…: … the field does not
+contain one of the specified expressions a, b, c,….</p></li>
+<li><p>= TRUE: SQL command: = TRUE; Meaning: has the value True;
+Condition is satisfied if…: … the field name has the value
+True.</p></li>
+<li><p>= FALSE: SQL command: = FALSE; Meaning: has the value false;
+Condition is satisfied if…: … the field data value is set to
+false.</p></li>
+</ul>
 <h5 id="examples">Examples</h5>
-<p>=‘Ms.’</p>
-<p>returns field names with the field content “Ms.”</p>
-<p>&lt;‘2001-01-10’</p>
-<p>returns dates that occurred before January 10, 2001</p>
-<p>LIKE ‘g?ve’</p>
-<p>returns records with field content such as “give” and “gave”.</p>
-<p>LIKE ’S*’</p>
-<p>returns records with field contents such as “Sun”.</p>
-<p>BETWEEN 10 AND 20</p>
-<p>returns records with field content between the values 10 and 20. (The
-fields can be either text fields or number fields).</p>
-<p>IN (1; 3; 5; 7)</p>
-<p>returns records with the values 1, 3, 5, 7. If the field name
-contains an item number, for example, you can create a query that
-returns the item having the specified number.</p>
-<p>NOT IN (‘Smith’)</p>
-<p>returns records that do not contain “Smith”.</p>
+<ul>
+<li>=‘Ms.’: returns field names with the field content “Ms.”.</li>
+<li>&lt;‘2001-01-10’: returns dates that occurred before January 10,
+2001.</li>
+<li>LIKE ‘g?ve’: returns records with field content such as “give” and
+“gave”.</li>
+<li>LIKE ’S*’: returns records with field contents such as “Sun”.</li>
+<li>BETWEEN 10 AND 20: returns records with field content between the
+values 10 and 20. (The fields can be either text fields or number
+fields).</li>
+<li>IN (1; 3; 5; 7): returns records with the values 1, 3, 5, 7. If the
+field name contains an item number, for example, you can create a query
+that returns the item having the specified number.</li>
+<li>NOT IN (‘Smith’): returns records that do not contain “Smith”.</li>
+</ul>
 <p>Like Escape Sequence: {escape ‘escape-character’}</p>
 <p>Example:</p>
 <pre><code>SELECT * FROM Item WHERE ItemName LIKE &#39;The *%&#39; {escape &#39;*&#39;}</code></pre>
@@ -1190,22 +1144,16 @@ strictly).</p>
 <p>Date fields are represented as #Date# to clearly identify them as
 dates. Date, time and date/time constants (literals) used in conditions
 can be of either the SQL Escape Syntax type, or default SQL2 syntax.</p>
-<p>Date Type Element</p>
-<p>SQL Escape syntax #1 - may be obsolete</p>
-<p>SQL Escape syntax #2</p>
-<p>SQL2 syntax</p>
-<p>Date</p>
-<p>{D’YYYY-MM-DD’}</p>
-<p>{d ‘YYYY-MM-DD’}</p>
-<p>‘YYYY-MM-DD’</p>
-<p>Time</p>
-<p>{D’HH:MM:SS’}</p>
-<p>{t ‘HH:MI:SS[.SS]’}</p>
-<p>‘HH:MI:SS[.SS]’</p>
-<p>DateTime</p>
-<p>{D’YYYY-MM-DD HH:MM:SS’}</p>
-<p>{ts ‘YYYY-MM-DD HH:MI:SS[.SS]’}</p>
-<p>‘YYYY-MM-DD HH:MI:SS[.SS]’</p>
+<ul>
+<li>Date: SQL Escape syntax #1 - may be obsolete: {D’YYYY-MM-DD’}; SQL
+Escape syntax #2: {d ‘YYYY-MM-DD’}; SQL2 syntax: ‘YYYY-MM-DD’.</li>
+<li>Time: SQL Escape syntax #1 - may be obsolete: {D’HH:MM:SS’}; SQL
+Escape syntax #2: {t ‘HH:MI:SS[.SS]’}; SQL2 syntax:
+‘HH:MI:SS[.SS]’.</li>
+<li>DateTime: SQL Escape syntax #1 - may be obsolete: {D’YYYY-MM-DD
+HH:MM:SS’}; SQL Escape syntax #2: {ts ‘YYYY-MM-DD HH:MI:SS[.SS]’}; SQL2
+syntax: ‘YYYY-MM-DD HH:MI:SS[.SS]’.</li>
+</ul>
 <p>Example:</p>
 <pre><code>SELECT {d &#39;1999-12-31&#39;} FROM world.years</code></pre>
 <p>Example:</p>
@@ -1216,21 +1164,16 @@ connector you are using for more details.)</p>
 <h5 id="querying-yesno-fields">Querying Yes/No fields</h5>
 <p>To query Yes/No fields, use the following syntax for dBASE
 tables:</p>
-<p>Status</p>
-<p>Query criterion</p>
-<p>Example</p>
-<p>Yes</p>
-<p>for dBASE tables: not equal to any given value</p>
-<p>=1 returns all records where the Yes/No field has the status “Yes” or
-“On” (selected in black),</p>
-<p>No</p>
-<p>.</p>
-<p>=0 returns all records for which the Yes/No field has the status “No”
-or “Off” (no selection).</p>
-<p>Null</p>
-<p>IS NULL</p>
-<p>IS NULL returns all records for which the Yes/No field has neither of
-the states Yes or No (selected in gray).</p>
+<ul>
+<li>Yes: Query criterion: for dBASE tables: not equal to any given
+value; Example: =1 returns all records where the Yes/No field has the
+status “Yes” or “On” (selected in black),.</li>
+<li>No: Example: =0 returns all records for which the Yes/No field has
+the status “No” or “Off” (no selection).</li>
+<li>Null: Query criterion: IS NULL; Example: IS NULL returns all records
+for which the Yes/No field has neither of the states Yes or No (selected
+in gray).</li>
+</ul>
 <p>The syntax depends on the database system used. You should also note
 that Yes/No fields can be defined differently (only 2 states instead of
 3).</p>
@@ -1355,6 +1298,63 @@ intermediate memory by LibreOffice, but is forwarded directly to the
 database.</p>
 <p>By double-clicking a connection line, you can assign certain
 properties to the relation. The Relations dialog opens.</p>
+<h3
+id="relations-allows-you-to-define-and-edit-a-relation-between-two-tables">Relations
+– Allows you to define and edit a relation between two tables</h3>
+<p>Allows you to define and edit a relation between two tables.</p>
+<p>To access this command…</p>
+<p>In a database file window, choose Tools - Relationships.</p>
+<p>The update and delete options are only available if they are
+supported by the database used.</p>
+<h4 id="tables-involved-1">Tables involved</h4>
+<p>This is where the two related tables are listed. If you create a new
+relation, you can select one table from each of the combo boxes in the
+top part of the dialog.</p>
+<p>If you opened the Relations dialog for an existing relation by
+double-clicking the connection lines in the Relation window, then the
+tables involved in the relation cannot be modified.</p>
+<h4 id="key-fields">Key fields</h4>
+<p>Defines the key fields for the relation.</p>
+<p>The names of the tables selected for the link appear here as column
+names. If you click a field, you can use the arrow buttons to select a
+field from the table. Each relation is written in a row.</p>
+<h4 id="update-options">Update options</h4>
+<p>Here you can select options that take effect when there are changes
+to a primary key field.</p>
+<h5 id="no-action">No action</h5>
+<p>Specifies that any change made to a primary key does not affect other
+external key fields.</p>
+<h5 id="updating-cascade">Updating cascade</h5>
+<p>Updates all the external key fields if the value of the corresponding
+primary key has been modified (Cascading Update).</p>
+<h5 id="set-null">Set null</h5>
+<p>If the corresponding primary key has been modified, use this option
+to set the “IS NULL” value to all external key fields. IS NULL means
+that the field is empty.</p>
+<h5 id="set-default">Set default</h5>
+<p>If the corresponding primary key has been modified, use this option
+to set a default value to all external key fields. During the creation
+of the corresponding table, the default value of an external key field
+will be defined when you assign the field properties.</p>
+<h4 id="delete-options">Delete options</h4>
+<p>Here you can select options that take effect when a primary key field
+is deleted.</p>
+<h5 id="no-action-1">No action</h5>
+<p>Specifies that the deletion of a primary key will not have any effect
+on other external key fields.</p>
+<h5 id="delete-cascade">Delete cascade</h5>
+<p>Specifies that all external key fields will be deleted if you delete
+the corresponding primary key field.</p>
+<p>When you delete a primary key field with the Delete cascade option,
+all records from other tables that have this key as their foreign key
+are also deleted. Use this option with great care; it is possible that a
+major portion of the database can be deleted.</p>
+<h5 id="set-null-1">Set null</h5>
+<p>If you delete the corresponding primary key, the “IS NULL” value will
+be assigned to all external key fields.</p>
+<h5 id="set-default-1">Set Default</h5>
+<p>If you delete the corresponding primary key, a set value will be set
+to all external key fields.</p>
 <h3 id="report-builder">Report Builder</h3>
 <p>The Report Builder is a tool to create your own database reports.
 Unlike with the <a
@@ -1369,7 +1369,7 @@ LibreOffice.</p>
 <p>The Report Builder requires an installed Java Runtime Environment
 (JRE).</p>
 <ul>
-<li>Choose LibreOffice - PreferencesTools - Options - LibreOffice - <a
+<li>Choose Tools - Options - LibreOffice - <a
 href="https://help.libreoffice.org/latest/en-US/text/shared/optionen/java.html">Advanced</a>.</li>
 <li>Wait up to one minute, while LibreOffice collects information on
 installed Java software on your system.</li>
@@ -1382,8 +1382,8 @@ version for use in LibreOffice.</li>
 <p>If no JRE version is found on your system, open your web browser and
 download the JRE software from <a
 href="http://www.java.com">java.com</a>. Install the JRE software. Then
-restart LibreOffice and open LibreOffice - PreferencesTools - Options -
-LibreOffice - Advanced again.</p>
+restart LibreOffice and open Tools - Options - LibreOffice - Advanced
+again.</p>
 <h4 id="to-open-the-report-builder">To open the Report Builder</h4>
 <ul>
 <li>Open a Base file or create a new database. The database must contain
@@ -1801,36 +1801,35 @@ Builder window, or semi-automatic by following a series of dialogs in
 the Report Wizard.</p>
 <p>The following list gives you some information to decide which method
 to use for your data:</p>
-<p>Report Builder</p>
-<p>Report Wizard</p>
-<p>Started by “Create Report in Design View” command.</p>
-<p>Started by “Use Wizard to Create Report” command.</p>
-<p>Full flexibility to use report headers and footers, page headers and
-footers, multi-column reports.</p>
-<p>Uses a Writer template to generate a report document.</p>
-<p>Use drag-and-drop to position the record fields or other design
-elements like pictures or lines.</p>
-<p>Select from several given choices to arrange the data records.</p>
-<p>Generates a one-time snapshot of the data. To see an updated report,
-execute the same report again to create a Writer document with the
-updated data.</p>
-<p>You can choose to generate a one-time snapshot with fixed data, or a
-“live” report with links to the current data at the time when you open
-the Base file.</p>
-<p>Saves the report as a Writer text document. Stores the information
-how to create the report inside the Base file.</p>
-<p>Saves the report and the information how to create the report inside
-the Base file.</p>
-<p>Choose Open in the context menu or double-click the report name to
-create a new report with the current data.</p>
-<p>Choose Open in the context menu or double-click the report name to
+<ul>
+<li>Report Builder: Started by “Create Report in Design View” command;
+Report Wizard: Started by “Use Wizard to Create Report” command.</li>
+<li>Report Builder: Full flexibility to use report headers and footers,
+page headers and footers, multi-column reports; Report Wizard: Uses a
+Writer template to generate a report document.</li>
+<li>Report Builder: Use drag-and-drop to position the record fields or
+other design elements like pictures or lines; Report Wizard: Select from
+several given choices to arrange the data records.</li>
+<li>Report Builder: Generates a one-time snapshot of the data. To see an
+updated report, execute the same report again to create a Writer
+document with the updated data; Report Wizard: You can choose to
+generate a one-time snapshot with fixed data, or a “live” report with
+links to the current data at the time when you open the Base file.</li>
+<li>Report Builder: Saves the report as a Writer text document. Stores
+the information how to create the report inside the Base file; Report
+Wizard: Saves the report and the information how to create the report
+inside the Base file.</li>
+<li>Report Builder: Choose Open in the context menu or double-click the
+report name to create a new report with the current data; Report Wizard:
+Choose Open in the context menu or double-click the report name to
 either see again the static snapshot of the data from first creation
 time, or to create a new report with the current data. This depends on
-your choice on the last page of the wizard.</p>
-<p>Choose Edit in the context menu of a report name to open the Report
-Builder window, with the report’s information loaded.</p>
-<p>Choose Edit in the context menu of a report name to edit the Writer
-template file that was used to create the report.</p>
+your choice on the last page of the wizard.</li>
+<li>Report Builder: Choose Edit in the context menu of a report name to
+open the Report Builder window, with the report’s information loaded;
+Report Wizard: Choose Edit in the context menu of a report name to edit
+the Writer template file that was used to create the report.</li>
+</ul>
 <h4 id="creating-a-new-report-manually-in-design-view">Creating a New
 Report Manually In Design View</h4>
 <ul>
@@ -1868,8 +1867,8 @@ Overview</a></p>
 href="https://help.libreoffice.org/latest/en-US/text/sdatabase/main.html">Working
 with databases in LibreOffice</a></p>
 <h4 id="data-source-view">Data Source View</h4>
-<p>Choose View - Data Sources or press CommandCtrl + Shift + F4 keys to
-call the data source view from a text document or spreadsheet.</p>
+<p>Choose View - Data Sources or press Ctrl + Shift + F4 keys to call
+the data source view from a text document or spreadsheet.</p>
 <p>On the left you can see the <a
 href="https://help.libreoffice.org/latest/en-US/text/shared/02/12000000.html">Data
 source explorer</a>. If you select a table or query there, you see the
@@ -1977,8 +1976,8 @@ you may want to check the Create primary key box.</li>
 </ul>
 <p>On Windows systems, you can also use drag-and-drop instead of Copy
 and Paste. Also, for registered databases, you can open the datasource
-browser (press CommandCtrl + Shift + F4 keys) instead of opening the
-Base window.</p>
+browser (press Ctrl + Shift + F4 keys) instead of opening the Base
+window.</p>
 <p>Related Topics</p>
 <p><a
 href="https://help.libreoffice.org/latest/en-US/text/sdatabase/main.html">Using
@@ -2036,9 +2035,6 @@ category, LibreOffice can automatically insert the correct fields for a
 form letter.</p>
 <p>Related Topics</p>
 <p><a
-href="https://help.libreoffice.org/latest/en-US/text/swriter/guide/form_letters_main.html">Creating
-a Form Letter</a></p>
-<p><a
 href="https://help.libreoffice.org/latest/en-US/text/shared/guide/database_main.html">Database
 Overview</a></p>
 <h3 id="registering-and-deleting-a-database">Registering and Deleting a
@@ -2053,7 +2049,7 @@ the data records from your text documents and spreadsheets.</p>
 <h4 id="to-register-an-existing-database-file">To register an existing
 database file:</h4>
 <ul>
-<li>Choose LibreOffice - PreferencesTools - Options - <a
+<li>Choose Tools - Options - <a
 href="https://help.libreoffice.org/latest/en-US/text/shared/optionen/01160200.html">LibreOffice
 Base - Databases</a>.</li>
 <li>Click New and select the database file.</li>
@@ -2061,7 +2057,7 @@ Base - Databases</a>.</li>
 <h4 id="to-remove-a-registered-database-from-libreoffice">To remove a
 registered database from LibreOffice</h4>
 <ul>
-<li>Choose LibreOffice - PreferencesTools - Options - <a
+<li>Choose Tools - Options - <a
 href="https://help.libreoffice.org/latest/en-US/text/shared/optionen/01160200.html">LibreOffice
 Base - Databases</a>.</li>
 <li>Select the database file and click Delete.</li>
@@ -2495,17 +2491,12 @@ database.</p>
 <p>You can use a JDBC driver class to connect to a JDBC database from
 LibreOffice. The driver class is provided by the database manufacturer.
 Two examples of JDBC databases are Oracle and MySQL.</p>
-<p>The driver classes must be added to LibreOffice in LibreOffice -
-PreferencesTools - Options - LibreOffice - Advanced.</p>
+<p>The driver classes must be added to LibreOffice in Tools - Options -
+LibreOffice - Advanced.</p>
 <h5 id="oracle-database">Oracle database</h5>
 <p>You can use a JDBC driver to access an Oracle database from Solaris
 or Linux. To access the database from Windows, you need an ODBC
 driver.</p>
-<p>On UNIX, ensure that the Oracle database client is installed with
-JDBC support. The JDBC driver class for the Solaris Oracle client
-version 8.x is located in the &lt;Oracle
-client&gt;/product/jdbc/lib/classes111.zip directory. You can also
-download the latest version from the Oracle web site.</p>
 <p>In the Data source URL box, enter the location of the Oracle database
 server. The syntax of the URL depends on the database type. See the
 documentation that came with the JDBC driver for more information.</p>
@@ -2539,9 +2530,9 @@ came with the driver.</p>
 <h4 id="jdbc-driver-class">JDBC Driver Class</h4>
 <p>Enter the name of the JDBC driver.</p>
 <p>Before you can use a JDBC driver, you need to add its class path.
-Choose LibreOffice - PreferencesTools - Options - LibreOffice -
-Advanced, and click the Class Path button. After you add the path
-information, restart LibreOffice.</p>
+Choose Tools - Options - LibreOffice - Advanced, and click the Class
+Path button. After you add the path information, restart
+LibreOffice.</p>
 <h4 id="test-class">Test Class</h4>
 <p>Tests the connection with the current settings.</p>
 <p><a
@@ -2567,9 +2558,6 @@ MySQL or MariaDB databases is 3306.</p>
 <h5 id="named-pipe">Named Pipe</h5>
 <p>If the MariaDB or MySQL database is to be accessed by a named pipe,
 enter its name.</p>
-<h5 id="socket">Socket</h5>
-<p>If the MariaDB or MySQL database is to be accessed by a socket, enter
-the socket ID.</p>
 <h4 id="connect-using-odbc-open-database-connectivity">Connect using
 ODBC (Open Database Connectivity)</h4>
 <p>Connects to an existing ODBC data source that was set on a system
@@ -2636,11 +2624,6 @@ up user authentication</a></p>
 <p>You can use a JDBC driver to access an Oracle database from Solaris
 or Linux. To access the database from Windows, you need an ODBC
 driver.</p>
-<p>On UNIX, ensure that the Oracle database client is installed with
-JDBC support. The JDBC driver class for the Solaris Oracle client
-version 8.x is located in the &lt;Oracle
-client&gt;/product/jdbc/lib/classes111.zip directory. You can also
-download the latest version of the driver from the Oracle web site.</p>
 <h4 id="name-of-the-oracle-database">Name of the Oracle database</h4>
 <p>Enter the name of the Oracle database. Ask your database
 administrator for the correct name.</p>
@@ -2789,9 +2772,9 @@ one in each row of controls.</p>
 <p>Select the aggregate function.</p>
 <h5 id="field-name-1">Field name</h5>
 <p>Select the numeric field name.</p>
-<h5 id="section">+</h5>
+<h5 id="add">Add (+)</h5>
 <p>Appends a new row of controls.</p>
-<h5 id="section-1">−</h5>
+<h5 id="remove">Remove (−)</h5>
 <p>Removes the last row of controls.</p>
 <p><a
 href="https://help.libreoffice.org/latest/en-US/text/sdatabase/querywizard05.html">Query
@@ -2804,8 +2787,8 @@ you wish to include in the query.</p>
 <p>Specifies the table for which the query is to be created.</p>
 <h5 id="available-fields">Available fields</h5>
 <p>Lists the names of the data base fields in the selected table or
-query. Click to select a field or hold down the Shift or the CommandCtrl
-key while you click to select more than one field.</p>
+query. Click to select a field or hold down the Shift or the Ctrl key
+while you click to select more than one field.</p>
 <h5 id="move-the-selected-field">Move the selected field (&gt;)</h5>
 <p>Click to move the selected field(s) to the box that the arrow is
 pointing to.</p>
@@ -2834,8 +2817,8 @@ the SQL statement “Group by clauses” to enable this page of the
 Wizard.</p>
 <h4 id="available-fields-1">Available fields</h4>
 <p>Lists the names of the data base fields in the selected table or
-query. Click to select a field or hold down the Shift or the CommandCtrl
-key while you click to select more than one field.</p>
+query. Click to select a field or hold down the Shift or the Ctrl key
+while you click to select more than one field.</p>
 <h4 id="move-the-selected-field-1">Move the selected field (&gt;)</h4>
 <p>Click to move the selected field(s) to the box that the arrow is
 pointing to.</p>
@@ -3112,8 +3095,8 @@ from the left list box. Repeat this step until you have selected all the
 fields that you need.</p>
 <h5 id="available-fields-2">Available fields</h5>
 <p>Lists the names of the data base fields in the selected table or
-query. Click to select a field or hold down the Shift or the CommandCtrl
-key while you click to select more than one field.</p>
+query. Click to select a field or hold down the Shift or the Ctrl key
+while you click to select more than one field.</p>
 <h5 id="move-the-selected-field-2">Move the selected field (&gt;)</h5>
 <p>Click to move the selected field(s) to the box that the arrow is
 pointing to.</p>
@@ -3186,9 +3169,9 @@ and Formats</h3>
 <p>Click to move the selected field up one entry in the list.</p>
 <h5 id="move-down-v-3">Move down (v)</h5>
 <p>Click to move the selected field down one entry in the list.</p>
-<h5 id="section-2">−</h5>
+<h5 id="remove-1">Remove (−)</h5>
 <p>Remove the selected field from the list box.</p>
-<h5 id="section-3">+</h5>
+<h5 id="add-1">Add (+)</h5>
 <p>Add a new data field to the list box.</p>
 <h4 id="field-information">Field information</h4>
 <h5 id="field-name-4">Field name</h5>
@@ -3267,84 +3250,56 @@ LibreOffice. Try to assign different keys either for LibreOffice, in
 Tools - Customize - Keyboard, or in your desktop system.</p>
 <h4 id="shortcut-keys-for-databases">Shortcut keys for databases</h4>
 <h5 id="in-the-query-design">In the query design</h5>
-<p>Shortcut Keys</p>
-<p>Effect</p>
-<p>F6</p>
-<p>Jump between the query design areas.</p>
-<p>Delete</p>
-<p>Deletes a table from the query design.</p>
-<p>Tab</p>
-<p>Selects the connection line.</p>
-<p>Shift+F10</p>
-<p>Opens the context menu.</p>
-<p>F4</p>
-<p>Shows a Preview.</p>
-<p>F5</p>
-<p>Runs query.</p>
-<p>F7</p>
-<p>Adds table or query.</p>
+<ul>
+<li>F6: Jump between the query design areas.</li>
+<li>Delete: Deletes a table from the query design.</li>
+<li>Tab: Selects the connection line.</li>
+<li>Shift+F10: Opens the context menu.</li>
+<li>F4: Shows a Preview.</li>
+<li>F5: Runs query.</li>
+<li>F7: Adds table or query.</li>
+</ul>
 <h5 id="control-properties-window">Control Properties Window</h5>
-<p>Shortcut Keys</p>
-<p>Effect</p>
-<p>OptionAlt+Down Arrow</p>
-<p>Opens the combo box.</p>
-<p>OptionAlt+Up Arrow</p>
-<p>Closes the combo box.</p>
-<p>Shift+Enter</p>
-<p>Inserts a new line.</p>
-<p>Up arrow</p>
-<p>Positions the cursor in the previous line.</p>
-<p>Down arrow</p>
-<p>Puts the cursor into the next line.</p>
-<p>Enter</p>
-<p>Completes the input in the field and places the cursor into the next
-field.</p>
-<p>CommandCtrl+F6</p>
-<p>Sets the focus (if not in design mode) to the first control. The
-first control is the first one listed in the Form Navigator.</p>
+<ul>
+<li>Alt+Down Arrow: Opens the combo box.</li>
+<li>Alt+Up Arrow: Closes the combo box.</li>
+<li>Shift+Enter: Inserts a new line.</li>
+<li>Up arrow: Positions the cursor in the previous line.</li>
+<li>Down arrow: Puts the cursor into the next line.</li>
+<li>Enter: Completes the input in the field and places the cursor into
+the next field.</li>
+<li>Ctrl+F6: Sets the focus (if not in design mode) to the first
+control. The first control is the first one listed in the Form
+Navigator.</li>
+</ul>
 <h4 id="shortcuts-for-creating-basic-dialogs">Shortcuts for creating
 Basic dialogs</h4>
-<p>Shortcut Keys</p>
-<p>Effect</p>
-<p>CommandCtrl+PgUp</p>
-<p>Jumps between tabs.</p>
-<p>CommandCtrl+PgDn</p>
-<p>Jumps between tabs.</p>
-<p>F6</p>
-<p>Jumps between windows.</p>
-<p>Tab</p>
-<p>Selection of the control fields.</p>
-<p>Shift+Tab</p>
-<p>Selection of the control fields in opposite direction.</p>
-<p>CommandCtrl+Enter</p>
-<p>Inserts the selected control.</p>
-<p>Arrow key</p>
-<p>CommandCtrl+arrow key</p>
-<p>Moves the selected control in steps of 1 mm in the respective
-direction. In point edit mode, it changes the size of the selected
-control.</p>
-<p>CommandCtrl+Tab</p>
-<p>In point edit mode, jumps to next handle.</p>
-<p>Shift+CommandCtrl+Tab</p>
-<p>In point edit mode, jumps to previous handle.</p>
-<p>Esc</p>
-<p>Leaves the current selection.</p>
+<ul>
+<li>Ctrl+PgUp: Jumps between tabs.</li>
+<li>Ctrl+PgDn: Jumps between tabs.</li>
+<li>F6: Jumps between windows.</li>
+<li>Tab: Selection of the control fields.</li>
+<li>Shift+Tab: Selection of the control fields in opposite
+direction.</li>
+<li>Ctrl+Enter: Inserts the selected control.</li>
+<li>Arrow key Ctrl+arrow key: Moves the selected control in steps of 1
+mm in the respective direction. In point edit mode, it changes the size
+of the selected control.</li>
+<li>Ctrl+Tab: In point edit mode, jumps to next handle.</li>
+<li>Shift+Ctrl+Tab: In point edit mode, jumps to previous handle.</li>
+<li>Esc: Leaves the current selection.</li>
+</ul>
 <h5
-id="selecting-rows-and-columns-in-a-database-table-opened-by-commandctrlshiftf4-keys">Selecting
-Rows and Columns in a Database Table (opened by CommandCtrl+Shift+F4
-keys)</h5>
-<p>Shortcut keys</p>
-<p>Effect</p>
-<p>Spacebar</p>
-<p>Toggles row selection, except when the row is in edit mode.</p>
-<p>CommandCtrl+Spacebar</p>
-<p>Toggles row selection.</p>
-<p>Shift+Spacebar</p>
-<p>Selects the current column.</p>
-<p>CommandCtrl+Page Up</p>
-<p>Moves the pointer to the first row.</p>
-<p>CommandCtrl+Page Down</p>
-<p>Moves the pointer to the last row.</p>
+id="selecting-rows-and-columns-in-a-database-table-opened-by-ctrlshiftf4-keys">Selecting
+Rows and Columns in a Database Table (opened by Ctrl+Shift+F4 keys)</h5>
+<ul>
+<li>Spacebar: Toggles row selection, except when the row is in edit
+mode.</li>
+<li>Ctrl+Spacebar: Toggles row selection.</li>
+<li>Shift+Spacebar: Selects the current column.</li>
+<li>Ctrl+Page Up: Moves the pointer to the first row.</li>
+<li>Ctrl+Page Down: Moves the pointer to the last row.</li>
+</ul>
 <p>Related Topics</p>
 <p><a
 href="https://help.libreoffice.org/latest/en-US/text/shared/04/01010000.html">General
