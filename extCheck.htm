@@ -1,0 +1,660 @@
+﻿<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US" xml:lang="en-US">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>extCheck help</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      color: light-dark(#1a1a1a, #fdfdfd);
+      background-color: #fdfdfd;
+      background-color: light-dark(#fdfdfd, #1a1a1a);
+      color-scheme: light dark;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a, a:visited {
+      color: inherit;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid;
+      border-color: #e6e6e6;
+      border-color: light-dark(#e6e6e6, #4c4c4c);
+      color: #606060;
+      color: light-dark(#606060, #b6b6b6);
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid currentColor;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
+    }
+    th {
+      border-top: 1px solid currentColor;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+</head>
+<body>
+<nav id="TOC" role="doc-toc" aria-label="Contents">
+<ul>
+<li><a href="#extcheck-help" id="toc-extcheck-help">extCheck help</a>
+<ul>
+<li><a href="#contents" id="toc-contents">Contents</a></li>
+<li><a href="#extcheck-user-guide" id="toc-extcheck-user-guide">extCheck
+user guide</a></li>
+<li><a href="#installing" id="toc-installing">Installing</a></li>
+<li><a href="#running-extcheck" id="toc-running-extcheck">Running
+extCheck</a></li>
+</ul></li>
+</ul>
+</nav>
+<main>
+<h1 id="extcheck-help">extCheck help</h1>
+<p>This guide holds the user guide for extCheck, which checks Office and
+Markdown files for accessibility, gathered from its public repository on
+GitHub in December 2026. The user guide’s own parts are the categories
+and its sections the articles.</p>
+<p>extCheck is one of the Homer Tools, programs by Jamal Mazrui built
+for screen reader users. Its history of changes, its tutorials and its
+notes for developers are not here.</p>
+<p>The help text belongs to its publisher and is gathered here unchanged
+for accessible reading. This guide’s own arrangement and wording are
+available under <a
+href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA
+4.0</a>.</p>
+<h2 id="contents">Contents</h2>
+<ul>
+<li>extCheck user guide
+<ul>
+<li><a href="#about-extcheck">About extCheck</a></li>
+<li><a href="#command-line-options">Command-line options</a></li>
+<li><a href="#configuration-file">Configuration file</a></li>
+<li><a href="#for-developers">For developers</a></li>
+<li><a href="#log-files">Log files</a></li>
+<li><a href="#notes">Notes</a></li>
+<li><a href="#output">Output</a></li>
+<li><a href="#the-rule-registry">The rule registry</a></li>
+<li><a href="#supported-file-formats">Supported file formats</a></li>
+<li><a href="#uninstalling">Uninstalling</a></li>
+<li><a href="#what-you-need">What you need</a></li>
+</ul></li>
+<li>Installing
+<ul>
+<li><a href="#installing">Installing</a></li>
+<li><a href="#updating">Updating</a></li>
+</ul></li>
+<li>Running extCheck
+<ul>
+<li><a href="#from-the-command-line">From the command line</a></li>
+<li><a href="#from-the-dialog-easiest">From the dialog
+(easiest)</a></li>
+</ul></li>
+</ul>
+<h2 id="extcheck-user-guide">extCheck user guide</h2>
+<h3 id="about-extcheck">About extCheck</h3>
+<p>This is the full guide. For a quick start, see ReadMe.</p>
+<p><strong>Author:</strong> Jamal Mazrui <strong>Copyright:</strong> ©
+2026 Jamal Mazrui <strong>License:</strong> <a
+href="https://opensource.org/license/mit/">MIT</a> <strong>Project
+home:</strong> <a href="https://github.com/JamalMazrui/extCheck"
+class="uri">https://github.com/JamalMazrui/extCheck</a></p>
+<p><code>extCheck</code> is a Windows tool that checks Microsoft Word,
+Excel, PowerPoint, and Pandoc Markdown files for accessibility problems.
+For each file you give it, extCheck writes a CSV report listing issues
+with rule IDs, locations, problem descriptions, and remediation
+guidance.</p>
+<p>Like its companion tools <code>urlCheck</code> and <code>2htm</code>
+(see the Announce file for a description of the family),
+<code>extCheck</code> runs in two modes: a <strong>GUI mode</strong> (a
+small parameter dialog launched by double-clicking the program, pressing
+its desktop hotkey, or running with <code>-g</code>) and a
+<strong>command-line mode</strong> (any other invocation, suitable for
+batch files and pipelines). Both modes accept the same options.</p>
+<hr />
+<h3 id="command-line-options">Command-line options</h3>
+<ul>
+<li><code>-d</code>, <code>--default-settings</code> — Forget the saved
+settings and stop.</li>
+<li><code>-f</code>, <code>--force-replacements</code> — Do the work
+again for a source whose result is already there, replacing the old
+result; without it, that source is skipped and its result kept.</li>
+<li><code>-g</code>, <code>--gui-mode</code> — show the parameter
+dialog.</li>
+<li><code>-h</code>, <code>--help</code> — Show these switches and
+stop.</li>
+<li><code>-o &lt;folder&gt;</code>,
+<code>--output-directory &lt;folder&gt;</code> — write the reports to
+<code>&lt;folder&gt;</code> (made if missing); the default is the
+current directory.</li>
+<li><code>-rules</code> — write the rule registry as
+<code>extCheck.csv</code> to the output directory and exit.</li>
+<li><code>-u</code>, <code>--use-configuration</code> — Load the saved
+settings at startup, and in the dialog save them when you press OK. The
+settings are in
+<code>%LOCALAPPDATA%\extCheck\configs\extCheck.inix</code>.</li>
+<li><code>--version</code> — show the version and exit.</li>
+<li><code>-v</code>, <code>--view-output-directory</code> — Open the
+output directory in File Explorer when the run is done.</li>
+</ul>
+<p>Every option in the dialog has a command-line switch named after its
+label, whose letter is the control’s Alt letter, and switches may be
+written with /, - or –, in any case, so a workflow prototyped in the
+dialog can be translated to a batch file without surprises.</p>
+<hr />
+<h3 id="configuration-file">Configuration file</h3>
+<p>When <strong>Use configuration</strong> is marked in the dialog (or
+<code>-u</code> is on the command line), <code>extCheck</code> reads and
+writes its settings in:</p>
+<pre><code>%LOCALAPPDATA%\extCheck\configs\extCheck.inix</code></pre>
+<p>It stores the source field, the output directory, and the option
+checkboxes, one per line under a <code>[Settings]</code> heading, such
+as <code>ViewOutput=yes</code>. You can edit it in any text editor; a
+comment you add is kept when extCheck saves. <strong>Default
+settings</strong> in the dialog deletes the file.</p>
+<p>Settings saved by versions before 2.1, in
+<code>%LOCALAPPDATA%\extCheck\extCheck.ini</code>, are read when there
+is no <code>.inix</code> yet. The old file is removed the first time the
+new one is saved.</p>
+<hr />
+<h3 id="for-developers">For developers</h3>
+<p>How extCheck is built, released and structured is in Developer, in
+this folder.</p>
+<h3 id="log-files">Log files</h3>
+<p>extCheck always keeps a log of each session, whatever the
+options:</p>
+<pre><code>%LOCALAPPDATA%\extCheck\logs\extCheck-yyyyMMdd-HHmmss.log</code></pre>
+<p>Each run gets its own file, named for the moment it started, so
+sorting the folder by name also sorts it by time. The 30 newest are
+kept. The log starts with the version, where the program ran from, the
+Windows version, the working folder, the command line and every setting,
+then records each file checked and any error with its full details. If
+something goes wrong, zip the <code>logs</code> folder and send it.</p>
+<p>Logging is automatic: there is no checkbox or switch for it, and Help
+names the folder. The log is UTF-8 with a byte-order mark, so Notepad
+opens it correctly.</p>
+<hr />
+<h3 id="notes">Notes</h3>
+<ul>
+<li>extCheck reports automatically-detectable violations only. It does
+not replace manual testing.</li>
+<li><strong>PowerPoint</strong> requires a visible application window;
+headless mode is not supported. The window is minimized automatically
+when extCheck launches PowerPoint, and closed when checking is
+complete.</li>
+<li><strong>Markdown</strong> checking requires no Office software. The
+checker reads the file directly and evaluates Pandoc-flavored Markdown
+conventions.</li>
+<li><strong>False positives</strong> are possible. For example, the
+empty-alt-text rule for Markdown flags all empty <code>[]</code> alt
+attributes, but empty alt is correct for purely decorative images. The
+all-caps rule ignores sequences of six characters or fewer to allow
+common acronyms. Review each flagged item in context before
+remediating.</li>
+</ul>
+<hr />
+<h3 id="output">Output</h3>
+<p>For each file evaluated, a CSV named
+<code>&lt;basename&gt;.csv</code> is written to the output directory
+(<code>-o</code>, or the current working directory if no
+<code>-o</code>). The CSV columns are:</p>
+<ul>
+<li><strong>RuleID</strong> — unique identifier for the rule (e.g.,
+<code>MissingAltText</code>, <code>DuplicateHeadingText</code>)</li>
+<li><strong>Source</strong> — always <code>extCheck</code>: every check
+is extCheck’s own code</li>
+<li><strong>Modeled On</strong> — the checker a rule follows:
+<code>Microsoft Accessibility Checker</code> or <code>axe-core</code>,
+or empty for a rule of extCheck’s own. extCheck does not run either of
+them; it checks the same things its own way</li>
+<li><strong>Category</strong> — high-level grouping (e.g., “Image”,
+“Heading”, “Link”)</li>
+<li><strong>Location</strong> — sheet name, slide label, line number, or
+<code>(Document)</code></li>
+<li><strong>Context</strong> — short snippet of the offending
+content</li>
+<li><strong>Message</strong> — what the rule found and why it
+matters</li>
+<li><strong>Remediation</strong> — how to fix it</li>
+</ul>
+<p><strong>A place extCheck could not check is a finding of its
+own.</strong> Sometimes Office cannot report a detail a rule needs, such
+as whether a chart has a title. extCheck then writes a
+<code>CouldNotInspect</code> row, in the category “Not checked”, that
+names the detail, the rule that needed it and the error Office gave. It
+is not an accessibility problem in itself; it marks a place to check by
+hand. So a report with no problems means every check ran, and a report
+with <code>CouldNotInspect</code> rows says exactly where one did
+not.</p>
+<p><strong>A chart’s title and axis titles are where its check starts,
+not where it ends.</strong> A chart with no axes, such as a pie or
+doughnut chart, is not checked for axis titles. And a titled chart still
+needs its figures, or its main point, in text: a table beside it, or
+alternative text that states the trend. That part is for a person to
+judge.</p>
+<p>Results are also printed to the console. At the end of a multi-file
+run, a total count is printed.</p>
+<h3 id="the-rule-registry">The rule registry</h3>
+<p>The installed <code>help</code> folder holds
+<code>extCheck.csv</code>, the rule registry. The program itself writes
+it when it is built, and running <code>extCheck -rules</code> writes the
+same file wherever you like. It lists every rule extCheck knows: the
+rule ID, the category of the Office Accessibility Checker it matches,
+the number of the WCAG 2.1 success criterion, the severity, the file
+formats it applies to, a description and advice on fixing it. Rules come
+from two sources that complement each other:</p>
+<p><strong>MSAC</strong> rules follow the categories of the Microsoft
+Office Accessibility Checker built into Office: missing alternative
+text, missing table headers, heading issues, repeated blank characters,
+blank cells used for formatting, merged cells, complex tables, color
+used alone, object titles, how lists are used, and text contrast.</p>
+<p><strong>AXE</strong> rules are adapted from axe-core, the open-source
+accessibility engine kept by Deque Systems. They cover areas the Office
+checker does not. These include whether links can be told apart,
+repeated heading text, link text that does not say where it goes, labels
+on form fields, slide reading order, animation timing, and the language
+named on a block of code in Markdown.</p>
+<hr />
+<h3 id="supported-file-formats">Supported file formats</h3>
+<ul>
+<li><code>.docx</code> — Microsoft Word document</li>
+<li><code>.xlsx</code> — Microsoft Excel workbook</li>
+<li><code>.pptx</code> — Microsoft PowerPoint presentation</li>
+<li><code>.md</code> — Pandoc Markdown file</li>
+</ul>
+<p><code>temp.*</code> (with a literal asterisk for the extension)
+expands to all supported extensions, so you can write
+<code>extCheck temp.*</code> to check <code>temp.docx</code>,
+<code>temp.xlsx</code>, <code>temp.pptx</code>, and <code>temp.md</code>
+if any exist.</p>
+<hr />
+<h3 id="uninstalling">Uninstalling</h3>
+<p>Use Installed apps in Windows Settings, or the Uninstall shortcut in
+the extCheck Start-menu group. The uninstaller removes the program, its
+logs and the File Explorer entry. Your saved settings,
+<code>configs\extCheck.inix</code>, are left in place, as they always
+have been; delete them by hand if you want extCheck gone completely.</p>
+<hr />
+<h3 id="what-you-need">What you need</h3>
+<ul>
+<li>Windows 10 or later, 64-bit</li>
+<li>Microsoft Word, Excel or PowerPoint, to check <code>.docx</code>,
+<code>.xlsx</code> or <code>.pptx</code> files</li>
+<li>No Office at all for <code>.md</code> files</li>
+</ul>
+<p>You do <strong>not</strong> need to install .NET yourself.
+<code>extCheck</code> uses .NET Framework 4.8.1, which comes with
+Windows 10 (since version 22H2) and Windows 11.</p>
+<p><strong>A note on 32-bit and 64-bit.</strong> <code>extCheck</code>
+is built as a 64-bit program. To work with Office, a program must match
+Office’s bitness. Modern Office (Microsoft 365, Office 2019 and later,
+Office 2024) is 64-bit by default, so this fits the usual case. If your
+Office is 32-bit, <code>extCheck</code> gives a clear error that names
+the mismatch. You can then install 64-bit Office, or rebuild
+<code>extCheck</code> with <code>/platform:x86</code> (see Development
+below).</p>
+<hr />
+<h2 id="installing">Installing</h2>
+<h3 id="installing-1">Installing</h3>
+<p>Download <code>extCheck_setup.exe</code> from the <a
+href="https://github.com/JamalMazrui/extCheck/releases">extCheck
+releases page</a> and run it. It needs administrator rights, because it
+installs for everyone on the computer. The setup wizard:</p>
+<ul>
+<li>Asks for the installation folder the first time (default:
+<code>C:\Program Files\extCheck</code>). An update goes to the same
+folder without asking.</li>
+<li>Shows a short MIT license summary on the welcome page; the full
+license is installed as <code>License.htm</code>.</li>
+<li>Adds a Start-menu group and a desktop shortcut whose hotkey is
+<strong>Alt+Control+X</strong>. Pressing <strong>Alt+Control+X</strong>
+from anywhere in Windows opens the <code>extCheck</code> dialog.</li>
+<li>Adds a <strong>Report via extCheck</strong> entry to the File
+Explorer right-click menu for all file types. Right-clicking any file
+(or pressing <strong>Shift+F10</strong>) and choosing this entry checks
+that file and writes the CSV report next to it. extCheck’s supported
+formats are <code>.docx</code>, <code>.xlsx</code>, <code>.pptx</code>,
+and <code>.md</code>; on any other file it says so and stops. The access
+letter is <strong>x</strong>, matching the desktop hotkey, so from a
+file in File Explorer the keys are <strong>Shift+F10</strong>, then
+<strong>x</strong>.</li>
+</ul>
+<p>The last page offers two checkboxes. <strong>Launch extCheck
+now</strong> is marked; <strong>Open the user guide</strong> is not.
+When you press Finish, a short results box says what was installed and
+where the logs are. extCheck starts after you close that box, so the box
+is never hidden behind it.</p>
+<p>The program itself is in the <code>exec</code> folder of the
+installation, and this guide, the other documents and the rule registry
+are in the <code>help</code> folder. <code>ReadMe.htm</code>,
+<code>License.htm</code> and <code>extCheck.cmd</code>, which runs the
+program from a command prompt there, are at the top.</p>
+<h3 id="updating">Updating</h3>
+<p>In the dialog, press <strong>F11</strong>. extCheck asks GitHub
+whether a newer version exists. If one does, Yes is the default: press
+Enter and the new setup program is downloaded and started. If you
+already have the newest version, No is the default. If the check fails,
+for example with no internet connection, a message says so.</p>
+<hr />
+<h2 id="running-extcheck">Running extCheck</h2>
+<h3 id="from-the-command-line">From the command line</h3>
+<p>Open a Command Prompt in the extCheck program folder, or put that
+folder on your PATH, and run <code>extCheck</code> with the source as an
+argument. <code>extCheck.cmd</code> there runs the program in the
+<code>exec</code> folder.</p>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode cmd"><code class="sourceCode dosbat"><span id="cb3-1"># Check one file:</span>
+<span id="cb3-2">extCheck report.docx</span>
+<span id="cb3-3"></span>
+<span id="cb3-4"># Several files at once:</span>
+<span id="cb3-5">extCheck *.docx *.md</span>
+<span id="cb3-6"></span>
+<span id="cb3-7"># Files in different folders:</span>
+<span id="cb3-8">extCheck docs\*.docx data\*.xlsx slides\*.pptx</span>
+<span id="cb3-9"></span>
+<span id="cb3-10"># Write reports to a specific directory:</span>
+<span id="cb3-11">extCheck *.md <span class="at">-o</span> reports</span>
+<span id="cb3-12"></span>
+<span id="cb3-13"># Show the rule registry:</span>
+<span id="cb3-14">extCheck <span class="at">-rules</span></span>
+<span id="cb3-15"></span>
+<span id="cb3-16"># Open the GUI:</span>
+<span id="cb3-17">extCheck <span class="at">-g</span></span></code></pre></div>
+<p>When invoked without arguments from a GUI shell (Explorer
+double-click, Start-menu shortcut, desktop hotkey),
+<code>extCheck</code> shows the dialog automatically. When invoked
+without arguments from a console shell, it prints help and exits. The
+<code>-g</code> flag forces GUI mode regardless.</p>
+<hr />
+<h3 id="from-the-dialog-easiest">From the dialog (easiest)</h3>
+<p>Launch <code>extCheck</code> from any of these:</p>
+<ul>
+<li>The desktop shortcut (or its <strong>Alt+Control+X</strong>
+hotkey)</li>
+<li>The Start-menu shortcut</li>
+<li>Double-clicking <code>extCheck.exe</code> in the <code>exec</code>
+folder in File Explorer</li>
+</ul>
+<p>The dialog is the one every Homer launch app shows, in rows called
+bands that read left to right. Tab moves through its controls in this
+order. Each label has an underlined letter that you can press with
+<strong>Alt</strong> to jump straight to that control:</p>
+<ul>
+<li><strong>Source paths</strong> [S] — a file path, a folder path, a
+wildcard pattern (such as <code>*.docx</code>), or several of these
+separated by spaces. A folder on its own means every supported file in
+it, the same as <code>&lt;dir&gt;\*.*</code>, so you need not add the
+wildcard. One path with spaces in it needs no quotes: when the whole
+field names a file or folder that exists, extCheck takes it as one path.
+You need quotes only when you give several, and one of them has a
+space.</li>
+<li><strong>Browse local source</strong> [B] — pick a single source from
+a file picker</li>
+<li><strong>Output directory</strong> [O] — where the output is written.
+Blank means the current working directory.</li>
+<li><strong>Choose output directory</strong> [C] — pick the output
+directory from a folder picker</li>
+<li><strong>Force replacements</strong> [F] — do the work again for a
+source whose result is already there, replacing the old result once the
+new one is complete. Unchecked, that source is skipped, its result kept,
+and the Results box says how many.</li>
+<li><strong>Use configuration</strong> [U] — load these field values
+from the saved configuration at startup, and save them back when you
+press OK</li>
+<li><strong>View output directory</strong> [V] — open the output
+directory in File Explorer when the run is done, after you close the
+Results box</li>
+<li><strong>Default settings</strong> [D] — clear all fields, uncheck
+all boxes, and delete the saved configuration if any</li>
+<li><strong>Help</strong> [H] — list every field with its tip, the
+dialog’s keys, where the logs are kept, and the version check. F1 also
+shows Help.</li>
+<li><strong>OK</strong> / <strong>Cancel</strong> — alone at the bottom
+right: start the run, or close without running. Control+Enter is OK and
+Escape is Cancel, from any control.</li>
+</ul>
+<p>More keys work anywhere in the dialog. <strong>F1</strong> shows
+Help. <strong>F11</strong> checks the web, from any control, for a newer
+version of extCheck (see Updating). <strong>Control+Enter</strong> is OK
+from any control. <strong>Shift+F1</strong>, What This Does, says what
+the control with focus does, and <strong>Control+Slash</strong>, Where
+Am I, says where you are, what has focus and its keys; both work in
+every dialog and message, and pressed twice, each shows what it said in
+a window. <strong>F7</strong> lists the dialog’s controls so you can
+move to one. The dialog is built with the Homer Lbc classes, so its text
+fields also have the Lbc editing keys, which Help lists.</p>
+<p><strong>Default settings</strong> returns you to the dialog with the
+fields cleared and any saved configuration deleted. Every run ends with
+the extCheck Results box. Its only button is OK, so Enter, Space or
+Escape closes it; then the output directory opens if View output
+directory is marked, and extCheck closes. A long report shows its first
+15 lines and names a file with the rest.</p>
+<p>The Browse local source and Choose output directory pickers open at
+the folder named in their text field, when it exists. Otherwise they
+open at your Documents folder. With <strong>Use configuration</strong>
+checked, those fields start with what you used last time, so the pickers
+pick up where you left off.</p>
+<p>If you press OK with an output directory that does not yet exist,
+extCheck prompts to create it (default Yes). Choosing No keeps the
+dialog open with focus on the output field so you can correct it.</p>
+<p>When all files have been processed, a final results dialog summarizes
+what was done.</p>
+</main>
+</body>
+</html>
