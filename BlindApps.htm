@@ -2,19 +2,13 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en-US" xml:lang="en-US">
 <head>
   <meta charset="utf-8" />
-  <meta name="generator" content="pandoc 3.14" />
+  <meta name="generator" content="pandoc" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
   <title>Blind Apps help</title>
   <style>
-    /* Default styles provided by pandoc.
-    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
-    */
     html {
       color: #1a1a1a;
-      color: light-dark(#1a1a1a, #fdfdfd);
       background-color: #fdfdfd;
-      background-color: light-dark(#fdfdfd, #1a1a1a);
-      color-scheme: light dark;
     }
     body {
       margin: 0 auto;
@@ -37,17 +31,33 @@
         font-size: 1.8em;
       }
     }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
     p {
       margin: 1em 0;
     }
-    a, a:visited {
-      color: inherit;
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
     }
     img {
-      max-width: 100%;
-    }
-    svg {
-      height: auto;
       max-width: 100%;
     }
     h1, h2, h3, h4, h5, h6 {
@@ -70,14 +80,10 @@
     blockquote {
       margin: 1em 0 1em 1.7em;
       padding-left: 1em;
-      border-left: 2px solid;
-      border-color: #e6e6e6;
-      border-color: light-dark(#e6e6e6, #4c4c4c);
+      border-left: 2px solid #e6e6e6;
       color: #606060;
-      color: light-dark(#606060, #b6b6b6);
     }
     code {
-      white-space: pre-wrap;
       font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
       font-size: 85%;
       margin: 0;
@@ -97,8 +103,8 @@
      overflow: visible;
     }
     hr {
+      background-color: #1a1a1a;
       border: none;
-      border-top: 1px solid currentColor;
       height: 1px;
       margin: 1em 0;
     }
@@ -115,11 +121,11 @@
     }
     tbody {
       margin-top: 0.5em;
-      border-top: 1px solid currentColor;
-      border-bottom: 1px solid currentColor;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
     }
     th {
-      border-top: 1px solid currentColor;
+      border-top: 1px solid #1a1a1a;
       padding: 0.25em 0.5em 0.25em 0.5em;
     }
     td {
@@ -141,19 +147,10 @@
     #TOC a:not(:hover) {
       text-decoration: none;
     }
+    code{white-space: pre-wrap;}
     span.smallcaps{font-variant: small-caps;}
-    em, em em em, em em em em em {
-      font-style: italic;
-    }
-    em em, em em em em {
-      font-style: normal;
-    }
-    div.columns{display: flex; gap: 1.5em;}
-    div.column{flex: auto;}
-    @media screen {
-    div.columns{gap: min(4vw, 1.5em);}
-    div.column{overflow-x: auto;}
-    }
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
     div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
     /* The extra [class] is a hack that increases specificity enough to
        override a similar rule in reveal.js */
@@ -164,10 +161,10 @@
       margin: 0 0.8em 0.2em -1.6em;
       vertical-align: middle;
     }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
     /* CSS for syntax highlighting */
-    html { -webkit-text-size-adjust: 100%; }
     pre > code.sourceCode { white-space: pre; position: relative; }
-    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span { line-height: 1.25; }
     pre > code.sourceCode > span:empty { height: 1.2em; }
     .sourceCode { overflow: visible; }
     code.sourceCode > span { color: inherit; text-decoration: inherit; }
@@ -229,27 +226,7 @@
     code span.va { color: #19177c; } /* Variable */
     code span.vs { color: #4070a0; } /* VerbatimString */
     code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
-    @media print {
-      html {
-        color-scheme: light only;
-      }
-      html, body, pre, code {
-        background-color: transparent;
-      }
-      body, a, a:visited, blockquote {
-        color: black;
-      }
-      pre, code {
-        padding: 0;
-      }
-      p, h2, h3 {
-        orphans: 3;
-        widows: 3;
-      }
-      h2, h3, h4 {
-        page-break-after: avoid;
-      }
-    }  </style>
+  </style>
 </head>
 <body>
 <nav id="TOC" role="doc-toc" aria-label="Contents">
@@ -416,8 +393,8 @@ downloads and the latest version.</p>
 <p>AllToMidi is an accessible Windows utility for recovering old Cubase
 <code>.all</code> song files as standard MIDI files.</p>
 <p>Current version: 1.0.</p>
-<p>Project page: <a href="https://github.com/OnjLouis/AllToMidi"
-class="uri">https://github.com/OnjLouis/AllToMidi</a></p>
+<p>Project page: <a
+href="https://github.com/OnjLouis/AllToMidi">github.com</a></p>
 <h4 id="download">Download</h4>
 <p>Download the portable ZIP from the <a
 href="https://github.com/OnjLouis/AllToMidi/releases/latest">latest
@@ -607,8 +584,8 @@ runtime.</p>
 <div class="sourceCode" id="cb3"><pre
 class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb3-1">cmake <span class="op">-</span>S <span class="op">.</span> <span class="op">-</span>B build <span class="op">-</span>G Ninja <span class="op">-</span>DCMAKE_BUILD_TYPE<span class="op">=</span>Release</span>
 <span id="cb3-2">cmake <span class="op">--</span>build build</span>
-<span id="cb3-3">ctest <span class="op">--</span>test-dir build <span class="op">--</span>output-on-failure</span>
-<span id="cb3-4"><span class="va">$env</span><span class="op">:</span><span class="va">APOLLO_TEST_HOST</span> <span class="op">=</span> <span class="op">(</span><span class="fu">Resolve-Path</span> build<span class="op">/</span>bin<span class="op">/</span>ApolloJunoHost<span class="op">.</span><span class="fu">exe</span><span class="op">).</span><span class="fu">Path</span></span>
+<span id="cb3-3">ctest <span class="op">--</span>test<span class="op">-</span>dir build <span class="op">--</span>output<span class="op">-</span>on<span class="op">-</span>failure</span>
+<span id="cb3-4"><span class="va">$env</span><span class="op">:</span>APOLLO_TEST_HOST <span class="op">=</span> <span class="op">(</span><span class="fu">Resolve-Path</span> build<span class="op">/</span>bin<span class="op">/</span>ApolloJunoHost<span class="op">.</span><span class="fu">exe</span><span class="op">).</span><span class="fu">Path</span></span>
 <span id="cb3-5">python <span class="op">-</span>B <span class="op">-</span>m unittest discover <span class="op">-</span>s nvda<span class="op">/</span>tests</span></code></pre></div>
 <p>Place the resulting <code>ApolloJunoHost.exe</code> under
 <code>nvda/addon/synthDrivers/apolloJuno/bin/</code> when packaging an
@@ -873,29 +850,29 @@ and time durations.</p>
 <h4 id="keyboard-shortcuts">Keyboard Shortcuts</h4>
 <table>
 <thead>
-<tr>
+<tr class="header">
 <th>Shortcut</th>
 <th>Action</th>
 </tr>
 </thead>
 <tbody>
-<tr>
+<tr class="odd">
 <td><code>NVDA+Alt+E</code></td>
 <td>Open Date Parser input dialog</td>
 </tr>
-<tr>
+<tr class="even">
 <td><code>Ctrl+C</code></td>
 <td>Copy selected result text</td>
 </tr>
-<tr>
+<tr class="odd">
 <td><code>Enter</code></td>
 <td>Close result dialog</td>
 </tr>
-<tr>
+<tr class="even">
 <td><code>Escape</code></td>
 <td>Close result dialog</td>
 </tr>
-<tr>
+<tr class="odd">
 <td><code>F1</code></td>
 <td>Open help from the input or result dialog</td>
 </tr>
@@ -1474,8 +1451,8 @@ duplicate NVDA’s normal character echo. Terminal and live-output
 controls are still monitored.</p>
 <h4 id="updates-and-source-code">Updates and Source Code</h4>
 <p>FastRead uses NVDA’s add-on update channel for store-compatible
-updates. Repository: <a href="https://github.com/OnjLouis/fastRead"
-class="uri">https://github.com/OnjLouis/fastRead</a></p>
+updates. Repository: <a
+href="https://github.com/OnjLouis/fastRead">github.com</a></p>
 <h4 id="changes-1">Changes</h4>
 <ul>
 <li>1.0.4: Improved browser combo-box change speech when a diff would
@@ -1516,8 +1493,7 @@ class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb6-
 before building if you want the executable and console companion copied
 somewhere else.</p>
 <p>FileDentify can also be used from the SendTo Project, available from
-<a href="https://onj.me/sendto"
-class="uri">https://onj.me/sendto</a>.</p>
+<a href="https://onj.me/sendto">onj.me</a>.</p>
 <h4 id="runtime-features">Runtime features</h4>
 <ul>
 <li>Screen-reader-first WinForms UI with a tree view, selected-item
@@ -1576,20 +1552,20 @@ additional rules are migrated with parity tests.</p>
 class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb7-1">FileDentify<span class="op">.</span><span class="fu">exe</span> <span class="op">[</span>files<span class="op">...]</span></span>
 <span id="cb7-2">FileDentify<span class="op">.</span><span class="fu">exe</span> <span class="op">--</span>report report<span class="op">.</span><span class="fu">txt</span> <span class="op">[</span>files<span class="op">...]</span></span>
 <span id="cb7-3">FileDentify<span class="op">.</span><span class="fu">exe</span> <span class="op">--</span>report report<span class="op">.</span><span class="fu">html</span> <span class="op">[</span>files<span class="op">...]</span></span>
-<span id="cb7-4">FileDentify<span class="op">.</span><span class="fu">exe</span> <span class="op">--</span>html-report report<span class="op">.</span><span class="fu">html</span> <span class="op">[</span>files<span class="op">...]</span></span>
-<span id="cb7-5">FileDentify<span class="op">.</span><span class="fu">exe</span> <span class="op">--</span>folder-report report<span class="op">.</span><span class="fu">txt</span> <span class="op">[</span>folders-or-files<span class="op">...]</span></span>
-<span id="cb7-6">FileDentify<span class="op">.</span><span class="fu">exe</span> <span class="op">--</span>folder-report report<span class="op">.</span><span class="fu">html</span> <span class="op">[</span>folders-or-files<span class="op">...]</span></span>
+<span id="cb7-4">FileDentify<span class="op">.</span><span class="fu">exe</span> <span class="op">--</span>html<span class="op">-</span>report report<span class="op">.</span><span class="fu">html</span> <span class="op">[</span>files<span class="op">...]</span></span>
+<span id="cb7-5">FileDentify<span class="op">.</span><span class="fu">exe</span> <span class="op">--</span>folder<span class="op">-</span>report report<span class="op">.</span><span class="fu">txt</span> <span class="op">[</span>folders<span class="op">-</span>or<span class="op">-</span>files<span class="op">...]</span></span>
+<span id="cb7-6">FileDentify<span class="op">.</span><span class="fu">exe</span> <span class="op">--</span>folder<span class="op">-</span>report report<span class="op">.</span><span class="fu">html</span> <span class="op">[</span>folders<span class="op">-</span>or<span class="op">-</span>files<span class="op">...]</span></span>
 <span id="cb7-7">fd<span class="op">.</span><span class="fu">com</span> <span class="op">[</span>files<span class="op">...]</span></span>
 <span id="cb7-8">fd<span class="op">.</span><span class="fu">com</span> <span class="op">-</span>u</span>
 <span id="cb7-9">FileDentify<span class="op">.</span><span class="fu">exe</span> <span class="op">--</span>close</span>
 <span id="cb7-10">FileDentify<span class="op">.</span><span class="fu">exe</span> <span class="op">-</span>u</span>
 <span id="cb7-11">FileDentify<span class="op">.</span><span class="fu">exe</span> <span class="op">--</span>update</span>
-<span id="cb7-12">FileDentify<span class="op">.</span><span class="fu">exe</span> <span class="op">--</span>install-sendto</span>
-<span id="cb7-13">FileDentify<span class="op">.</span><span class="fu">exe</span> <span class="op">--</span>uninstall-sendto</span>
-<span id="cb7-14">FileDentify<span class="op">.</span><span class="fu">exe</span> <span class="op">--</span>install-desktop</span>
-<span id="cb7-15">FileDentify<span class="op">.</span><span class="fu">exe</span> <span class="op">--</span>uninstall-desktop</span>
-<span id="cb7-16">FileDentify<span class="op">.</span><span class="fu">exe</span> <span class="op">--</span>install-report-association</span>
-<span id="cb7-17">FileDentify<span class="op">.</span><span class="fu">exe</span> <span class="op">--</span>uninstall-report-association</span>
+<span id="cb7-12">FileDentify<span class="op">.</span><span class="fu">exe</span> <span class="op">--</span>install<span class="op">-</span>sendto</span>
+<span id="cb7-13">FileDentify<span class="op">.</span><span class="fu">exe</span> <span class="op">--</span>uninstall<span class="op">-</span>sendto</span>
+<span id="cb7-14">FileDentify<span class="op">.</span><span class="fu">exe</span> <span class="op">--</span>install<span class="op">-</span>desktop</span>
+<span id="cb7-15">FileDentify<span class="op">.</span><span class="fu">exe</span> <span class="op">--</span>uninstall<span class="op">-</span>desktop</span>
+<span id="cb7-16">FileDentify<span class="op">.</span><span class="fu">exe</span> <span class="op">--</span>install<span class="op">-</span>report<span class="op">-</span>association</span>
+<span id="cb7-17">FileDentify<span class="op">.</span><span class="fu">exe</span> <span class="op">--</span>uninstall<span class="op">-</span>report<span class="op">-</span>association</span>
 <span id="cb7-18">FileDentify<span class="op">.</span><span class="fu">exe</span> <span class="op">--</span>version</span>
 <span id="cb7-19">FileDentify<span class="op">.</span><span class="fu">exe</span> <span class="op">--</span>help</span></code></pre></div>
 <p>The <code>--report</code> / <code>-r</code> mode writes one combined
@@ -1615,14 +1591,12 @@ non-interactive, have short forms, and update
 <p>A huge thanks to everyone who has submitted a GitHub issue or
 suggestion. You have helped make FileDentify more useful.</p>
 <p>Questions and feedback can be sent through <code>Help</code> &gt;
-<code>Contact</code> in the app or <a href="https://onj.me/contact"
-class="uri">https://onj.me/contact</a>.</p>
+<code>Contact</code> in the app or <a
+href="https://onj.me/contact">onj.me</a>.</p>
 <p>FileDentify is free software. If you want to support Andre Louis
 software, use <code>Help</code> &gt; <code>Donate</code> in the app or
-visit <a href="https://onj.me/donate"
-class="uri">https://onj.me/donate</a>. Other Andre Louis software is
-listed at <a href="https://onj.me/software"
-class="uri">https://onj.me/software</a>.</p>
+visit <a href="https://onj.me/donate">onj.me</a>. Other Andre Louis
+software is listed at <a href="https://onj.me/software">onj.me</a>.</p>
 <p>FileDentify uses or can use components from these projects:</p>
 <ul>
 <li><a
@@ -1672,8 +1646,8 @@ its downloads and the latest version.</p>
 <p>Single-file Windows MIDI cleanup utility with a
 screen-reader-friendly WinForms interface.</p>
 <p>Current version: 1.2.</p>
-<p>Project page: <a href="https://github.com/OnjLouis/midi-cleaner"
-class="uri">https://github.com/OnjLouis/midi-cleaner</a></p>
+<p>Project page: <a
+href="https://github.com/OnjLouis/midi-cleaner">github.com</a></p>
 <h4 id="upgrading-from-1.0">Upgrading from 1.0</h4>
 <p>MidiCleaner 1.0 has a known updater bug that can show
 <code>Ambiguous match found</code> when checking for updates. If you are
@@ -1802,8 +1776,8 @@ downloads and the latest version.</p>
 <p>Accessible Windows utility for converting standard MIDI files into
 Ableton Move and Ableton Note <code>.ablbundle</code> sets.</p>
 <p>Current version: 1.4.</p>
-<p>Project page: <a href="https://github.com/OnjLouis/MidiToMove"
-class="uri">https://github.com/OnjLouis/MidiToMove</a></p>
+<p>Project page: <a
+href="https://github.com/OnjLouis/MidiToMove">github.com</a></p>
 <h4 id="companion-tool">Companion tool</h4>
 <p>If you want to go the other way, <a
 href="https://github.com/OnjLouis/MoveToMidi">MoveToMidi</a> converts
@@ -1867,15 +1841,14 @@ Releases.</li>
 <li><code>Help &gt; Version History...</code> shows the latest GitHub
 release notes.</li>
 <li><code>Help &gt; Donate...</code> opens <a
-href="https://onj.me/donate" class="uri">https://onj.me/donate</a> for
-optional support.</li>
+href="https://onj.me/donate">onj.me</a> for optional support.</li>
 </ul>
 <h4 id="command-line-3">Command line</h4>
 <div class="sourceCode" id="cb13"><pre
 class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb13-1">MidiToMove<span class="op">.</span><span class="fu">exe</span> <span class="op">--</span>output <span class="st">&quot;C:\Output\Bundles&quot;</span> <span class="st">&quot;C:\Music\song.mid&quot;</span></span>
 <span id="cb13-2">MidiToMove<span class="op">.</span><span class="fu">exe</span> <span class="op">--</span>output <span class="st">&quot;C:\Output\Bundles&quot;</span> <span class="st">&quot;C:\Music\MIDI Folder&quot;</span></span>
-<span id="cb13-3">MidiToMove<span class="op">.</span><span class="fu">exe</span> <span class="op">--</span>no-drum-preference <span class="st">&quot;C:\Music\song.mid&quot;</span></span>
-<span id="cb13-4">MidiToMove<span class="op">.</span><span class="fu">exe</span> <span class="op">--</span>no-preserve-date <span class="st">&quot;C:\Music\song.mid&quot;</span></span></code></pre></div>
+<span id="cb13-3">MidiToMove<span class="op">.</span><span class="fu">exe</span> <span class="op">--</span>no<span class="op">-</span>drum<span class="op">-</span>preference <span class="st">&quot;C:\Music\song.mid&quot;</span></span>
+<span id="cb13-4">MidiToMove<span class="op">.</span><span class="fu">exe</span> <span class="op">--</span>no<span class="op">-</span>preserve<span class="op">-</span>date <span class="st">&quot;C:\Music\song.mid&quot;</span></span></code></pre></div>
 <p><code>--scenes</code> is intentionally not supported. Move sets
 always use up to eight scenes. Use <code>--preserve-date</code> or
 <code>--no-preserve-date</code> to override the saved source-date
@@ -1903,13 +1876,13 @@ distribution.</li>
 <h4 id="keyboard-shortcut">Keyboard Shortcut</h4>
 <table>
 <thead>
-<tr>
+<tr class="header">
 <th>Shortcut</th>
 <th>Action</th>
 </tr>
 </thead>
 <tbody>
-<tr>
+<tr class="odd">
 <td><code>NVDA+Windows+Backspace</code></td>
 <td>Open Minuter settings</td>
 </tr>
@@ -1956,8 +1929,8 @@ downloads and the latest version.</p>
 <p>Accessible Windows utility for converting Ableton Move and Ableton
 Note <code>.ablbundle</code> sets to standard MIDI files.</p>
 <p>Current version: 1.3.</p>
-<p>Project page: <a href="https://github.com/OnjLouis/MoveToMidi"
-class="uri">https://github.com/OnjLouis/MoveToMidi</a></p>
+<p>Project page: <a
+href="https://github.com/OnjLouis/MoveToMidi">github.com</a></p>
 <h4 id="companion-tool-1">Companion tool</h4>
 <p>If you want to go the other way, <a
 href="https://github.com/OnjLouis/MidiToMove">MidiToMove</a> converts
@@ -2010,8 +1983,8 @@ release notes.</li>
 </ul>
 <h4 id="command-line-4">Command line</h4>
 <div class="sourceCode" id="cb16"><pre
-class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb16-1">MoveToMidi<span class="op">.</span><span class="fu">exe</span> <span class="op">--</span>output-folder <span class="st">&quot;C:\Output\MIDI&quot;</span> <span class="st">&quot;C:\Sets&quot;</span></span>
-<span id="cb16-2">MoveToMidi<span class="op">.</span><span class="fu">exe</span> <span class="op">--</span>no-automation <span class="op">--</span>no-preserve-date <span class="st">&quot;C:\Sets\Song.ablbundle&quot;</span></span></code></pre></div>
+class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb16-1">MoveToMidi<span class="op">.</span><span class="fu">exe</span> <span class="op">--</span>output<span class="op">-</span>folder <span class="st">&quot;C:\Output\MIDI&quot;</span> <span class="st">&quot;C:\Sets&quot;</span></span>
+<span id="cb16-2">MoveToMidi<span class="op">.</span><span class="fu">exe</span> <span class="op">--</span>no<span class="op">-</span>automation <span class="op">--</span>no<span class="op">-</span>preserve<span class="op">-</span>date <span class="st">&quot;C:\Sets\Song.ablbundle&quot;</span></span></code></pre></div>
 <p>Unspecified command-line choices use <code>MoveToMidi.ini</code>. Use
 <code>--preserve-date</code> or <code>--no-preserve-date</code> to
 override the saved source-date preference.</p>
@@ -2042,8 +2015,8 @@ every installed file was found.</p>
 <code>Manual.html</code>. Press <code>F1</code> for help about the
 focused control; help dialogs also offer Open Manual and close with
 Escape.</p>
-<p>Project page: <a href="https://github.com/OnjLouis/NativeSerials"
-class="uri">https://github.com/OnjLouis/NativeSerials</a></p>
+<p>Project page: <a
+href="https://github.com/OnjLouis/NativeSerials">github.com</a></p>
 <p>Native Serials is neither endorsed nor supported by Native
 Instruments. It may not detect every product serial you own.</p>
 <h4 id="sources">Sources</h4>
@@ -2098,20 +2071,19 @@ command, which does not preserve the new app’s signing identity. Later
 versions support verified in-app updates. See the manual for
 installation requirements and recovery information.</p>
 <h4 id="support">Support</h4>
-<p>Questions and feedback: <a href="https://onj.me/contact"
-class="uri">https://onj.me/contact</a></p>
+<p>Questions and feedback: <a
+href="https://onj.me/contact">onj.me</a></p>
 <p>Native Serials is free software. If you want to support Andre Louis
 software, use <code>Help</code> &gt; <code>Donate</code> in the app or
-visit <a href="https://onj.me/donate"
-class="uri">https://onj.me/donate</a>.</p>
+visit <a href="https://onj.me/donate">onj.me</a>.</p>
 <h3 id="nvda-composer">NVDA Composer</h3>
 <p>Made by Andre “Onj” Louis. <a
 href="https://github.com/OnjLouis/nvdaComposer">Its home page</a> has
 its downloads and the latest version.</p>
 <p>NVDA Composer is a keyboard-first, screen-reader-friendly music
 sketchpad for NVDA.</p>
-<p>Non-NVDA users can try the web version at <a href="https://onj.me/nc"
-class="uri">https://onj.me/nc</a>.</p>
+<p>Non-NVDA users can try the web version at <a
+href="https://onj.me/nc">onj.me</a>.</p>
 <h4 id="changes-3">Changes</h4>
 <ul>
 <li>1.6.4: Removes the old GitHub updater hotkey now that NVDA Composer
@@ -2131,69 +2103,69 @@ Add-on Store</a>.</li>
 <h4 id="common-shortcuts">Common Shortcuts</h4>
 <table>
 <thead>
-<tr>
+<tr class="header">
 <th>Shortcut</th>
 <th>Action</th>
 </tr>
 </thead>
 <tbody>
-<tr>
+<tr class="odd">
 <td><code>NVDA+Alt+N</code></td>
 <td>Open NVDA Composer</td>
 </tr>
-<tr>
+<tr class="even">
 <td><code>F1</code></td>
 <td>Open full help</td>
 </tr>
-<tr>
+<tr class="odd">
 <td><code>Shift+F1</code></td>
 <td>Open quick tutorial</td>
 </tr>
-<tr>
+<tr class="even">
 <td><code>Ctrl+O</code></td>
 <td>Open project / import</td>
 </tr>
-<tr>
+<tr class="odd">
 <td><code>Ctrl+S</code></td>
 <td>Save project</td>
 </tr>
-<tr>
+<tr class="even">
 <td><code>Ctrl+Shift+S</code> or <code>F12</code></td>
 <td>Save As</td>
 </tr>
-<tr>
+<tr class="odd">
 <td><code>Enter</code></td>
 <td>Play / pause</td>
 </tr>
-<tr>
+<tr class="even">
 <td><code>Esc</code></td>
 <td>Stop playback</td>
 </tr>
-<tr>
+<tr class="odd">
 <td><code>Left</code> / <code>Right</code></td>
 <td>Move timeline cursor</td>
 </tr>
-<tr>
+<tr class="even">
 <td><code>Shift+Left</code> / <code>Shift+Right</code></td>
 <td>Expand or shrink selection</td>
 </tr>
-<tr>
+<tr class="odd">
 <td><code>Space</code></td>
 <td>Insert rest</td>
 </tr>
-<tr>
+<tr class="even">
 <td><code>Delete</code> / <code>Backspace</code></td>
 <td>Delete note(s)</td>
 </tr>
-<tr>
+<tr class="odd">
 <td><code>Ctrl+Z</code> / <code>Ctrl+Y</code></td>
 <td>Undo / Redo</td>
 </tr>
-<tr>
+<tr class="even">
 <td><code>Ctrl+Up</code> / <code>Ctrl+Down</code></td>
 <td>Increase / decrease tempo</td>
 </tr>
-<tr>
+<tr class="odd">
 <td><code>Ctrl+P</code></td>
 <td>Set exact tempo (BPM)</td>
 </tr>
@@ -2461,7 +2433,7 @@ replacing files.</p>
 <p>The project targets .NET Framework and uses the Windows C# compiler
 already present on supported Windows systems:</p>
 <div class="sourceCode" id="cb20"><pre
-class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb20-1">powershell <span class="op">-</span>NoProfile <span class="op">-</span>ExecutionPolicy Bypass <span class="op">-</span>File <span class="op">.</span>\Build<span class="op">.</span><span class="fu">ps1</span> <span class="op">-</span>OutputRoot <span class="st">&quot;</span><span class="va">$env</span><span class="op">:</span><span class="va">TEMP</span><span class="st">\PortableAppsSync-build&quot;</span></span></code></pre></div>
+class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb20-1">powershell <span class="op">-</span>NoProfile <span class="op">-</span>ExecutionPolicy Bypass <span class="op">-</span>File <span class="op">.</span>\Build<span class="op">.</span><span class="fu">ps1</span> <span class="op">-</span>OutputRoot <span class="st">&quot;$env:TEMP\PortableAppsSync-build&quot;</span></span></code></pre></div>
 <p>To sign a release package, pass a private RSA XML key through
 <code>-SigningKeyPath</code>. Private keys must remain outside the
 repository and release package.</p>
@@ -2511,12 +2483,12 @@ race that corrupts sibilants.</p>
 <p>The supplied firmware provides one English male voice. It does not
 expose selectable voices or variants; its supported user settings are
 Rate, Rate Boost, Pitch and Volume.</p>
-<p>The packaged add-on checks releases at
-https://github.com/OnjLouis/prose2000 once a day. A manual check is
-available from NVDA’s Tools menu; network checks run outside NVDA’s main
-thread. Updates must match a signed manifest, including package
-identity, version, size and SHA-256, before NVDA is asked to install
-them.</p>
+<p>The packaged add-on checks releases at <a
+href="https://github.com/OnjLouis/prose2000">github.com</a> once a day.
+A manual check is available from NVDA’s Tools menu; network checks run
+outside NVDA’s main thread. Updates must match a signed manifest,
+including package identity, version, size and SHA-256, before NVDA is
+asked to install them.</p>
 <p>SoundWave 1.2.1 and later can render Prose 2000 directly through an
 independent host process without altering NVDA’s active synthesizer or
 global audio path.</p>
@@ -3012,7 +2984,7 @@ exists, it can also install .NET Framework Runtime.</p>
 <p>To also install the standalone LibreHardwareMonitor app with winget
 for troubleshooting, run:</p>
 <div class="sourceCode" id="cb23"><pre
-class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb23-1"><span class="op">.</span>\Install_Scripts\Install-Prerequisites<span class="op">.</span><span class="fu">ps1</span> <span class="op">-</span>IncludeLibreHardwareMonitor</span></code></pre></div>
+class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb23-1"><span class="op">.</span>\Install_Scripts\Install<span class="op">-</span>Prerequisites<span class="op">.</span><span class="fu">ps1</span> <span class="op">-</span>IncludeLibreHardwareMonitor</span></code></pre></div>
 <h4 id="manual-install-commands">Manual Install Commands</h4>
 <p>If the prerequisite installer does not work on your system, open
 Windows Terminal or PowerShell as administrator and run:</p>
@@ -3085,220 +3057,220 @@ also available from <code>Help</code> &gt; <code>Manual</code>.</p>
 <col style="width: 33%" />
 </colgroup>
 <thead>
-<tr>
+<tr class="header">
 <th>Shortcut Group</th>
 <th>Shortcut</th>
 <th>Action</th>
 </tr>
 </thead>
 <tbody>
-<tr>
+<tr class="odd">
 <td>Main window</td>
 <td><code>F5</code></td>
 <td>Refresh current readings.</td>
 </tr>
-<tr>
+<tr class="even">
 <td>Main window</td>
 <td><code>F3</code></td>
 <td>Find a reading across all categories. Type to narrow results, Tab to
 the list, Enter to choose, Esc to close, or Alt+L to clear.</td>
 </tr>
-<tr>
+<tr class="odd">
 <td>Main window</td>
 <td><code>F4</code></td>
 <td>Review the selected reading or tree branch in a read-only text
 box.</td>
 </tr>
-<tr>
+<tr class="even">
 <td>Main window</td>
 <td><code>Enter</code></td>
 <td>Open Details for the selected reading when extra details are
 available.</td>
 </tr>
-<tr>
+<tr class="odd">
 <td>Main window</td>
 <td><code>Alt+Enter</code></td>
 <td>Open a related Windows Settings page or task file location for the
 selected reading when one is available.</td>
 </tr>
-<tr>
+<tr class="even">
 <td>Main window</td>
 <td><code>Ctrl+C</code></td>
 <td>Copy the selected reading or tree branch.</td>
 </tr>
-<tr>
+<tr class="odd">
 <td>Main window</td>
 <td><code>Ctrl+Shift+C</code></td>
 <td>Copy value only: copy the selected reading value without the reading
 name. On a branch, copies one value per reading.</td>
 </tr>
-<tr>
+<tr class="even">
 <td>Main window</td>
 <td><code>F2</code></td>
 <td>Rename the selected fan reading, edit the selected spoken label in
 Preferences, or jump to the fan label field in Fan Controls.</td>
 </tr>
-<tr>
+<tr class="odd">
 <td>Main window</td>
 <td><code>Del</code></td>
 <td>Hide the selected reading or tree branch.</td>
 </tr>
-<tr>
+<tr class="even">
 <td>Main window</td>
 <td><code>Ctrl+Shift+H</code></td>
 <td>Add the selected reading to notification area status or a spoken
 hotkey profile, remove it again, or create a spoken hotkey profile from
 the same dialog.</td>
 </tr>
-<tr>
+<tr class="odd">
 <td>Main window</td>
 <td><code>Ctrl+Shift+G</code></td>
 <td>Add or remove the selected reading from the optional reading history
 CSV log.</td>
 </tr>
-<tr>
+<tr class="even">
 <td>Main window</td>
 <td><code>Ctrl+Shift+Right</code> / <code>Ctrl+Shift+Left</code></td>
 <td>Expand or collapse the full reading tree for the current
 category.</td>
 </tr>
-<tr>
+<tr class="odd">
 <td>Main window</td>
 <td><code>Ctrl+0</code> to <code>Ctrl+9</code></td>
 <td>Switch directly to the first ten visible reading categories in your
 configured category order.</td>
 </tr>
-<tr>
+<tr class="even">
 <td>Main window</td>
 <td><code>Ctrl+Shift+0</code> to <code>Ctrl+Shift+9</code></td>
 <td>Switch directly to categories 10 through 19 when your visible
 category list is longer than ten items.</td>
 </tr>
-<tr>
+<tr class="odd">
 <td>Main window</td>
 <td><code>Ctrl+Z</code></td>
 <td>Undo the last reading or category hide action.</td>
 </tr>
-<tr>
+<tr class="even">
 <td>Main window</td>
 <td><code>Ctrl+Y</code></td>
 <td>Redo the last hide action after undoing it.</td>
 </tr>
-<tr>
+<tr class="odd">
 <td>File commands</td>
 <td><code>Ctrl+S</code></td>
 <td>Save a report.</td>
 </tr>
-<tr>
+<tr class="even">
 <td>File commands</td>
 <td><code>Ctrl+O</code></td>
 <td>Open a saved Sensor Readout report as a static view.</td>
 </tr>
-<tr>
+<tr class="odd">
 <td>File commands</td>
 <td><code>Ctrl+Shift+M</code></td>
 <td>Compare two saved Sensor Readout reports.</td>
 </tr>
-<tr>
+<tr class="even">
 <td>Options commands</td>
 <td><code>Ctrl+Shift+W</code></td>
 <td>Start or stop watching one running process in the background, then
 save a resource report when stopped.</td>
 </tr>
-<tr>
+<tr class="odd">
 <td>Process watcher list</td>
 <td><code>Alt+Enter</code></td>
 <td>Open the selected process’s file location when Windows provides an
 available executable path. Enter still starts the configured watch.</td>
 </tr>
-<tr>
+<tr class="even">
 <td>Options commands</td>
 <td><code>Ctrl+Shift+D</code></td>
 <td>Start the Audio Latency diagnostic setup, or stop the active test
 and save its HTML report.</td>
 </tr>
-<tr>
+<tr class="odd">
 <td>Options commands</td>
 <td><code>Ctrl+Shift+T</code></td>
 <td>Open Network Tools to look up an IP address or host name, optionally
 test ping latency and packet loss, and review public network
 information.</td>
 </tr>
-<tr>
+<tr class="even">
 <td>Options commands</td>
 <td><code>Ctrl+Shift+R</code></td>
 <td>Open Remote computers to add, import, manage, or view remote Sensor
 Readout computers.</td>
 </tr>
-<tr>
+<tr class="odd">
 <td>File commands</td>
 <td><code>Ctrl+Shift+A</code></td>
 <td>Save an anonymized report for sharing.</td>
 </tr>
-<tr>
+<tr class="even">
 <td>File commands</td>
 <td><code>Ctrl+R</code></td>
 <td>Return from a static report or remote computer to this computer’s
 live readings.</td>
 </tr>
-<tr>
+<tr class="odd">
 <td>File commands</td>
 <td><code>Ctrl+E</code></td>
 <td>Export selected settings and profiles to a transfer package.</td>
 </tr>
-<tr>
+<tr class="even">
 <td>File commands</td>
 <td><code>Ctrl+Shift+E</code></td>
 <td>Export a portable copy ZIP of the current app and settings.</td>
 </tr>
-<tr>
+<tr class="odd">
 <td>File commands</td>
 <td><code>Ctrl+I</code></td>
 <td>Import selected settings and profiles from a transfer package.</td>
 </tr>
-<tr>
+<tr class="even">
 <td>File commands</td>
 <td><code>Ctrl+Shift+I</code></td>
 <td>Import a Plug-In ZIP.</td>
 </tr>
-<tr>
+<tr class="odd">
 <td>File commands</td>
 <td><code>Ctrl+Shift+O</code></td>
 <td>Open the Reports folder.</td>
 </tr>
-<tr>
+<tr class="even">
 <td>File commands</td>
 <td><code>Ctrl+Shift+L</code></td>
 <td>Open the Logs folder.</td>
 </tr>
-<tr>
+<tr class="odd">
 <td>Tools and help</td>
 <td><code>Ctrl+L</code></td>
 <td>Open fan controls.</td>
 </tr>
-<tr>
+<tr class="even">
 <td>Tools and help</td>
 <td><code>Ctrl+U</code></td>
 <td>Open fan curves.</td>
 </tr>
-<tr>
+<tr class="odd">
 <td>Tools and help</td>
 <td><code>Ctrl+,</code></td>
 <td>Open Preferences.</td>
 </tr>
-<tr>
+<tr class="even">
 <td>Tools and help</td>
 <td><code>F1</code></td>
 <td>Open help for the focused control in the main window or a Sensor
 Readout dialog.</td>
 </tr>
-<tr>
+<tr class="odd">
 <td>Control help</td>
 <td><code>Escape</code></td>
 <td>Close help and return focus to the original control without changing
 field values.</td>
 </tr>
-<tr>
+<tr class="even">
 <td>Tools and help</td>
 <td><code>Shift+F1</code></td>
 <td>Check GitHub Releases for a newer version, check PawnIO, and offer
@@ -3306,196 +3278,196 @@ update installation when available. If quiet update installs are
 enabled, an available update installs without showing release notes
 first.</td>
 </tr>
-<tr>
+<tr class="odd">
 <td>Tools and help</td>
 <td><code>Ctrl+F1</code></td>
 <td>Open the project page.</td>
 </tr>
-<tr>
+<tr class="even">
 <td>Tools and help</td>
 <td><code>Alt+F1</code></td>
 <td>Run diagnostics and create a support ZIP.</td>
 </tr>
-<tr>
+<tr class="odd">
 <td>Fan controls dialog</td>
 <td><code>Esc</code></td>
 <td>Close the Fan Controls dialog.</td>
 </tr>
-<tr>
+<tr class="even">
 <td>Fan controls dialog</td>
 <td><code>Alt+L</code></td>
 <td>Save the label for the selected fan control.</td>
 </tr>
-<tr>
+<tr class="odd">
 <td>Fan controls dialog</td>
 <td><code>Alt+M</code></td>
 <td>Apply the manual percentage to the selected fan control.</td>
 </tr>
-<tr>
+<tr class="even">
 <td>Fan controls dialog</td>
 <td><code>Alt+A</code></td>
 <td>Return the selected fan control to automatic/default.</td>
 </tr>
-<tr>
+<tr class="odd">
 <td>Fan controls dialog</td>
 <td><code>Alt+R</code></td>
 <td>Return all fan controls to automatic/default.</td>
 </tr>
-<tr>
+<tr class="even">
 <td>Fan controls dialog</td>
 <td><code>Alt+7</code></td>
 <td>Set all visible fan controls to 75%.</td>
 </tr>
-<tr>
+<tr class="odd">
 <td>Fan controls dialog</td>
 <td><code>Alt+X</code></td>
 <td>Set all visible fan controls to maximum.</td>
 </tr>
-<tr>
+<tr class="even">
 <td>Fan controls dialog</td>
 <td><code>Alt+S</code></td>
 <td>Show or hide stopped fan headers.</td>
 </tr>
-<tr>
+<tr class="odd">
 <td>Fan controls dialog</td>
 <td><code>Alt+P</code></td>
 <td>Pause automatic updates.</td>
 </tr>
-<tr>
+<tr class="even">
 <td>Details dialog</td>
 <td><code>Ctrl+M</code></td>
 <td>Copy only detail lines matching search text.</td>
 </tr>
-<tr>
+<tr class="odd">
 <td>Details dialog</td>
 <td><code>Ctrl+C</code> / <code>Ctrl+Shift+C</code></td>
 <td>Copy the selected Details branch, or copy value-only lines from the
 selected branch.</td>
 </tr>
-<tr>
+<tr class="even">
 <td>Details dialog</td>
 <td><code>F3</code> / <code>F4</code></td>
 <td>Find within Details, or review the selected Details branch in a
 read-only text box.</td>
 </tr>
-<tr>
+<tr class="odd">
 <td>Details dialog</td>
 <td><code>Ctrl+Shift+Right</code> / <code>Ctrl+Shift+Left</code></td>
 <td>Expand or collapse all Details groups.</td>
 </tr>
-<tr>
+<tr class="even">
 <td>Preferences</td>
 <td><code>Ctrl+1</code> to <code>Ctrl+0</code></td>
 <td>Jump to General, Startup and Install, Hotkeys, Spoken and visual
 feedback, Fan profiles, Alarms, Plug-Ins, Categories, Hidden items, or
 Language editor.</td>
 </tr>
-<tr>
+<tr class="odd">
 <td>Preferences</td>
 <td><code>F3</code></td>
 <td>Find a reading or fan control before adding it to notification area
 status, a spoken hotkey, or a fan profile.</td>
 </tr>
-<tr>
+<tr class="even">
 <td>Preferences</td>
 <td><code>F2</code></td>
 <td>Jump to the name or rename field where applicable.</td>
 </tr>
-<tr>
+<tr class="odd">
 <td>Preferences &gt; Hotkeys</td>
 <td><code>Ctrl+C</code>, <code>Ctrl+X</code>, <code>Ctrl+V</code></td>
 <td>Copy, cut, or paste the selected reading between notification area
 status and spoken hotkey profiles.</td>
 </tr>
-<tr>
+<tr class="even">
 <td>Preferences</td>
 <td><code>Enter</code></td>
 <td>Jump to the main value field where applicable.</td>
 </tr>
-<tr>
+<tr class="odd">
 <td>Preferences</td>
 <td><code>Ctrl+Right</code></td>
 <td>Add the selected available reading to notification area status or
 the selected spoken hotkey profile.</td>
 </tr>
-<tr>
+<tr class="even">
 <td>Preferences</td>
 <td><code>Ctrl+Left</code></td>
 <td>Remove the selected notification-area or spoken-hotkey reading.</td>
 </tr>
-<tr>
+<tr class="odd">
 <td>Preferences</td>
 <td><code>Ctrl+Up</code> / <code>Ctrl+Down</code></td>
 <td>Move the selected notification-area reading, spoken-hotkey reading,
 fan-profile action, or main category earlier or later.</td>
 </tr>
-<tr>
+<tr class="even">
 <td>Preferences</td>
 <td><code>Alt+I</code></td>
 <td>In Startup and Install, install to this PC.</td>
 </tr>
-<tr>
+<tr class="odd">
 <td>Preferences</td>
 <td><code>Alt+U</code></td>
 <td>In Startup and Install, uninstall from this PC when running from the
 installed copy.</td>
 </tr>
-<tr>
+<tr class="even">
 <td>Preferences</td>
 <td><code>Alt+I</code></td>
 <td>In Plug-Ins, import a plug-in ZIP.</td>
 </tr>
-<tr>
+<tr class="odd">
 <td>Preferences</td>
 <td><code>Alt+N</code></td>
 <td>In Hotkeys, create a new spoken hotkey profile.</td>
 </tr>
-<tr>
+<tr class="even">
 <td>Preferences</td>
 <td><code>Alt+I</code></td>
 <td>In Hotkeys, import spoken profiles from a settings package or
 machine configuration.</td>
 </tr>
-<tr>
+<tr class="odd">
 <td>Preferences</td>
 <td><code>Alt+E</code></td>
 <td>In Hotkeys, export only spoken hotkey profiles.</td>
 </tr>
-<tr>
+<tr class="even">
 <td>Preferences</td>
 <td><code>Alt+P</code></td>
 <td>In Hotkeys or Alarms, open presets.</td>
 </tr>
-<tr>
+<tr class="odd">
 <td>Preferences</td>
 <td><code>Alt+R</code></td>
 <td>In Hotkeys, remove the selected spoken hotkey profile. Notification
 area status is permanent and cannot be removed.</td>
 </tr>
-<tr>
+<tr class="even">
 <td>Preferences</td>
 <td><code>Alt+A</code></td>
 <td>In Hotkeys, add the selected reading to notification area status or
 the selected spoken hotkey profile.</td>
 </tr>
-<tr>
+<tr class="odd">
 <td>Preferences</td>
 <td><code>Alt+M</code></td>
 <td>In Hotkeys, remove the selected reading from notification area
 status or the selected spoken hotkey profile.</td>
 </tr>
-<tr>
+<tr class="even">
 <td>Preferences &gt; Hotkeys</td>
 <td><code>Ctrl+Up</code> / <code>Ctrl+Down</code></td>
 <td>Move the selected notification-area or spoken-hotkey reading up or
 down.</td>
 </tr>
-<tr>
+<tr class="odd">
 <td>Preferences</td>
 <td><code>Alt+D</code></td>
 <td>Reset the selected spoken label to default.</td>
 </tr>
-<tr>
+<tr class="even">
 <td>Preferences</td>
 <td><code>Delete</code></td>
 <td>Remove the selected notification-area reading, spoken hotkey
@@ -3512,112 +3484,112 @@ options:</p>
 <col style="width: 50%" />
 </colgroup>
 <thead>
-<tr>
+<tr class="header">
 <th>Option</th>
 <th>Action</th>
 </tr>
 </thead>
 <tbody>
-<tr>
+<tr class="odd">
 <td><code>--minimized</code> or <code>--tray</code></td>
 <td>Start minimized to the notification area.</td>
 </tr>
-<tr>
+<tr class="even">
 <td><code>--close</code></td>
 <td>Close any running Sensor Readout instance and exit.</td>
 </tr>
-<tr>
+<tr class="odd">
 <td><code>--report-txt [path]</code></td>
 <td>Save a text report and exit. If no path is supplied, a timestamped
 report is created in the <code>Reports</code> folder.</td>
 </tr>
-<tr>
+<tr class="even">
 <td><code>--report-html [path]</code></td>
 <td>Save an HTML report and exit. If no path is supplied, a timestamped
 report is created in the <code>Reports</code> folder.</td>
 </tr>
-<tr>
+<tr class="odd">
 <td><code>--anonymized-report-txt [path]</code></td>
 <td>Save an anonymized text report and exit. If no path is supplied, a
 timestamped report is created in the <code>Reports</code> folder.</td>
 </tr>
-<tr>
+<tr class="even">
 <td><code>--anonymized-report-html [path]</code></td>
 <td>Save an anonymized HTML report and exit. If no path is supplied, a
 timestamped report is created in the <code>Reports</code> folder.</td>
 </tr>
-<tr>
+<tr class="odd">
 <td><code>--anonymous-report-txt [path]</code></td>
 <td>Alias for <code>--anonymized-report-txt</code>, intended for
 automated privacy checks.</td>
 </tr>
-<tr>
+<tr class="even">
 <td><code>--anonymous-report-html [path]</code></td>
 <td>Alias for <code>--anonymized-report-html</code>, intended for
 automated privacy checks.</td>
 </tr>
-<tr>
+<tr class="odd">
 <td><code>--compare-reports before after [output]</code></td>
 <td>Compare two Sensor Readout reports and save the comparison text. If
 no output path is supplied, a timestamped comparison is created in the
 <code>Reports</code> folder.</td>
 </tr>
-<tr>
+<tr class="even">
 <td><code>--diagnostics [path]</code></td>
 <td>Run diagnostics, save a ZIP, and exit. If no path is supplied, a
 computer-named timestamped ZIP is created in the <code>Reports</code>
 folder. If a folder is supplied, the ZIP is created there.</td>
 </tr>
-<tr>
+<tr class="odd">
 <td><code>--diagnostics-quiet</code></td>
 <td>Do not speak diagnostic progress or play diagnostic sounds when used
 with <code>--diagnostics</code>.</td>
 </tr>
-<tr>
+<tr class="even">
 <td><code>--no-diagnostics-speech</code></td>
 <td>Run command-line diagnostics without spoken progress, while keeping
 diagnostic sounds enabled if preferences allow them.</td>
 </tr>
-<tr>
+<tr class="odd">
 <td><code>--no-diagnostics-sounds</code></td>
 <td>Run command-line diagnostics without start or completion sounds,
 while keeping spoken progress enabled if preferences allow it.</td>
 </tr>
-<tr>
+<tr class="even">
 <td><code>--community-stats-json [path]</code></td>
 <td>Write the allow-listed anonymous community stats payload and exit.
 This does not upload it.</td>
 </tr>
-<tr>
+<tr class="odd">
 <td><code>--apply-update --update-zip path --update-target folder --update-exe path</code></td>
 <td>Install a local Sensor Readout update ZIP through the same updater
 used for online updates, useful for offline or managed copies.</td>
 </tr>
-<tr>
+<tr class="even">
 <td><code>--install</code></td>
 <td>Open the portable-copy install flow and preserve the current copy’s
 settings, reports, logs, languages, sounds, data, docs, and
 plug-ins.</td>
 </tr>
-<tr>
+<tr class="odd">
 <td><code>--install-silent</code></td>
 <td>Install or upgrade the signed package for the current user without
 prompts. This package-manager path does not start Sensor Readout or
 enable Windows startup.</td>
 </tr>
-<tr>
+<tr class="even">
 <td><code>--uninstall</code></td>
 <td>Open the installed-copy uninstall flow. Windows uses this when
 Sensor Readout is installed to this PC and removed from Apps and
 Features or Programs and Features.</td>
 </tr>
-<tr>
+<tr class="odd">
 <td><code>--uninstall-silent</code></td>
 <td>Uninstall without prompts while preserving <code>Config</code>,
 <code>Logs</code>, and <code>Reports</code>. This package-manager path
 does not delete saved user data.</td>
 </tr>
-<tr>
+<tr class="even">
 <td>–log off|error|normal|debug</td>
 <td>Set the logging level before continuing.</td>
 </tr>
@@ -4834,11 +4806,9 @@ Preferences.</p>
 reporting missing Framework readings:</p>
 <ol type="1">
 <li>Update the laptop BIOS from Framework’s BIOS and drivers page: <a
-href="https://knowledgebase.frame.work/bios-and-drivers-downloads-rJ3PaCexh"
-class="uri">https://knowledgebase.frame.work/bios-and-drivers-downloads-rJ3PaCexh</a></li>
+href="https://knowledgebase.frame.work/bios-and-drivers-downloads-rJ3PaCexh">knowledgebase.frame.work</a></li>
 <li>Install and run Framework Control: <a
-href="https://github.com/ozturkkl/framework-control"
-class="uri">https://github.com/ozturkkl/framework-control</a></li>
+href="https://github.com/ozturkkl/framework-control">github.com</a></li>
 <li>Confirm Framework Control can show its fan/temperature controls in
 its browser interface.</li>
 <li>Start Sensor Readout.</li>
@@ -6583,10 +6553,10 @@ temperatures and CPU load when Core Temp is already running.</li>
 can now still show CPU readings if Core Temp supports the
 processor.</li>
 <li>Added: Guidance for users with missing CPU readings: install and run
-Core Temp from https://www.alcpu.com/CoreTemp/ so Sensor Readout can use
-its shared-memory data. Fan control still depends on
-LibreHardwareMonitor, PawnIO, and the hardware exposing writable fan
-controls.</li>
+Core Temp from <a href="https://www.alcpu.com/CoreTemp/">alcpu.com</a>
+so Sensor Readout can use its shared-memory data. Fan control still
+depends on LibreHardwareMonitor, PawnIO, and the hardware exposing
+writable fan controls.</li>
 </ul>
 <h5 id="section-113">1.3.0</h5>
 <ul>
@@ -6730,12 +6700,11 @@ LibreHardwareMonitor/PawnIO fan control.</li>
 <p>A huge thanks to everyone who has submitted a GitHub issue or pull
 request. You have helped make Sensor Readout better.</p>
 <p>Questions and feedback can be sent through <code>Help</code> &gt;
-<code>Contact</code> in the app or <a href="https://onj.me/contact"
-class="uri">https://onj.me/contact</a>.</p>
+<code>Contact</code> in the app or <a
+href="https://onj.me/contact">onj.me</a>.</p>
 <p>Sensor Readout is free software. If you want to support Andre’s work,
 use <code>Help</code> &gt; <code>Donate</code> in the app or visit <a
-href="https://www.paypal.me/AndreLouis"
-class="uri">https://www.paypal.me/AndreLouis</a>.</p>
+href="https://www.paypal.me/AndreLouis">paypal.me</a>.</p>
 <p>Portuguese translation and manual by Vitor Ferreira.</p>
 <p>Polish translation and extended manual by Paweł Podolski.</p>
 <p>Sensor Readout uses or bundles components from these projects:</p>
@@ -7225,7 +7194,7 @@ class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb28
 <span id="cb28-4">plancake check plan<span class="op">.</span><span class="fu">md</span>                    <span class="co"># count the notes: exit code 0 with none, 3 with some</span></span>
 <span id="cb28-5">plancake <span class="fu">clear</span> plan<span class="op">.</span><span class="fu">md</span>                    <span class="co"># remove every note from the file</span></span>
 <span id="cb28-6">plancake export plan<span class="op">.</span><span class="fu">md</span> <span class="op">-</span>o plan<span class="op">.</span><span class="fu">html</span>      <span class="co"># a standalone web page with the notes marked</span></span>
-<span id="cb28-7">plancake check plan<span class="op">.</span><span class="fu">md</span> <span class="op">--</span>open-marker <span class="st">&quot;!NOTE!&quot;</span> <span class="op">--</span>single-token   <span class="co"># other markers for one run</span></span></code></pre></div>
+<span id="cb28-7">plancake check plan<span class="op">.</span><span class="fu">md</span> <span class="op">--</span>open<span class="op">-</span>marker <span class="st">&quot;!NOTE!&quot;</span> <span class="op">--</span>single<span class="op">-</span>token   <span class="co"># other markers for one run</span></span></code></pre></div>
 <p>Errors go to the error output with exit code 1. Output is UTF-8
 without a byte order mark. <code>plancake --help</code> and
 <code>plancake &lt;command&gt; --help</code> list every option.</p>
@@ -7318,7 +7287,7 @@ class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb33
 <span id="cb33-2">winget install mlocati<span class="op">.</span><span class="fu">GetText</span></span>
 <span id="cb33-3"></span>
 <span id="cb33-4"><span class="co"># before every build: .mo files are build output and are gitignored</span></span>
-<span id="cb33-5"><span class="op">./</span>src<span class="op">/</span>PlanCake<span class="op">/</span>locale<span class="op">/</span>scripts<span class="op">/</span>Compile-Translations<span class="op">.</span><span class="fu">ps1</span> <span class="op">-</span>Strict</span>
+<span id="cb33-5"><span class="op">./</span>src<span class="op">/</span>PlanCake<span class="op">/</span>locale<span class="op">/</span>scripts<span class="op">/</span>Compile<span class="op">-</span>Translations<span class="op">.</span><span class="fu">ps1</span> <span class="op">-</span>Strict</span>
 <span id="cb33-6">dotnet restore</span>
 <span id="cb33-7">dotnet build</span>
 <span id="cb33-8">dotnet test</span>
@@ -7329,7 +7298,7 @@ before the build.</p>
 <p>The installer and the portable zip are built with <a
 href="https://jrsoftware.org/isinfo.php">Inno Setup 6</a>:</p>
 <div class="sourceCode" id="cb34"><pre
-class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb34-1"><span class="op">./</span>installer<span class="op">/</span>Build-Installer<span class="op">.</span><span class="fu">ps1</span></span></code></pre></div>
+class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb34-1"><span class="op">./</span>installer<span class="op">/</span>Build<span class="op">-</span>Installer<span class="op">.</span><span class="fu">ps1</span></span></code></pre></div>
 <p>It compiles the translations, publishes a Release build and writes
 both to <code>installer/Output/</code>. It refuses to build from a
 working tree with uncommitted changes unless you pass
@@ -7458,69 +7427,69 @@ Presets</strong> edits and removes them.</p>
 <h5 id="keyboard-shortcuts-3">Keyboard Shortcuts</h5>
 <table>
 <thead>
-<tr>
+<tr class="header">
 <th>Shortcut</th>
 <th>Action</th>
 </tr>
 </thead>
 <tbody>
-<tr>
+<tr class="odd">
 <td>Ctrl+N</td>
 <td>Add image</td>
 </tr>
-<tr>
+<tr class="even">
 <td>Ctrl+Shift+N</td>
 <td>Add folder</td>
 </tr>
-<tr>
+<tr class="odd">
 <td>Ctrl+L</td>
 <td>Add image by link</td>
 </tr>
-<tr>
+<tr class="even">
 <td>Ctrl+V</td>
 <td>Paste (files, screenshots, or URLs)</td>
 </tr>
-<tr>
+<tr class="odd">
 <td>Delete</td>
 <td>Remove selected image</td>
 </tr>
-<tr>
+<tr class="even">
 <td>Ctrl+Shift+Delete</td>
 <td>Remove all images</td>
 </tr>
-<tr>
+<tr class="odd">
 <td>F5</td>
 <td>Convert selected</td>
 </tr>
-<tr>
+<tr class="even">
 <td>Ctrl+Shift+F5</td>
 <td>Convert all</td>
 </tr>
-<tr>
+<tr class="odd">
 <td>Ctrl+Alt+F5</td>
 <td>Create multi-size ICO</td>
 </tr>
-<tr>
+<tr class="even">
 <td>Ctrl+Alt+Shift+F5</td>
 <td>Fit to file size</td>
 </tr>
-<tr>
+<tr class="odd">
 <td>Ctrl+,</td>
 <td>Settings</td>
 </tr>
-<tr>
+<tr class="even">
 <td>F1</td>
 <td>Open user manual</td>
 </tr>
-<tr>
+<tr class="odd">
 <td>Ctrl+Shift+D</td>
 <td>Donate</td>
 </tr>
-<tr>
+<tr class="even">
 <td>Shift+F1</td>
 <td>About</td>
 </tr>
-<tr>
+<tr class="odd">
 <td>Escape</td>
 <td>Close the application</td>
 </tr>
@@ -7541,7 +7510,7 @@ class="sourceCode bash"><code class="sourceCode bash"><span id="cb38-1"><span cl
 <col style="width: 34%" />
 </colgroup>
 <thead>
-<tr>
+<tr class="header">
 <th>Option</th>
 <th>Short</th>
 <th>Required</th>
@@ -7549,26 +7518,26 @@ class="sourceCode bash"><code class="sourceCode bash"><span id="cb38-1"><span cl
 </tr>
 </thead>
 <tbody>
-<tr>
+<tr class="odd">
 <td><code>--input</code></td>
 <td><code>-i</code></td>
 <td>Yes</td>
 <td>Path to the source image</td>
 </tr>
-<tr>
+<tr class="even">
 <td><code>--output</code></td>
 <td><code>-o</code></td>
 <td>No*</td>
 <td>Path for the converted image (format inferred from extension)</td>
 </tr>
-<tr>
+<tr class="odd">
 <td><code>--format</code></td>
 <td><code>-f</code></td>
 <td>No*</td>
 <td>Target format (e.g. jpg, png, webp). Used when <code>--output</code>
 is omitted</td>
 </tr>
-<tr>
+<tr class="even">
 <td><code>--resize</code></td>
 <td><code>-r</code></td>
 <td>No</td>
@@ -7576,13 +7545,13 @@ is omitted</td>
 <code>128x</code>, <code>x128</code>, <code>128</code>), each from 1 to
 65535</td>
 </tr>
-<tr>
+<tr class="odd">
 <td><code>--crop</code></td>
 <td><code>-c</code></td>
 <td>No</td>
 <td>Crop mode: scale to cover, then center-crop to exact dimensions</td>
 </tr>
-<tr>
+<tr class="even">
 <td><code>--preset</code></td>
 <td><code>-p</code></td>
 <td>No*</td>
@@ -7664,13 +7633,13 @@ installation.</p>
 the app in Release mode and compiles the installer.</p>
 <h5 id="powershell-options">PowerShell options</h5>
 <div class="sourceCode" id="cb40"><pre
-class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb40-1"><span class="op">.</span>\installer\Build-Installer<span class="op">.</span><span class="fu">ps1</span>                        <span class="co"># Build app + installer + portable ZIP</span></span>
-<span id="cb40-2"><span class="op">.</span>\installer\Build-Installer<span class="op">.</span><span class="fu">ps1</span> <span class="op">-</span>Appcast               <span class="co"># Also generate signed appcast</span></span>
-<span id="cb40-3"><span class="op">.</span>\installer\Build-Installer<span class="op">.</span><span class="fu">ps1</span> <span class="op">-</span>Appcast <span class="op">-</span>Deploy       <span class="co"># Build everything and deploy via SCP</span></span>
-<span id="cb40-4"><span class="op">.</span>\installer\Build-Installer<span class="op">.</span><span class="fu">ps1</span> <span class="op">-</span>NoPortable            <span class="co"># Skip portable ZIP (e.g., for beta releases)</span></span>
-<span id="cb40-5"><span class="op">.</span>\installer\Build-Installer<span class="op">.</span><span class="fu">ps1</span> <span class="op">-</span>SkipBuild             <span class="co"># Installer only (use existing binaries)</span></span>
-<span id="cb40-6"><span class="op">.</span>\installer\Build-Installer<span class="op">.</span><span class="fu">ps1</span> <span class="op">-</span>OpenOutput            <span class="co"># Open output folder when done</span></span>
-<span id="cb40-7"><span class="op">.</span>\installer\Build-Installer<span class="op">.</span><span class="fu">ps1</span> <span class="op">-</span>InnoSetupPath <span class="st">&quot;C:\Path\To\ISCC.exe&quot;</span>  <span class="co"># Custom Inno Setup path</span></span></code></pre></div>
+class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb40-1"><span class="op">.</span>\installer\Build<span class="op">-</span>Installer<span class="op">.</span><span class="fu">ps1</span>                        <span class="co"># Build app + installer + portable ZIP</span></span>
+<span id="cb40-2"><span class="op">.</span>\installer\Build<span class="op">-</span>Installer<span class="op">.</span><span class="fu">ps1</span> <span class="op">-</span>Appcast               <span class="co"># Also generate signed appcast</span></span>
+<span id="cb40-3"><span class="op">.</span>\installer\Build<span class="op">-</span>Installer<span class="op">.</span><span class="fu">ps1</span> <span class="op">-</span>Appcast <span class="op">-</span>Deploy       <span class="co"># Build everything and deploy via SCP</span></span>
+<span id="cb40-4"><span class="op">.</span>\installer\Build<span class="op">-</span>Installer<span class="op">.</span><span class="fu">ps1</span> <span class="op">-</span>NoPortable            <span class="co"># Skip portable ZIP (e.g., for beta releases)</span></span>
+<span id="cb40-5"><span class="op">.</span>\installer\Build<span class="op">-</span>Installer<span class="op">.</span><span class="fu">ps1</span> <span class="op">-</span>SkipBuild             <span class="co"># Installer only (use existing binaries)</span></span>
+<span id="cb40-6"><span class="op">.</span>\installer\Build<span class="op">-</span>Installer<span class="op">.</span><span class="fu">ps1</span> <span class="op">-</span>OpenOutput            <span class="co"># Open output folder when done</span></span>
+<span id="cb40-7"><span class="op">.</span>\installer\Build<span class="op">-</span>Installer<span class="op">.</span><span class="fu">ps1</span> <span class="op">-</span>InnoSetupPath <span class="st">&quot;C:\Path\To\ISCC.exe&quot;</span>  <span class="co"># Custom Inno Setup path</span></span></code></pre></div>
 <p>Output files are created in <code>installer/Output/</code>:</p>
 <ul>
 <li><code>sic-v{version}-setup.exe</code> — Windows installer</li>
@@ -8424,7 +8393,8 @@ here.</p>
 <p>BlindRSS is in the serrebiALT source.</p>
 <ol type="1">
 <li><p>In AltStore, open Sources, tap Add, and paste:</p>
-<p>https://altstore.serrebiradio.com/apps.json</p></li>
+<p><a
+href="https://altstore.serrebiradio.com/apps.json">altstore.serrebiradio.com</a></p></li>
 <li><p>Find BlindRSS in the source and install it. AltStore re-signs the
 app with your account, so no developer certificate is needed.</p></li>
 </ol>
@@ -9245,9 +9215,9 @@ by a client that does not render it.</p>
 class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb52-1">dotnet run <span class="op">--</span>project src\BlindTerm<span class="op">.</span><span class="fu">Cli</span> <span class="op">--</span> capture <span class="op">--</span>out session<span class="op">.</span><span class="fu">raw</span> <span class="op">--</span>send <span class="st">&quot;Get-ChildItem&quot;</span> <span class="op">--</span>send <span class="st">&quot;exit&quot;</span> <span class="op">--</span> pwsh<span class="op">.</span><span class="fu">exe</span> <span class="op">-</span>NoLogo</span>
 <span id="cb52-2">dotnet run <span class="op">--</span>project src\BlindTerm<span class="op">.</span><span class="fu">Cli</span> <span class="op">--</span> replay session<span class="op">.</span><span class="fu">raw</span> <span class="op">--</span>numbered</span>
 <span id="cb52-3">dotnet run <span class="op">--</span>project src\BlindTerm<span class="op">.</span><span class="fu">Cli</span> <span class="op">--</span> speak <span class="op">--</span>probe</span>
-<span id="cb52-4">dotnet run <span class="op">--</span>project src\BlindTerm<span class="op">.</span><span class="fu">Cli</span> <span class="op">--</span> telnet coremud<span class="op">.</span><span class="fu">org</span><span class="op">:</span><span class="dv">4000</span> <span class="op">--</span>seconds <span class="dv">8</span> <span class="op">--</span>numbered</span>
-<span id="cb52-5">dotnet run <span class="op">--</span>project src\BlindTerm<span class="op">.</span><span class="fu">Cli</span> <span class="op">--</span> telnet ssl<span class="op">://</span>coremud<span class="op">.</span><span class="fu">org</span><span class="op">:</span><span class="dv">4022</span> <span class="op">--</span>seconds <span class="dv">8</span></span>
-<span id="cb52-6">dotnet run <span class="op">--</span>project src\BlindTerm<span class="op">.</span><span class="fu">Cli</span> <span class="op">--</span> directory <span class="op">--</span>mudstats-only</span></code></pre></div>
+<span id="cb52-4">dotnet run <span class="op">--</span>project src\BlindTerm<span class="op">.</span><span class="fu">Cli</span> <span class="op">--</span> telnet coremud<span class="op">.</span><span class="fu">org</span><span class="op">:</span>4000 <span class="op">--</span>seconds 8 <span class="op">--</span>numbered</span>
+<span id="cb52-5">dotnet run <span class="op">--</span>project src\BlindTerm<span class="op">.</span><span class="fu">Cli</span> <span class="op">--</span> telnet ssl<span class="op">://</span>coremud<span class="op">.</span><span class="fu">org</span><span class="op">:</span>4022 <span class="op">--</span>seconds 8</span>
+<span id="cb52-6">dotnet run <span class="op">--</span>project src\BlindTerm<span class="op">.</span><span class="fu">Cli</span> <span class="op">--</span> directory <span class="op">--</span>mudstats<span class="op">-</span>only</span></code></pre></div>
 <p>The <code>directory</code> verb builds the list of MUDs described
 above. <code>--mudstats-only</code> reads MUDStats and reports what came
 back: it needs no key, changes nothing, and exits non-zero when the
@@ -9268,7 +9238,7 @@ real PTY; they are the test.</p>
 <h4 id="testing">Testing</h4>
 <div class="sourceCode" id="cb53"><pre
 class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb53-1">dotnet test</span>
-<span id="cb53-2">pwsh <span class="op">-</span>File tests\run-replay-tests<span class="op">.</span><span class="fu">ps1</span></span></code></pre></div>
+<span id="cb53-2">pwsh <span class="op">-</span>File tests\run<span class="op">-</span>replay<span class="op">-</span>tests<span class="op">.</span><span class="fu">ps1</span></span></code></pre></div>
 <p>The test suite covers the VT engine, transcript assembly, screen
 speech, key translation and encoding, GMCP and MSDP negotiation and
 parsing, ConPTY captures, screen wipes, redraws, wrapping,
@@ -9437,10 +9407,10 @@ href="https://github.com/jcsteh/app2clap/issues">on GitHub</a>.</p>
 <p>This section is for those interested in building App2Clap from source
 code.</p>
 <h5 id="getting-the-source-code">Getting the Source Code</h5>
-<p>The App2Clap Git repository is located at
-https://github.com/jcsteh/app2clap.git. You can clone it with the
-following command, which will place files in a directory named
-app2clap:</p>
+<p>The App2Clap Git repository is located at <a
+href="https://github.com/jcsteh/app2clap.git">github.com</a>. You can
+clone it with the following command, which will place files in a
+directory named app2clap:</p>
 <pre><code>git clone --recursive https://github.com/jcsteh/app2clap.git</code></pre>
 <p>The <code>--recursive</code> option is needed to retrieve Git
 submodules we use. If you didn’t pass this option to
@@ -9733,10 +9703,10 @@ href="https://github.com/jcsteh/reaKontrol/issues">on GitHub</a>.</p>
 <p>This section is for those interested in building ReaKontrol from
 source code.</p>
 <h5 id="getting-the-source-code-1">Getting the Source Code</h5>
-<p>The ReaKontrol Git repository is located at
-https://github.com/jcsteh/reaKontrol.git. You can clone it with the
-following command, which will place files in a directory named
-reaKontrol:</p>
+<p>The ReaKontrol Git repository is located at <a
+href="https://github.com/jcsteh/reaKontrol.git">github.com</a>. You can
+clone it with the following command, which will place files in a
+directory named reaKontrol:</p>
 <pre><code>git clone --recursive https://github.com/jcsteh/reaKontrol.git</code></pre>
 <p>The <code>--recursive</code> option is needed to retrieve Git
 submodules we use. If you didn’t pass this option to
@@ -9852,7 +9822,7 @@ its downloads and the latest version.</p>
 <ul>
 <li>Author: Joseph Lee, Luke Davis</li>
 <li>Download <a
-href="https://github.com/TheIdeaPlace/ParallelsManager">stable
+href="https://www.nvaccess.org/addonStore/legacy?file=addonUpdater">stable
 version</a></li>
 <li>NVDA compatibility: 2023.1-2024.4.2</li>
 </ul>
@@ -9874,14 +9844,15 @@ updates will not be checked via this add-on:</p>
 </ul>
 <h4 id="important-notes">IMPORTANT NOTES:</h4>
 <ul>
-<li>Once the relevant feature is included
-in NVDA in the form of <a
-href="https://github.com/kellylford/TheWorkBench/blob/main/LICENSE">an
-add-on store</a> with automatic updates and update notification, this
-add-on will be phased out. Currently, while the Add-on Store (NVDA
-2023.2) and basic update notifications (NVDA 2024.3) are available, the
-full range of capabilities including automatic add-on updates and
-accompanying notifications became part of NVDA 2025.1.</li>
+<li>Once the <a
+href="https://github.com/nvaccess/nvda/issues/3208">relevant feature is
+included in NVDA</a> in the form of <a
+href="https://github.com/nvaccess/nvda/pull/13985">an add-on store</a>
+with automatic updates and update notification, this add-on will be
+phased out. Currently, while the Add-on Store (NVDA 2023.2) and basic
+update notifications (NVDA 2024.3) are available, the full range of
+capabilities including automatic add-on updates and accompanying
+notifications became part of NVDA 2025.1.</li>
 <li>This add-on requires Windows 10 Version 22H2 or later.</li>
 <li>This add-on is not intended to be used in secure screens. If you
 have add-ons installed in the secure screen, even if you copy Add-on
@@ -10362,8 +10333,8 @@ message and sound).</li>
 usage, and network traffic (default: alternative, KB/MB/…).</li>
 </ul>
 <p>For a list of changes made between each add-on releases, refer to <a
-href="https://github.com/TheIdeaPlace/ParallelsManager">changelogs for
-add-on releases</a> document.</p>
+href="https://github.com/kefaslungu/resourceMonitor/blob/main/changes.md">changelogs
+for add-on releases</a> document.</p>
 <h3 id="stationplaylist">StationPlaylist</h3>
 <p>Made by Joseph Lee. <a
 href="https://github.com/josephsl/stationPlaylist">Its home page</a> has
@@ -10381,10 +10352,11 @@ control Studio from anywhere. Supported apps include Studio, Remote
 Studio, Creator, Track Tool, Recorder (SPL and VT), and Streamer, as
 well as SAM, SPL, and AltaCast encoders.</p>
 <p>For more information about the add-on, read the <a
-href="https://github.com/TheIdeaPlace/ParallelsManager">add-on
+href="https://github.com/ChrisDuffley/stationPlaylist/blob/main/addonuserguide.md">add-on
 guide</a>. For a list of changes made between each add-on releases,
-refer to changelogs for add-on releases
-document.</p>
+refer to <a
+href="https://github.com/ChrisDuffley/stationPlaylist/blob/main/changes.md">changelogs
+for add-on releases</a> document.</p>
 <p>IMPORTANT NOTES:</p>
 <ul>
 <li>This add-on requires StationPlaylist suite 6.10 or later.</li>
@@ -10745,9 +10717,8 @@ Windows 11.</p>
 <li>Feature update support duration is tied to consumer support duration
 (Home, Pro, Pro Education, Pro for Workstations editions) and the add-on
 may end support for a feature update prior to end of consumer support.
-See <a href="https://aka.ms/WindowsTargetVersioninfo"
-class="uri">https://aka.ms/WindowsTargetVersioninfo</a> for more
-information and support dates.</li>
+See <a href="https://aka.ms/WindowsTargetVersioninfo">aka.ms</a> for
+more information and support dates.</li>
 <li>Although installation is possible, this add-on does not support
 Windows Enterprise LTSC (Long-Term Servicing Channel) and Windows Server
 releases.</li>
@@ -10756,8 +10727,8 @@ supported, more so for features introduced to a subset of Windows
 Insiders.</li>
 </ul>
 <p>For a list of changes made between each add-on releases, refer to <a
-href="https://github.com/TheIdeaPlace/ParallelsManager">changelogs for
-add-on releases</a> document.</p>
+href="https://github.com/josephsl/wintenapps/blob/main/changes.md">changelogs
+for add-on releases</a> document.</p>
 <h2 id="kelly-ford">Kelly Ford</h2>
 <h3 id="accessible-live-captions">Accessible Live Captions</h3>
 <p>Made by Kelly Ford. <a
@@ -10796,40 +10767,40 @@ this hardware today.</p>
 <col style="width: 50%" />
 </colgroup>
 <thead>
-<tr>
+<tr class="header">
 <th>Problem with built-in Live Captions</th>
 <th>What this demo does</th>
 </tr>
 </thead>
 <tbody>
-<tr>
+<tr class="odd">
 <td>Only a few words visible; history is gone</td>
 <td><strong>Scrollable transcript ListBox</strong> holding the entire
 session — and if you <em>want</em> the compact one-line panel,
 <code>F7</code> gives you that <strong>over the same kept
 history</strong></td>
 </tr>
-<tr>
+<tr class="even">
 <td>Can’t review with a screen reader</td>
 <td>Every finalized line is its <strong>own focusable list item</strong>
 — arrow up/down, Home/End to review line by line</td>
 </tr>
-<tr>
+<tr class="odd">
 <td>Silent to screen readers</td>
 <td>New captions are spoken via the <strong>UIA Notification
 event</strong> (Narrator/NVDA/JAWS), and it’s
 <strong>toggleable</strong> so you control verbosity</td>
 </tr>
-<tr>
+<tr class="even">
 <td>Tiny fixed text</td>
 <td><strong>Adjustable caption size</strong> (Ctrl +/−, 14–48pt)</td>
 </tr>
-<tr>
+<tr class="odd">
 <td>Ignores your theme</td>
 <td>Uses <strong>system colors</strong>, so Windows <strong>High
 Contrast</strong> themes just work</td>
 </tr>
-<tr>
+<tr class="even">
 <td>No way to keep it</td>
 <td><strong>Copy all</strong> / <strong>Save to .txt</strong></td>
 </tr>
@@ -10862,20 +10833,20 @@ page</a>, both downloads code-signed:</p>
 <col style="width: 50%" />
 </colgroup>
 <thead>
-<tr>
+<tr class="header">
 <th>Download</th>
 <th>What you get</th>
 </tr>
 </thead>
 <tbody>
-<tr>
+<tr class="odd">
 <td><strong><code>.msix</code></strong></td>
 <td>The full app <strong>including the Windows on-device (NPU)
 engine</strong>. Double-click to install — no Developer Mode, no
 certificate steps. Keyboard alternative:
 <code>Add-AppxPackage -Path .\&lt;file&gt;.msix</code></td>
 </tr>
-<tr>
+<tr class="even">
 <td><strong><code>-portable.zip</code></strong></td>
 <td>Unzip and run; no installation. No NPU engine — Windows grants that
 only to installed apps.</td>
@@ -10921,24 +10892,24 @@ vs. system audio</h4>
 <col style="width: 33%" />
 </colgroup>
 <thead>
-<tr>
+<tr class="header">
 <th>Audio source</th>
 <th>What it captions</th>
 <th>How</th>
 </tr>
 </thead>
 <tbody>
-<tr>
+<tr class="odd">
 <td><strong>Microphone</strong></td>
 <td>You / people in the room</td>
 <td>WASAPI capture of the default mic</td>
 </tr>
-<tr>
+<tr class="even">
 <td><strong>System audio → (All)</strong></td>
 <td>Everything the PC is playing</td>
 <td><strong>WASAPI loopback</strong> on the default render device</td>
 </tr>
-<tr>
+<tr class="odd">
 <td><strong>System audio → an app</strong></td>
 <td>Just one application — e.g. only the browser or only Teams</td>
 <td><strong>Process loopback</strong>
@@ -10971,7 +10942,7 @@ from.</p>
 <col style="width: 25%" />
 </colgroup>
 <thead>
-<tr>
+<tr class="header">
 <th>Engine</th>
 <th>Words appear</th>
 <th>Text style</th>
@@ -10979,14 +10950,14 @@ from.</p>
 </tr>
 </thead>
 <tbody>
-<tr>
+<tr class="odd">
 <td><strong>Whisper (on-device)</strong></td>
 <td>Per phrase, ~1 s behind</td>
 <td>Punctuated</td>
 <td>Fully local, mic <strong>and</strong> system audio; model picker
 from Tiny to Large v3. First run downloads the model.</td>
 </tr>
-<tr>
+<tr class="even">
 <td><strong>Streaming (on-device)</strong></td>
 <td><strong>Word by word, ~½ s behind</strong></td>
 <td>Lowercase</td>
@@ -10994,7 +10965,7 @@ from Tiny to Large v3. First run downloads the model.</td>
 win-arm64). Lowest latency, very light CPU (RTF ≈ 0.10 on X Elite). 456
 MB one-time download.</td>
 </tr>
-<tr>
+<tr class="odd">
 <td><strong>Windows on-device (NPU)</strong></td>
 <td>Per phrase, fast</td>
 <td>Punctuated</td>
@@ -11004,7 +10975,7 @@ Copilot+ PCs at near-zero CPU cost, model preinstalled. Requires the
 MSIX-packaged flavor (<code>packaging/</code>), Windows 11 24H2+; API
 currently experimental, English-only.</td>
 </tr>
-<tr>
+<tr class="even">
 <td><strong>Windows speech (SAPI)</strong></td>
 <td>Word by word, instant</td>
 <td>Plain</td>
@@ -11021,46 +10992,46 @@ and reach every command from the menu bar (<code>Alt</code> or
 <code>F10</code>), so there is no tabbing through toolbars.</p>
 <table>
 <thead>
-<tr>
+<tr class="header">
 <th>Action</th>
 <th>Key</th>
 </tr>
 </thead>
 <tbody>
-<tr>
+<tr class="odd">
 <td>Review lines</td>
 <td><code>↑</code> <code>↓</code> <code>Home</code>
 <code>End</code></td>
 </tr>
-<tr>
+<tr class="even">
 <td>Open the menu bar</td>
 <td><code>Alt</code> or <code>F10</code>, then arrow keys</td>
 </tr>
-<tr>
+<tr class="odd">
 <td>Switch transcript / panel</td>
 <td><code>F7</code></td>
 </tr>
-<tr>
+<tr class="even">
 <td>Start / stop listening</td>
 <td><code>Ctrl+R</code></td>
 </tr>
-<tr>
+<tr class="odd">
 <td>Larger / smaller text</td>
 <td><code>Ctrl +</code> / <code>Ctrl −</code></td>
 </tr>
-<tr>
+<tr class="even">
 <td>Toggle screen-reader announcements</td>
 <td><code>F8</code></td>
 </tr>
-<tr>
+<tr class="odd">
 <td>Copy all</td>
 <td><code>Ctrl+Shift+C</code></td>
 </tr>
-<tr>
+<tr class="even">
 <td>Save transcript</td>
 <td><code>Ctrl+S</code></td>
 </tr>
-<tr>
+<tr class="odd">
 <td>Clear</td>
 <td><code>Ctrl+L</code></td>
 </tr>
@@ -11203,46 +11174,46 @@ does opens a window. <code>-WhatIf</code> shows what it would do.</p>
 <col style="width: 50%" />
 </colgroup>
 <tbody>
-<tr>
+<tr class="odd">
 <td><code>skill\SKILL.md</code></td>
 <td>The audio-demo skill: the whole flow, and what goes wrong</td>
 </tr>
-<tr>
+<tr class="even">
 <td><code>sr-test-skill\SKILL.md</code></td>
 <td>The sr-test skill: screen reader speech tests with expected
 speech</td>
 </tr>
-<tr>
+<tr class="odd">
 <td><code>skill\references\quickmail.md</code></td>
 <td>App-specific notes from the QuickMail demo, a model for other
 apps</td>
 </tr>
-<tr>
+<tr class="even">
 <td><code>tools\setup-rig.ps1</code></td>
 <td>Turns a vmtest VM into a recording rig: VB-Audio Virtual Cable,
 ffmpeg, and Narrator or NVDA (<code>-ScreenReader</code>)</td>
 </tr>
-<tr>
+<tr class="odd">
 <td><code>tools\clip.ps1</code></td>
 <td>Records one clip in the VM from a steps file, brings it back with
 what was said (NVDA’s log, or Whisper)</td>
 </tr>
-<tr>
+<tr class="even">
 <td><code>tools\speechlog.py</code></td>
 <td>Reads NVDA’s log: every utterance as text, timed against a clip’s
 key presses</td>
 </tr>
-<tr>
+<tr class="odd">
 <td><code>tools\srcheck.py</code></td>
 <td>Checks what was said against a steps file’s expectations; writes a
 report, or a baseline</td>
 </tr>
-<tr>
+<tr class="even">
 <td><code>tools\test_srcheck.py</code></td>
 <td>Self-tests for the NVDA log parser and the checker (no VM or models
 needed)</td>
 </tr>
-<tr>
+<tr class="odd">
 <td><code>tools\results_view.py</code>,
 <code>tools\results-view.cmd</code></td>
 <td><code>results-view &lt;run folder&gt;</code>: one accessible HTML
@@ -11252,48 +11223,48 @@ NVDA’s and JAWS’s speech, the native comparison, properties with and
 without JAWS, and links to the raw files. Standard library only;
 <code>--help</code> gives the <code>checks.json</code> format</td>
 </tr>
-<tr>
+<tr class="even">
 <td><code>tools\test_results_view.py</code></td>
 <td>Self-tests for the viewer: the speech cleaner on real samples, both
 ways of pairing files, and the page’s headings and tables</td>
 </tr>
-<tr>
+<tr class="odd">
 <td><code>tools\produce.py</code></td>
 <td>Builds the MP3 from the script, the host voices and the clips, with
 chapters, and optionally a transcript</td>
 </tr>
-<tr>
+<tr class="even">
 <td><code>tools\test_produce.py</code></td>
 <td>Self-tests for the clip-start check, script parsing and chapter
 metadata (no models needed)</td>
 </tr>
-<tr>
+<tr class="odd">
 <td><code>tools\transcribe.py</code></td>
 <td>Whisper transcripts, to check what the screen reader said</td>
 </tr>
-<tr>
+<tr class="even">
 <td><code>tools\samples.py</code></td>
 <td>A sample of every English voice, to choose hosts by ear</td>
 </tr>
-<tr>
+<tr class="odd">
 <td><code>tools\VmFiles.psm1</code></td>
 <td>Copies files out of the VM, which vmtest’s <code>push</code> can’t
 do in reverse</td>
 </tr>
-<tr>
+<tr class="even">
 <td><code>vm\demo.ps1</code></td>
 <td>Runs in the VM: records the audio cable while sending the keys</td>
 </tr>
-<tr>
+<tr class="odd">
 <td><code>vm\install-vbcable.ps1</code></td>
 <td>Runs in the VM: installs the virtual audio cable silently</td>
 </tr>
-<tr>
+<tr class="even">
 <td><code>vm\install-nvda.ps1</code></td>
 <td>Runs in the VM: installs NVDA silently, after checking its
 signature</td>
 </tr>
-<tr>
+<tr class="odd">
 <td><code>templates\</code></td>
 <td>A starting script and an example steps file</td>
 </tr>
@@ -11372,7 +11343,9 @@ Project</a></p>
 <p>Hearts for four. Every heart is a point and the queen of spades is
 thirteen, and the lowest score wins — which is the thing that catches
 new players out, so the game says it rather than assuming it.</p>
-<p>View Project</p>
+<p><a
+href="https://github.com/kellylford/TheWorkBench/blob/main/thecardplace/hearts">View
+Project</a></p>
 <h5 id="spades">Spades</h5>
 <p>Spades for four in two fixed partnerships, with a bid made before a
 card is played. Missing the contract costs the whole bid rather than the
@@ -11386,7 +11359,9 @@ Project</a></p>
 <p>Cribbage for two: pegging, fifteens, runs and the crib, scored to 121
 on a board that reads as well as it looks. Play the computer or open a
 table and play somebody else.</p>
-<p>View Project</p>
+<p><a
+href="https://github.com/kellylford/TheWorkBench/blob/main/thecardplace/cribbage-multiplayer">View
+Project</a></p>
 <h5 id="sheephead">Sheephead</h5>
 <p>The Wisconsin classic, also called Schafkopf, for three to six.
 Queens and jacks are trump, the picker takes the blind, and the jack of
@@ -11396,7 +11371,9 @@ five other people.</p>
 <p>How it was built — four review passes, and every place a reviewer
 contradicted the plan — is in <a
 href="https://github.com/kellylford/TheWorkBench/blob/main/thecardplace/sheephead-multiplayer/PLAN.md">PLAN.md</a>.</p>
-<p>View Project</p>
+<p><a
+href="https://github.com/kellylford/TheWorkBench/blob/main/thecardplace/sheephead-multiplayer">View
+Project</a></p>
 <h5 id="the-two-originals-cribbage-and-sheephead">The two originals:
 <code>Cribbage/</code> and <code>sheephead/</code></h5>
 <p>Cribbage and Sheephead each began as a single-player game against the
@@ -11409,7 +11386,11 @@ people can join — so The Card Place links those, and these two are kept
 for reference rather than for playing. Each says so at the top of its
 own page and asks search engines not to index it, because a page that
 does not say so is indistinguishable from the live game.</p>
-<p>Cribbage, the original · Sheephead, the original</p>
+<p><a
+href="https://github.com/kellylford/TheWorkBench/blob/main/thecardplace/Cribbage">Cribbage,
+the original</a> · <a
+href="https://github.com/kellylford/TheWorkBench/blob/main/thecardplace/sheephead">Sheephead,
+the original</a></p>
 <h4 id="other-projects">Other projects</h4>
 <h5 id="parallels-manager">parallels-manager</h5>
 <p>A Mac app for managing Parallels Desktop virtual machines with
@@ -11418,7 +11399,9 @@ with no installer questions. <strong>Moved to its own repository, <a
 href="https://github.com/TheIdeaPlace/ParallelsManager">TheIdeaPlace/ParallelsManager</a>.</strong></p>
 <h5 id="win11arm-install">win11arm-install</h5>
 <p>Windows 11 ARM installation scripts and resources.</p>
-<p>View Project</p>
+<p><a
+href="https://github.com/kellylford/TheWorkBench/blob/main/win11arm-install">View
+Project</a></p>
 <h5 id="hyperv-manage">hyperv-manage</h5>
 <p>A Windows application for managing Hyper-V virtual machines, built
 screen reader first: start, stop, connect with Remote Desktop, settings,
@@ -11437,7 +11420,9 @@ own PC, so your focus, keyboard and screen reader are never disturbed.
 It launches apps, reads their accessibility tree, sends keys, takes
 screenshots and runs installers in the VM, with a checkpoint for each
 task. It includes a Claude skill so every session knows to use it.</p>
-<p>View Project</p>
+<p><a
+href="https://github.com/kellylford/TheWorkBench/blob/main/vmtest">View
+Project</a></p>
 <h5
 id="the-card-place-and-other-workbench-projects-quickcalc">quickcalc</h5>
 <p>An experimental calculator for Windows, built for JAWS, NVDA and
@@ -11458,7 +11443,9 @@ own PC. The recordings are Windows Narrator in a vmtest VM, captured
 through a virtual audio cable. It includes a Claude skill, an installer,
 and the tools to record, check and assemble a demo. The first one was a
 25-minute tour of QuickMail.</p>
-<p>View Project</p>
+<p><a
+href="https://github.com/kellylford/TheWorkBench/blob/main/audio-demo">View
+Project</a></p>
 <h4 id="getting-started-3">Getting Started</h4>
 <h4 id="requirements-3">Requirements</h4>
 <h4 id="usage-1">Usage</h4>
@@ -11581,36 +11568,36 @@ Claude <em>said</em>, not to have the machinery narrated at you.</p>
 <col style="width: 33%" />
 </colgroup>
 <thead>
-<tr>
+<tr class="header">
 <th>Setting</th>
 <th>Default</th>
 <th>Options</th>
 </tr>
 </thead>
 <tbody>
-<tr>
+<tr class="odd">
 <td><code>codeBlocks</code></td>
 <td><code>announce</code></td>
 <td><code>announce</code> says “Code block omitted”, <code>omit</code>
 skips silently, <code>read</code> speaks the code</td>
 </tr>
-<tr>
+<tr class="even">
 <td><code>tables</code></td>
 <td><code>omit</code></td>
 <td><code>omit</code>, or <code>read</code> to hear the rows</td>
 </tr>
-<tr>
+<tr class="odd">
 <td><code>urls</code></td>
 <td><code>link</code></td>
 <td><code>link</code> says the word “link”, <code>omit</code> drops
 them, <code>read</code> spells out the whole URL</td>
 </tr>
-<tr>
+<tr class="even">
 <td><code>firstParagraphOnly</code></td>
 <td><code>false</code></td>
 <td>Speak only the opening paragraph</td>
 </tr>
-<tr>
+<tr class="odd">
 <td><code>maxChars</code></td>
 <td><code>0</code></td>
 <td>Stop after N characters and say “Response truncated”. 0 = no
@@ -11638,7 +11625,8 @@ full control.</p>
 <p>Screen reading users of Claude’s terminal may also want to try a new
 screen reader mode setting as well. Details on what it does and how to
 enable it are at:</p>
-<p>https://support.claude.com/en/articles/15924927-use-claude-code-cli-with-a-screen-reader</p>
+<p><a
+href="https://support.claude.com/en/articles/15924927-use-claude-code-cli-with-a-screen-reader">support.claude.com</a></p>
 <p>That setting and ClaudeSpeak address different halves of the same
 problem — one changes what Claude Code renders, the other changes how
 the reply reaches you. They are worth trying together rather than
@@ -11676,28 +11664,28 @@ directory.</p>
 <col style="width: 50%" />
 </colgroup>
 <thead>
-<tr>
+<tr class="header">
 <th>Path</th>
 <th>Role</th>
 </tr>
 </thead>
 <tbody>
-<tr>
+<tr class="odd">
 <td><a
 href="https://github.com/kellylford/TheWorkBench/blob/main/ClaudeSpeak/SETUP.md">SETUP.md</a></td>
 <td>Windows: full instructions, customizing, troubleshooting</td>
 </tr>
-<tr>
+<tr class="even">
 <td><a
 href="https://github.com/kellylford/TheWorkBench/blob/main/ClaudeSpeak/SETUP-macos.md">SETUP-macos.md</a></td>
 <td>macOS: the same, for the shell scripts</td>
 </tr>
-<tr>
+<tr class="odd">
 <td><a
 href="https://github.com/kellylford/TheWorkBench/blob/main/ClaudeSpeak/SCREEN-READERS.md">SCREEN-READERS.md</a></td>
 <td>Routing speech through JAWS or NVDA</td>
 </tr>
-<tr>
+<tr class="even">
 <td><a
 href="https://github.com/kellylford/TheWorkBench/blob/main/ClaudeSpeak/VOICEOVER.md">VOICEOVER.md</a></td>
 <td>Routing speech through VoiceOver</td>
@@ -11711,38 +11699,38 @@ href="https://github.com/kellylford/TheWorkBench/blob/main/ClaudeSpeak/VOICEOVER
 <col style="width: 50%" />
 </colgroup>
 <thead>
-<tr>
+<tr class="header">
 <th>Path</th>
 <th>Role</th>
 </tr>
 </thead>
 <tbody>
-<tr>
+<tr class="odd">
 <td><code>install.bat</code> / <code>install.ps1</code></td>
 <td>Installer</td>
 </tr>
-<tr>
+<tr class="even">
 <td><code>scripts/speak-response.ps1</code></td>
 <td>The Stop hook. Extracts the reply, strips markdown, calls a
 speaker.</td>
 </tr>
-<tr>
+<tr class="odd">
 <td><code>scripts/speak-onecore.ps1</code></td>
 <td>Minimal speaker — Windows OneCore voices only</td>
 </tr>
-<tr>
+<tr class="even">
 <td><code>scripts/speak-engine.ps1</code></td>
 <td>Configurable speaker — JAWS, NVDA, OneCore, or SAPI</td>
 </tr>
-<tr>
+<tr class="odd">
 <td><code>scripts/speak-voices.ps1</code></td>
 <td>Reports what is installed on this machine, as JSON</td>
 </tr>
-<tr>
+<tr class="even">
 <td><code>skills/voice-setup/</code></td>
 <td>The skill that configures it all conversationally</td>
 </tr>
-<tr>
+<tr class="odd">
 <td><code>speak-config.example.json</code></td>
 <td>Config template</td>
 </tr>
@@ -11755,34 +11743,34 @@ speaker.</td>
 <col style="width: 50%" />
 </colgroup>
 <thead>
-<tr>
+<tr class="header">
 <th>Path</th>
 <th>Role</th>
 </tr>
 </thead>
 <tbody>
-<tr>
+<tr class="odd">
 <td><code>install.sh</code></td>
 <td>Installer</td>
 </tr>
-<tr>
+<tr class="even">
 <td><code>scripts-macos/speak-response.sh</code></td>
 <td>The Stop hook. Extracts the reply, strips markdown, calls the
 engine.</td>
 </tr>
-<tr>
+<tr class="odd">
 <td><code>scripts-macos/speak-engine.sh</code></td>
 <td>Configurable speaker — VoiceOver or <code>say</code></td>
 </tr>
-<tr>
+<tr class="even">
 <td><code>scripts-macos/speak-voices.sh</code></td>
 <td>Reports what is installed on this machine, as JSON</td>
 </tr>
-<tr>
+<tr class="odd">
 <td><code>skills-macos/voice-setup/</code></td>
 <td>The skill, macOS wording</td>
 </tr>
-<tr>
+<tr class="even">
 <td><code>speak-config.macos.example.json</code></td>
 <td>Config template</td>
 </tr>
@@ -11850,7 +11838,7 @@ both directions.</p>
 <code>engine</code>, and point the hook’s speaker line at
 <code>speak-engine.ps1</code>:</p>
 <div class="sourceCode" id="cb65"><pre
-class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb65-1"><span class="va">$speaker</span> <span class="op">=</span> <span class="fu">Join-Path</span> <span class="va">$env</span><span class="op">:</span><span class="va">USERPROFILE</span> <span class="st">&#39;.claude\speak-engine.ps1&#39;</span></span></code></pre></div>
+class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb65-1"><span class="va">$speaker</span> <span class="op">=</span> <span class="fu">Join-Path</span> <span class="va">$env</span><span class="op">:</span>USERPROFILE <span class="st">&#39;.claude\speak-engine.ps1&#39;</span></span></code></pre></div>
 <p>On macOS, copy <code>speak-config.macos.example.json</code> to
 <code>~/.claude/speak-config.json</code> and set <code>engine</code> to
 <code>voiceover</code>, <code>say</code>, or <code>auto</code>. Nothing
@@ -11871,17 +11859,17 @@ want it:</p>
 <col style="width: 50%" />
 </colgroup>
 <thead>
-<tr>
+<tr class="header">
 <th>Put it here</th>
 <th>Available in</th>
 </tr>
 </thead>
 <tbody>
-<tr>
+<tr class="odd">
 <td><code>~/.claude/skills/voice-setup/</code></td>
 <td>every project, on this machine</td>
 </tr>
-<tr>
+<tr class="even">
 <td><code>&lt;project&gt;/.claude/skills/voice-setup/</code></td>
 <td>that project only (and it can be committed, so your team gets
 it)</td>
@@ -12005,11 +11993,10 @@ downloads and the latest version.</p>
 issues, pull requests, and git metadata.</p>
 <p>Built with <a href="https://www.wxpython.org/">wxPython</a> and the
 <a href="https://cli.github.com/">GitHub CLI (<code>gh</code>)</a>.</p>
-<p><strong>The full user guide is at <a
-href="https://theideaplace.github.io/GHManage/"
-class="uri">https://theideaplace.github.io/GHManage/</a></strong>, and
-Help ▸ User Guide (<code>F1</code>) opens it from the app. This README
-is a summary.</p>
+<p>**The full user guide is at <a
+href="https://theideaplace.github.io/GHManage/**">theideaplace.github.io</a>,
+and Help ▸ User Guide (<code>F1</code>) opens it from the app. This
+README is a summary.</p>
 <h4 id="features-10">Features</h4>
 <ul>
 <li><strong>Repo chooser</strong> — list shows your GitHub repositories;
@@ -12168,108 +12155,108 @@ class="sourceCode bash"><code class="sourceCode bash"><span id="cb72-1"><span cl
 <col style="width: 61%" />
 </colgroup>
 <thead>
-<tr>
+<tr class="header">
 <th>Key</th>
 <th>Action</th>
 </tr>
 </thead>
 <tbody>
-<tr>
+<tr class="odd">
 <td><code>R</code> or <code>Ctrl+R</code></td>
 <td>Refresh the list (resets to first page)</td>
 </tr>
-<tr>
+<tr class="even">
 <td><code>Ctrl++</code></td>
 <td>View More — load the next page of items</td>
 </tr>
-<tr>
+<tr class="odd">
 <td><code>Ctrl+O</code></td>
 <td>Open the selected item on GitHub in your browser</td>
 </tr>
-<tr>
+<tr class="even">
 <td><code>Ctrl+Shift+O</code></td>
 <td>Open a repository, or an issue, PR, commit, release, run or branch,
 by its address</td>
 </tr>
-<tr>
+<tr class="odd">
 <td><code>Ctrl+Shift+C</code> / <code>Ctrl+Shift+L</code></td>
 <td>Copy the selected item’s link / a Markdown link to it</td>
 </tr>
-<tr>
+<tr class="even">
 <td><code>Ctrl+Shift+T</code> / <code>Ctrl+Shift+I</code> /
 <code>Ctrl+Shift+D</code></td>
 <td>Copy its title / number, SHA or name / details</td>
 </tr>
-<tr>
+<tr class="odd">
 <td><code>Ctrl+N</code></td>
 <td>New issue — in the open repository, or the one selected in the repo
 list or the current list</td>
 </tr>
-<tr>
+<tr class="even">
 <td><code>Ctrl+Shift+S</code></td>
 <td>Search the repository in front of you</td>
 </tr>
-<tr>
+<tr class="odd">
 <td><code>Ctrl+Shift+F</code></td>
 <td>Search GitHub; <code>Ctrl+S</code> in the results saves the
 search</td>
 </tr>
-<tr>
+<tr class="even">
 <td><code>Ctrl+Shift+U</code></td>
 <td>Watch settings for the repository</td>
 </tr>
-<tr>
+<tr class="odd">
 <td><code>Ctrl+Shift+K</code></td>
 <td>Switch GitHub account</td>
 </tr>
-<tr>
+<tr class="even">
 <td><code>Ctrl+U</code></td>
 <td>View User — anyone’s profile, starting with the people the selected
 item names</td>
 </tr>
-<tr>
+<tr class="odd">
 <td><code>Ctrl+G</code></td>
 <td>Go to a specific issue/PR by number (issues view only)</td>
 </tr>
-<tr>
+<tr class="even">
 <td><code>Ctrl+B</code></td>
 <td>Select a branch for the Commits view (commits view only)</td>
 </tr>
-<tr>
+<tr class="odd">
 <td><code>Ctrl+I</code></td>
 <td>Create — a new label (Labels view)</td>
 </tr>
-<tr>
+<tr class="even">
 <td><code>Ctrl+D</code></td>
 <td>Delete — the selected label or workflow run; mark a notification
 done</td>
 </tr>
-<tr>
+<tr class="odd">
 <td><code>Ctrl+1</code> … <code>Ctrl+0</code></td>
 <td>Switch view — see below</td>
 </tr>
-<tr>
+<tr class="even">
 <td><code>Alt+N</code></td>
 <td>Jump to the next comment in the details box</td>
 </tr>
-<tr>
+<tr class="odd">
 <td><code>Alt+P</code></td>
 <td>Jump to the previous comment in the details box</td>
 </tr>
-<tr>
+<tr class="even">
 <td><code>Tab</code></td>
 <td>Move focus between the repo list, item list, and details panel</td>
 </tr>
-<tr>
+<tr class="odd">
 <td><code>F6</code> / <code>Shift+F6</code></td>
 <td>Move focus to the next / previous pane: repo list, item list,
 details panel, status bar</td>
 </tr>
-<tr>
+<tr class="even">
 <td><code>F1</code></td>
 <td>Open the user guide in your browser</td>
 </tr>
-<tr>
+<tr class="odd">
 <td><code>Ctrl+Q</code></td>
 <td>Quit</td>
 </tr>
@@ -12290,61 +12277,61 @@ Mode menu, so you can read them off the menu. They work from anywhere in
 the window (repo list, item list, or details panel).</p>
 <table>
 <thead>
-<tr>
+<tr class="header">
 <th>Key</th>
 <th>View</th>
 </tr>
 </thead>
 <tbody>
-<tr>
+<tr class="odd">
 <td><code>Ctrl+1</code></td>
 <td>Issues &amp; PRs</td>
 </tr>
-<tr>
+<tr class="even">
 <td><code>Ctrl+2</code></td>
 <td>Branches</td>
 </tr>
-<tr>
+<tr class="odd">
 <td><code>Ctrl+3</code></td>
 <td>Commits</td>
 </tr>
-<tr>
+<tr class="even">
 <td><code>Ctrl+4</code></td>
 <td>Tags</td>
 </tr>
-<tr>
+<tr class="odd">
 <td><code>Ctrl+5</code></td>
 <td>Releases</td>
 </tr>
-<tr>
+<tr class="even">
 <td><code>Ctrl+6</code></td>
 <td>Workflows</td>
 </tr>
-<tr>
+<tr class="odd">
 <td><code>Ctrl+7</code></td>
 <td>Workflow Runs</td>
 </tr>
-<tr>
+<tr class="even">
 <td><code>Ctrl+8</code></td>
 <td>Labels</td>
 </tr>
-<tr>
+<tr class="odd">
 <td><code>Ctrl+9</code></td>
 <td>★ Favorites</td>
 </tr>
-<tr>
+<tr class="even">
 <td><code>Ctrl+0</code></td>
 <td>GitHub Pages</td>
 </tr>
-<tr>
+<tr class="odd">
 <td><code>Ctrl+Shift+N</code></td>
 <td>Notifications</td>
 </tr>
-<tr>
+<tr class="even">
 <td><code>Ctrl+Shift+M</code></td>
 <td>My Work</td>
 </tr>
-<tr>
+<tr class="odd">
 <td><code>Ctrl+Shift+A</code></td>
 <td>Activity</td>
 </tr>
@@ -12386,26 +12373,26 @@ of its description. The details panel adds forks and open issues.</p>
 <col style="width: 61%" />
 </colgroup>
 <thead>
-<tr>
+<tr class="header">
 <th>Key</th>
 <th>Action</th>
 </tr>
 </thead>
 <tbody>
-<tr>
+<tr class="odd">
 <td><code>Enter</code></td>
 <td>Open the repository here in GHManage; <code>Backspace</code> from
 its issues comes back to the same row</td>
 </tr>
-<tr>
+<tr class="even">
 <td><code>Ctrl+O</code></td>
 <td>Open the repository on GitHub</td>
 </tr>
-<tr>
+<tr class="odd">
 <td><code>F</code></td>
 <td>Favorite the repository</td>
 </tr>
-<tr>
+<tr class="even">
 <td><code>Ctrl++</code></td>
 <td>Load 100 more</td>
 </tr>
@@ -12418,38 +12405,38 @@ its issues comes back to the same row</td>
 <col style="width: 61%" />
 </colgroup>
 <thead>
-<tr>
+<tr class="header">
 <th>Key</th>
 <th>Action</th>
 </tr>
 </thead>
 <tbody>
-<tr>
+<tr class="odd">
 <td><code>Enter</code> (or double-click)</td>
 <td>Open an issue or PR here in GHManage (<code>Backspace</code> comes
 back); anything else on GitHub. Marks it read</td>
 </tr>
-<tr>
+<tr class="even">
 <td><code>M</code></td>
 <td>Mark read</td>
 </tr>
-<tr>
+<tr class="odd">
 <td><code>Delete</code> or <code>Ctrl+D</code></td>
 <td>Mark done</td>
 </tr>
-<tr>
+<tr class="even">
 <td><code>U</code></td>
 <td>Unsubscribe from the thread</td>
 </tr>
-<tr>
+<tr class="odd">
 <td><code>I</code></td>
 <td>Include read notifications, or not</td>
 </tr>
-<tr>
+<tr class="even">
 <td><code>G</code> or <code>Ctrl+Shift+G</code></td>
 <td>Open its repository here</td>
 </tr>
-<tr>
+<tr class="odd">
 <td><code>Ctrl++</code></td>
 <td>Load more</td>
 </tr>
@@ -12467,29 +12454,29 @@ Read</strong> asks first.</p>
 <col style="width: 61%" />
 </colgroup>
 <thead>
-<tr>
+<tr class="header">
 <th>Key</th>
 <th>Action</th>
 </tr>
 </thead>
 <tbody>
-<tr>
+<tr class="odd">
 <td><code>Enter</code> (or double-click)</td>
 <td>Open what the event is about here in GHManage (an issue, pull
 request, release or commit), with <code>Backspace</code> back to the
 event; anything else on GitHub</td>
 </tr>
-<tr>
+<tr class="even">
 <td><code>G</code> or <code>Ctrl+Shift+G</code></td>
 <td>Open the event’s repository here in GHManage; <code>Backspace</code>
 there brings you back to the same event</td>
 </tr>
-<tr>
+<tr class="odd">
 <td><code>F</code></td>
 <td>Favorite what the event is about: its issue, pull request, release
 or discussion</td>
 </tr>
-<tr>
+<tr class="even">
 <td><code>Ctrl++</code></td>
 <td>Load older events</td>
 </tr>
@@ -12524,45 +12511,45 @@ details panel as well as the list.</p>
 <col style="width: 61%" />
 </colgroup>
 <thead>
-<tr>
+<tr class="header">
 <th>Key</th>
 <th>Action</th>
 </tr>
 </thead>
 <tbody>
-<tr>
+<tr class="odd">
 <td><code>Enter</code> (or double-click)</td>
 <td>Open the selected item on GitHub in your browser</td>
 </tr>
-<tr>
+<tr class="even">
 <td><code>C</code></td>
 <td>Close the selected issue/PR</td>
 </tr>
-<tr>
+<tr class="odd">
 <td><code>O</code></td>
 <td>Reopen the selected issue/PR</td>
 </tr>
-<tr>
+<tr class="even">
 <td><code>M</code> or <code>Ctrl+M</code></td>
 <td>Add a comment to the selected item</td>
 </tr>
-<tr>
+<tr class="odd">
 <td><code>N</code> or <code>Ctrl+N</code></td>
 <td>New issue</td>
 </tr>
-<tr>
+<tr class="even">
 <td><code>K</code></td>
 <td>Checks on the selected pull request</td>
 </tr>
-<tr>
+<tr class="odd">
 <td><code>V</code></td>
 <td>Review it: approve, request changes, comment</td>
 </tr>
-<tr>
+<tr class="even">
 <td><code>D</code></td>
 <td>Draft ⇄ ready for review</td>
 </tr>
-<tr>
+<tr class="odd">
 <td><code>Backspace</code></td>
 <td>Return to the labels list (only when the list is restricted to a
 label)</td>
@@ -12572,13 +12559,13 @@ label)</td>
 <h5 id="in-the-branches-view">In the branches view</h5>
 <table>
 <thead>
-<tr>
+<tr class="header">
 <th>Key</th>
 <th>Action</th>
 </tr>
 </thead>
 <tbody>
-<tr>
+<tr class="odd">
 <td><code>Enter</code></td>
 <td>Switch to Commits view for the selected branch</td>
 </tr>
@@ -12587,13 +12574,13 @@ label)</td>
 <h5 id="in-the-commits-view">In the commits view</h5>
 <table>
 <thead>
-<tr>
+<tr class="header">
 <th>Key</th>
 <th>Action</th>
 </tr>
 </thead>
 <tbody>
-<tr>
+<tr class="odd">
 <td><code>Backspace</code></td>
 <td>Return to the branches list</td>
 </tr>
@@ -12606,13 +12593,13 @@ label)</td>
 <col style="width: 61%" />
 </colgroup>
 <thead>
-<tr>
+<tr class="header">
 <th>Key</th>
 <th>Action</th>
 </tr>
 </thead>
 <tbody>
-<tr>
+<tr class="odd">
 <td><code>Enter</code></td>
 <td>Drill into the selected release’s assets and their download
 counts</td>
@@ -12639,13 +12626,13 @@ is worth reading with suspicion.</p>
 <col style="width: 61%" />
 </colgroup>
 <thead>
-<tr>
+<tr class="header">
 <th>Key</th>
 <th>Action</th>
 </tr>
 </thead>
 <tbody>
-<tr>
+<tr class="odd">
 <td><code>Enter</code> (or right-click → Run on branch…)</td>
 <td>Run the selected workflow on a branch you pick</td>
 </tr>
@@ -12662,36 +12649,36 @@ you so instead of triggering anything. After a run starts, switch to
 <col style="width: 61%" />
 </colgroup>
 <thead>
-<tr>
+<tr class="header">
 <th>Key</th>
 <th>Action</th>
 </tr>
 </thead>
 <tbody>
-<tr>
+<tr class="odd">
 <td><code>Enter</code></td>
 <td>Drill into the selected run’s artifacts (shown in the same
 list)</td>
 </tr>
-<tr>
+<tr class="even">
 <td><code>Ctrl+D</code> or <code>Delete</code></td>
 <td>Delete the selected run (asks first)</td>
 </tr>
-<tr>
+<tr class="odd">
 <td><code>J</code></td>
 <td>List the run’s jobs and steps; <code>Enter</code> on a job reads its
 log, opening at the first error</td>
 </tr>
-<tr>
+<tr class="even">
 <td><code>L</code></td>
 <td>Show what failed: GitHub’s errors and the end of each failed step’s
 log</td>
 </tr>
-<tr>
+<tr class="odd">
 <td><code>E</code></td>
 <td>Rerun: all jobs, or only the failed ones</td>
 </tr>
-<tr>
+<tr class="even">
 <td><code>X</code></td>
 <td>Cancel a queued or running run</td>
 </tr>
@@ -12705,21 +12692,21 @@ marked as such.</p>
 <h5 id="in-the-labels-view">In the labels view</h5>
 <table>
 <thead>
-<tr>
+<tr class="header">
 <th>Key</th>
 <th>Action</th>
 </tr>
 </thead>
 <tbody>
-<tr>
+<tr class="odd">
 <td><code>Enter</code></td>
 <td>List the issues and PRs carrying the selected label</td>
 </tr>
-<tr>
+<tr class="even">
 <td><code>Ctrl+I</code> or <code>Insert</code></td>
 <td>Create a label</td>
 </tr>
-<tr>
+<tr class="odd">
 <td><code>Ctrl+D</code> or <code>Delete</code></td>
 <td>Delete the selected label (asks first)</td>
 </tr>
@@ -12745,17 +12732,17 @@ GitHub offers no undo</strong>, so the app confirms first.</p>
 <h5 id="in-the-github-pages-view">In the GitHub Pages view</h5>
 <table>
 <thead>
-<tr>
+<tr class="header">
 <th>Key</th>
 <th>Action</th>
 </tr>
 </thead>
 <tbody>
-<tr>
+<tr class="odd">
 <td><code>Enter</code></td>
 <td>Browse the pages the site serves</td>
 </tr>
-<tr>
+<tr class="even">
 <td><code>S</code></td>
 <td>Open the site itself in your browser</td>
 </tr>
@@ -13097,25 +13084,25 @@ does can be repeated by hand.</p>
 <col style="width: 50%" />
 </colgroup>
 <thead>
-<tr>
+<tr class="header">
 <th>Requirement</th>
 <th>Notes</th>
 </tr>
 </thead>
 <tbody>
-<tr>
+<tr class="odd">
 <td>Windows 10 or 11 Pro, Enterprise or Education</td>
 <td>Windows Home doesn’t include Hyper-V</td>
 </tr>
-<tr>
+<tr class="even">
 <td>Hyper-V turned on</td>
 <td>The app tells you the command if it isn’t</td>
 </tr>
-<tr>
+<tr class="odd">
 <td>Administrator rights</td>
 <td>The app asks when it starts, as the script does</td>
 </tr>
-<tr>
+<tr class="even">
 <td>.NET 10 SDK</td>
 <td>Only for building it</td>
 </tr>
@@ -13179,25 +13166,25 @@ their names are read. Name is always first.</p>
 <p>In the list of virtual machines:</p>
 <table>
 <thead>
-<tr>
+<tr class="header">
 <th>Key</th>
 <th>Action</th>
 </tr>
 </thead>
 <tbody>
-<tr>
+<tr class="odd">
 <td>Enter</td>
 <td>Connect with Remote Desktop</td>
 </tr>
-<tr>
+<tr class="even">
 <td>Delete</td>
 <td>Delete the VM (asks first)</td>
 </tr>
-<tr>
+<tr class="odd">
 <td>Shift+F10 or the Applications key</td>
 <td>Every action for the VM</td>
 </tr>
-<tr>
+<tr class="even">
 <td>Tab</td>
 <td>The VM’s checkpoints</td>
 </tr>
@@ -13210,37 +13197,37 @@ their names are read. Name is always first.</p>
 <col style="width: 50%" />
 </colgroup>
 <thead>
-<tr>
+<tr class="header">
 <th>Key</th>
 <th>Action</th>
 </tr>
 </thead>
 <tbody>
-<tr>
+<tr class="odd">
 <td>Enter</td>
 <td>Apply the checkpoint (asks first)</td>
 </tr>
-<tr>
+<tr class="even">
 <td>F2</td>
 <td>Rename it</td>
 </tr>
-<tr>
+<tr class="odd">
 <td>Delete</td>
 <td>Delete the chosen checkpoints (asks first)</td>
 </tr>
-<tr>
+<tr class="even">
 <td>Shift+Delete</td>
 <td>Delete the checkpoint and those taken after it (asks first)</td>
 </tr>
-<tr>
+<tr class="odd">
 <td>Shift+Up or Down Arrow</td>
 <td>Choose several</td>
 </tr>
-<tr>
+<tr class="even">
 <td>Ctrl+Up or Down Arrow, then Ctrl+Space</td>
 <td>Choose several apart</td>
 </tr>
-<tr>
+<tr class="odd">
 <td>Shift+F10 or the Applications key</td>
 <td>Every action for the checkpoint</td>
 </tr>
@@ -13249,69 +13236,69 @@ their names are read. Name is always first.</p>
 <p>Anywhere in the window:</p>
 <table>
 <thead>
-<tr>
+<tr class="header">
 <th>Key</th>
 <th>Action</th>
 </tr>
 </thead>
 <tbody>
-<tr>
+<tr class="odd">
 <td>Ctrl+N</td>
 <td>New Windows virtual machine</td>
 </tr>
-<tr>
+<tr class="even">
 <td>Ctrl+Shift+N</td>
 <td>New Ubuntu virtual machine</td>
 </tr>
-<tr>
+<tr class="odd">
 <td>F5</td>
 <td>Refresh the list</td>
 </tr>
-<tr>
+<tr class="even">
 <td>Ctrl+Enter</td>
 <td>Start</td>
 </tr>
-<tr>
+<tr class="odd">
 <td>Ctrl+Period</td>
 <td>Shut down</td>
 </tr>
-<tr>
+<tr class="even">
 <td>Ctrl+Shift+Period</td>
 <td>Turn off</td>
 </tr>
-<tr>
+<tr class="odd">
 <td>Ctrl+U</td>
 <td>Save</td>
 </tr>
-<tr>
+<tr class="even">
 <td>Ctrl+P</td>
 <td>Pause</td>
 </tr>
-<tr>
+<tr class="odd">
 <td>Ctrl+Shift+P</td>
 <td>Resume</td>
 </tr>
-<tr>
+<tr class="even">
 <td>Ctrl+R</td>
 <td>Restart</td>
 </tr>
-<tr>
+<tr class="odd">
 <td>Alt+Enter</td>
 <td>Settings</td>
 </tr>
-<tr>
+<tr class="even">
 <td>Ctrl+K</td>
 <td>Checkpoint</td>
 </tr>
-<tr>
+<tr class="odd">
 <td>Ctrl+Shift+K</td>
 <td>Apply a checkpoint</td>
 </tr>
-<tr>
+<tr class="even">
 <td>Ctrl+D</td>
 <td>Clone</td>
 </tr>
-<tr>
+<tr class="odd">
 <td>Ctrl+Shift+S</td>
 <td>Screenshot of the VM’s screen</td>
 </tr>
@@ -13326,25 +13313,25 @@ own: arrow through it, and press Escape to close it.</p>
 <p>In the screenshot window:</p>
 <table>
 <thead>
-<tr>
+<tr class="header">
 <th>Key</th>
 <th>Action</th>
 </tr>
 </thead>
 <tbody>
-<tr>
+<tr class="odd">
 <td>F5</td>
 <td>Take the picture again</td>
 </tr>
-<tr>
+<tr class="even">
 <td>Ctrl+Shift+C</td>
 <td>Copy the picture</td>
 </tr>
-<tr>
+<tr class="odd">
 <td>Ctrl+S</td>
 <td>Save the picture as a PNG</td>
 </tr>
-<tr>
+<tr class="even">
 <td>Escape</td>
 <td>Close</td>
 </tr>
@@ -13353,21 +13340,21 @@ own: arrow through it, and press Escape to close it.</p>
 <p>In the Hyper-V console window that Open Console opens:</p>
 <table>
 <thead>
-<tr>
+<tr class="header">
 <th>Key</th>
 <th>Action</th>
 </tr>
 </thead>
 <tbody>
-<tr>
+<tr class="odd">
 <td>Ctrl+Alt+Left Arrow</td>
 <td>Take the keyboard back from the VM</td>
 </tr>
-<tr>
+<tr class="even">
 <td>Ctrl+Alt+End</td>
 <td>Send Ctrl+Alt+Delete to the VM</td>
 </tr>
-<tr>
+<tr class="odd">
 <td>Ctrl+Alt+Pause</td>
 <td>Switch between full screen and a window</td>
 </tr>
@@ -13772,8 +13759,8 @@ href="https://github.com/TheIdeaPlace/Image-Description-Toolkit/issues">GitHub
 Issues</a></li>
 <li><strong>Documentation</strong>: See <code>docs/</code>
 directory</li>
-<li><strong>Repository</strong>:
-https://github.com/TheIdeaPlace/Image-Description-Toolkit</li>
+<li><strong>Repository</strong>: <a
+href="https://github.com/TheIdeaPlace/Image-Description-Toolkit">github.com</a></li>
 </ul>
 <h4 id="license-12">License</h4>
 <p>MIT License - see <a
@@ -13822,37 +13809,37 @@ help summary.</li>
 <col style="width: 50%" />
 </colgroup>
 <thead>
-<tr>
+<tr class="header">
 <th>Key</th>
 <th>Action</th>
 </tr>
 </thead>
 <tbody>
-<tr>
+<tr class="odd">
 <td>Enter or =</td>
 <td>Calculate</td>
 </tr>
-<tr>
+<tr class="even">
 <td>Escape</td>
 <td>Clear the expression</td>
 </tr>
-<tr>
+<tr class="odd">
 <td>Up / Down</td>
 <td>Earlier and later calculations</td>
 </tr>
-<tr>
+<tr class="even">
 <td>Ctrl+Shift+C</td>
 <td>Copy the result</td>
 </tr>
-<tr>
+<tr class="odd">
 <td>Ctrl+Plus / Ctrl+Minus / Ctrl+0</td>
 <td>Zoom in, zoom out, reset zoom</td>
 </tr>
-<tr>
+<tr class="even">
 <td>Alt+P / Alt+R / Alt+A / Alt+K / Alt+Y</td>
 <td>Expression, Result, Angle unit, Keypad, History</td>
 </tr>
-<tr>
+<tr class="odd">
 <td>F1</td>
 <td>Help</td>
 </tr>
@@ -13963,57 +13950,57 @@ Credential Manager, never in plain text</li>
 <p>A few to get started:</p>
 <table>
 <thead>
-<tr>
+<tr class="header">
 <th>Key</th>
 <th>Action</th>
 </tr>
 </thead>
 <tbody>
-<tr>
+<tr class="odd">
 <td>F6 / Shift+F6</td>
 <td>Move between panes</td>
 </tr>
-<tr>
+<tr class="even">
 <td>Ctrl+1 / Ctrl+2 / Ctrl+3</td>
 <td>Account list / folder tree / message list</td>
 </tr>
-<tr>
+<tr class="odd">
 <td>Ctrl+N</td>
 <td>New message</td>
 </tr>
-<tr>
+<tr class="even">
 <td>Ctrl+R / Ctrl+Shift+R</td>
 <td>Reply / reply all</td>
 </tr>
-<tr>
+<tr class="odd">
 <td>Ctrl+Shift+F</td>
 <td>Forward</td>
 </tr>
-<tr>
+<tr class="even">
 <td>Delete</td>
 <td>Delete</td>
 </tr>
-<tr>
+<tr class="odd">
 <td>Ctrl+Shift+S</td>
 <td>Search messages</td>
 </tr>
-<tr>
+<tr class="even">
 <td>Ctrl+Shift+Y</td>
 <td>Search folders</td>
 </tr>
-<tr>
+<tr class="odd">
 <td>Ctrl+Shift+B</td>
 <td>Address book</td>
 </tr>
-<tr>
+<tr class="even">
 <td>Ctrl+Shift+C</td>
 <td>Calendar</td>
 </tr>
-<tr>
+<tr class="odd">
 <td>Ctrl+Shift+P</td>
 <td>Command palette — every command, searchable</td>
 </tr>
-<tr>
+<tr class="even">
 <td>F1</td>
 <td>User Guide</td>
 </tr>
@@ -14065,23 +14052,23 @@ class="sourceCode bash"><code class="sourceCode bash"><span id="cb86-1"><span cl
 <col style="width: 55%" />
 </colgroup>
 <thead>
-<tr>
+<tr class="header">
 <th>Folder</th>
 <th>Contents</th>
 </tr>
 </thead>
 <tbody>
-<tr>
+<tr class="odd">
 <td><code>QuickMail/</code></td>
 <td>The WPF app: <code>Views</code>, <code>ViewModels</code>,
 <code>Services</code>, <code>Models</code>, <code>Controls</code>,
 <code>Themes</code></td>
 </tr>
-<tr>
+<tr class="even">
 <td><code>QuickMail.Tests/</code></td>
 <td>Unit and UI tests (xUnit)</td>
 </tr>
-<tr>
+<tr class="odd">
 <td><code>QuickMail.IntegrationTests/</code></td>
 <td>Tests against local GreenMail and Radicale servers, plus a few
 opt-in tests against real servers (the <code>LiveSmoke</code> category);
@@ -14089,27 +14076,27 @@ see <a
 href="https://github.com/kellylford/QuickMail/blob/main/docs/TESTING-INTEGRATION.md"><code>docs/TESTING-INTEGRATION.md</code></a>
 for the Java and Python they need</td>
 </tr>
-<tr>
+<tr class="even">
 <td><code>Tools/</code></td>
 <td>Test fixtures, a test-mail generator, and
 <code>perf-counters.bat</code> (logs QuickMail’s performance counters to
 CSV)</td>
 </tr>
-<tr>
+<tr class="odd">
 <td><code>installer/</code></td>
 <td>Packaging inputs for the Velopack installer and winget manifests;
 see <a
 href="https://github.com/kellylford/QuickMail/blob/main/docs/INSTALLER.md"><code>docs/INSTALLER.md</code></a></td>
 </tr>
-<tr>
+<tr class="even">
 <td><code>relay/</code></td>
 <td>The service that files in-app bug reports as GitHub issues</td>
 </tr>
-<tr>
+<tr class="odd">
 <td><code>scripts/</code></td>
 <td>Release, documentation, and visual-testing scripts</td>
 </tr>
-<tr>
+<tr class="even">
 <td><code>docs/</code></td>
 <td>User Guide, release notes, and design documents</td>
 </tr>
@@ -14537,67 +14524,67 @@ ClaudeTesting alone.</li>
 <col style="width: 33%" />
 </colgroup>
 <thead>
-<tr>
+<tr class="header">
 <th>Variable</th>
 <th>What it sets</th>
 <th>Default</th>
 </tr>
 </thead>
 <tbody>
-<tr>
+<tr class="odd">
 <td><code>VMTEST_VM</code></td>
 <td>The first VM, the one the others are copied from</td>
 <td><code>ClaudeTesting</code></td>
 </tr>
-<tr>
+<tr class="even">
 <td><code>VMTEST_POOL</code></td>
 <td>How many VMs (<code>3</code>), or their names
 (<code>ClaudeTesting,TestB</code>), the first one first</td>
 <td>From this PC’s memory and processors, 1 to 3</td>
 </tr>
-<tr>
+<tr class="odd">
 <td><code>VMTEST_STALE_MINUTES</code></td>
 <td>How long a task can leave its VM unused before another task’s
 <code>begin</code> may save it and take it; <code>0</code> for
 never</td>
 <td><code>120</code></td>
 </tr>
-<tr>
+<tr class="even">
 <td><code>VMTEST_OPEN_STALE_MINUTES</code></td>
 <td>The same, while the Claude session holding the VM is still open;
 <code>0</code> for never</td>
 <td><code>480</code></td>
 </tr>
-<tr>
+<tr class="odd">
 <td><code>VMTEST_RESERVE_GB</code></td>
 <td>Memory kept for this PC: a VM isn’t started unless this much would
 still be free</td>
 <td><code>4</code></td>
 </tr>
-<tr>
+<tr class="even">
 <td><code>VMTEST_USER</code>, <code>VMTEST_PASSWORD</code></td>
 <td>The VM’s test account</td>
 <td><code>vmuser</code>, <code>vmadmin</code></td>
 </tr>
-<tr>
+<tr class="odd">
 <td><code>VMTEST_STATE</code></td>
 <td>The folder for the locks</td>
 <td><code>%LOCALAPPDATA%\vmtest</code></td>
 </tr>
-<tr>
+<tr class="even">
 <td><code>VMTEST_HOSTS</code></td>
 <td>The PCs whose test VMs to use, in order: <code>local</code> for this
 PC, and computer names (<code>local,HOSTNAME</code>)</td>
 <td>This PC’s own, plus each PC set up with <code>vmtest host</code>
 while on its network</td>
 </tr>
-<tr>
+<tr class="odd">
 <td><code>VMTEST_HOST</code></td>
 <td>One other PC whose test VMs to use instead of this PC’s (see “Using
 VMs on another PC”)</td>
 <td>Unset</td>
 </tr>
-<tr>
+<tr class="even">
 <td><code>VMTEST_HOST_PATH</code></td>
 <td>Where vmtest keeps its copy of itself on that PC</td>
 <td><code>C:\vmtest-tool</code></td>
@@ -14641,13 +14628,13 @@ that repo and branch:</p>
 <col style="width: 50%" />
 </colgroup>
 <thead>
-<tr>
+<tr class="header">
 <th>Command</th>
 <th>What it does</th>
 </tr>
 </thead>
 <tbody>
-<tr>
+<tr class="odd">
 <td><code>begin [-VM name] [-Wait]</code></td>
 <td>Takes a VM for this repo and branch. If this task already has one,
 carries on from wherever it is, even if the VM was saved or turned off
@@ -14656,42 +14643,42 @@ checkpoint, or Clean the first time. <code>-Wait</code> keeps trying for
 up to <code>-Timeout</code> seconds (default 600) when every VM is
 busy.</td>
 </tr>
-<tr>
+<tr class="even">
 <td><code>deploy &lt;path&gt; [-Name n]</code></td>
 <td>Copies a build folder or file to
 <code>C:\vmtest\apps\&lt;name&gt;</code> in the VM.</td>
 </tr>
-<tr>
+<tr class="odd">
 <td><code>push &lt;file&gt; [-Destination dir]</code></td>
 <td>Copies one file into the VM. The default destination is
 <code>C:\vmtest\files</code>.</td>
 </tr>
-<tr>
+<tr class="even">
 <td><code>run "&lt;cmd&gt;" [-Timeout s]</code></td>
 <td>Runs a command line as the signed-in user, and returns the output
 and exit code. The default timeout is 600 seconds, and the most is 3600.
 See the rules below.</td>
 </tr>
-<tr>
+<tr class="odd">
 <td><code>run -ScriptFile &lt;file&gt;</code></td>
 <td>Copies a <code>.cmd</code>, <code>.bat</code> or <code>.ps1</code>
 from this PC into the VM and runs it the same way.</td>
 </tr>
-<tr>
+<tr class="even">
 <td><code>launch &lt;exe&gt; [-Arguments "..."]</code></td>
 <td>Starts a program. Reports its window and where focus is.</td>
 </tr>
-<tr>
+<tr class="odd">
 <td><code>windows</code>, <code>focused</code></td>
 <td>Lists the open windows, with dialogs indented under their owner and
 any open menu’s items, or shows what has keyboard focus.</td>
 </tr>
-<tr>
+<tr class="even">
 <td><code>tree [-Window w] [-Depth n]</code></td>
 <td>Shows the accessibility tree: names, AutomationIds, values, states,
 help text.</td>
 </tr>
-<tr>
+<tr class="odd">
 <td><code>invoke</code>, <code>setvalue</code>,
 <code>focus &lt;control&gt;</code></td>
 <td>Act on a control, found by AutomationId or name.
@@ -14699,54 +14686,54 @@ help text.</td>
 how to pass a negative one (<code>id:-31984</code>);
 <code>name:&lt;name&gt;</code> matches only a name.</td>
 </tr>
-<tr>
+<tr class="even">
 <td><code>keys "{TAB}"</code>, <code>type "text"</code></td>
 <td>Send keys (SendKeys syntax, so <code>+</code> means Shift) or plain
 text. Each one reports where focus ended up.</td>
 </tr>
-<tr>
+<tr class="odd">
 <td><code>close [-Window w]</code></td>
 <td>Closes a window, then reports whether it really went.</td>
 </tr>
-<tr>
+<tr class="even">
 <td><code>shot &lt;file.png&gt; [-FromHost]</code></td>
 <td>Takes a picture of the VM’s screen.</td>
 </tr>
-<tr>
+<tr class="odd">
 <td><code>save</code></td>
 <td>Checkpoints this task, parks the VM and frees it for other
 tasks.</td>
 </tr>
-<tr>
+<tr class="even">
 <td><code>end [-Force -VM name]</code></td>
 <td>Use after the work is merged. Deletes the task’s checkpoints from
 every VM, and puts the VM it holds back to Clean. With
 <code>-Force</code>, it resets <code>-VM</code> (or the first VM) even
 if another task holds it.</td>
 </tr>
-<tr>
+<tr class="odd">
 <td><code>status</code></td>
 <td>Lists each VM, on every PC vmtest uses: its state, who has it and
 since when, when they last used it, and its checkpoints.</td>
 </tr>
-<tr>
+<tr class="even">
 <td><code>where [-Json]</code></td>
 <td>Says which PC and VM this task holds, where its saved checkpoints
 are, and how many VMs each PC has free.</td>
 </tr>
-<tr>
+<tr class="odd">
 <td><code>prepare -Pool [-Force]</code></td>
 <td>Makes the pool’s other VMs from the first VM’s Clean.
 <code>-Force</code> remakes the ones made from an older Clean, except
 any a task is using or has saved state on.</td>
 </tr>
-<tr>
+<tr class="even">
 <td><code>host &lt;computer&gt;</code></td>
 <td>Sets up the test VMs on another PC for this one: checks it, saves
 your sign-in for it, and copies vmtest there. See “Using VMs on another
 PC”.</td>
 </tr>
-<tr>
+<tr class="odd">
 <td><code>host &lt;computer&gt; -AddNetwork</code></td>
 <td>Uses that PC’s VMs on the network this PC is on now, too.</td>
 </tr>
@@ -15732,8 +15719,8 @@ downloads and the latest version.</p>
 <p>IMPORTANT: All of the AccDC projects have been deprecated as of May4,
 2021. All future development will instead be done through the Apex 4X
 project, which is much more powerful and feature rich. To learn more,
-read the Apex 4X release article at:
-https://www.linkedin.com/pulse/released-apex-4x-comprehensive-aria-development-suite-bryan-garaventa</p>
+read the Apex 4X release article at: <a
+href="https://www.linkedin.com/pulse/released-apex-4x-comprehensive-aria-development-suite-bryan-garaventa">linkedin.com</a></p>
 <p>The AccDC Technical Style Guide is designed to provide reliable and
 consistent interaction designs that are accessible to the highest
 percentage of people possible, and to establish a baseline for
@@ -15853,22 +15840,25 @@ conceptual differences, current screen reader incompatibilities, and key
 structural markup instructions.</p>
 <p>Distributed under the terms of the Open Source Initiative OSI - MIT
 License.</p>
-<p>Developed and maintained by: Bryan Garaventa
-https://www.linkedin.com/in/bgaraventa Or on Twitter at
-https://twitter.com/bryanegaraventa</p>
+<p>Developed and maintained by: Bryan Garaventa <a
+href="https://www.linkedin.com/in/bgaraventa">linkedin.com</a> Or on
+Twitter at <a
+href="https://twitter.com/bryanegaraventa">twitter.com</a></p>
 <p>Includes contributions by: Danny Allen (dannya.com) / Wonderscore Ltd
-(wonderscore.co.uk)
-https://www.linkedin.com/in/danny-allen-49690451/</p>
+(wonderscore.co.uk) <a
+href="https://www.linkedin.com/in/danny-allen-49690451/">linkedin.com</a></p>
 <p>Note: All visual design by Angela Ricci (web designer and web
-front-end developer). You can check her work at her personal site
-http://gericci.me/ Or you can follow her on Twitter at
-https://twitter.com/gericci</p>
+front-end developer). You can check her work at her personal site <a
+href="http://gericci.me/">gericci.me</a> Or you can follow her on
+Twitter at <a href="https://twitter.com/gericci">twitter.com</a></p>
 <h4 id="project-home">Project home:</h4>
-<p>http://whatsock.com/tsg</p>
+<p><a href="http://whatsock.com/tsg">whatsock.com</a></p>
 <h4 id="related-projects">Related projects:</h4>
 <ul>
-<li>WhatSock Organization: https://github.com/whatsock</li>
-<li>Visual ARIA: https://github.com/accdc/visual-aria</li>
+<li>WhatSock Organization: <a
+href="https://github.com/whatsock">github.com</a></li>
+<li>Visual ARIA: <a
+href="https://github.com/accdc/visual-aria">github.com</a></li>
 </ul>
 <h4 id="understanding-accdc-a-quick-start-guide">Understanding AccDC: A
 Quick Start Guide</h4>
@@ -15886,7 +15876,7 @@ relevant command that is processed using the $A namespace, is
 automatically powered by the core processes within jQuery, Dojo, or
 MooTools.</p>
 <p>An example showing the value of this, is described in the LinkedIn
-article at http://lnkd.in/b9VGQxf</p>
+article at <a href="http://lnkd.in/b9VGQxf">lnkd.in</a></p>
 <p>This means that, any widget that uses the following AccDC API
 methods, will automatically normalize equally across jQuery, Dojo, and
 MooTools, without requiring any coding changes to work correctly.</p>
@@ -15934,9 +15924,12 @@ dedicated TSG GitHub projects, all of which use the same component code
 for each widget type shared between them, which tie into the AccDC API
 for automatic normalization.</p>
 <ul>
-<li>Powered by jQuery: https://github.com/whatsock/tsg</li>
-<li>Powered by Dojo: https://github.com/whatsock/tsg-dojo</li>
-<li>Powered by MooTools: https://github.com/whatsock/tsg-mootools</li>
+<li>Powered by jQuery: <a
+href="https://github.com/whatsock/tsg">github.com</a></li>
+<li>Powered by Dojo: <a
+href="https://github.com/whatsock/tsg-dojo">github.com</a></li>
+<li>Powered by MooTools: <a
+href="https://github.com/whatsock/tsg-mootools">github.com</a></li>
 </ul>
 <p>In order to ensure the highest level of accessibility possible for
 all user types, including non-sighted screen reader users, mobility
@@ -15945,14 +15938,14 @@ vision screen magnification software users, all of the scalable widgets
 provided within the TSG archives are programmed specifically to be as
 accessible as possible using all current standards, with specific
 adherence to the principles and guidelines documented at:</p>
-<p>http://whatsock.com/training</p>
-<p>Also available for download at:
-https://github.com/whatsock/training</p>
+<p><a href="http://whatsock.com/training">whatsock.com</a></p>
+<p>Also available for download at: <a
+href="https://github.com/whatsock/training">github.com</a></p>
 <p>For community support, please address any questions to the
-Accessibility Innovators LinkedIn group, at:
-https://www.linkedin.com/groups/Accessibility-Innovators-4512178</p>
-<p>Future updates and announcements will be posted on Twitter, at
-https://twitter.com/bryanegaraventa</p>
+Accessibility Innovators LinkedIn group, at: <a
+href="https://www.linkedin.com/groups/Accessibility-Innovators-4512178">linkedin.com</a></p>
+<p>Future updates and announcements will be posted on Twitter, at <a
+href="https://twitter.com/bryanegaraventa">twitter.com</a></p>
 <h3 id="accessibility-agents">Accessibility Agents</h3>
 <p>Made by Taylor Arndt, Jeff Bishop. <a
 href="https://github.com/Community-Access/accessibility-agents">Its home
@@ -16031,34 +16024,34 @@ then <code>npx playwright install chromium</code> in
 <col style="width: 50%" />
 </colgroup>
 <thead>
-<tr>
+<tr class="header">
 <th>You are working on</th>
 <th>Skill</th>
 </tr>
 </thead>
 <tbody>
-<tr>
+<tr class="odd">
 <td>HTML, JSX, TSX, Vue, Svelte, CSS, or a server template</td>
 <td><code>accessibility-lead</code></td>
 </tr>
-<tr>
+<tr class="even">
 <td>A full site or app audit rather than one change</td>
 <td><code>web-accessibility-wizard</code></td>
 </tr>
-<tr>
+<tr class="odd">
 <td>Word, Excel, PowerPoint, PDF or ePub files</td>
 <td><code>document-accessibility-wizard</code></td>
 </tr>
-<tr>
+<tr class="even">
 <td>Markdown documentation</td>
 <td><code>markdown-a11y-assistant</code></td>
 </tr>
-<tr>
+<tr class="odd">
 <td>Python, wxPython, desktop apps, NVDA add-ons, accessibility
 tooling</td>
 <td><code>developer-hub</code></td>
 </tr>
-<tr>
+<tr class="even">
 <td>Issues, pull requests, releases, projects, actions, security, teams,
 wikis</td>
 <td><code>github-hub</code></td>
@@ -16127,34 +16120,34 @@ class="sourceCode bash"><code class="sourceCode bash"><span id="cb115-1"><span c
 <col style="width: 50%" />
 </colgroup>
 <thead>
-<tr>
+<tr class="header">
 <th>Standard</th>
 <th>Governs</th>
 </tr>
 </thead>
 <tbody>
-<tr>
+<tr class="odd">
 <td><a href="https://agentskills.io/specification">Agent Skills</a></td>
 <td>every skill</td>
 </tr>
-<tr>
+<tr class="even">
 <td><a href="https://agents.md/">AGENTS.md</a></td>
 <td>the always-on contract</td>
 </tr>
-<tr>
+<tr class="odd">
 <td><a href="https://agent-plugins.org/">Agent Plugins 1.0</a></td>
 <td>packaging</td>
 </tr>
-<tr>
+<tr class="even">
 <td><a href="https://modelcontextprotocol.io/">Model Context
 Protocol</a></td>
 <td>the scanners</td>
 </tr>
-<tr>
+<tr class="odd">
 <td><a href="https://www.w3.org/TR/WCAG22/">WCAG 2.2</a></td>
 <td>every criterion a finding cites</td>
 </tr>
-<tr>
+<tr class="even">
 <td><a
 href="https://open-source-accessibility.github.io/Open-Source-Accessibility-Framework/">Open
 Source Accessibility Framework</a></td>
@@ -16488,15 +16481,16 @@ before final review.</li>
 <p>Made by Jim Homme. <a
 href="https://github.com/jhomme/dexedAccessible">Its home page</a> has
 its downloads and the latest version.</p>
-<p>For information about the original, please see
-https://asb2m10.github.io/dexed.</p>
+<p>For information about the original, please see <a
+href="https://asb2m10.github.io/dexed">asb2m10.github.io</a>.</p>
 <p>Downloads are on this repository’s <a
 href="https://github.com/jhomme/dexedAccessible/releases">Releases
 page</a>. Each release lists separate files for Mac, Windows, and Linux;
 pick the one matching your system.</p>
 <p>For the newest version without digging through past releases, use
 this link, which always points to whatever release is currently latest:
-https://github.com/jhomme/dexedAccessible/releases/latest</p>
+<a
+href="https://github.com/jhomme/dexedAccessible/releases/latest">github.com</a></p>
 <p>Accessibility was vibe coded using Claude Code and tested by me on
 Mac in standalone and Logic Pro using VoiceOver.</p>
 <p>Contributions in the form of testing help, documentation help, and
@@ -17043,27 +17037,27 @@ to say what to work on, and each has its own box below it:</p>
 <col style="width: 50%" />
 </colgroup>
 <thead>
-<tr>
+<tr class="header">
 <th>Source</th>
 <th>What it is for</th>
 </tr>
 </thead>
 <tbody>
-<tr>
+<tr class="odd">
 <td><strong>Find a podcast</strong></td>
 <td>You know the name but not the address. Type it, press Enter, arrow
 the results.</td>
 </tr>
-<tr>
+<tr class="even">
 <td><strong>Podcast feed</strong></td>
 <td>You already have a feed address.</td>
 </tr>
-<tr>
+<tr class="odd">
 <td><strong>Podcast list</strong></td>
 <td>An OPML file or address — how podcast apps hand each other a list of
 shows.</td>
 </tr>
-<tr>
+<tr class="even">
 <td><strong>Local files</strong></td>
 <td>Audio already on this machine.</td>
 </tr>
@@ -17412,39 +17406,39 @@ menu key offers the same action, plus copying the value.</p>
 <col style="width: 33%" />
 </colgroup>
 <thead>
-<tr>
+<tr class="header">
 <th>Cell</th>
 <th>Shows</th>
 <th>Enter</th>
 </tr>
 </thead>
 <tbody>
-<tr>
+<tr class="odd">
 <td>Activity</td>
 <td>What podHarvest is doing</td>
 <td>Jumps to the activity log</td>
 </tr>
-<tr>
+<tr class="even">
 <td>Progress</td>
 <td>How far through a run</td>
 <td>Says the whole sentence</td>
 </tr>
-<tr>
+<tr class="odd">
 <td>Source</td>
 <td>Which source, and what it points at</td>
 <td>Jumps to that box</td>
 </tr>
-<tr>
+<tr class="even">
 <td>Model</td>
 <td>The model, and whether it is downloaded</td>
 <td>Downloads it, or jumps to the picker</td>
 </tr>
-<tr>
+<tr class="odd">
 <td>Library</td>
 <td>How much is in the Episodes list</td>
 <td>Jumps to the list</td>
 </tr>
-<tr>
+<tr class="even">
 <td>Time</td>
 <td>The time</td>
 <td>Says the full date and time</td>
@@ -17466,113 +17460,113 @@ you are in and the control you are on, anywhere in the program. You do
 not have to remember the rest of this table — you can ask.</p>
 <table>
 <thead>
-<tr>
+<tr class="header">
 <th>Key</th>
 <th>What it does</th>
 </tr>
 </thead>
 <tbody>
-<tr>
+<tr class="odd">
 <td>Ctrl+R</td>
 <td>Start</td>
 </tr>
-<tr>
+<tr class="even">
 <td>Escape</td>
 <td>Stop the current run</td>
 </tr>
-<tr>
+<tr class="odd">
 <td>F6</td>
 <td>Go to the status bar (F6 or Escape comes back)</td>
 </tr>
-<tr>
+<tr class="even">
 <td>Ctrl+K</td>
 <td>Go to the search box</td>
 </tr>
-<tr>
+<tr class="odd">
 <td>Ctrl+Shift+K</td>
 <td>Favourite podcasts</td>
 </tr>
-<tr>
+<tr class="even">
 <td>Ctrl+Shift+N</td>
 <td>Check favourites for new episodes</td>
 </tr>
-<tr>
+<tr class="odd">
 <td>Ctrl+Shift+I</td>
 <td>Import a list of podcasts (OPML)</td>
 </tr>
-<tr>
+<tr class="even">
 <td>Ctrl+Shift+E</td>
 <td>Show the episodes in this feed</td>
 </tr>
-<tr>
+<tr class="odd">
 <td>Ctrl+O</td>
 <td>Add local files</td>
 </tr>
-<tr>
+<tr class="even">
 <td>Ctrl+Shift+F</td>
 <td>Add a local folder</td>
 </tr>
-<tr>
+<tr class="odd">
 <td>Ctrl+E</td>
 <td>Jump to the episode list</td>
 </tr>
-<tr>
+<tr class="even">
 <td>Ctrl+P</td>
 <td>Play or pause the selected episode</td>
 </tr>
-<tr>
+<tr class="odd">
 <td>Ctrl+B</td>
 <td>Rewind</td>
 </tr>
-<tr>
+<tr class="even">
 <td>Ctrl+F</td>
 <td>Forward</td>
 </tr>
-<tr>
+<tr class="odd">
 <td>Ctrl+J</td>
 <td>Jump to a chapter in the playing episode</td>
 </tr>
-<tr>
+<tr class="even">
 <td>Ctrl+Shift+T</td>
 <td>Read the selected episode’s transcript</td>
 </tr>
-<tr>
+<tr class="odd">
 <td>Ctrl+Shift+S</td>
 <td>Search all transcripts</td>
 </tr>
-<tr>
+<tr class="even">
 <td>Ctrl+Shift+R</td>
 <td>List your library again</td>
 </tr>
-<tr>
+<tr class="odd">
 <td>Ctrl+T</td>
 <td>Edit the selected episode’s tags and chapters</td>
 </tr>
-<tr>
+<tr class="even">
 <td>Ctrl+L</td>
 <td>Jump to the activity log</td>
 </tr>
-<tr>
+<tr class="odd">
 <td>Ctrl+Shift+M</td>
 <td>Minimise to the notification area</td>
 </tr>
-<tr>
+<tr class="even">
 <td>F1</td>
 <td>Explain this window, and the control you are on</td>
 </tr>
-<tr>
+<tr class="odd">
 <td>Ctrl+comma</td>
 <td>Settings</td>
 </tr>
-<tr>
+<tr class="even">
 <td>Ctrl+Shift+O</td>
 <td>Open the output folder</td>
 </tr>
-<tr>
+<tr class="odd">
 <td>Ctrl+D</td>
 <td>Check your hardware again</td>
 </tr>
-<tr>
+<tr class="even">
 <td>Alt or F10</td>
 <td>Open the menus</td>
 </tr>
@@ -17616,25 +17610,25 @@ in Settings and you get four cues you can tell apart by ear while doing
 something else:</p>
 <table>
 <thead>
-<tr>
+<tr class="header">
 <th>Sound</th>
 <th>What it means</th>
 </tr>
 </thead>
 <tbody>
-<tr>
+<tr class="odd">
 <td>One short tone</td>
 <td>An episode finished</td>
 </tr>
-<tr>
+<tr class="even">
 <td>A rising pair</td>
 <td>The whole run finished</td>
 </tr>
-<tr>
+<tr class="odd">
 <td>A low tone</td>
 <td>Something failed</td>
 </tr>
-<tr>
+<tr class="even">
 <td>A falling pair</td>
 <td>You stopped the run</td>
 </tr>
@@ -17652,27 +17646,27 @@ reader:</p>
 <col style="width: 50%" />
 </colgroup>
 <thead>
-<tr>
+<tr class="header">
 <th>Setting</th>
 <th>What it says</th>
 </tr>
 </thead>
 <tbody>
-<tr>
+<tr class="odd">
 <td>Speak errors and warnings</td>
 <td>When something goes wrong, interrupting whatever is being read. The
 one worth turning on first</td>
 </tr>
-<tr>
+<tr class="even">
 <td>Speak when a run finishes</td>
 <td>“12 episodes finished” at the end, so you can be elsewhere</td>
 </tr>
-<tr>
+<tr class="odd">
 <td>Speak progress as a run goes along</td>
 <td>Names each episode as it finishes, and how many are done. Useful on
 a long run, chatty on a short one</td>
 </tr>
-<tr>
+<tr class="even">
 <td>Send the same to a braille display</td>
 <td>Alongside speech, never instead of it. Harmless with no display
 connected</td>
@@ -17777,14 +17771,14 @@ anonymous request a browser makes opening the releases page.</li>
 <col style="width: 33%" />
 </colgroup>
 <thead>
-<tr>
+<tr class="header">
 <th>Document</th>
 <th>What it is for</th>
 <th>Who it is for</th>
 </tr>
 </thead>
 <tbody>
-<tr>
+<tr class="odd">
 <td><a
 href="https://github.com/Community-Access/podharvest/blob/main/docs/GETTING_STARTED.md">Your
 first podcast</a></td>
@@ -17792,13 +17786,13 @@ first podcast</a></td>
 on disk, then how to come back to it later</td>
 <td>Someone who has just installed it</td>
 </tr>
-<tr>
+<tr class="even">
 <td>This README</td>
 <td>Everyday use: what you get, playing and reading, the keyboard, what
 to do when something goes wrong</td>
 <td>Everyone, and the first place to look</td>
 </tr>
-<tr>
+<tr class="odd">
 <td><a
 href="https://github.com/Community-Access/podharvest/blob/main/docs/REFERENCE.md">Technical
 reference</a></td>
@@ -17806,7 +17800,7 @@ reference</a></td>
 editor, the reuse rules; how to build an installer</td>
 <td>Someone scripting it, tuning it or packaging it</td>
 </tr>
-<tr>
+<tr class="even">
 <td><a
 href="https://github.com/Community-Access/podharvest/blob/main/docs/MODELS.md">Model
 catalogue</a></td>
@@ -17815,7 +17809,7 @@ licence</td>
 <td>Someone choosing a model, or checking one is safe to use
 commercially</td>
 </tr>
-<tr>
+<tr class="odd">
 <td><a
 href="https://github.com/Community-Access/podharvest/blob/main/docs/ACCESSIBILITY.md">Accessibility
 statement</a></td>
@@ -17823,7 +17817,7 @@ statement</a></td>
 what has not</td>
 <td>Someone deciding whether this will work for them</td>
 </tr>
-<tr>
+<tr class="even">
 <td><a
 href="https://github.com/Community-Access/podharvest/blob/main/docs/CODE-REVIEW-2026-09.md">Code
 review, September 2026</a></td>
@@ -17903,33 +17897,33 @@ everybody: your hand never leaves the number row.</p>
 <p>Four banks of twenty, all on the number row.</p>
 <table>
 <thead>
-<tr>
+<tr class="header">
 <th>Keys</th>
 <th>What fires</th>
 </tr>
 </thead>
 <tbody>
-<tr>
+<tr class="odd">
 <td><code>1</code>-<code>0</code></td>
 <td>Sound effects 1 to 10</td>
 </tr>
-<tr>
+<tr class="even">
 <td><code>Shift+1</code>-<code>0</code></td>
 <td>Sound effects 11 to 20</td>
 </tr>
-<tr>
+<tr class="odd">
 <td><code>Ctrl+1</code>-<code>0</code></td>
 <td>Dialog drops 1 to 10</td>
 </tr>
-<tr>
+<tr class="even">
 <td><code>Ctrl+Shift+1</code>-<code>0</code></td>
 <td>Dialog drops 11 to 20</td>
 </tr>
-<tr>
+<tr class="odd">
 <td><code>Alt+Ctrl+1</code>-<code>0</code></td>
 <td>Music beds 1 to 10, press again to stop</td>
 </tr>
-<tr>
+<tr class="even">
 <td><code>Alt+Ctrl+Shift+1</code>-<code>0</code></td>
 <td>Music beds 11 to 20</td>
 </tr>
@@ -17947,58 +17941,58 @@ over one: <code>F3</code>/<code>F4</code> for sounds,
 <col style="width: 50%" />
 </colgroup>
 <tbody>
-<tr>
+<tr class="odd">
 <td><code>Escape</code></td>
 <td>Stop everything. Two presses by default, one to four in
 Preferences</td>
 </tr>
-<tr>
+<tr class="even">
 <td><code>Ctrl+Space</code></td>
 <td>Stop only the sound you started last, and again for the one
 before</td>
 </tr>
-<tr>
+<tr class="odd">
 <td><code>Ctrl+F</code></td>
 <td>Search every bank by name</td>
 </tr>
-<tr>
+<tr class="even">
 <td><code>Ctrl+L</code></td>
 <td>What is playing right now</td>
 </tr>
-<tr>
+<tr class="odd">
 <td><code>Ctrl+B</code></td>
 <td>Go live on your video platform, and come off air</td>
 </tr>
-<tr>
+<tr class="even">
 <td><code>Alt+Shift+B</code></td>
 <td>Go live on your radio station, and come off air</td>
 </tr>
-<tr>
+<tr class="odd">
 <td><code>Alt+Shift+V</code></td>
 <td>The picture: a card, artwork, a camera, your screen, or both,
 changed on air or off</td>
 </tr>
-<tr>
+<tr class="even">
 <td><code>Ctrl+R</code></td>
 <td>Start and stop recording</td>
 </tr>
-<tr>
+<tr class="odd">
 <td><code>Ctrl+Shift+R</code></td>
 <td>Record the picture as well as the sound, to one MP4</td>
 </tr>
-<tr>
+<tr class="even">
 <td><code>Ctrl+M</code></td>
 <td>Microphone on and off</td>
 </tr>
-<tr>
+<tr class="odd">
 <td><code>Ctrl+D</code></td>
 <td>Ducking on or off</td>
 </tr>
-<tr>
+<tr class="even">
 <td><code>Alt+Enter</code></td>
 <td>Properties: name, level and both hotkeys in one place</td>
 </tr>
-<tr>
+<tr class="odd">
 <td><code>F1</code></td>
 <td>Every shortcut, in a window you can read</td>
 </tr>
@@ -18259,48 +18253,48 @@ Releases</a>:</p>
 <col style="width: 50%" />
 </colgroup>
 <thead>
-<tr>
+<tr class="header">
 <th>Platform</th>
 <th>Download</th>
 </tr>
 </thead>
 <tbody>
-<tr>
+<tr class="odd">
 <td>Linux x86_64</td>
 <td><a
 href="https://github.com/trypsynth/codestats/releases/latest/download/cs-x86_64-unknown-linux-gnu">cs-x86_64-unknown-linux-gnu</a></td>
 </tr>
-<tr>
+<tr class="even">
 <td>Linux ARM64</td>
 <td><a
 href="https://github.com/trypsynth/codestats/releases/latest/download/cs-aarch64-unknown-linux-gnu">cs-aarch64-unknown-linux-gnu</a></td>
 </tr>
-<tr>
+<tr class="odd">
 <td>Linux x86_64, static (musl)</td>
 <td><a
 href="https://github.com/trypsynth/codestats/releases/latest/download/cs-x86_64-unknown-linux-musl">cs-x86_64-unknown-linux-musl</a></td>
 </tr>
-<tr>
+<tr class="even">
 <td>Linux ARM64, static (musl)</td>
 <td><a
 href="https://github.com/trypsynth/codestats/releases/latest/download/cs-aarch64-unknown-linux-musl">cs-aarch64-unknown-linux-musl</a></td>
 </tr>
-<tr>
+<tr class="odd">
 <td>macOS Intel</td>
 <td><a
 href="https://github.com/trypsynth/codestats/releases/latest/download/cs-x86_64-apple-darwin">cs-x86_64-apple-darwin</a></td>
 </tr>
-<tr>
+<tr class="even">
 <td>macOS Apple Silicon</td>
 <td><a
 href="https://github.com/trypsynth/codestats/releases/latest/download/cs-aarch64-apple-darwin">cs-aarch64-apple-darwin</a></td>
 </tr>
-<tr>
+<tr class="odd">
 <td>Windows x86_64</td>
 <td><a
 href="https://github.com/trypsynth/codestats/releases/latest/download/cs-x86_64-pc-windows-gnu.exe">cs-x86_64-pc-windows-gnu.exe</a></td>
 </tr>
-<tr>
+<tr class="even">
 <td>Windows ARM64</td>
 <td><a
 href="https://github.com/trypsynth/codestats/releases/latest/download/cs-aarch64-pc-windows-gnullvm.exe">cs-aarch64-pc-windows-gnullvm.exe</a></td>
@@ -18388,7 +18382,7 @@ Rust in a Markdown file, has an <code>embedded</code> list with each
 embedded language and its lines. Those lines are also included in the
 language’s or file’s own <code>lines</code>.</p>
 <div class="sourceCode" id="cb133"><pre
-class="sourceCode json"><code class="sourceCode json"><span id="cb133-1"><span class="st">&quot;embedded&quot;</span><span class="er">:</span> <span class="ot">[</span><span class="fu">{</span> <span class="dt">&quot;name&quot;</span><span class="fu">:</span> <span class="st">&quot;Rust&quot;</span><span class="fu">,</span> <span class="dt">&quot;lines&quot;</span><span class="fu">:</span> <span class="fu">{</span> <span class="dt">&quot;total&quot;</span><span class="fu">:</span> <span class="dv">120</span><span class="fu">,</span> <span class="dt">&quot;code&quot;</span><span class="fu">:</span> <span class="dv">96</span><span class="fu">,</span> <span class="dt">&quot;comment&quot;</span><span class="fu">:</span> <span class="dv">14</span><span class="fu">,</span> <span class="dt">&quot;blank&quot;</span><span class="fu">:</span> <span class="dv">10</span><span class="fu">,</span> <span class="dt">&quot;shebang&quot;</span><span class="fu">:</span> <span class="dv">0</span> <span class="fu">}</span> <span class="fu">}</span><span class="ot">]</span></span></code></pre></div>
+class="sourceCode json"><code class="sourceCode json"><span id="cb133-1"><span class="er">&quot;embedded&quot;:</span> <span class="ot">[</span><span class="fu">{</span> <span class="dt">&quot;name&quot;</span><span class="fu">:</span> <span class="st">&quot;Rust&quot;</span><span class="fu">,</span> <span class="dt">&quot;lines&quot;</span><span class="fu">:</span> <span class="fu">{</span> <span class="dt">&quot;total&quot;</span><span class="fu">:</span> <span class="dv">120</span><span class="fu">,</span> <span class="dt">&quot;code&quot;</span><span class="fu">:</span> <span class="dv">96</span><span class="fu">,</span> <span class="dt">&quot;comment&quot;</span><span class="fu">:</span> <span class="dv">14</span><span class="fu">,</span> <span class="dt">&quot;blank&quot;</span><span class="fu">:</span> <span class="dv">10</span><span class="fu">,</span> <span class="dt">&quot;shebang&quot;</span><span class="fu">:</span> <span class="dv">0</span> <span class="fu">}</span> <span class="fu">}</span><span class="ot">]</span></span></code></pre></div>
 <div class="sourceCode" id="cb134"><pre
 class="sourceCode json"><code class="sourceCode json"><span id="cb134-1"><span class="fu">{</span></span>
 <span id="cb134-2">    <span class="dt">&quot;schema_version&quot;</span><span class="fu">:</span> <span class="dv">2</span><span class="fu">,</span></span>
@@ -18665,39 +18659,39 @@ way:</p>
 <col style="width: 50%" />
 </colgroup>
 <thead>
-<tr>
+<tr class="header">
 <th>Attribute</th>
 <th>Effect</th>
 </tr>
 </thead>
 <tbody>
-<tr>
+<tr class="odd">
 <td><code>linguist-generated</code></td>
 <td>The file is generated, so it’s skipped unless you pass
 <code>--include-generated</code>.</td>
 </tr>
-<tr>
+<tr class="even">
 <td><code>-linguist-generated</code> or
 <code>linguist-generated=false</code></td>
 <td>The file isn’t generated, even if its name or header looks like it
 is.</td>
 </tr>
-<tr>
+<tr class="odd">
 <td><code>linguist-vendored</code></td>
 <td>The file is vendored, so it’s skipped unless you pass
 <code>--include-vendored</code>.</td>
 </tr>
-<tr>
+<tr class="even">
 <td><code>-linguist-vendored</code> or
 <code>linguist-vendored=false</code></td>
 <td>The file isn’t vendored, even if its directory looks like it
 is.</td>
 </tr>
-<tr>
+<tr class="odd">
 <td><code>linguist-documentation</code></td>
 <td>The file is skipped.</td>
 </tr>
-<tr>
+<tr class="even">
 <td><code>linguist-language=Name</code></td>
 <td>The file is counted as <code>Name</code>, with the exceptions
 below.</td>
@@ -18749,29 +18743,29 @@ means that the tool breaks its own rules. Results with LineJudge 0.4.0,
 using each tool’s default rules:</p>
 <table>
 <thead>
-<tr>
+<tr class="header">
 <th>Tool</th>
 <th style="text-align: right;">Cases that agree, out of 107</th>
 </tr>
 </thead>
 <tbody>
-<tr>
+<tr class="odd">
 <td>codestats 1.1.2</td>
 <td style="text-align: right;"><strong>107</strong></td>
 </tr>
-<tr>
+<tr class="even">
 <td>mezura 3.5.0</td>
 <td style="text-align: right;"><strong>107</strong></td>
 </tr>
-<tr>
+<tr class="odd">
 <td>scc 4.1.0</td>
 <td style="text-align: right;">77</td>
 </tr>
-<tr>
+<tr class="even">
 <td>cloc 2.10</td>
 <td style="text-align: right;">53</td>
 </tr>
-<tr>
+<tr class="odd">
 <td>tokei 15.0.0</td>
 <td style="text-align: right;">50</td>
 </tr>
@@ -18808,7 +18802,7 @@ each tool’s file and line counts are within 1% of the repository’s.</p>
 <col style="width: 14%" />
 </colgroup>
 <thead>
-<tr>
+<tr class="header">
 <th>Repository</th>
 <th style="text-align: right;">Files</th>
 <th style="text-align: right;">Lines</th>
@@ -18819,7 +18813,7 @@ each tool’s file and line counts are within 1% of the repository’s.</p>
 </tr>
 </thead>
 <tbody>
-<tr>
+<tr class="odd">
 <td><a href="https://github.com/python/cpython">cpython</a></td>
 <td style="text-align: right;">3,554</td>
 <td style="text-align: right;">2.2M</td>
@@ -18828,7 +18822,7 @@ each tool’s file and line counts are within 1% of the repository’s.</p>
 <td style="text-align: right;">51 ms</td>
 <td style="text-align: right;">106 ms</td>
 </tr>
-<tr>
+<tr class="even">
 <td><a href="https://github.com/openjdk/jdk">jdk</a></td>
 <td style="text-align: right;">61,420</td>
 <td style="text-align: right;">13M</td>
@@ -18837,7 +18831,7 @@ each tool’s file and line counts are within 1% of the repository’s.</p>
 <td style="text-align: right;">305 ms</td>
 <td style="text-align: right;">767 ms</td>
 </tr>
-<tr>
+<tr class="odd">
 <td><a href="https://github.com/torvalds/linux">linux</a></td>
 <td style="text-align: right;">63,738</td>
 <td style="text-align: right;">36M</td>
@@ -18858,7 +18852,7 @@ each tool’s file and line counts are within 1% of the repository’s.</p>
 <col style="width: 21%" />
 </colgroup>
 <thead>
-<tr>
+<tr class="header">
 <th>Repository</th>
 <th style="text-align: right;">codestats</th>
 <th style="text-align: right;">mezura</th>
@@ -18867,21 +18861,21 @@ each tool’s file and line counts are within 1% of the repository’s.</p>
 </tr>
 </thead>
 <tbody>
-<tr>
+<tr class="odd">
 <td><a href="https://github.com/python/cpython">cpython</a></td>
 <td style="text-align: right;"><strong>13 MB</strong></td>
 <td style="text-align: right;">16 MB</td>
 <td style="text-align: right;">47 MB</td>
 <td style="text-align: right;">18 MB</td>
 </tr>
-<tr>
+<tr class="even">
 <td><a href="https://github.com/openjdk/jdk">jdk</a></td>
 <td style="text-align: right;"><strong>19 MB</strong></td>
 <td style="text-align: right;">26 MB</td>
 <td style="text-align: right;">94 MB</td>
 <td style="text-align: right;">56 MB</td>
 </tr>
-<tr>
+<tr class="odd">
 <td><a href="https://github.com/torvalds/linux">linux</a></td>
 <td style="text-align: right;"><strong>87 MB</strong></td>
 <td style="text-align: right;">140 MB</td>
@@ -18917,7 +18911,7 @@ codestats.</p>
 <col style="width: 12%" />
 </colgroup>
 <thead>
-<tr>
+<tr class="header">
 <th>Repository</th>
 <th style="text-align: right;">Files</th>
 <th style="text-align: right;">Lines</th>
@@ -18929,7 +18923,7 @@ codestats.</p>
 </tr>
 </thead>
 <tbody>
-<tr>
+<tr class="odd">
 <td><a href="https://github.com/BurntSushi/ripgrep">ripgrep</a></td>
 <td style="text-align: right;">156</td>
 <td style="text-align: right;">65K</td>
@@ -18939,7 +18933,7 @@ codestats.</p>
 <td style="text-align: right;">13 ms</td>
 <td style="text-align: right;">41 ms</td>
 </tr>
-<tr>
+<tr class="even">
 <td><a href="https://github.com/cli/cli">cli</a></td>
 <td style="text-align: right;">1,102</td>
 <td style="text-align: right;">312K</td>
@@ -18949,7 +18943,7 @@ codestats.</p>
 <td style="text-align: right;">20 ms</td>
 <td style="text-align: right;">113 ms</td>
 </tr>
-<tr>
+<tr class="odd">
 <td><a href="https://github.com/nvaccess/nvda">nvda</a></td>
 <td style="text-align: right;">1,088</td>
 <td style="text-align: right;">298K</td>
@@ -18959,7 +18953,7 @@ codestats.</p>
 <td style="text-align: right;">22 ms</td>
 <td style="text-align: right;">136 ms</td>
 </tr>
-<tr>
+<tr class="even">
 <td><a href="https://github.com/wxWidgets/wxWidgets">wxWidgets</a></td>
 <td style="text-align: right;">4,141</td>
 <td style="text-align: right;">1.7M</td>
@@ -18969,7 +18963,7 @@ codestats.</p>
 <td style="text-align: right;">105 ms</td>
 <td style="text-align: right;">448 ms</td>
 </tr>
-<tr>
+<tr class="odd">
 <td><a href="https://github.com/python/cpython">cpython</a></td>
 <td style="text-align: right;">4,828</td>
 <td style="text-align: right;">2.5M</td>
@@ -18979,7 +18973,7 @@ codestats.</p>
 <td style="text-align: right;">81 ms</td>
 <td style="text-align: right;">663 ms</td>
 </tr>
-<tr>
+<tr class="even">
 <td><a
 href="https://github.com/kubernetes/kubernetes">kubernetes</a></td>
 <td style="text-align: right;">22,681</td>
@@ -18990,7 +18984,7 @@ href="https://github.com/kubernetes/kubernetes">kubernetes</a></td>
 <td style="text-align: right;">217 ms</td>
 <td style="text-align: right;">2.00 s</td>
 </tr>
-<tr>
+<tr class="odd">
 <td><a href="https://github.com/rust-lang/rust">rust</a></td>
 <td style="text-align: right;">44,338</td>
 <td style="text-align: right;">5.1M</td>
@@ -19000,7 +18994,7 @@ href="https://github.com/kubernetes/kubernetes">kubernetes</a></td>
 <td style="text-align: right;">227 ms</td>
 <td style="text-align: right;">2.41 s</td>
 </tr>
-<tr>
+<tr class="even">
 <td><a href="https://github.com/torvalds/linux">linux</a></td>
 <td style="text-align: right;">92,882</td>
 <td style="text-align: right;">44M</td>
@@ -19023,7 +19017,7 @@ href="https://github.com/kubernetes/kubernetes">kubernetes</a></td>
 <col style="width: 17%" />
 </colgroup>
 <thead>
-<tr>
+<tr class="header">
 <th>Repository</th>
 <th style="text-align: right;">codestats</th>
 <th style="text-align: right;">mezura</th>
@@ -19033,7 +19027,7 @@ href="https://github.com/kubernetes/kubernetes">kubernetes</a></td>
 </tr>
 </thead>
 <tbody>
-<tr>
+<tr class="odd">
 <td><a href="https://github.com/BurntSushi/ripgrep">ripgrep</a></td>
 <td style="text-align: right;"><strong>7.0 MB</strong></td>
 <td style="text-align: right;">7.8 MB</td>
@@ -19041,7 +19035,7 @@ href="https://github.com/kubernetes/kubernetes">kubernetes</a></td>
 <td style="text-align: right;">27 MB</td>
 <td style="text-align: right;">29 MB</td>
 </tr>
-<tr>
+<tr class="even">
 <td><a href="https://github.com/cli/cli">cli</a></td>
 <td style="text-align: right;">7.9 MB</td>
 <td style="text-align: right;">8.7 MB</td>
@@ -19049,7 +19043,7 @@ href="https://github.com/kubernetes/kubernetes">kubernetes</a></td>
 <td style="text-align: right;">32 MB</td>
 <td style="text-align: right;">36 MB</td>
 </tr>
-<tr>
+<tr class="odd">
 <td><a href="https://github.com/nvaccess/nvda">nvda</a></td>
 <td style="text-align: right;">9.2 MB</td>
 <td style="text-align: right;"><strong>9.2 MB</strong></td>
@@ -19057,7 +19051,7 @@ href="https://github.com/kubernetes/kubernetes">kubernetes</a></td>
 <td style="text-align: right;">39 MB</td>
 <td style="text-align: right;">38 MB</td>
 </tr>
-<tr>
+<tr class="even">
 <td><a href="https://github.com/wxWidgets/wxWidgets">wxWidgets</a></td>
 <td style="text-align: right;">19 MB</td>
 <td style="text-align: right;"><strong>19 MB</strong></td>
@@ -19065,7 +19059,7 @@ href="https://github.com/kubernetes/kubernetes">kubernetes</a></td>
 <td style="text-align: right;">75 MB</td>
 <td style="text-align: right;">40 MB</td>
 </tr>
-<tr>
+<tr class="odd">
 <td><a href="https://github.com/python/cpython">cpython</a></td>
 <td style="text-align: right;"><strong>16 MB</strong></td>
 <td style="text-align: right;">20 MB</td>
@@ -19073,7 +19067,7 @@ href="https://github.com/kubernetes/kubernetes">kubernetes</a></td>
 <td style="text-align: right;">66 MB</td>
 <td style="text-align: right;">46 MB</td>
 </tr>
-<tr>
+<tr class="even">
 <td><a
 href="https://github.com/kubernetes/kubernetes">kubernetes</a></td>
 <td style="text-align: right;"><strong>18 MB</strong></td>
@@ -19082,7 +19076,7 @@ href="https://github.com/kubernetes/kubernetes">kubernetes</a></td>
 <td style="text-align: right;">98 MB</td>
 <td style="text-align: right;">53 MB</td>
 </tr>
-<tr>
+<tr class="odd">
 <td><a href="https://github.com/rust-lang/rust">rust</a></td>
 <td style="text-align: right;"><strong>30 MB</strong></td>
 <td style="text-align: right;">45 MB</td>
@@ -19090,7 +19084,7 @@ href="https://github.com/kubernetes/kubernetes">kubernetes</a></td>
 <td style="text-align: right;">129 MB</td>
 <td style="text-align: right;">67 MB</td>
 </tr>
-<tr>
+<tr class="even">
 <td><a href="https://github.com/torvalds/linux">linux</a></td>
 <td style="text-align: right;"><strong>91 MB</strong></td>
 <td style="text-align: right;">189 MB</td>
@@ -19126,7 +19120,7 @@ and includes about 14 ms to start a process.</p>
 <col style="width: 18%" />
 </colgroup>
 <thead>
-<tr>
+<tr class="header">
 <th>Repository</th>
 <th style="text-align: right;">Files</th>
 <th style="text-align: right;">Lines</th>
@@ -19136,7 +19130,7 @@ and includes about 14 ms to start a process.</p>
 </tr>
 </thead>
 <tbody>
-<tr>
+<tr class="odd">
 <td><a href="https://github.com/python/cpython">cpython</a></td>
 <td style="text-align: right;">3,626</td>
 <td style="text-align: right;">2.3M</td>
@@ -19144,7 +19138,7 @@ and includes about 14 ms to start a process.</p>
 <td style="text-align: right;"><strong>48 ms</strong></td>
 <td style="text-align: right;">59 ms</td>
 </tr>
-<tr>
+<tr class="even">
 <td><a
 href="https://github.com/kubernetes/kubernetes">kubernetes</a></td>
 <td style="text-align: right;">18,399</td>
@@ -19153,7 +19147,7 @@ href="https://github.com/kubernetes/kubernetes">kubernetes</a></td>
 <td style="text-align: right;"><strong>182 ms</strong></td>
 <td style="text-align: right;">191 ms</td>
 </tr>
-<tr>
+<tr class="odd">
 <td><a href="https://github.com/BurntSushi/ripgrep">ripgrep</a></td>
 <td style="text-align: right;">156</td>
 <td style="text-align: right;">65K</td>
@@ -19161,7 +19155,7 @@ href="https://github.com/kubernetes/kubernetes">kubernetes</a></td>
 <td style="text-align: right;"><strong>21 ms</strong></td>
 <td style="text-align: right;">35 ms</td>
 </tr>
-<tr>
+<tr class="even">
 <td><a href="https://github.com/cli/cli">cli</a></td>
 <td style="text-align: right;">1,102</td>
 <td style="text-align: right;">312K</td>
@@ -19169,7 +19163,7 @@ href="https://github.com/kubernetes/kubernetes">kubernetes</a></td>
 <td style="text-align: right;"><strong>38 ms</strong></td>
 <td style="text-align: right;">50 ms</td>
 </tr>
-<tr>
+<tr class="odd">
 <td><a href="https://github.com/python/cpython">cpython</a></td>
 <td style="text-align: right;">4,828</td>
 <td style="text-align: right;">2.5M</td>
@@ -19177,7 +19171,7 @@ href="https://github.com/kubernetes/kubernetes">kubernetes</a></td>
 <td style="text-align: right;">68 ms</td>
 <td style="text-align: right;"><strong>67 ms</strong></td>
 </tr>
-<tr>
+<tr class="even">
 <td><a
 href="https://github.com/kubernetes/kubernetes">kubernetes</a></td>
 <td style="text-align: right;">22,685</td>
@@ -19503,7 +19497,7 @@ offset (see previous point) and have BrowserNav speak message
 function internally raises an Exception, so that execution of your
 script will be terminated after calling match. The function is defined
 as:
-<code>def match(       offset: int | TextInfo | Paragraph = None,       message: str|TextInfo|Paragraph = None,       xLocation: int|TextInfo|Paragraph = None) -&gt; None,   )</code>
+<code>def match(         offset: int | TextInfo | Paragraph = None,         message: str|TextInfo|Paragraph = None,         xLocation: int|TextInfo|Paragraph = None) -&gt; None,     )</code>
 <ul>
 <li><code>message</code> is an optional message to be spoken before
 match.</li>
@@ -19520,7 +19514,7 @@ output will be printed to NVDA log.</p>
 <li>This script checks that current paragraph is a link and that the
 text of the previous heading level 5 starts with text of current
 paragraph:
-<code>try:      if controlTypes.Role.LINK in p.roles and p.previousHeading5.textInfo.text.startswith(p.text):          print(f"pp5 {p.previousHeading5.textInfo.text}")          return True  except NotFoundError:      return None</code></li>
+<code>try:         if controlTypes.Role.LINK in p.roles and p.previousHeading5.textInfo.text.startswith(p.text):             print(f"pp5 {p.previousHeading5.textInfo.text}")             return True     except NotFoundError:         return None</code></li>
 <li>This script doesn’t perform a match, but activates the last edit box
 on the page: ’’’ p.end.previous.previousEdit.activate() ’’’</li>
 <li>This script finds username, which can be one or two paragraphs
@@ -19528,7 +19522,7 @@ ahead; then it finds the beginning of the comment by analyzing font
 size; then it finds the end of the comment by searching for “Reply”
 text. Then it matches the entire body of the comment and adds username
 to be spoken prior to matched text:
-<code>user = p.next  if user.text == "downvote":      user = user.next  try:      username = user.text.split()[0]  except IndexError:      username = '?'  pp = p  begin = None  for i in range(5):      fs = pp.attributes.get(ParagraphAttribute.FONT_SIZE, [])      #print(f"i={i} fs={fs}")      if '9_pt' in fs:          begin = pp          break      pp = pp.next  else:      return  end = begin  while end.text != 'reply':      end = end.next  match(textInfoRange(begin, end), username)</code></li>
+<code>user = p.next     if user.text == "downvote":         user = user.next     try:         username = user.text.split()[0]     except IndexError:         username = '?'     pp = p     begin = None     for i in range(5):         fs = pp.attributes.get(ParagraphAttribute.FONT_SIZE, [])         #print(f"i={i} fs={fs}")         if '9_pt' in fs:             begin = pp             break         pp = pp.next     else:         return     end = begin     while end.text != 'reply':         end = end.next     match(textInfoRange(begin, end), username)</code></li>
 <li>This script is a generator, which means whatever it yields will be
 used as sleep time before the next line is executed. This script will be
 executed in a background thread in a non-blocking manner. This script
@@ -19563,7 +19557,7 @@ yield from retry(lambda: p.home.find(&quot;Run Query&quot;).activate(), count=10
 variable. This finds <code>level</code>-th edit box from the beginning
 of the page (or from the end if level is negative) and invokes
 <code>script_editJupyter</code> on it.
-<code>if level &gt; 0:      p = p.home      for i in range(level):          p = Paragraph(p.nextEdit.textInfo)  elif level &lt;= 0:      level = 1-level      p = p.end.previous      tones.beep(500, 50)      for i in range(level):          p = Paragraph(p.previousEdit.textInfo)      else:          tones.beep(500, 50)  p.textInfo.obj.currentFocusableNVDAObject = p.textInfo.focusableNVDAObjectAtStart  p.textInfo.obj.script_editJupyter(None)</code></li>
+<code>if level &gt; 0:         p = p.home         for i in range(level):             p = Paragraph(p.nextEdit.textInfo)     elif level &lt;= 0:         level = 1-level         p = p.end.previous         tones.beep(500, 50)         for i in range(level):             p = Paragraph(p.previousEdit.textInfo)         else:             tones.beep(500, 50)     p.textInfo.obj.currentFocusableNVDAObject = p.textInfo.focusableNVDAObjectAtStart     p.textInfo.obj.script_editJupyter(None)</code></li>
 </ol>
 <h5 id="configuration-4">Configuration</h5>
 <p>Bookmark definitions are stored in NVDA configuration directory in
@@ -19613,8 +19607,7 @@ such as information loss.</li>
 </ul>
 <h4 id="source-code-4">Source code</h4>
 <p>Source code is available at <a
-href="http://github.com/mltony/nvda-indent-nav"
-class="uri">http://github.com/mltony/nvda-indent-nav</a>.</p>
+href="http://github.com/mltony/nvda-indent-nav">github.com</a>.</p>
 <h3 id="indentnav">IndentNav</h3>
 <p>Made by Tony Malykh. <a
 href="https://github.com/mltony/nvda-indent-nav">Its home page</a> has
@@ -19680,7 +19673,7 @@ conflict.</li>
 <col style="width: 20%" />
 </colgroup>
 <thead>
-<tr>
+<tr class="header">
 <th>Action</th>
 <th>Legacy layout</th>
 <th><code>Alt+numpad</code> layout</th>
@@ -19689,7 +19682,7 @@ conflict.</li>
 </tr>
 </thead>
 <tbody>
-<tr>
+<tr class="odd">
 <td>Toggle IndentNav</td>
 <td><code>alt+numLock</code></td>
 <td><code>alt+numLock</code></td>
@@ -19697,7 +19690,7 @@ conflict.</li>
 <td>This is useful when both NVDA and review cursor gestures are
 assigned to numPad.</td>
 </tr>
-<tr>
+<tr class="even">
 <td>Jump to previous/next sibling</td>
 <td><code>NVDA+Alt+up/downArrow</code></td>
 <td><code>alt+numPad8/numPad2</code></td>
@@ -19706,14 +19699,14 @@ assigned to numPad.</td>
 level.<br>This command will not take cursor beyond current code
 block.</td>
 </tr>
-<tr>
+<tr class="odd">
 <td>Jump to previous/next sibling skipping over clutter</td>
 <td>N/A</td>
 <td><code>control+alt+numPad8/numPad2</code></td>
 <td><code>control+numPad8/numPad2</code></td>
 <td>You can configure clutter regular expression in settings.</td>
 </tr>
-<tr>
+<tr class="even">
 <td>Jump to first/last sibling</td>
 <td><code>NVDA+Alt+shift+up/downArrow</code></td>
 <td><code>alt+numPad4/numPad6</code></td>
@@ -19722,7 +19715,7 @@ block.</td>
 level.<br>This command will not take cursor beyond current code
 block.</td>
 </tr>
-<tr>
+<tr class="odd">
 <td>Jump to previous/last sibling potentially outside of current
 block</td>
 <td><code>NVDA+control+Alt+up/downArrow</code></td>
@@ -19730,14 +19723,14 @@ block</td>
 <td><code>control+numPad4/numPad6</code></td>
 <td>This command allows you to jump to a sibling in another block.</td>
 </tr>
-<tr>
+<tr class="even">
 <td>Jump to previous/next parent</td>
 <td><code>NVDA+Alt+leftArrow</code>,<br><code>NVDA+alt+control+leftArrow</code></td>
 <td><code>alt+numPad7/numPad1</code></td>
 <td><code>numPad7/numPad1</code></td>
 <td>Parent is defined as a line with lower indentation level.</td>
 </tr>
-<tr>
+<tr class="odd">
 <td>Jump to previous/next child</td>
 <td><code>NVDA+Alt+control+rightArrow</code>,<br><code>NVDA+alt+rightArrow</code></td>
 <td><code>alt+numPad9/numPad3</code></td>
@@ -19745,7 +19738,7 @@ block</td>
 <td>Child is defined as a line with greater indentation level.<br>This
 command will not take cursor beyond current code block.</td>
 </tr>
-<tr>
+<tr class="even">
 <td>Select current block</td>
 <td><code>NVDA+control+i</code></td>
 <td><code>control+alt+numPad7</code></td>
@@ -19754,7 +19747,7 @@ command will not take cursor beyond current code block.</td>
 greater indentation level.<br>Press repeatedly to select multiple
 blocks.</td>
 </tr>
-<tr>
+<tr class="odd">
 <td>Select current block and all following blocks on the same
 indentation level</td>
 <td><code>NVDA+alt+i</code></td>
@@ -19763,7 +19756,7 @@ indentation level</td>
 <td>Selects current line plus all following lines having greater or
 equal indentation level.</td>
 </tr>
-<tr>
+<tr class="even">
 <td>Indent-paste</td>
 <td><code>NVDA+v</code></td>
 <td><code>NVDA+v</code></td>
@@ -19772,7 +19765,7 @@ equal indentation level.</td>
 indentation level, this command will adjust indentation level before
 pasting.</td>
 </tr>
-<tr>
+<tr class="odd">
 <td>Go back/forward in history</td>
 <td>N/A</td>
 <td><code>control+alt+numPad1/numPad3</code></td>
@@ -19780,7 +19773,7 @@ pasting.</td>
 <td>IndentNav keeps a history of lines which you visited via IndentNav
 commands.</td>
 </tr>
-<tr>
+<tr class="even">
 <td>Speak current line</td>
 <td>N/A</td>
 <td><code>alt+numPad5</code></td>
@@ -19788,7 +19781,7 @@ commands.</td>
 <td>This is really a review cursor command remapped for
 convenience.</td>
 </tr>
-<tr>
+<tr class="odd">
 <td>Speak parent line</td>
 <td><code>NVDA+i</code></td>
 <td>N/A</td>
@@ -19817,8 +19810,7 @@ settings. Crackling volume can be adjusted or disabled in IndentNav
 settings.</p>
 <h4 id="source-code-5">Source code</h4>
 <p>Source code is available at <a
-href="http://github.com/mltony/nvda-indent-nav"
-class="uri">http://github.com/mltony/nvda-indent-nav</a>.</p>
+href="http://github.com/mltony/nvda-indent-nav">github.com</a>.</p>
 <h3 id="sentencenav">SentenceNav</h3>
 <p>Made by Tony Malykh. <a
 href="https://github.com/mltony/nvda-sentence-nav">Its home page</a> has
@@ -19863,12 +19855,12 @@ punctuation marks, such as period, exclamation sign or question sign,
 followed immediately by one or more spaces. * Sentence breakers can
 optionally be followed by one or more “Skippable” punctuation signs,
 such as closing parenthesis, or a quote. * Sentence breakers can
-optionally be followed by a Wikipedia-style reference, e.g. 4, or [citation needed]. * Sentence
-breakers must not be preceded by any of the exceptional abbreviations,
-such as Dr., Mr., Prof., etc. Exceptional abbreviations are
-language-dependent. Exceptional abbreviations are defined as
-abreviations spelled with a period, which in most cases does not
-indicate the end of the sentence. * Sentence breakers must not be
+optionally be followed by a Wikipedia-style reference, e.g. [4], or
+[citation needed]. * Sentence breakers must not be preceded by any of
+the exceptional abbreviations, such as Dr., Mr., Prof., etc. Exceptional
+abbreviations are language-dependent. Exceptional abbreviations are
+defined as abreviations spelled with a period, which in most cases does
+not indicate the end of the sentence. * Sentence breakers must not be
 preceded by a single capital letter. This is to prevent sentences being
 broken at people’s initials, such as George R. R. Martin. The list of
 capital letters is language-dependent. * Alternatively, the regular
@@ -19902,8 +19894,7 @@ application.</li>
 </ul>
 <h4 id="source-code-6">Source code</h4>
 <p>Source code is available at <a
-href="http://github.com/mltony/nvda-sentence-nav"
-class="uri">http://github.com/mltony/nvda-sentence-nav</a>.</p>
+href="http://github.com/mltony/nvda-sentence-nav">github.com</a>.</p>
 <h4 id="downloads-1">Downloads</h4>
 <ul>
 <li>Current stable version: <a
