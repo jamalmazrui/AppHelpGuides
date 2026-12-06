@@ -1885,15 +1885,15 @@ same time as matching tags. The properties may be real properties, or
 special properties that represent other metadata (see Special Properties). For example, the
 property ‘TODO’ represents the TODO keyword of the entry. Or, the
 property ‘LEVEL’ represents the level of an entry. So searching
-‘+LEVEL=3+boss-TODO​=“DONE”’ lists all level three headlines that have
+‘+LEVEL=3+boss-TODO=“DONE”’ lists all level three headlines that have
 the tag ‘boss’ and are not marked with the TODO keyword ‘DONE’. In
 buffers with <code>org-odd-levels-only</code> set, ‘LEVEL’ does not
 count the number of stars, but ‘LEVEL=2’ corresponds to 3 stars etc.</p>
 <p>Here are more examples:</p>
-<p>‘work+TODO​=“WAITING”’</p>
+<p>‘work+TODO=“WAITING”’</p>
 <p>Select ‘work’-tagged TODO lines with the specific TODO keyword
 ‘WAITING’.</p>
-<p>‘work+TODO​=“WAITING”|home+TODO​=“WAITING”’</p>
+<p>‘work+TODO=“WAITING”|home+TODO=“WAITING”’</p>
 <p>Waiting tasks both at work and at home.</p>
 <p>When matching properties, a number of different operators can be used
 to test the value of a property. Here is a complex example:</p>
@@ -1910,7 +1910,7 @@ operator ‘&lt;&gt;’.</li>
 <li>If the comparison value is enclosed in double-quotes, a string
 comparison is done, and the same operators are allowed.</li>
 <li>If the comparison value is enclosed in double-quotes and angular
-brackets (like ‘DEADLINE&lt;​=“&lt;2008-12-24 18:30&gt;”’), both values
+brackets (like ‘DEADLINE&lt;=“&lt;2008-12-24 18:30&gt;”’), both values
 are assumed to be date/time specifications in the standard Org way, and
 the comparison is done accordingly. Valid values also include ‘“<now>”’
 for now (including time), ‘“<today>”’, and ‘“<tomorrow>”’ for these days
@@ -1963,7 +1963,7 @@ sure that only lines are checked that actually have any TODO keyword
 the TODO part after the slash with ‘!’. Using M-x org-agenda M or ‘/!’
 does not match TODO keywords in a DONE state. Examples:</p>
 <p>‘work/WAITING’</p>
-<p>Same as ‘work+TODO​=“WAITING”’.</p>
+<p>Same as ‘work+TODO=“WAITING”’.</p>
 <p>‘work/!-WAITING-NEXT’</p>
 <p>Select ‘work’-tagged TODO lines that are neither ‘WAITING’ nor
 ‘NEXT’.</p>
@@ -9446,7 +9446,7 @@ configure the above variables as shown below.</p>
       &quot;java -jar %j -unicode -force -df %o %I&quot;
       org-latex-to-mathml-jar-file
       &quot;/path/to/mathtoweb.jar&quot;)</code></pre>
-<p>or, to use LaTeX​ML147 instead,</p>
+<p>or, to use LaTeXML147 instead,</p>
 <pre><code>(setq org-latex-to-mathml-convert-command
       &quot;latexmlmath %i --presentationmathml=%o&quot;)</code></pre>
 <p>To quickly verify the reliability of the LaTeX-to-MathML converter,
@@ -23589,18 +23589,18 @@ Operations</a>). For example</p>
 <p>‘if($1 &lt; 20, teen, string(““))’</p>
 <p>‘“teen”’ if age ‘$1’ is less than 20, else the Org table result field
 is set to empty with the empty string.</p>
-<p>‘if(“$1” =​= “nan” || “$2” =​= “nan”, string(““), $1 + $2); E f-1’</p>
+<p>‘if(“$1” == “nan” || “$2” == “nan”, string(““), $1 + $2); E f-1’</p>
 <p>Sum of the first two columns. When at least one of the input fields
 is empty, the Org table result field is set to empty. ‘E’ is required to
 not convert empty fields to 0. ‘f-1’ is an optional Calc format string
 similar to ‘%.1f’ but leaves empty results empty.</p>
-<p>‘if(typeof(vmean($1..$7)) =​= 12, string(““), vmean($1..$7)); E’</p>
+<p>‘if(typeof(vmean($1..$7)) == 12, string(““), vmean($1..$7)); E’</p>
 <p>Mean value of a range unless there is any empty field. Every field in
 the range that is empty is replaced by ‘nan’ which lets ‘vmean’ return
 ‘nan’. Then ‘typeof =’ 12= detects the ‘nan’ from <code>vmean</code> and
 the Org table result field is set to empty. Use this when the sample set
 is expected to never have missing values.</p>
-<p>‘if(“$1..$7” =​= “[]”, string(““), vmean($1..$7))’</p>
+<p>‘if(“$1..$7” == “[]”, string(““), vmean($1..$7))’</p>
 <p>Mean value of a range with empty fields skipped. Every field in the
 range that is empty is skipped. When all fields in the range are empty
 the mean value is not defined and the Org table result field is set to
@@ -27427,7 +27427,7 @@ buffer.</p>
 <p>C-c ’ (<code>org-edit-special</code>) ¶</p>
 <p>Edit a ‘table.el’ table. Works when point is in a ‘table.el’
 table.</p>
-<p>C-c ~​ (<code>org-table-create-with-table.el</code>) ¶</p>
+<p>C-c ~ (<code>org-table-create-with-table.el</code>) ¶</p>
 <p>Insert a ‘table.el’ table. If there is already a table at point, this
 command converts it between the ‘table.el’ format and the Org mode
 format. See the documentation string of the command

@@ -2,13 +2,19 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en-US" xml:lang="en-US">
 <head>
   <meta charset="utf-8" />
-  <meta name="generator" content="pandoc" />
+  <meta name="generator" content="pandoc 3.14" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
   <title>Kickstarter help</title>
   <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
     html {
       color: #1a1a1a;
+      color: light-dark(#1a1a1a, #fdfdfd);
       background-color: #fdfdfd;
+      background-color: light-dark(#fdfdfd, #1a1a1a);
+      color-scheme: light dark;
     }
     body {
       margin: 0 auto;
@@ -31,33 +37,17 @@
         font-size: 1.8em;
       }
     }
-    @media print {
-      html {
-        background-color: white;
-      }
-      body {
-        background-color: transparent;
-        color: black;
-        font-size: 12pt;
-      }
-      p, h2, h3 {
-        orphans: 3;
-        widows: 3;
-      }
-      h2, h3, h4 {
-        page-break-after: avoid;
-      }
-    }
     p {
       margin: 1em 0;
     }
-    a {
-      color: #1a1a1a;
-    }
-    a:visited {
-      color: #1a1a1a;
+    a, a:visited {
+      color: inherit;
     }
     img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
       max-width: 100%;
     }
     h1, h2, h3, h4, h5, h6 {
@@ -80,10 +70,14 @@
     blockquote {
       margin: 1em 0 1em 1.7em;
       padding-left: 1em;
-      border-left: 2px solid #e6e6e6;
+      border-left: 2px solid;
+      border-color: #e6e6e6;
+      border-color: light-dark(#e6e6e6, #4c4c4c);
       color: #606060;
+      color: light-dark(#606060, #b6b6b6);
     }
     code {
+      white-space: pre-wrap;
       font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
       font-size: 85%;
       margin: 0;
@@ -103,8 +97,8 @@
      overflow: visible;
     }
     hr {
-      background-color: #1a1a1a;
       border: none;
+      border-top: 1px solid currentColor;
       height: 1px;
       margin: 1em 0;
     }
@@ -121,11 +115,11 @@
     }
     tbody {
       margin-top: 0.5em;
-      border-top: 1px solid #1a1a1a;
-      border-bottom: 1px solid #1a1a1a;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
     }
     th {
-      border-top: 1px solid #1a1a1a;
+      border-top: 1px solid currentColor;
       padding: 0.25em 0.5em 0.25em 0.5em;
     }
     td {
@@ -147,10 +141,19 @@
     #TOC a:not(:hover) {
       text-decoration: none;
     }
-    code{white-space: pre-wrap;}
     span.smallcaps{font-variant: small-caps;}
-    div.columns{display: flex; gap: min(4vw, 1.5em);}
-    div.column{flex: auto; overflow-x: auto;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
     div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
     /* The extra [class] is a hack that increases specificity enough to
        override a similar rule in reveal.js */
@@ -161,8 +164,27 @@
       margin: 0 0.8em 0.2em -1.6em;
       vertical-align: middle;
     }
-    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
-  </style>
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
 </head>
 <body>
 <nav id="TOC" role="doc-toc" aria-label="Contents">
@@ -1115,7 +1137,6 @@ article</a>.</p>
 was issued by and you still cannot locate your refund, please <a
 href="https://help.kickstarter.com/hc/en-us/requests/new">contact our
 Support team</a> for further trace information.</p>
-<p>​</p>
 <h3 id="how-do-backers-know-if-a-project-will-follow-through">How do
 backers know if a project will follow through?</h3>
 <p>Launching a Kickstarter is a very public act, and creators put their
@@ -1775,7 +1796,6 @@ happy.</p>
 <p>For ideas on what to post an update about, check out these <a
 href="https://www.kickstarter.com/blog/50-updates-to-keep-up-with-your-backers?ref=whatareprojupdatesfaq">50
 ideas for sending great project updates</a>.</p>
-<p>​</p>
 <h2 id="backing-a-project">Backing a project</h2>
 <h3 id="can-i-pledge-to-a-single-project-more-than-once">Can I pledge to
 a single project more than once?</h3>
@@ -1824,7 +1844,7 @@ complete the authentication challenge on your desktop.</p>
 should go through, you will need to try again — we do not try to
 re-authenticate automatically. If you continue to experience issues, you
 can follow the steps below.</p>
-<p>​I am having trouble pledging, what can I do?</p>
+<p>I am having trouble pledging, what can I do?</p>
 <p>In most cases, pledging troubles may be due to an issue with the card
 being used. We recommend the following troubleshooting steps:</p>
 <ul>
@@ -1854,7 +1874,7 @@ card.</li>
 <p>If you’re still having trouble pledging after that, please <a
 href="https://help.kickstarter.com/hc/en-us/requests/new">contact our
 Support team</a>.</p>
-<p>​I am having trouble pledging to a limited reward</p>
+<p>I am having trouble pledging to a limited reward</p>
 <p>When a reward is selected this does not guarantee its availability.
 If several backers are attempting to pledge to the same limited tier or
 add-on at the same time, then it’s possible that it may sell out before
@@ -1862,7 +1882,7 @@ your pledge can be processed.</p>
 <p>If the limited reward sells out while your pledge is being processed,
 then no confirmation will be received and you will need to start the
 pledge process again by selecting a different available reward.</p>
-<p>​My pledge was declined. How can I retry my payment?</p>
+<p>My pledge was declined. How can I retry my payment?</p>
 <p>If your pledge is declined, you’ll be able to retry the payment. We
 recommend taking action promptly as backers have 7 days to resolve
 payment issues before they’re dropped from the project. Until your
@@ -1912,7 +1932,7 @@ Kickstarter account from which you pledged and click the “Fix Payment”
 button in the “Important Notifications” banner.</p>
 <p>Please note that we’ll automatically retry your pledge at the end of
 the 7-day timeframe, unless you’ve already fixed the payment.</p>
-<p>​How will I know when my pledge has gone through?</p>
+<p>How will I know when my pledge has gone through?</p>
 <p>Once your pledge has been processed successfully, you’ll receive a
 confirmation email at the email address tied to your Kickstarter
 account. Rest assured, you will only be charged once for your pledge to
@@ -1923,7 +1943,7 @@ considered a backer of the project. If your pledge is dropped and you
 would still like to support the project, we recommend contacting the
 project creator directly to try and sort out an alternative arrangement
 outside of Kickstarter.</p>
-<p>​I have a new email address and need help accessing pledges on an
+<p>I have a new email address and need help accessing pledges on an
 older account</p>
 <p>If the email address associated with your Kickstarter account is no
 longer active, you’ll need to get in touch with us in order to answer a
@@ -1934,7 +1954,7 @@ href="https://help.kickstarter.com/hc/en-us/requests/new">contact our
 Support team</a> and we’ll be happy to help you with this process as
 quickly as possible. Please have the details of your most recent pledge
 handy before contacting us.</p>
-<p>​I’m seeing multiple charges for the same pledge</p>
+<p>I’m seeing multiple charges for the same pledge</p>
 <p>You won’t be charged for your pledge until the moment a successful
 project ends. However, our payments processor may temporarily authorize
 your card to make sure it can be successfully charged.</p>
@@ -1954,8 +1974,7 @@ Kickstarter account linked to one of them.</p>
 <p>If you’re still unsure about the charges coming from Kickstarter, <a
 href="https://help.kickstarter.com/hc/en-us/requests/new">please get in
 touch with our Support team</a>.</p>
-<p>​I’m having trouble authenticating my pledge</p>
-<p>​</p>
+<p>I’m having trouble authenticating my pledge</p>
 <p>Strong Customer Authentication (SCA), which is part of PSD2, has gone
 into effect for some countries in the European Economic Area, as of
 September 14, 2019. SCA requires additional authentication for some
@@ -2029,7 +2048,6 @@ a <a
 href="https://help.kickstarter.com/hc/en-us/articles/360011239834-How-to-message-a-project-creator">direct
 message</a>. This also applies to posting personal information about the
 creator or other backers.</p>
-<p>​</p>
 <h3 id="how-can-i-find-interesting-projects-to-back">How can I find
 interesting projects to back?</h3>
 <p>There are thousands of projects live on Kickstarter at any time, and
@@ -2043,21 +2061,16 @@ you, those that are taking off or on the home stretch, fresh favorites,
 and projects near you. The homepage also provides links to our open
 calls, <a href="https://thecreativeindependent.com/">The Creative
 Independent interviews</a>, and <a
-href="https://updates.kickstarter.com/">updates from
-Kickstarter</a>.</li>
-<li>​</li>
+href="https://updates.kickstarter.com/">updates from Kickstarter</a>.
+-</li>
 <li>At the top of our homepage, you can hover over the categories in the
 navigation bar to see every subcategory, as well as category-specific
 featured projects, to help you explore the diverse projects available on
-Kickstarter.</li>
-<li>​</li>
-<li>​</li>
+Kickstarter. - -</li>
 <li><a href="https://www.kickstarter.com/discover">Discover:</a> When
 you hover over ‘Discover’ in the navigation bar you’ll be able to easily
 narrow your search to projects that are part of our open calls, from
-spotlighted creators, or subjects that are on our radar.</li>
-<li>​</li>
-<li>​</li>
+spotlighted creators, or subjects that are on our radar. - -</li>
 <li><a
 href="https://www.kickstarter.com/discover/advanced?ref=faq-backer_find">Advanced
 Search</a>: As a starting point we’ll show you all projects on
@@ -2067,30 +2080,23 @@ To explore projects that are more relevant to your interests - whether
 that’s illustration projects near you, or bacon-themed projects in New
 York - you can use our <a
 href="https://help.kickstarter.com/hc/en-us/articles/115005066253-How-does-Advanced-Search-work">Advanced
-Search</a> feature.</li>
-<li>​</li>
-<li>​</li>
+Search</a> feature. - -</li>
 <li><a
 href="https://www.kickstarter.com/recommendations?ref=faq-backer_find">The
 Recommendations Page</a>: This is a personalized hub of projects that we
 think you might like, based on your backing and browsing history on
-Kickstarter.</li>
-<li>​</li>
-<li>​</li>
+Kickstarter. - -</li>
 <li><a
 href="https://www.kickstarter.com/newsletters?ref=faq-backer_find">Our
 Newsletters</a>: We have several newsletters that you can subscribe to
 and receive emails about projects you care about. We have a newsletter
 for projects we love, projects we think you’ll love, and
-category-specific newsletters.</li>
-<li>​</li>
-<li>​</li>
+category-specific newsletters. - -</li>
 <li><a
 href="https://www.kickstarter.com/profile/following">Following</a>: You
 can follow your favorite Kickstarter creators to see what projects they
-back, you will also be notified when they launch a new campaign.</li>
-<li>​</li>
-<li>​</li>
+back, you will also be notified when they launch a new campaign. -
+-</li>
 <li><a href="https://www.instagram.com/kickstarter/">Instagram</a>, <a
 href="https://twitter.com/kickstarter">X (formerly Twitter)</a> &amp; <a
 href="https://www.tiktok.com/@kickstarter">TikTok</a>: We regularly
@@ -2132,7 +2138,7 @@ Here you’ll see a button to follow them.</li>
 href="https://www.kickstarter.com/profile/following/find_creators">find
 creators</a> to follow for projects you’ve already backed in your
 profile settings.</p>
-<p>​Looking for information on following creators through the Kickstarter
+<p>Looking for information on following creators through the Kickstarter
 app? <a
 href="https://help.kickstarter.com/hc/en-us/articles/360043244853-How-do-I-follow-creators-through-the-app-">Visit
 this article</a>.</p>
@@ -2393,7 +2399,7 @@ you below.</p>
 <p>If your question isn’t addressed here, please <a
 href="https://help.kickstarter.com/hc/en-us/requests/new">reach out to
 our Support team</a>.</p>
-<p>​How do I Late Pledge to a campaign that has ended?</p>
+<p>How do I Late Pledge to a campaign that has ended?</p>
 <p>To Late Pledge from your desktop:</p>
 <ul>
 <li>Head to the project page and click the “Back this project” button,
@@ -2447,17 +2453,17 @@ taken immediately for your pledge.</li>
 <p>*Please note: To enable late pledging through the Kickstarter app,
 you will first need to make sure that you have updated to the latest
 version of the app.</p>
-<p>​Which payment methods can I use for a Late Pledge?</p>
+<p>Which payment methods can I use for a Late Pledge?</p>
 <p>You can use the <a
 href="https://help.kickstarter.com/hc/en-us/articles/115005066433-What-forms-of-payment-can-I-use-to-make-a-pledge">same
 payment methods</a> for a Late Pledge as you would when pledging to a
 live campaign. However, it’s important to note that SEPA will not be
 available for Late Pledges.</p>
-<p>​Why was I charged immediately for a Late Pledge?</p>
+<p>Why was I charged immediately for a Late Pledge?</p>
 <p>Unlike pledging to a live campaign, when Late Pledging to a project
 that has already ended successfully, the payment will be taken
 immediately and the funds sent to the creator in a new payout.</p>
-<p>​Why are some Late Pledge rewards priced higher than those available
+<p>Why are some Late Pledge rewards priced higher than those available
 during the campaign?</p>
 <p>Creators will often offer lower prices for their rewards during their
 campaign. This is usually treated as an early bird or introductory
@@ -2466,32 +2472,32 @@ better reflects their plans after their project ends.</p>
 <p>We give creators the option to increase the price of their rewards
 for Late Pledging, should they wish to change the price after their
 campaign ends.</p>
-<p>​Will Late Pledging to a project give me access to backer-only updates
+<p>Will Late Pledging to a project give me access to backer-only updates
 and commenting?</p>
 <p>Yes! When you pledge via Late Pledges you are now successfully a part
 of the project, and you’ll have access to the project page in the same
 way as all other backers. This includes viewing backer-only updates and
 posting comments along with everyone else who helped to bring this
 project to life.</p>
-<p>​Can I pledge to a project a second time, or change my original
+<p>Can I pledge to a project a second time, or change my original
 pledge, with Late Pledges?</p>
 <p>Backers can only pledge to a project once on Kickstarter and will not
 be able to edit their original pledge after a project ends. If you
 already pledged to a project while it was live, it unfortunately won’t
 be possible to pledge a second time or change your reward selection
 through Late Pledging.</p>
-<p>​If my original pledge is dropped, can I pledge again with Late
+<p>If my original pledge is dropped, can I pledge again with Late
 Pledge?</p>
 <p>Yes! If we were unable to collect payment for your original pledge
 and your pledge was dropped from the project, you can now re-join the
 project through Late Pledges.</p>
-<p>​Can I cancel or modify a Late Pledge?</p>
+<p>Can I cancel or modify a Late Pledge?</p>
 <p>When Late Pledging to a project, the funds are taken immediately and
 sent to the creator. As such, it won’t be possible to modify or cancel
 your pledge. If you need to cancel a Late Pledge you’ll need to <a
 href="https://help.kickstarter.com/hc/en-us/articles/360011239834-How-to-message-a-project-creator">reach
 out to the creator directly</a> to see if this is possible.</p>
-<p>​Can I use Pledge Over Time for my Late Pledge?</p>
+<p>Can I use Pledge Over Time for my Late Pledge?</p>
 <p>Unfortunately not, as payment for a Late Pledge is collected
 immediately the full amount must be paid at the point of pledging.</p>
 <h3 id="pledge-over-time-common-questions">Pledge Over Time Common
@@ -2502,7 +2508,7 @@ projects you love. By reducing the upfront cost, Pledge Over Time lets
 you back premium rewards and manage your budget more effectively. There
 are no extra fees, third-party signups, or interest-bearing loans—just a
 simple way to pledge with more flexibility.</p>
-<p>​How does Pledge Over Time work?</p>
+<p>How does Pledge Over Time work?</p>
 <p>With Pledge Over Time, you can split your pledge into 3 equal
 payments. The first charge will occur when the project ends
 successfully. The remaining 2 payments are then collected automatically
@@ -2519,7 +2525,7 @@ page</a>.</p>
 Pledges. Additionally, for projects using Kickstarter’s Pledge Manager,
 you will only be able to access this once the full amount of your pledge
 has been successfully collected.</p>
-<p>​How do I choose Pledge Over Time at checkout and what’s the
+<p>How do I choose Pledge Over Time at checkout and what’s the
 criteria?</p>
 <p>If a creator has enabled Pledge Over Time for their project, and your
 pledge total is the minimum amount, or higher, for their project’s
@@ -2570,7 +2576,7 @@ when the project ends successfully.</li>
 with the first payment taking place when the project ends
 successfully.</li>
 </ul>
-<p>​How are payments collected and when am I charged?</p>
+<p>How are payments collected and when am I charged?</p>
 <p>When you pledge using Pledge Over Time, your payment method will be
 automatically charged in 3 equal payments:</p>
 <ul>
@@ -2581,18 +2587,18 @@ time, until your full pledge amount is paid.</li>
 </ul>
 <p>This means all payments should be completed within 2 months of the
 campaign’s deadline.</p>
-<p>​Can I edit my pledge while the campaign is still live?</p>
+<p>Can I edit my pledge while the campaign is still live?</p>
 <p>Yes! You can <a
 href="https://help.kickstarter.com/hc/en-us/articles/115005126814-How-can-I-change-my-pledge-amount-or-reward-selection">edit
 your pledge amount or change your reward selection</a> at any time while
 the campaign is live. You can also change your payment plan from Pledge
 in full to Pledge Over Time, or vice versa, without the need to cancel
 and re-pledge.</p>
-<p>​Can I change my payment method for remaining charges?</p>
+<p>Can I change my payment method for remaining charges?</p>
 <p>Payment methods cannot be changed once a campaign has ended. However,
 if one of your payment attempts fails, you can update your payment
 method for the remainder of your charges (see next question).</p>
-<p>​What happens if a payment fails?</p>
+<p>What happens if a payment fails?</p>
 <p>If a payment attempt fails, Kickstarter will notify you to fix your
 payment within 7 days for charge 1, and 14 days for charges 2 and 3. If
 you don’t fix a payment in time, any payments you’ve already made may be
@@ -2602,14 +2608,14 @@ be up to the creator’s discretion.</p>
 pledge refunded, you’ll need to <a
 href="https://help.kickstarter.com/hc/en-us/articles/360011239834-How-to-message-a-project-creator">reach
 out to the creator</a> directly.</p>
-<p>​I selected Pledge Over Time for a project, when can I access the
+<p>I selected Pledge Over Time for a project, when can I access the
 pledge manager?</p>
 <p>For projects using Kickstarter’s Pledge Manager, you will be able to
 access this after all charges are complete. We require creators to keep
 their project’s pledge manager open for a minimum of 3 weeks for all
 backers, as such you will have at least 3 weeks to complete this once
 the full amount of your pledge has been collected successfully.</p>
-<p>​Why should I select to use Pledge Over Time for my pledge?</p>
+<p>Why should I select to use Pledge Over Time for my pledge?</p>
 <ul>
 <li>More flexibility: Spread out payments instead of paying all at
 once.</li>
@@ -2638,7 +2644,7 @@ Kickstarter we recommend reaching out to the creator directly. You can
 find the steps for contacting a project creator in <a
 href="https://help.kickstarter.com/hc/en-us/articles/360011239834-How-to-message-a-project-creator">this
 help center article</a>.</p>
-<p>​I pledged via a link on an ended project page but it isn’t showing in
+<p>I pledged via a link on an ended project page but it isn’t showing in
 my Backed projects?</p>
 <p>To be recognized as a backer of a project on Kickstarter, you must
 have either pledged by clicking the green “Back this project” button or
@@ -2679,7 +2685,7 @@ messaging.</li>
 href="https://help.kickstarter.com/hc/en-us/articles/360011239834-How-to-message-a-project-creator">here</a>.</li>
 <li>If available, you can try reaching out to them via their own website
 or social media pages.</li>
-<li>​You can check if the creator might have added links to these in
+<li>You can check if the creator might have added links to these in
 their creator bio.</li>
 </ul>
 <h3 id="what-does-the-remind-me-button-do">What does the “Remind me”
@@ -2718,24 +2724,24 @@ card, such as a prepaid card.</p>
 <p>Remember: Backers are only charged for a pledge after a project
 reaches its deadline and it is successfully funded. If a project doesn’t
 reach its goal, backers are not charged.</p>
-<p>​If we are experiencing difficulty collecting your pledge, please
+<p>If we are experiencing difficulty collecting your pledge, please
 consult <a
 href="https://help.kickstarter.com/hc/en-us/articles/115005133293-A-project-I-m-backing-just-succeeded-but-my-pledge-was-declined-What-do-I-need-to-do-next-">this
 article</a> for steps on how to fix the payment.</p>
-<p>​Can I pledge with PayPal?</p>
+<p>Can I pledge with PayPal?</p>
 <p>We do not currently support PayPal as a payment or account set up
 method. To pledge towards a project on Kickstarter, you will need to use
 a valid debit or credit card.</p>
-<p>​Can I pay for a pledge with a check, or send cash by mail?</p>
+<p>Can I pay for a pledge with a check, or send cash by mail?</p>
 <p>In order to be counted as a backer on Kickstarter, you will need to
 pledge via the site using a valid debit or credit card. If you decide to
 send funds to the creator outside of Kickstarter (cash, check, etc.),
 you will not be reflected as a backer.</p>
-<p>​Can I pledge using direct debit?</p>
+<p>Can I pledge using direct debit?</p>
 <p>Currently only backers based in Germany, pledging less than €250
 towards a German project, will have the option to use direct debit
 (SEPA) as their payment method.</p>
-<p>​Can I pledge with Buy Now, Pay Later services?</p>
+<p>Can I pledge with Buy Now, Pay Later services?</p>
 <p>We do not currently support Buy Now, Pay Later (BNPL) payment
 services. This includes, but is not limited to, services such as Klarna,
 Affirm, etc. To pledge towards a project on Kickstarter, you will need
@@ -2776,7 +2782,7 @@ and prevent the unauthorized use of your card details.</p>
 <p>You can learn more about how 3D Secure works on Stripe’s <a
 href="https://stripe.com/resources/more/3d-secure-101#what-is-3d-secure">resource
 page</a>.</p>
-<p>​Why isn’t my pledge going through at checkout?</p>
+<p>Why isn’t my pledge going through at checkout?</p>
 <p>When you make a pledge, your card issuer may require an extra
 security check (3DS authentication challenge) before the payment can be
 authorized. This step may include entering a one-time code or password,
@@ -2786,7 +2792,7 @@ or approving the transaction attempt in your banking app.</p>
 href="https://help.kickstarter.com/hc/en-us/articles/115005126434-Common-Pledge-Problems">Common
 Pledge Problems article</a> can also help you to troubleshoot your
 pledge issue.</p>
-<p>​Why is my pledge still not going through after I confirmed the 3DS
+<p>Why is my pledge still not going through after I confirmed the 3DS
 authentication challenge?</p>
 <p>This can happen for a few reasons, such as a decline from your bank,
 card limits or restrictions, or the 3DS verification step timing out
@@ -3067,7 +3073,7 @@ made.</p>
 <p>If the creator used a third-party pledge management service to
 collect information and you need to make any changes, you will need to
 contact the creator directly to request their help with this.</p>
-<p>​I need to change the shipping address but I can’t see an option to do
+<p>I need to change the shipping address but I can’t see an option to do
 so</p>
 <p>If the backer survey or pledge manager has closed and the creator has
 locked addresses, it’s likely that they are now finalizing plans to
@@ -3078,7 +3084,7 @@ href="https://help.kickstarter.com/hc/en-us/articles/360011239834-How-to-message
 them a message through Kickstarter</a>.</p>
 <p>You could also post a comment on their project page to remind them to
 check their Kickstarter message inbox for your new address.</p>
-<p>​How do I update the email address associated with my pledge?</p>
+<p>How do I update the email address associated with my pledge?</p>
 <p>If you’ve recently updated the email address linked to your
 Kickstarter account, this will now be associated with your pledge in
 each project’s backer report. However, if a creator has already
@@ -3091,7 +3097,7 @@ out to a creator directly</a> to let them know that the email address
 associated with your pledge may need to be updated. In the event that
 they are using a third-party pledge management service, they may also
 need to re-send the survey to your new email address.</p>
-<p>​<strong>Never post your full name, shipping address, telephone
+<p><strong>Never post your full name, shipping address, telephone
 number, or email address in a comment - always send this privately as a
 direct message. All comments are public and can not be
 deleted.</strong></p>
@@ -3246,7 +3252,7 @@ survey where they can request the details they need. This may include
 questions about size, color preference, flavor choice, etc, as well as
 your shipping address. Kickstarter does not collect or store your
 shipping information during the pledging process.</p>
-<p>​How do I find the backer survey or pledge manager for a project?</p>
+<p>How do I find the backer survey or pledge manager for a project?</p>
 <p>If the creator is using Kickstarter’s Pledge Manager or Backer Survey
 tool to collect information, and you’re viewing the site through a
 desktop browser, you’ll see a banner at the top of the page for any
@@ -3261,7 +3267,7 @@ locating a project’s backer survey or pledge manager within Kickstarter,
 please feel free to <a
 href="https://help.kickstarter.com/hc/en-us/requests/new">reach out to
 us</a> and we’ll be happy to help.</p>
-<p>​The link I received for a project’s backer survey or pledge manager
+<p>The link I received for a project’s backer survey or pledge manager
 isn’t working</p>
 <p>If the link you were emailed isn’t working, there’s a good chance
 that you’re clicking the link while signed in to the wrong Kickstarter
@@ -3273,7 +3279,7 @@ again.</p>
 <p>If you’re still seeing an error message, please <a
 href="https://help.kickstarter.com/hc/en-us/requests/new">reach out to
 us</a> from the account you used to pledge.</p>
-<p>​I haven’t received a backer survey or pledge manager for a project I
+<p>I haven’t received a backer survey or pledge manager for a project I
 backed. When will I get it?</p>
 <p>As with all things, creators will approach pledge management in a way
 that works best for them. Some may send a survey or launch their pledge
@@ -3294,7 +3300,7 @@ out to the creator directly</a>.</p>
 <p>Once you complete a project’s backer survey or pledge manager through
 Kickstarter, you’ll receive an email confirmation that includes a copy
 of your response.</p>
-<p>​How can I save my shipping address on Kickstarter prior to completing
+<p>How can I save my shipping address on Kickstarter prior to completing
 a backer survey or pledge manager?</p>
 <p>You can save your preferred shipping address to your account to have
 it ready to add to future backer surveys or pledge managers sent via
@@ -3310,7 +3316,7 @@ list of your saved addresses. Please note: We will create a new saved
 shipping address for you any time you add an address that isn’t already
 saved. A saved address can be deleted at any time via the Shipping
 address tab.</p>
-<p>​Can I change the shipping country for my reward?</p>
+<p>Can I change the shipping country for my reward?</p>
 <p>If the creator is using the Kickstarter Pledge Manager, and is
 collecting shipping costs through the pledge manager only, you will be
 able to change your shipping country. This is provided the new country
@@ -3323,7 +3329,7 @@ country through Kickstarter. If this is the case and you need to change
 your address to a different country, please <a
 href="https://help.kickstarter.com/hc/en-us/articles/360011239834-How-to-message-a-project-creator">contact
 the creator</a> to see if this is possible.</p>
-<p>​<strong>Never post your full name, shipping address, telephone
+<p><strong>Never post your full name, shipping address, telephone
 number, or email address in a comment - always send this privately as a
 direct message. All comments are public and can not be
 deleted.</strong></p>
@@ -3380,7 +3386,7 @@ expect them to bring it to a satisfying conclusion for their backers.
 This includes letting backers know what it is that is preventing them
 from fulfilling, and how the funds they raised on Kickstarter were
 used.</p>
-<p>​Can I get a refund?</p>
+<p>Can I get a refund?</p>
 <p>The funds that you pledged to a project went directly to the creator
 to help them with bringing their creative idea to life. If the creator
 has already used the funds to pay for project costs, they may not be in
@@ -3388,7 +3394,7 @@ a position to offer refunds.</p>
 <p>Remember, backing a project on Kickstarter is not the same as buying
 an existing item in a store, and as such receiving a reward in return
 for pledging is not guaranteed.</p>
-<p>​*Note: These terms went into effect on January 1, 2025, and apply to
+<p>*Note: These terms went into effect on January 1, 2025, and apply to
 all projects launched on or after that date. At the bottom of the Terms
 of Use page you can find versions of our Terms of Use from 2012 to the
 present. The October 2012 terms only apply to projects launched on or
@@ -3628,7 +3634,7 @@ your reward, can be exciting. However, it’s important to remember that
 when you decide to pledge towards a project on Kickstarter you are not
 purchasing, or pre-ordering, an existing item—you are helping to create
 something new.</p>
-<p>​The estimated delivery date has passed</p>
+<p>The estimated delivery date has passed</p>
 <p>When a creator is building their project on Kickstarter, they are
 required to set an estimated delivery date. This date is intended as a
 goal for when the creator hopes to start shipping rewards, and should
@@ -3932,7 +3938,7 @@ information for their reward items, and let us know where the rewards
 will be shipping from. This information enables Kickstarter to determine
 how much tax each backer is responsible to pay to ensure compliance with
 applicable tax regulations.</p>
-<p>​Why is there a tariff surcharge on my order?</p>
+<p>Why is there a tariff surcharge on my order?</p>
 <p>To help creators cover additional costs as a result of the U.S.
 import tariffs, we’ve made it possible for creators to add a tariff
 surcharge to their pledge manager. By being able to offset rising costs,
@@ -4008,19 +4014,19 @@ future proceeds to charity on your project page.</p>
 at <a
 href="https://www.kickstarter.com/rules?ref=faq_creator_hownonprofit">Our
 Rules</a> before getting started.</p>
-<p>​Can I make a donation to a charity?</p>
+<p>Can I make a donation to a charity?</p>
 <p>Up to 10% of your campaign funds can be donated to charity. You are
 welcome to list this as a percentage or amount, however the amount must
 be capped at 10% (e.g. If your goal is $1,000, you can say you’ll donate
 $100). Please note that this must be disclosed at the time of
 submission.</p>
 <p>Reward items from your project can also be donated to charity.</p>
-<p>​Are there any restrictions for who can receive a donation?</p>
+<p>Are there any restrictions for who can receive a donation?</p>
 <p>Donations must be in the spirit of charity, with some connection to
 your project. While the charity does not need to be an official
 nonprofit or 501 (c)(3), it must not cross into personal fundraising,
 such as covering expenses or paying a bill.</p>
-<p>​Are pledges tax-deductible?</p>
+<p>Are pledges tax-deductible?</p>
 <p>Pledges on Kickstarter are generally not tax-deductible. However,
 some projects started by or with a 501 (c)(3) organization may offer tax
 deductions. If so, this would be mentioned on their project page.</p>
@@ -4030,12 +4036,12 @@ are tax deductible should be able to provide the necessary information.
 We recommend <a
 href="https://help.kickstarter.com/hc/en-us/articles/360011239834-How-to-message-a-project-creator">reaching
 out to the creator directly</a> for more details.</p>
-<p>​Please note: Kickstarter cannot provide advice about <a
+<p>Please note: Kickstarter cannot provide advice about <a
 href="https://www.kickstarter.com/help/taxes">taxes</a>, including how
 to provide receipts evidencing any tax deductibility of pledges.
 Creators should contact a lawyer or financial professional for any
 tax-related questions.</p>
-<p>​If you’re part of a nonprofit organization that’s considering using
+<p>If you’re part of a nonprofit organization that’s considering using
 Kickstarter, we’ve outlined a few case studies and best practices over
 on our <a
 href="https://medium.com/kickstarter/nonprofits-on-kickstarter-how-to-connect-with-your-community-to-bring-new-ideas-to-life-edc6ebc73052">blog</a>.</p>
@@ -4058,12 +4064,11 @@ currency when browsing projects. However, pledges will always be <a
 href="https://help.kickstarter.com/hc/en-us/articles/115005126634-I-pledged-to-an-international-project-What-currency-will-my-pledge-be-collected-in-">collected
 in the project’s native currency</a>, not in a backer’s preferred
 display currency.</p>
-<p>​*For projects launching from <a
+<p>*For projects launching from <a
 href="https://help.kickstarter.com/hc/en-us/articles/360051490033">Denmark,
 Norway, Sweden, Switzerland, and Poland</a>, creators now have the
 option to choose whether to run their project in their country’s native
 currency, or in Euros.</p>
-<p>​</p>
 <h3 id="can-i-launch-my-project-on-multiple-platforms">Can I launch my
 project on multiple platforms?</h3>
 <p>Running a successful project requires a lot of dedicated time and
@@ -4120,10 +4125,10 @@ Kickstarter.</p>
 <p>✓: Generally may launch and manage up to 2 unfulfilled projects back
 to back</p>
 <p>X: Projects may not involve hardware or complex manufacturing</p>
-<p>​Publishing and Comics Creators:</p>
+<p>Publishing and Comics Creators:</p>
 <p>✓: Generally may launch and manage up to 6 unfulfilled projects back
 to back</p>
-<p>​Creators in all other categories:</p>
+<p>Creators in all other categories:</p>
 <p>✓: Generally may launch and manage up to 3 unfulfilled projects back
 to back in their respective categories (e.g., Games, Food, Dance,
 etc.)</p>
@@ -4182,16 +4187,16 @@ reward should show as available again.</p>
 is live, but also want to make it available as a Late Pledge, we
 recommend setting it to start “When my campaign launches”, and to end
 “Beyond the end of my campaign”.</p>
-<p>​Need to edit a reward? Take a look at our <a
+<p>Need to edit a reward? Take a look at our <a
 href="https://help.kickstarter.com/hc/en-us/articles/115005138873-Can-I-edit-my-rewards-after-I-ve-launched-my-project-">“Can
 I edit my rewards after I’ve launched my project?”</a> for more
 information on the changes you can and can’t make while your project is
 live.</p>
 <h5 id="further-reading">Further reading:</h5>
-<h5 id="how-do-i-add-rewards-to-my-project">​<a
+<h5 id="how-do-i-add-rewards-to-my-project"><a
 href="https://help.kickstarter.com/hc/en-us/articles/360053598973">How
 do I add rewards to my project?</a></h5>
-<h5 id="what-can-be-offered-as-a-reward">​<a
+<h5 id="what-can-be-offered-as-a-reward"><a
 href="https://help.kickstarter.com/hc/en-us/articles/14048557449499">What
 can be offered as a reward?</a></h5>
 <h3 id="can-i-share-my-project-before-launch">Can I share my project
@@ -4218,7 +4223,6 @@ page and click the toggle in the modal to disable the URL.</p>
 <p>When sharing is disabled, any preview URLs you have distributed will
 no longer lead to your preview page. However, once your project has
 launched, your preview link will redirect to your live campaign.</p>
-<p>​</p>
 <p>Additionally, you can also <a
 href="https://help.kickstarter.com/hc/en-us/articles/360034769114-Setting-up-your-project-s-Pre-Launch-Page">set
 up a Pre-launch page</a> for your project. A Pre-launch page is a great
@@ -4438,7 +4442,7 @@ created using headings added to your project’s story.</p>
 text and choose “Heading” from the dropdown menu. When a heading is
 added this will automatically become part of the interactive table of
 contents, located in the left-hand sidebar of your project page.</p>
-<p>​How do I share a direct link to a section of my project’s story?</p>
+<p>How do I share a direct link to a section of my project’s story?</p>
 <p>When your project is live, you can link to a specific section of your
 project page by following the below steps:</p>
 <ul>
@@ -4451,7 +4455,7 @@ story.</li>
 </ul>
 <p>Please note: This feature only works on desktop and mobile web. It is
 not currently supported on the Kickstarter mobile app.</p>
-<p>​Can I generate a direct link to a section of my project’s story,
+<p>Can I generate a direct link to a section of my project’s story,
 ahead of launching?</p>
 <p>To generate a link to a section of your project’s story before
 launching, you can do so by previewing your project page and following
@@ -4466,7 +4470,7 @@ look something like this:</p>
 href="https://www.kickstarter.com/projects/creatorname/project-name#h:Section">kickstarter.com</a></p>
 <p>Once your project launches, anyone clicking this link will be
 automatically taken to the specific section of your project’s story.</p>
-<p>​Can I use an image for a section heading?</p>
+<p>Can I use an image for a section heading?</p>
 <p>Yes! To turn an image into a section header within your project
 description, select the image in the editor and choose “Use image as
 section heading” from the options that appear above it. Next, add the
@@ -4474,8 +4478,8 @@ section heading text and click the check icon to save. When viewing your
 project you’ll see the heading text in the table of contents in the
 left-hand sidebar of your project page, and clicking on this will
 navigate you to the header image.</p>
-<p>​Further reading:</p>
-<p>​<a
+<p>Further reading:</p>
+<p><a
 href="https://help.kickstarter.com/hc/en-us/articles/115005128534-How-do-I-include-images-or-other-media-in-my-project-description-and-updates">How
 do I include images or other media in my project description and
 updates?</a></p>
@@ -4503,17 +4507,17 @@ deadline.</p>
 <p>Please note: Late Pledges need to be enabled while your project is in
 draft or while your campaign is still live. After your campaign has
 ended it will no longer be possible to enable Late Pledges.</p>
-<p>​What are the fees for Late Pledges?</p>
+<p>What are the fees for Late Pledges?</p>
 <p>The fees collected on Late Pledges will be the same as those
 collected on original campaign pledges. Kickstarter will collect a 5%
 fee, plus a payment processing fee of roughly 3-5%.</p>
-<p>​How long can I accept Late Pledges for?</p>
+<p>How long can I accept Late Pledges for?</p>
 <p>How long you wish to accept Late Pledges for is entirely up to you.
 However, we will recommend that you end Late Pledges if your project
 hasn’t received any Late Pledges for 30 days.</p>
 <p>After ending Late Pledges for a reward it won’t be possible to
 re-enable.</p>
-<p>​How do I end Late Pledges?</p>
+<p>How do I end Late Pledges?</p>
 <p>When you’re ready to end Late Pledges you can do so on the Rewards
 tab of your project editor. The editor can be accessed by selecting
 “Build campaign” from the creator tools menu.</p>
@@ -4546,12 +4550,12 @@ dashboard</a> and <a
 href="https://help.kickstarter.com/hc/en-us/articles/115005135894-How-can-I-use-the-backer-export-">backer
 report</a> to track a project’s fulfillment progress after the campaign
 funds.</p>
-<p>​Before you begin to create your reward tiers and add-ons, you’ll
+<p>Before you begin to create your reward tiers and add-ons, you’ll
 first need to itemize all the rewards you plan to offer. You can find
 the steps for how to do this in our <a
 href="https://help.kickstarter.com/hc/en-us/articles/25590074600603-How-do-I-itemize-my-rewards">“How
 do I itemize my rewards?”</a> article.</p>
-<p>​Reward tiers</p>
+<p>Reward tiers</p>
 <p>When ready, you can begin to create your reward tiers for your
 project. Most creators offer 3-10 reward tiers, which can be physical
 items, digital rewards, experiences, or a combination.</p>
@@ -4598,14 +4602,14 @@ project they’ll see this one listed prominently at the top. Please note
 that you can only feature one reward tier at a time. When “Feature” is
 clicked on a second reward tier this will replace any previously
 featured rewards.</p>
-<p>​Pledging without a reward</p>
+<p>Pledging without a reward</p>
 <p>All projects on Kickstarter include the option to pledge without a
 reward. This allows backers to contribute to your campaign at any amount
 simply because they believe in your idea. This tier defaults to an
 amount based on the project’s location, for example $10 for US projects,
 although backers are able to edit the amount they wish to pledge to
 their preference.</p>
-<p>​Add-ons</p>
+<p>Add-ons</p>
 <p>If you have extra rewards that you’d like to offer outside of your
 tiers, you can manage these via the ‘Add-ons’ option.</p>
 <ul>
@@ -4648,7 +4652,7 @@ shipped to the destination country they selected for their main reward.
 For example, if a backer selects a main reward to be shipped to Canada,
 they won’t see any add-ons that have been restricted to the United
 States.</p>
-<p>​How do I set a reward to be available for local pick-up?</p>
+<p>How do I set a reward to be available for local pick-up?</p>
 <p>It is not possible for a reward to be available for both shipping and
 local pick-up. To set a reward for local pick-up you will need to create
 a separate reward tier or add-on, and under the ‘Shipping’ section for
@@ -4662,7 +4666,7 @@ pick-up only)”.</p>
 in-person pick-up from a specific location, only digital add-ons and
 add-ons with the exact same pick-up location will be available to
 include in their pledge.</p>
-<p>​Can I import rewards from another project?</p>
+<p>Can I import rewards from another project?</p>
 <p>Yes! When creating a new project, you can choose to import rewards
 from one of your previous projects. To do so, head to the Rewards tab of
 your project editor and follow the steps below:</p>
@@ -4692,16 +4696,16 @@ project.</p>
 <p>Is there a limit to how many rewards I can include on my project?</p>
 <p>Yes, there is a limit of 100 Reward tiers and 100 Add-ons per
 project.</p>
-<p>​Need to edit a reward? Take a look at our <a
+<p>Need to edit a reward? Take a look at our <a
 href="https://help.kickstarter.com/hc/en-us/articles/115005138873-Can-I-edit-my-rewards-after-I-ve-launched-my-project-">“Can
 I edit my rewards after I’ve launched my project?”</a> for more
 information on the changes you can and can’t make while your project is
 live.</p>
-<p>​Further reading:</p>
-<p>​<a
+<p>Further reading:</p>
+<p><a
 href="https://help.kickstarter.com/hc/en-us/articles/14048557449499">What
 can be offered as a reward?</a></p>
-<p>​<a
+<p><a
 href="https://help.kickstarter.com/hc/en-us/articles/14048704843035">Can
 I schedule a reward or limit the quantity?</a></p>
 <h3 id="how-do-i-add-subtitles-and-captions-to-my-videos">How do I add
@@ -4747,13 +4751,13 @@ following:</p>
 <ul>
 <li>Will your rewards be ready to ship in time for your estimated
 delivery date?</li>
-<li>​Expect the unexpected. Build a buffer for manufacturing and shipping
+<li>Expect the unexpected. Build a buffer for manufacturing and shipping
 costs into your estimates. By under promising you have the opportunity
 to over deliver, should you be ready to ship ahead of the set
 estimate.</li>
 <li>Have a rough estimate of the size, dimensions, and weight of your
 rewards</li>
-<li>​Shipping rates are generally dependent on the weight and dimensions
+<li>Shipping rates are generally dependent on the weight and dimensions
 of the package you’re shipping, and may be subject to change. Some
 things to consider could include the type of packaging and shipping
 material you might use, how that might affect the weight and dimensions
@@ -4762,7 +4766,7 @@ also might want to seek out shipping quotes from a number of providers
 to find the best one for you.</li>
 <li>Have a rough estimate of the size, dimensions, and weight of your
 add-ons*</li>
-<li>​If you will be offering add-ons, we recommend gathering estimates
+<li>If you will be offering add-ons, we recommend gathering estimates
 for the cost of shipping these items, both individually and when grouped
 in with other rewards. When setting up your add-ons you will also have
 the option to add additional shipping for each item, if it needs it. For
@@ -4770,19 +4774,19 @@ example, if the main reward tier is a copy of your book with a shipping
 cost of $5, and one of your add-on items is a poster, research how much
 more shipping these two items together would be.</li>
 <li>Research international shipping rates</li>
-<li>​We recommend researching any additional costs or fees involved with
+<li>We recommend researching any additional costs or fees involved with
 shipping items abroad. Take these into account when planning the cost of
 each reward and shipping it.</li>
 <li>Have you charged your backers the correct amount for shipping?</li>
-<li>​Will the backer be responsible for covering customs fees associated
+<li>Will the backer be responsible for covering customs fees associated
 with shipping their reward abroad? If so, make this clear in the reward
 description and in your project description.</li>
 <li>Building some flexibility into your shipping budget for the
 unexpected</li>
-<li>​Expect surprises. Shipping rates can fluctuate based on season, so
+<li>Expect surprises. Shipping rates can fluctuate based on season, so
 you’ll want to make sure to build this into your plan and budget.</li>
 <li>Consider your environmental impact</li>
-<li>​We encourage all creators to take into account the best practices
+<li>We encourage all creators to take into account the best practices
 for sustainable fulfillment and distribution of their rewards. For more,
 head to our <a
 href="https://www.kickstarter.com/environment#sustainable-fulfillment-and-distribution">Environmental
@@ -4800,14 +4804,14 @@ href="https://www.kickstarter.com/help/resources#fulfillment">Resources
 page</a> for more tips on shipping and fulfillment in general.</p>
 <p>Shipping Calculators</p>
 <p><a href="https://postcalc.usps.com/">USPS</a></p>
-<p>​<a
+<p><a
 href="https://wwwapps.ups.com/ctc/request?loc=en_US&amp;WT.svl=SubNav">UPS</a></p>
-<p>​<a
+<p><a
 href="https://www.fedex.com/ratefinder/home?cc=US&amp;language=en&amp;link=1&amp;lid=//ship/Pack+Rates+Corp">FedEx</a></p>
-<p>​<a href="http://dct.dhl.com/">DHL</a></p>
-<p>​<a
+<p><a href="http://dct.dhl.com/">DHL</a></p>
+<p><a
 href="https://www.stamps.com/rates/international/">Stamps.com</a></p>
-<p>​<a
+<p><a
 href="https://www.endicia.com/Apps/dimension-weight-calculator/index.html">Endicia</a></p>
 <p>If the item hasn’t yet been produced or the design hasn’t been
 finalized, it’ll be a bit more difficult to predict how much it will
@@ -4846,12 +4850,12 @@ promote their projects.</p></li>
 categories, <a
 href="https://help.kickstarter.com/hc/en-us/requests/new">get in touch
 with us</a>.</p>
-<p>​If I choose a subcategory, will my project also show up in the main
+<p>If I choose a subcategory, will my project also show up in the main
 category?</p>
 <p>Of course! Thinking about creating a documentary film? If so, you can
 put it in the ‘Documentary’ subcategory and your project will appear on
 both the ‘Documentary’ and ‘Film &amp; Video’ pages.</p>
-<p>​Can I choose more than one category for my project?</p>
+<p>Can I choose more than one category for my project?</p>
 <p>On the Basics tab of your project you will have the option to add a
 second category and subcategory. However, this second category won’t
 appear on your project page or affect how your project appears in search
@@ -4872,7 +4876,7 @@ URL.</p>
 or update, click the green arrow in either the top left or bottom right
 corners of the media to insert a new paragraph and continue adding
 content.</p>
-<p>​Image specifications</p>
+<p>Image specifications</p>
 <p>Images must be 50MB or less. We accept most major image formats*, but
 for best results upload one of our recommended file types: JPEG, PNG, or
 GIF. It’s best to scale your images to 700px or higher before uploading
@@ -4924,7 +4928,7 @@ to host a livestream</a>.</p>
 <p>It is important to note, however, that a project description can not
 be edited after the campaign ends, and it won’t be possible to edit an
 update after it is published.</p>
-<p>​Can I add alternative text to images?</p>
+<p>Can I add alternative text to images?</p>
 <p>Yes! When uploading an image to your project description or in an
 update, you will have the option to enter alternative text (alt text).
 This can be used to write a short description of the image, for example,
@@ -4937,7 +4941,7 @@ alternative” from the options that appear above it. However, please note
 that after a campaign ends this will no longer be possible.</p>
 <p>For images added to a project update, you will only have 24 hours
 after publishing to make any adjustments, such as adding alt text.</p>
-<p>​Can I embed a YouTube short?</p>
+<p>Can I embed a YouTube short?</p>
 <p>Yes! To embed a YouTube short, you simply need to replace the
 “shorts/” part of the URL with “watch?v=”.</p>
 <p>For example, if the URL of your YouTube short is <a
@@ -4948,7 +4952,7 @@ can embed it.</p>
 <p>If you encounter any issues embedding your YouTube short please <a
 href="https://help.kickstarter.com/hc/en-us/requests/new">contact our
 Support team</a> for help.</p>
-<p>​How do I replace or remove media on my project?</p>
+<p>How do I replace or remove media on my project?</p>
 <p>To replace or delete your project image or project video: On the
 Basics tab, click the ‘up’ arrow underneath the image or video, and
 upload your new file. To delete either, click the trash can icon
@@ -4958,10 +4962,10 @@ to delete the chosen medie.</p>
 tab, click on the image you want to delete so that it is highlighted in
 green. To delete it, click either delete or backspace.</p>
 <p>Further reading:</p>
-<p>​<a
+<p><a
 href="https://help.kickstarter.com/hc/en-us/articles/50023436957595-How-do-I-add-a-table-of-contents-to-my-project-s-story">How
 do I add a table of contents to my project’s story?</a></p>
-<p>​<a
+<p><a
 href="https://help.kickstarter.com/hc/en-us/articles/360013033694-How-do-I-post-a-project-update-">How
 do I post a project update?</a></p>
 <h3 id="how-do-i-itemize-my-rewards">How do I itemize my rewards?</h3>
@@ -5071,7 +5075,6 @@ you are offering bowls and cups, you can title your items “Bowl” and
 “Cup,” instead of “Unique, Colorful Ceramics Bowl” and “Unique, Colorful
 Ceramics Cup”.</p>
 <p>These past projects provide a great example of itemized rewards:</p>
-<p>​</p>
 <ul>
 <li><a
 href="https://www.kickstarter.com/projects/claireaspiller/a-guide-to-owls/rewards">A
@@ -5292,7 +5295,7 @@ than 5120 MB.</p>
 href="https://www.kickstarter.com/help/handbook/your_story?ref=faq_creator_video">Creator
 Handbook</a> to learn more about telling your story, and watch our
 tutorial for tips on how to make a great project video.</p>
-<p>​Do I also need to add a ‘Discovery Mode’ video?</p>
+<p>Do I also need to add a ‘Discovery Mode’ video?</p>
 <p>A ‘Discovery Mode’ video isn’t a requirement, but to help backers
 discover your project on our iOS and Android apps we recommend adding a
 short, mobile-friendly video in addition to your project video. These
@@ -5301,7 +5304,7 @@ videos will appear in a dedicated feed within the app.</p>
 project editor and should be a MOV, MPEG, AVI, MP4, 3GP, WMV, or FLV,
 with a 9:16 aspect ratio (vertical). The video should be no larger than
 5120 MB.</p>
-<p>​What are some best practices for my ‘Discovery Mode’ video?</p>
+<p>What are some best practices for my ‘Discovery Mode’ video?</p>
 <p>We recommend keeping this video short and simple. Think of it as a
 one-on-one moment with your audience. We suggest using real people
 holding or talking about your project, instead of a highly produced edit
@@ -5516,7 +5519,7 @@ audience of a reward to select backers only, you will be creating a
 Secret Reward. This reward could be for folks who follow you on social
 media, subscribe to your Patreon, or those who have supported you on
 Kickstarter since the start.</p>
-<p>​How do I create a Secret Reward?</p>
+<p>How do I create a Secret Reward?</p>
 <p>To set a reward as a Secret Reward, simply choose “Select backers
 only (Secret Reward)” for ‘Audience’ under the ‘Availability’ section
 when creating the reward. You can set both reward tiers and add-ons to
@@ -5535,12 +5538,12 @@ reward will be visible to them.</p>
 account in order to view and pledge to a Secret Reward. At this time
 Secret Rewards are only available when pledging via desktop or mobile
 web.</p>
-<p>​What can Secret Rewards be used for?</p>
+<p>What can Secret Rewards be used for?</p>
 <p>Secret Rewards can be used to offer a special reward to only a select
 group of people. You may want to create a reward tier for your social
 media followers or newsletter subscribers, or as a special bulk reward
 tier for retail backers.</p>
-<p>​What’s the difference between a Secret Reward Tier and a Secret
+<p>What’s the difference between a Secret Reward Tier and a Secret
 Add-On?</p>
 <p>A Secret Reward Tier is a reward tier that will be hidden from your
 public campaign page and can only be accessed by backers who have the
@@ -5552,17 +5555,17 @@ Secret Reward will have its own unique link and will only be available
 to backers who access your project page via this link.</p>
 <p>Please note that a backer must first select a base reward tier in
 order to include any add-ons in their pledge.</p>
-<p>​Can I add a Secret Reward to my Late Pledges or Kickstarter Pledge
+<p>Can I add a Secret Reward to my Late Pledges or Kickstarter Pledge
 Manager?</p>
 <p>At this time, Secret Rewards can only be made available while a
 campaign is live. Secret Rewards cannot be added to the Kickstarter
 Pledge Manager or offered as a Late Pledge reward.</p>
-<p>​Is it possible to change the availability of a Secret Reward?</p>
+<p>Is it possible to change the availability of a Secret Reward?</p>
 <p>Once a reward is created as a Secret Reward it won’t be possible to
 change this. Instead, we recommend duplicating the reward and making
 sure the availability settings for the new reward are set to “All
 backers”.</p>
-<p>​Will backers with one Secret Reward link be able to access all Secret
+<p>Will backers with one Secret Reward link be able to access all Secret
 Rewards?</p>
 <p>No, each Secret Reward will have a unique link. If your project
 features multiple Secret Rewards, backers will only be able to see the
@@ -5697,10 +5700,10 @@ keep your add-ons connected to the project you’re bringing to life.</p>
 create add-ons for the sake of it, only to discover later that you’re
 overcommitted.</p>
 <p>Further reading:</p>
-<p>​<a
+<p><a
 href="https://help.kickstarter.com/hc/en-us/articles/360053598973">How
 do I add rewards to my project?</a></p>
-<p>​<a
+<p><a
 href="https://help.kickstarter.com/hc/en-us/articles/14048704843035">Can
 I schedule a reward or limit the quantity?</a></p>
 <h3 id="what-does-estimated-delivery-date-mean">What does estimated
@@ -5941,8 +5944,6 @@ still being worked on. We recommend sharing this information with your
 backers through regular <a
 href="https://help.kickstarter.com/hc/en-us/articles/360013033694-How-do-I-post-a-project-update-">project
 updates</a> to keep them up to date on your project’s progress.</p>
-<p>​</p>
-<p>​</p>
 <p>*This feature is currently only available for projects launching in
 the following subcategories: Product Design, Toys, Gaming Hardware, 3D
 Printing, Camera Equipment, DIY Electronics, Fabrication Tools, Flight,
@@ -6080,14 +6081,14 @@ page. We recommend adding a section to your project page to let backers
 know that shipping will be collected at a later date, how you plan to
 collect it, and, when possible, provide a cost estimate for your
 backers.</p>
-<p>​What countries are included in the European Union shipping
+<p>What countries are included in the European Union shipping
 option?</p>
 <p>The European Union shipping option includes Austria, Belgium,
 Bulgaria, Croatia, Cyprus, Czech Republic, Denmark, Estonia, Finland,
 France, Germany, Greece, Hungary, Ireland, Italy, Latvia, Lithuania,
 Luxembourg, Malta, Netherlands, Poland, Portugal, Romania, Slovakia,
 Spain, and Sweden.</p>
-<p>​Can I charge shipping while my campaign is live and still use
+<p>Can I charge shipping while my campaign is live and still use
 Kickstarter’s Pledge Manager?</p>
 <p>Yes! If your project meets the eligibility requirements to use <a
 href="https://help.kickstarter.com/hc/en-us/articles/36724482042139-How-do-I-know-if-I-m-eligible-to-use-Kickstarter-s-Pledge-Manager">Kickstarter’s
@@ -6095,7 +6096,7 @@ Pledge Manager</a> you will be able to use this tool, regardless of your
 shipping choice. Once your project has launched, the ‘Pledge manager’
 tool will become available in the creator navigation, to the left of
 your project page.</p>
-<p>​Make sure to create a shipping plan for your project, and think about
+<p>Make sure to create a shipping plan for your project, and think about
 <a
 href="https://help.kickstarter.com/hc/en-us/articles/115005134073-How-do-I-charge-shipping-on-my-rewards-">how
 you will charge shipping on your rewards</a>.</p>
@@ -6279,7 +6280,6 @@ during your project’s lifecycle.</p>
 be edited after the campaign ends, and it won’t be possible to edit an
 update after it is published.</p>
 <p>To embed a live video stream, follow the simple steps below:</p>
-<p>​</p>
 <ul>
 <li>Set up or schedule a public livestream on one of our supported
 platforms:
@@ -6385,7 +6385,7 @@ href="https://help.kickstarter.com/hc/en-us/articles/46961817142811-How-do-I-add
 a free item</a>, this filter will help you find those backers to do
 so.</li>
 </ul>
-<p>​*Can I edit a backer’s address in the backer report?</p>
+<p>*Can I edit a backer’s address in the backer report?</p>
 <p>Yes! If a backer has submitted their address to you, either through
 the pledge manager or backer survey, and you need to change it for them,
 you can do so through the backer report. To do so, simply click the
@@ -6395,7 +6395,7 @@ address”.</p>
 also need to change the country this will be at your discretion. We
 recommend making sure that no additional shipping fee is due in the
 event that the country is changed.</p>
-<p>​I’m using the Kickstarter Pledge Manager, can I use segments to lock
+<p>I’m using the Kickstarter Pledge Manager, can I use segments to lock
 addresses?</p>
 <p>Yes! If you are using Kickstarter’s Pledge Manager and only need to
 lock the addresses for the backers receiving their rewards next, you can
@@ -6404,7 +6404,7 @@ do this by creating a segment in your backer report.</p>
 address lock” from the dropdown menu in the top right corner. Once the
 address lock is scheduled, backers in that segment will be notified that
 they have 48 hours to make any last minute changes to their address.</p>
-<p>​After your project ends successfully you can download your backer
+<p>After your project ends successfully you can download your backer
 report. Find more information about that <a
 href="https://help.kickstarter.com/hc/en-us/articles/115005135894-How-can-I-use-the-downloaded-backer-report">here</a>.</p>
 <h3 id="how-do-i-communicate-with-backers">How do I communicate with
@@ -6464,7 +6464,7 @@ comments and they will appear in descending order of when they were
 pinned.</p>
 <p>If you change your mind, or no longer need to pin a specific comment,
 you can click on the three dots again and select “Unpin comment”.</p>
-<p>​How can I update backers on the status of their reward?</p>
+<p>How can I update backers on the status of their reward?</p>
 <p>You can let backers know what the current status of their reward is
 by <a
 href="https://help.kickstarter.com/hc/en-us/articles/4402863036187">updating
@@ -6522,7 +6522,7 @@ able to make any changes to the update.</p>
 “Publish” button to put your update live.</p>
 <p>Not ready to send out to your backers quite yet? No worries, you can
 always return to your draft later.</p>
-<p>​How do I include a poll in my update?</p>
+<p>How do I include a poll in my update?</p>
 <p>When creating a new freeform update you can attach a poll directly to
 the update. Here you can add multiple options and invite your backers to
 submit their vote. You could use this feature to ask backers to choose
@@ -6534,7 +6534,7 @@ allowing more interaction and collaboration among your community.</p>
 vote will depend on the visibility setting of the update. After a poll
 has closed, backers will no longer be able to vote but they will be able
 to view the results.</p>
-<p>​Can I post an update on my Pre-launch page?</p>
+<p>Can I post an update on my Pre-launch page?</p>
 <p>Yes! Simply follow steps 1 - 3 above, but note the following for
 pre-launch updates:</p>
 <ul>
@@ -6544,7 +6544,7 @@ only”).</li>
 <li>When an update is published, a mail notification will automatically
 be sent to all project followers.</li>
 </ul>
-<p>​Can I edit or delete an update after publishing?</p>
+<p>Can I edit or delete an update after publishing?</p>
 <p>For transparency, after the 24 hour editing window has closed it’s no
 longer possible to make changes to an update. This includes deleting an
 update. If any information was missed, or details have changed, we
@@ -6553,14 +6553,14 @@ recommend posting a new update to let your backers know.</p>
 (everyone)” to “Backers only”, or vice-versa, please <a
 href="https://help.kickstarter.com/hc/en-us/requests/new">contact our
 Support team</a>.</p>
-<p>​Further reading:</p>
-<p>​<a
+<p>Further reading:</p>
+<p><a
 href="https://help.kickstarter.com/hc/en-us/articles/115005138733-What-are-project-updates-">What
 are project updates?</a></p>
-<p>​<a
+<p><a
 href="https://help.kickstarter.com/hc/en-us/articles/360013134673-What-should-I-post-an-update-about-and-how-often-">What
 should I post an update about and how often?</a></p>
-<p>​<a
+<p><a
 href="https://help.kickstarter.com/hc/en-us/articles/115005128534-How-do-I-include-images-or-other-media-in-my-project-description-and-updates">How
 do I include images or other media in my project description and
 updates?</a></p>
@@ -6584,7 +6584,7 @@ will be visible to all viewers of the project page) just for backers, or
 for project followers only. Additionally, creators can opt to notify all
 of their backers about an update, or just backers of select reward
 tiers.</p>
-<p>​Why are project updates important?</p>
+<p>Why are project updates important?</p>
 <p>When a creator goes silent, backers assume the worst. Regularly
 updating your backers with information about your project helps to both
 keep backer’s minds at ease, but is also a great way to show your
@@ -6595,7 +6595,7 @@ future, or turn your Kickstarter project in to a business. Project
 updates will help people to learn more about your working practice, as
 well as giving them an insight into how communicative you were with the
 people who helped bring your creative idea to life.</p>
-<p>​What are follower updates?</p>
+<p>What are follower updates?</p>
 <p>Follower updates are a way to share information exclusively with your
 project followers, while your campaign is live. You can use these
 updates to help capture the attention of your followers, and keep them
@@ -6604,14 +6604,14 @@ in the loop while they consider pledging to your project.</p>
 menu when <a
 href="https://help.kickstarter.com/hc/en-us/articles/360013033694-How-do-I-post-a-project-update">drafting
 a new update</a>. We will then notify your followers via email.</p>
-<p>​Further reading:</p>
-<p>​<a
+<p>Further reading:</p>
+<p><a
 href="https://help.kickstarter.com/hc/en-us/articles/360013033694-How-do-I-post-a-project-update-">How
 do I post a project update?</a></p>
-<p>​<a
+<p><a
 href="https://help.kickstarter.com/hc/en-us/articles/360013134673-What-should-I-post-an-update-about-and-how-often-">What
 should I post an update about and how often?</a></p>
-<p>​<a
+<p><a
 href="https://help.kickstarter.com/hc/en-us/articles/115005128534-How-do-I-include-images-or-other-media-in-my-project-description-and-updates">How
 do I include images or other media in my project description and
 updates?</a></p>
@@ -6714,7 +6714,6 @@ share your answers as a project update and notify your backers via
 email</li>
 </ul>
 <p>Why is Q&amp;A content important?</p>
-<p>​</p>
 <p>Offering transparency around your project’s progress and creative
 process can be inspiring to others, and provides a unique way for your
 backers to stay connected to the journey they joined when they backed
@@ -6768,25 +6767,23 @@ post an update about and how often?</h3>
 backed your project have done so because they want to support you and
 your creative idea - keeping them in the loop will go a long way to show
 them that you appreciate their support.</p>
-<p>​</p>
 <p>Some creators may post an update every day, some may post more
 sporadically, however it is our expectation that creators will post at
 least one new update a month once funding is finished. Posting regular
 updates is the best way to keep backers informed of a project’s progress
 (and from our experience, a better informed backer is a happier
 backer).</p>
-<p>​</p>
 <p>For ideas on what to post an update about, check out these <a
 href="https://www.kickstarter.com/blog/50-updates-to-keep-up-with-your-backers?ref=whatareprojupdatesfaq">50
 ideas for sending great project updates</a>.</p>
 <p>Further reading:</p>
-<p>​<a
+<p><a
 href="https://help.kickstarter.com/hc/en-us/articles/115005138733-What-are-project-updates-">What
 are project updates?</a></p>
-<p>​<a
+<p><a
 href="https://help.kickstarter.com/hc/en-us/articles/360013033694-How-do-I-post-a-project-update-">How
 do I post a project update?</a></p>
-<p>​<a
+<p><a
 href="https://help.kickstarter.com/hc/en-us/articles/115005128534-How-do-I-include-images-or-other-media-in-my-project-description-and-updates">How
 do I include images or other media in my project description and
 updates?</a></p>
@@ -6823,7 +6820,6 @@ app.</p>
 Kickstarter account? <a
 href="https://help.kickstarter.com/hc/en-us/requests/new">Get in
 touch</a>.</p>
-<p>​</p>
 <h4
 id="my-email-address-has-been-changed-and-im-having-trouble-accessing-a-third-party-service-related-to-my-pledge">My
 email address has been changed and I’m having trouble accessing a
@@ -6837,7 +6833,6 @@ Kickstarter.</p>
 information they need in order to fulfill your reward, the creator will
 need to provide that service with your new email address so that they
 can update the information on their end.</p>
-<p>​</p>
 <ul>
 <li><a
 href="https://help.kickstarter.com/hc/en-us/articles/360050974554-I-created-a-Kickstarter-account-with-my-Apple-ID-how-can-I-update-my-email-address-or-password">I
@@ -6892,7 +6887,7 @@ continue to show on your Activity feed.</p>
 <p>At the bottom of the Notifications page you can also choose which
 Kickstarter newsletters you would like to subscribe to, or unsubscribe
 from.</p>
-<p>​Check out <a
+<p>Check out <a
 href="https://help.kickstarter.com/hc/en-us/articles/115005048713-How-can-I-manage-my-mobile-notifications-">this
 article</a> for how to manage your notifications through the Kickstarter
 app.</p>
@@ -7118,7 +7113,6 @@ href="https://www.kickstarter.com/charter">Public Benefit
 Corporation</a>. This means we measure our success based on how well we
 achieve our mission of bringing creative projects to life, not just
 shareholder profits.</p>
-<p>​</p>
 <h4 id="what-are-the-fees-for-using-kickstarters-pledge-manager">What
 are the fees for using Kickstarter’s Pledge Manager?</h4>
 <p>The fees we will collect on payments made through the Pledge Manager
@@ -7231,7 +7225,6 @@ your Apple ID or to hide it and use a relay email system instead.</p>
 <p>This feature is also available when using <a
 href="https://help.kickstarter.com/hc/en-us/articles/360051737213">Kickstarter
 through the app</a>.</p>
-<p>​</p>
 <h4
 id="i-already-have-a-kickstarter-account-can-i-use-the-new-sign-in-with-apple-feature">I
 already have a Kickstarter account, can I use the new Sign in with Apple
@@ -7241,7 +7234,6 @@ Kickstarter account using the new Sign in with Apple feature.
 Additionally, if you already had a Kickstarter account and you have
 created a new account with your Apple ID, please note that we do not
 currently support merging accounts.</p>
-<p>​</p>
 <h4
 id="i-signed-up-with-apple-and-im-having-trouble-accessing-the-survey">I
 signed up with Apple and I’m having trouble accessing the survey</h4>
@@ -7264,7 +7256,6 @@ number</a>.</p>
 <p>If they are using a third-party survey service, such as BackerKit,
 the creator will need to provide them with your new email address so
 that they can update the information on their end.</p>
-<p>​</p>
 <h4
 id="how-can-i-disconnect-my-kickstarter-account-from-my-apple-id">How
 can I disconnect my Kickstarter account from my Apple ID?</h4>
@@ -7275,7 +7266,6 @@ Support team</a> who will be able to advise on next steps.</p>
 <p>Please note that after your account has been disconnected from your
 Apple ID you will no longer be able to use the Sign in with Apple
 feature.</p>
-<p>​</p>
 <h4 id="can-i-start-a-project-using-apple-id">Can I start a project
 using Apple ID?</h4>
 <p>Unfortunately, at this time it isn’t possible to start a project from
@@ -7572,7 +7562,6 @@ make sure only the mail icon is turned on for this setting. You can read
 more about the email notifications <a
 href="https://help.kickstarter.com/hc/en-us/articles/360017770713-How-can-I-manage-my-project-notification-emails-">here</a>.</p>
 <p>The Project Activity Summary includes:</p>
-<p>​</p>
 <ul>
 <li>New Pledges</li>
 <li>Pledge Adjustments</li>
@@ -7938,15 +7927,14 @@ system instead.</p>
 <p>This feature is also available when visiting <a
 href="https://help.kickstarter.com/hc/en-us/articles/360051735993">Kickstarter
 on a web browser</a>.</p>
-<p>​I already have a Kickstarter account, can I use the new Sign in with
+<p>I already have a Kickstarter account, can I use the new Sign in with
 Apple feature?</p>
-<p>​</p>
 <p>At the moment, it isn’t possible to sign in to an existing
 Kickstarter account using the new Sign in with Apple feature.
 Additionally, if you already had a Kickstarter account and you have
 created a new account with your Apple ID, please note that we do not
 currently support merging accounts.</p>
-<p>​I signed up with Apple and I’m having trouble accessing the
+<p>I signed up with Apple and I’m having trouble accessing the
 survey</p>
 <p>If you opted to hide your email address when signing up with Apple,
 project creators will only be able to see your private relay email in
@@ -7967,7 +7955,7 @@ number</a>.</p>
 <p>If they are using a third-party survey service, such as BackerKit,
 the creator will need to provide them with your new email address so
 that they can update the information on their end.</p>
-<p>​How can I disconnect my Kickstarter account from my Apple ID?</p>
+<p>How can I disconnect my Kickstarter account from my Apple ID?</p>
 <p>If you signed up to Kickstarter using the “Continue with Apple”
 option and would now like to disconnect the accounts, you can follow the
 steps to do so <a
@@ -8220,7 +8208,7 @@ constitute tax advice and creators are encouraged to work with their tax
 advisor to ensure compliance with <a
 href="https://help.kickstarter.com/hc/en-us/articles/115005139533-What-are-the-tax-implications-of-using-Kickstarter">applicable
 tax</a> regulations.</p>
-<p>​<a
+<p><a
 href="https://help.kickstarter.com/hc/en-us/articles/38567345467675-Pledge-Manager-Tax-FAQ">Pledge
 Manager Tax FAQ</a></p>
 <h3 id="how-do-i-add-a-free-item-to-a-backers-order">How do I add a free
@@ -8278,7 +8266,7 @@ building your rewards, as well as which countries are included in the
 European Union shipping option, take a look at <a
 href="https://help.kickstarter.com/hc/en-us/articles/115005134033-What-options-do-I-have-for-specifying-shipping-costs">this
 article</a>.</p>
-<p>​What options do I have to charge shipping in the pledge manager?</p>
+<p>What options do I have to charge shipping in the pledge manager?</p>
 <p>When setting up your project you will have the option on the
 Preferences tab of your project editor to either charge shipping at
 pledge, or charge it later. If you plan to charge shipping at pledge
@@ -8391,7 +8379,7 @@ provided your project’s rewards have all been properly itemized, you
 have not already sent the Kickstarter Backer Survey to your backers, and
 that you are not using another pledge manager service for this
 campaign.</p>
-<p>​How do I access the Kickstarter Pledge Manager?</p>
+<p>How do I access the Kickstarter Pledge Manager?</p>
 <p>For all projects, the <a
 href="https://help.kickstarter.com/hc/en-us/articles/30353536404891-How-do-I-use-Kickstarter-s-pledge-manager">‘Pledge
 manager’ tool</a> will become available in the creator navigation bar,
@@ -8411,7 +8399,7 @@ Manager after answering the eligibility survey, you will instead see
 survey, you can <a
 href="https://help.kickstarter.com/hc/en-us/requests/new">contact our
 Support team</a> and we can help to reset it for you.</p>
-<p>​I ran a campaign on a third-party platform, can I use Kickstarter’s
+<p>I ran a campaign on a third-party platform, can I use Kickstarter’s
 Pledge Manager?</p>
 <p>Unfortunately not, Kickstarter’s Pledge Manager is only available for
 campaigns that ran on Kickstarter and meet our above eligibility
@@ -8439,29 +8427,25 @@ use your own registered VAT ID.</li>
 customs entries in your carrier’s portal (e.g., DHL, FedEx, UPS), ensure
 the Tax ID is entered in the designated “Tax/VAT ID” field. Do not rely
 on hand-written notes alone.</p>
-<p>​</p>
-<p>​Step 3: Include the “Tax Paid” Declaration: Add the following text to
+<p>Step 3: Include the “Tax Paid” Declaration: Add the following text to
 the “Notes,” “Description,” or “Invoice” section of all your shipping
 documents:</p>
-<p>​</p>
-<p>​TAX PAID DECLARATION</p>
-<p>​VAT STATUS: VAT PRE-COLLECTED AT POINT OF SALE.</p>
-<p>​VAT REGISTRATION NUMBER: [INSERT KICKSTARTER ID OR YOUR OWN VAT
+<p>TAX PAID DECLARATION</p>
+<p>VAT STATUS: VAT PRE-COLLECTED AT POINT OF SALE.</p>
+<p>VAT REGISTRATION NUMBER: [INSERT KICKSTARTER ID OR YOUR OWN VAT
 ID]</p>
-<p>​REASON: TRANSACTION PROCESSED UNDER MARKETPLACE FACILITATOR /
+<p>REASON: TRANSACTION PROCESSED UNDER MARKETPLACE FACILITATOR /
 SELLER-COLLECTED VAT REGIME.</p>
-<p>​CARRIER INSTRUCTIONS: The VAT for this shipment has been fully
+<p>CARRIER INSTRUCTIONS: The VAT for this shipment has been fully
 collected from the recipient at the time of purchase. Please utilize the
 provided VAT Identification number to process the customs entry as
 “pre-paid.” Do not collect import VAT or additional VAT-related
 brokerage fees from the recipient. If additional documentation is
 required, please contact: [INSERT CREATOR SUPPORT EMAIL].</p>
-<p>​</p>
-<p>​Step 4: Use Accurate HS Codes: Ensure every item is assigned a
+<p>Step 4: Use Accurate HS Codes: Ensure every item is assigned a
 correct HS code. This allows customs to accurately categorize the goods
 and verify the pre-paid tax status.</p>
-<p>​</p>
-<p>​Step 5: Coordinate with your Carrier: Before shipping, confirm with
+<p>Step 5: Coordinate with your Carrier: Before shipping, confirm with
 your courier that your account is configured to pass through the
 IOSS/VAT ID information electronically to customs.</p>
 <h4 id="commercial-invoice-note-template">Commercial Invoice Note
@@ -8470,9 +8454,9 @@ Template</h4>
 of your commercial invoice.</p>
 <p>TAX PAID DECLARATION</p>
 <p>VAT STATUS: VAT HAS BEEN PRE-COLLECTED AT POINT OF SALE.</p>
-<p>​VAT REGISTRATION NUMBER: [INSERT KICKSTARTER VAT/IOSS ID OR YOUR OWN
+<p>VAT REGISTRATION NUMBER: [INSERT KICKSTARTER VAT/IOSS ID OR YOUR OWN
 VAT ID]</p>
-<p>​REASON: TRANSACTION PROCESSED UNDER MARKETPLACE FACILITATOR /
+<p>REASON: TRANSACTION PROCESSED UNDER MARKETPLACE FACILITATOR /
 SELLER-COLLECTED VAT REGIME.</p>
 <p>Please do not collect import VAT from the recipient. If additional
 documentation is required, please contact [INSERT CREATOR EMAIL]
@@ -8620,8 +8604,8 @@ numbers</h5>
 <p>Tracking information is sent back to Kickstarter once ShipStation
 marks an order as shipped. If ShipStation hasn’t processed a shipment
 yet, the tracking number won’t appear.</p>
-<h5 id="related-articles">​Related articles</h5>
-<h5 id="setting-up-ioss-for-eu-shipments-via-shipstation">​<a
+<h5 id="related-articles">Related articles</h5>
+<h5 id="setting-up-ioss-for-eu-shipments-via-shipstation"><a
 href="https://help.kickstarter.com/hc/en-us/articles/52427007036827-Setting-up-IOSS-for-EU-shipments-via-ShipStation">Setting
 up IOSS for EU shipments via ShipStation</a></h5>
 <h3 id="how-do-i-sync-pledge-manager-orders-to-shopify">How do I sync
@@ -8978,7 +8962,7 @@ backers who have not yet completed the checkout process informing them
 that they have 48 hours to complete it. Once you close the pledge
 manager, you’ll then be able to lock backer addresses when you are ready
 to begin fulfilling rewards.</p>
-<h4 id="when-should-i-launch-my-pledge-manager">​When should I launch my
+<h4 id="when-should-i-launch-my-pledge-manager">When should I launch my
 pledge manager?</h4>
 <p>The pledge manager should be launched when you are ready to begin
 production and fulfillment of your rewards, and you need to start
@@ -8992,7 +8976,7 @@ crucial is missing, before you send it to your backers.</p>
 <p>You can learn more about the edits you’re able to make to your
 project’s pledge manager after launch <a
 href="https://help.kickstarter.com/hc/en-us/articles/48012650858523-Can-I-edit-the-pledge-manager-after-it-has-launched">here</a>.</p>
-<h4 id="how-do-late-pledges-work-alongside-the-pledge-manager">​How do
+<h4 id="how-do-late-pledges-work-alongside-the-pledge-manager">How do
 Late Pledges work alongside the pledge manager?</h4>
 <p>To launch your pledge manager you will first need to end Late
 Pledges. When you launch the pledge manager, a notification will be sent
@@ -9007,7 +8991,7 @@ share the URL of your launched Kickstarter Pledge Manager with any
 potential backers and they’ll be able to pledge for available
 rewards.</p>
 <h4
-id="can-i-lock-addresses-for-specific-backers-only-in-the-pledge-manager">​Can
+id="can-i-lock-addresses-for-specific-backers-only-in-the-pledge-manager">Can
 I lock addresses for specific backers only in the pledge manager?</h4>
 <p>Yes! If you plan to stagger the shipping of your rewards, and only
 need to lock the addresses for the backers receiving their rewards next,
@@ -9026,7 +9010,6 @@ notified that they have 48 hours to make any last minute changes to
 their address. An address column will also appear in the backer report
 view for the segment. Addresses will be in the “Lock pending” state for
 48 hours, changing to “Locked” once the window has closed.</p>
-<p>​</p>
 <ul>
 <li><a
 href="https://help.kickstarter.com/hc/en-us/articles/26487767776155-How-to-build-your-Backer-Survey">How
@@ -9112,7 +9095,6 @@ threshold value, you are responsible for how your backers encounter
 import VAT and customs duties. You must choose one of the following
 “Incoterms” (shipping terms) and communicate it clearly to your
 backers.</p>
-<p>​</p>
 <h4 id="option-1-ddp-delivered-duty-paid-seamless-delivery">Option 1:
 DDP (Delivered Duty Paid) – “Seamless Delivery”</h4>
 <p>In this scenario, you pay the import VAT and duties on behalf of your
@@ -9130,18 +9112,18 @@ backer.</li>
 <li>Commercial Invoice: You must include the following “Tax Paid”
 declaration on your Commercial Invoice (in the ‘Notes’ or ‘Description’
 field):</li>
-<li>​</li>
-<li>​— CUSTOMS DECLARATION (DDP - DUTIES PRE-PAID) —</li>
-<li>​VAT STATUS: VAT PRE-PAID BY SENDER.</li>
-<li>​DUTY STATUS: IMPORT DUTIES PRE-PAID BY SENDER.</li>
-<li>​INCOTERMS: DDP (Delivered Duty Paid).</li>
-<li>​CARRIER INSTRUCTIONS: The sender has pre-paid all import VAT,
+<li></li>
+<li>— CUSTOMS DECLARATION (DDP - DUTIES PRE-PAID) —</li>
+<li>VAT STATUS: VAT PRE-PAID BY SENDER.</li>
+<li>DUTY STATUS: IMPORT DUTIES PRE-PAID BY SENDER.</li>
+<li>INCOTERMS: DDP (Delivered Duty Paid).</li>
+<li>CARRIER INSTRUCTIONS: The sender has pre-paid all import VAT,
 customs duties, and brokerage fees.</li>
-<li>​PLEASE BILL ALL IMPORT CHARGES TO SENDER ACCOUNT: [INSERT CARRIER
+<li>PLEASE BILL ALL IMPORT CHARGES TO SENDER ACCOUNT: [INSERT CARRIER
 ACCOUNT NUMBER].</li>
-<li>​DO NOT collect payments from the recipient. If held, contact:
+<li>DO NOT collect payments from the recipient. If held, contact:
 [INSERT CREATOR SUPPORT EMAIL].</li>
-<li>​</li>
+<li></li>
 </ul></li>
 </ul>
 <h4 id="option-2-ddu-dap-delivered-duty-unpaid-pay-at-arrival">Option 2:
@@ -9153,25 +9135,25 @@ avoid package refusals.</p>
 <li>How to do it:
 <ul>
 <li>Transparency: You must state on your campaign page:</li>
-<li>​“International orders are shipped DDU (Delivered Duty Unpaid). You
+<li>“International orders are shipped DDU (Delivered Duty Unpaid). You
 will be responsible for all local import taxes, duties, and carrier
 brokerage fees upon delivery.”</li>
 <li>Data Requirements: You must provide the backer’s phone number and
 email to the courier. If the courier cannot reach the backer for
 payment, the package will be returned to you at your expense.</li>
 <li>Commercial Invoice: You must include the following declaration:</li>
-<li>​</li>
-<li>​— CUSTOMS DECLARATION (DDU/DAP) —</li>
-<li>​VAT STATUS: IMPORT VAT/DUTY NOT COLLECTED AT POINT OF SALE.</li>
-<li>​DUTY TERMS: DDU (Delivered Duty Unpaid) / DAP (Delivered at
+<li></li>
+<li>— CUSTOMS DECLARATION (DDU/DAP) —</li>
+<li>VAT STATUS: IMPORT VAT/DUTY NOT COLLECTED AT POINT OF SALE.</li>
+<li>DUTY TERMS: DDU (Delivered Duty Unpaid) / DAP (Delivered at
 Place).</li>
-<li>​CARRIER INSTRUCTIONS: This shipment is DDU. Please contact the
+<li>CARRIER INSTRUCTIONS: This shipment is DDU. Please contact the
 recipient directly to collect all applicable import VAT, customs duties,
 and brokerage fees prior to delivery. Do not bill the sender for import
 charges.</li>
-<li>​RECIPIENT CONTACT: [INSERT BACKER PHONE NUMBER &amp; EMAIL -
+<li>RECIPIENT CONTACT: [INSERT BACKER PHONE NUMBER &amp; EMAIL -
 MANDATORY]</li>
-<li>​</li>
+<li></li>
 </ul></li>
 </ul>
 <h4 id="critical-best-practices-for-both-methods">Critical Best
@@ -9188,7 +9170,7 @@ exactly match the amount the backer paid. If there is a discrepancy,
 customs will trigger a manual review and will often ignore your
 “pre-paid” status to avoid tax evasion.</li>
 </ul>
-<p>​<a
+<p><a
 href="https://help.kickstarter.com/hc/en-us/articles/40217871181211-How-to-enter-item-values-for-bundles-and-reward-packages">How
 to enter item values for bundles and reward packages</a></p>
 <h3 id="how-to-read-your-pledge-manager-tax-report">How to read your
@@ -9250,8 +9232,7 @@ by Kickstarter)</li>
 <p>Location</p>
 <ul>
 <li>Address / City / Postal Code / Region / Country Code</li>
-<li>Used to determine the correct tax jurisdiction</li>
-<li>​</li>
+<li>Used to determine the correct tax jurisdiction -</li>
 </ul>
 <h4 id="project-partners-llc-creator-tax-name">Project Partners LLC /
 Creator Tax Name</h4>
@@ -9644,8 +9625,8 @@ is yet to be determined.</p>
 will need to be handled by the shipper (if Delivery Duty Paid) or by the
 end customer (if DAP: Delivered at Place). This is not covered by the
 Guaranteed Prepaid Duties and Taxes solution provided by ShipStation</p>
-<h5 id="related-articles-1">​Related articles</h5>
-<h5 id="how-do-i-sync-pledge-manager-orders-to-shipstation-1">​<a
+<h5 id="related-articles-1">Related articles</h5>
+<h5 id="how-do-i-sync-pledge-manager-orders-to-shipstation-1"><a
 href="https://help.kickstarter.com/hc/en-us/articles/48017423942683-How-do-I-sync-pledge-manager-orders-to-ShipStation">How
 do I sync pledge manager orders to ShipStation?</a></h5>
 <h3
@@ -9748,7 +9729,7 @@ cleared by your bank, you can view each payout by selecting ‘Payouts
 of your project page.</p>
 <p>Similar to all other project payouts, please allow up to a week after
 a payout is initiated for the funds to appear in your account.</p>
-<p>​Where can I find the amount of tax collected for each Kickstarter
+<p>Where can I find the amount of tax collected for each Kickstarter
 Pledge Manager payout?</p>
 <p>You’ll be able to find this information by clicking on a Pledge
 Manager payout, located on the ‘Payouts &amp; Taxes’ page. Here you will
@@ -9776,7 +9757,7 @@ are important to have in the URL, make sure to include these in the
 title before generating the URL.</p>
 <p>Can I customize my project URL?</p>
 <p>Here’s an example of what a project URL generally looks like:</p>
-<p>​<a
+<p><a
 href="https://www.kickstarter.com/projects/%5ByourVanityURL">kickstarter.com</a>]/[yourProjectTitle]</p>
 <p>The [yourVanityURL] part of the URL will show your vanity URL. If you
 haven’t set a vanity URL, then your user ID will take its place (it will
@@ -9878,7 +9859,7 @@ to be fully completed before you will be able to send it for review.</p>
 review, you will need to wait for it to be approved by our Trust &amp;
 Safety team. After it’s been approved, you can go ahead and launch
 whenever you’re ready.</p>
-<p>​How do I submit my project for review?</p>
+<p>How do I submit my project for review?</p>
 <p>Upon finishing your project draft, and provided all tabs show as
 completed, you’ll be able to submit for review by clicking the “Send to
 review” button. If you’re not seeing this option, it’s likely that one
@@ -9890,7 +9871,7 @@ is information missing from your profile. To <a
 href="https://www.kickstarter.com/settings/profile">complete your
 profile</a>, make sure that you have a profile name, location,
 biography, and an avatar added.</p>
-<p>​Can I edit my project after I’ve submitted it for review?</p>
+<p>Can I edit my project after I’ve submitted it for review?</p>
 <p>You’re free to make edits to your project after it’s been submitted
 for review. In some instances, our Trust &amp; Safety team may even
 suggest some changes are made following your first review.</p>
@@ -9968,7 +9949,7 @@ Manager</a> until they have completed all 3 charges of their payment
 plan.</li>
 <li>Pledge Over Time is currently unavailable for Late Pledges.</li>
 </ul>
-<p>​How does Pledge Over Time work?</p>
+<p>How does Pledge Over Time work?</p>
 <p>Pledge Over Time allows backers to split their pledge into 3 equal
 payments. The first charge will occur when your project ends
 successfully. The remaining 2 payments are then collected automatically
@@ -9979,13 +9960,13 @@ and third payments are paid out in two additional payouts, approximately
 eight weeks and twelve weeks after your project ends. Please note: This
 only applies to projects that receive their first Pledge Over Time
 payout on or after January 15, 2026.</p>
-<p>​How do I enable Pledge Over Time for my campaign?</p>
+<p>How do I enable Pledge Over Time for my campaign?</p>
 <p>You can choose to enable Pledge Over Time for your campaign on the
 Basics tab of the project editor, before you launch your campaign. If
 enabled, backers who pledge the minimum amount, or higher, in your
 project’s currency, will be able to select to split the payment for
 their pledge.</p>
-<p>​What is the benefit of Pledge Over Time and how will it work for my
+<p>What is the benefit of Pledge Over Time and how will it work for my
 backers?</p>
 <p>Pledge Over Time can reduce the cost barrier to pledging and attract
 backers who prefer payment flexibility. By allowing backers to split
@@ -10004,7 +9985,7 @@ payments. Backers can view the status of their Pledge Over Time pledge
 at any time by viewing the pledge summary for your project on their <a
 href="https://www.kickstarter.com/profile/backings">Backed projects
 page</a>.</p>
-<p>​What’s the criteria for a pledge to be eligible for Pledge Over
+<p>What’s the criteria for a pledge to be eligible for Pledge Over
 Time?</p>
 <p>Backers can access Pledge Over Time if their pledge total is the
 minimum amount, or higher, that is required for your project’s currency.
@@ -10048,12 +10029,12 @@ payment option.</p>
 <p>175.00</p>
 <p>USD</p>
 <p>125.00</p>
-<p>​How can I see which backers have selected Pledge Over Time?</p>
+<p>How can I see which backers have selected Pledge Over Time?</p>
 <p>On your backer report page, you’ll be able to select ‘Pledge Over
 Time’ under either the ‘All backers’ or ‘Payment Option’ drop-down (your
 backer report version will depend on whether you’re using the
 Kickstarter Pledge Manager).</p>
-<p>​How will I be paid?</p>
+<p>How will I be paid?</p>
 <p>Pledge Over Time allows backers to complete their pledge in three
 payments spread across three months. The first payment is collected when
 your project ends successfully. The second payment is collected one
@@ -10066,14 +10047,14 @@ payments are paid out in two additional payouts, approximately eight
 weeks and twelve weeks after your project ends. Please note: This only
 applies to projects that receive their first Pledge Over Time payout on
 or after January 15, 2026.</p>
-<p>​What happens if a backer’s payment fails for one of the payments?</p>
+<p>What happens if a backer’s payment fails for one of the payments?</p>
 <p>If a payment fails, Kickstarter will notify the backer that they need
 to fix their payment within 7 days for charge 1, and 14 days for charges
 2 and 3. If the backer is not able to fix a payment in time their pledge
 will be dropped and any payments collected may be considered bonus
 support. The refund of any successfully collected charges will be at
 each creator’s discretion.</p>
-<p>​How do I issue a refund for Pledge Over Time?</p>
+<p>How do I issue a refund for Pledge Over Time?</p>
 <p>If you wish to <a
 href="https://help.kickstarter.com/hc/en-us/articles/115005135874-How-do-I-issue-a-refund-to-one-of-my-backers">issue
 a refund</a> for a backer who selected to pay using Pledge Over Time,
@@ -10133,24 +10114,21 @@ like it before.</p>
 product design categories, we recommend taking some time to check out
 the below Kickstarter-created resources:</p>
 <p>Prototyping guide</p>
-<p><a
-href="https://www.kickstarter.com/honest#visual-presentation">​</a>Read
+<p>Read
 our rules and best practices for visually presenting your project and
 showing backers the development of your product, both honestly and
 transparently.</p>
 <p>Kickstarter Creator Tips: Design &amp; Technology</p>
-<p><a
-href="https://www.kickstarter.com/creators/design-technology">​</a>Resources
+<p>Resources
 to guide you through planning, promoting, launching and fulfilling your
 campaign.</p>
 <p>Design creator basics</p>
-<p><a
-href="https://www.youtube.com/playlist?list=PLHZsp0TgwAOJJqIN1kyb_13VtPOpH8nd3">​</a>Design
+<p>Design
 creators share their advice on setting your funding goal, planning
 rewards, telling your story, building your community, and anticipating
 obstacles and delays.</p>
 <p>Environmental Resources Center</p>
-<p><a href="https://www.kickstarter.com/environment">​</a>Start thinking
+<p>Start thinking
 about sustainability from the get-go with this guide to reducing the
 environmental impact of your product.</p>
 <p>And lastly, take a moment to explore our “<a
@@ -10180,7 +10158,7 @@ href="https://www.kickstarter.com/disputes">disputes the charge</a> for
 their pledge with their card issuer. This card must be registered to the
 individual or entity (or entity’s owner) raising funds for this project,
 and must be in their name.</p>
-<p>​Can I change the credit card I added?</p>
+<p>Can I change the credit card I added?</p>
 <p>Yes, but only after your project has ended successfully. After adding
 a Payment source this section will be locked until after a project ends
 and is successfully funded, at which point you can update this card in
@@ -10226,8 +10204,6 @@ locked we will alert backers that they have 48 hours to make any last
 minute changes to their address. At the end of this 48 hours, any
 backers who have submitted their pledge manager or survey will no longer
 be able to change their address.</p>
-<p>​</p>
-<p>​</p>
 <p>Pledge Manager</p>
 <p>Backers will only be able to make changes to their address after
 completing the pledge manager and if the creator hasn’t yet locked
@@ -10252,7 +10228,7 @@ has been set up as a shipping zone. Please note that it is only possible
 to change a backer’s shipping country before they complete the pledge
 manager. After this point a backer can only update their address to one
 in the same country until the creator locks addresses.</p>
-<p>​Backer Survey only</p>
+<p>Backer Survey only</p>
 <p>Backers will only be able to make changes to their address after
 submitting their survey response. If they need to adjust their answer to
 any other survey questions (for example, reward size or color), they
@@ -10307,35 +10283,23 @@ expired backer report”</li>
 <li><ol type="a">
 <li>What is your full name?</li>
 </ol></li>
-<li><ol start="2" type="a">
-<li>What is your role in this project (e.g., creator,
+<li>b) What is your role in this project (e.g., creator,
 collaborator)?</li>
-</ol></li>
-<li><ol start="3" type="a">
-<li>What is your project’s fulfillment status at this time?
+<li>c) What is your project’s fulfillment status at this time?
 Approximately what percentage of rewards have you already sent to your
 backers?</li>
-</ol></li>
-<li><ol start="4" type="a">
-<li>Why are you requesting access to your backer report at this
+<li>d) Why are you requesting access to your backer report at this
 time?</li>
-</ol></li>
 <li>Which of the following documents can you provide with this
 form?</li>
 <li><ol type="a">
 <li>Passport</li>
 </ol></li>
-<li><ol start="2" type="a">
-<li>Driver’s license</li>
-</ol></li>
-<li><ol start="3" type="a">
-<li>Other government issued identity document (e.g., birth certificate,
-SIN or City ID card)</li>
-</ol></li>
-<li><ol start="4" type="a">
-<li>I don’t have any of these, but still require access to my backer
+<li>b) Driver’s license</li>
+<li>c) Other government issued identity document (e.g., birth
+certificate, SIN or City ID card)</li>
+<li>d) I don’t have any of these, but still require access to my backer
 report for fulfilling rewards</li>
-</ol></li>
 <li>Attach a copy of your proof of identity to the ticket</li>
 </ul>
 <p>As a reminder, we expect creators to adhere to all of the following
@@ -10699,19 +10663,19 @@ before issuing a refund outside of the Kickstarter platform.</p>
 <p>For help understanding disputed charges you can find <a
 href="https://www.kickstarter.com/disputes">more information
 here</a>.</p>
-<p>​How do I issue a refund for backers who selected to Pledge Over
+<p>How do I issue a refund for backers who selected to Pledge Over
 Time?</p>
 <p>You can issue a refund for a Pledge Over Time backer at any point
 during their payment schedule. For guidance on issuing one of these
 refunds head to our <a
 href="https://help.kickstarter.com/hc/en-us/articles/33915468199835-Pledge-Over-Time-FAQ">Pledge
 Over Time FAQ</a> article.</p>
-<p>​How do I refund a Late Pledge?</p>
+<p>How do I refund a Late Pledge?</p>
 <p>For a Late Pledge refund issued before that particular pledge’s
 payout occurs, Kickstarter directly refunds the backer our 5% fee +
 payment processing fees. After the payout, you will be responsible for
 covering the cost of fees for any refunds issued.</p>
-<p>​How do I refund a Pledge Manager order?</p>
+<p>How do I refund a Pledge Manager order?</p>
 <p>Any refunds of Pledge Manager orders (either pre- or post-payout of
 that particular pledge) will be refunded as a post-payout refund, and
 thus subject to Kickstarter fees. Applicable taxes to be refunded will
@@ -10721,14 +10685,14 @@ obligor for the original transaction.</p>
 taxes that were collected and remitted by Kickstarter, the funds from
 their main order items would be refunded from your payment method, and
 the relevant taxes would be refunded from Kickstarter directly.</p>
-<p>​Can I issue multiple refunds at once?</p>
+<p>Can I issue multiple refunds at once?</p>
 <p>Unfortunately not, at this time it is only possible to refund one
 backer at a time.</p>
-<p>​I need an invoice for a refund I issued</p>
+<p>I need an invoice for a refund I issued</p>
 <p>We are unable to provide invoices or receipts for refunds. If you
 need a detailed breakdown for your records, we recommend reaching out to
 your card issuer to get this for each transaction.</p>
-<p>​Can I remove a reward item from a backer’s pledge?</p>
+<p>Can I remove a reward item from a backer’s pledge?</p>
 <p>Yes! If a backer has changed their mind about an item in their
 pledge, or you are no longer able to ship a specific reward to a backer,
 you can remove it from their pledge with a partial refund. To fully
@@ -10736,7 +10700,7 @@ remove it, make sure you also toggle the “Remove” button to the check
 mark.</p>
 <p>More information about Kickstarter refunds in general can be found <a
 href="https://help.kickstarter.com/hc/en-us/articles/115005048173-Does-Kickstarter-issue-refunds">here</a>.</p>
-<p>​If you need a list of all the refunds that have been issued for your
+<p>If you need a list of all the refunds that have been issued for your
 project, please <a
 href="https://help.kickstarter.com/hc/en-us/requests/new">contact our
 Support team</a>. They will be able to provide a report of all refunds
@@ -10914,7 +10878,6 @@ campaigns with 500 or more backers. We are working on extending this
 benefit to all creators soon, stay tuned for updates! To get access to
 this feature, reach out to your Easyship’s Account Manager who will
 guide you through every step of this process.</p>
-<p>​</p>
 <h3 id="how-to-build-your-backer-survey">How to build your backer
 survey</h3>
 <p>When you’re ready to begin collecting your backers’ information to
@@ -10927,22 +10890,19 @@ manager’</a> or ‘Backer survey’, from the creator navigation bar,
 located on the left side of your project page. If you are eligible to
 use our Pledge Manager, but wish to only send a backer survey, you can
 click the “Switch to survey only” button at the top of the Pledge
-manager page.</li>
-<li>​
+manager page. -
 <ul>
 <li>If you will be using Kickstarter’s Pledge Manager, click the “Start”
 button within the ‘Create survey (Optional)’ section.</li>
 <li>If you will be using Kickstarter’s Backer Survey only, click the
 “Start” button to start building your survey.</li>
-<li>​</li>
+<li></li>
 </ul></li>
 <li>Under the ‘Item questions’ tab, you will see all of the items that
 were offered as part of your campaign, including any that were available
-as add-ons.</li>
-<li>​</li>
+as add-ons. -</li>
 <li>To create questions and variants for each item, click “Create
-questions” next to a specific item.</li>
-<li>​
+questions” next to a specific item. -
 <ul>
 <li>If there are any variants for the item, such as different colors or
 sizes, that you’ll need a backer to select from, you can add these by
@@ -10965,12 +10925,11 @@ adding an open text question under ‘Item customization’.</li>
 <li>For any items where there are no variants created in the backer
 survey, the default SKU will be the first three words of the item
 name.</li>
-<li>​</li>
+<li></li>
 </ul></li>
 <li>Next, head to ‘Backer questions’ to add any general questions you’d
-like your backers to answer, such as how they heard about your
-campaign.</li>
-<li>​
+like your backers to answer, such as how they heard about your campaign.
+-
 <ul>
 <li>For each question you will have the option of making it an open
 text, multiple selection, or single selection answer. You can also
@@ -10984,19 +10943,18 @@ optional.</li>
 <li>If there is a question that may not apply to everyone but an answer
 is required, make sure to provide them with the option to say “Not
 applicable”.</li>
-<li>​</li>
+<li></li>
 </ul></li>
 </ul></li>
 <li>When you have added all of the information you’ll need from your
 backers, you can go ahead and preview the survey as your backers will
-see it.</li>
-<li>​
+see it. -
 <ul>
 <li>At the top of the page, select different reward tiers and add-ons
 from the dropdown menu to see how the survey will look for specific
 backers. The backer survey will automatically ask the questions relevant
 for each item within a pledge, including any add-ons.</li>
-<li>​</li>
+<li></li>
 </ul></li>
 <li>If you’re happy with your survey, and no further information is
 needed, you can save it to be sent to your backers when you launch your
@@ -11053,13 +11011,13 @@ and need to start collecting item preferences and shipping
 addresses.</p>
 <h4 id="further-reading-1">Further reading:</h4>
 <ul>
-<li>​<a
+<li><a
 href="https://help.kickstarter.com/hc/en-us/articles/115005135894-How-can-I-use-the-backer-report">How
 can I use the backer report?</a></li>
-<li>​<a
+<li><a
 href="https://help.kickstarter.com/hc/en-us/articles/26487847988507">Where
 can I find my Backer Survey responses?</a></li>
-<li>​<a
+<li><a
 href="https://help.kickstarter.com/hc/en-us/articles/360035848053-How-can-I-use-the-Fulfillment-dashboard-to-manage-reward-production-and-fulfillment">How
 can I use the Fulfillment dashboard to manage reward production and
 fulfillment?</a></li>
@@ -11308,7 +11266,6 @@ backers, by checking the box to the left of their backer number. You can
 also filter by reward tier and select backers within that tier. To set a
 reward status for each pledge, select from one of the following options
 within the dropdown menu:</p>
-<p>​</p>
 <ul>
 <li>Not started</li>
 <li>In progress</li>
@@ -11397,7 +11354,7 @@ the default SKU will be the first three words of the item name.</p>
 <h3 id="can-i-cancel-a-pledge">Can I cancel a pledge?</h3>
 <p>While a project is still live you can cancel your pledge by visiting
 the project page and clicking the “Manage your pledge” button on the
-right-hand side. From there, click “Cancel Pledge” next to the “Change
+right-hand side. From there, click”Cancel Pledge” next to the “Change
 your pledge” link.</p>
 <p>Remember, a pledge can only be canceled while a project is live. If
 the project has ended and pledge collection has started it is no longer
@@ -11612,7 +11569,7 @@ compliance with applicable tax regulations.</p>
 Manager, Kickstarter will not collect or remit VAT on these
 transactions, and full responsibility for VAT compliance remains with
 the creator.</p>
-<p>​Will Kickstarter collect EU import duties from EU-based backers?</p>
+<p>Will Kickstarter collect EU import duties from EU-based backers?</p>
 <p>No, the EU customs duties and national fees are entirely separate
 from VAT and are not collected or remitted by Kickstarter. You can read
 more about the EU import duty changes <a
@@ -11653,7 +11610,7 @@ a payout will not be issued. Additionally, for some project countries,
 if the collected amount is below a certain threshold (typically ~$1
 USD), a payout will not be issued. Instead, this amount will be bundled
 into the next Late Pledge payout.</p>
-<p>​Will I be able to change my bank account between payouts?</p>
+<p>Will I be able to change my bank account between payouts?</p>
 <p>Payouts of Late Pledges will be sent to the same bank account used
 for your crowdfunding campaign. We highly recommend taking extra care to
 ensure that you have input the correct details before your Late Pledge
@@ -11661,7 +11618,7 @@ period begins to avoid any payout issues. In certain cases, we may be
 able to help with updating the bank account—please <a
 href="https://help.kickstarter.com/hc/en-us">contact our Support
 team</a> to see if this is possible.</p>
-<p>​Note that if any one payout was already initiated, we can no longer
+<p>Note that if any one payout was already initiated, we can no longer
 update the bank account for that payout.</p>
 <h3
 id="how-will-kickstarter-approach-vat-collection-in-the-pledge-manager">How
@@ -11678,17 +11635,17 @@ party.</p>
 service, in which case Kickstarter will not collect or remit VAT on
 their behalf and the creator will remain fully responsible for VAT
 compliance.</p>
-<p>​Recent changes to VAT in the EU</p>
+<p>Recent changes to VAT in the EU</p>
 <p>In 2021, the role of electronic interfaces in terms of reporting,
 record-keeping and VAT duties changed drastically with the introduction
 of Article 14a of the VAT directive.</p>
-<p>​Reason for the changes</p>
+<p>Reason for the changes</p>
 <p>Sales made to consumers within the EU, both as part of the trading
 between Member States and in terms of import from third countries, are,
 to a large extent, effectuated via online marketplaces. The EU has been
 long struggling with effective collection of VAT on such transactions,
 especially in the case of sellers from outside the EU.</p>
-<p>​Kickstarter’s Role in VAT Compliance</p>
+<p>Kickstarter’s Role in VAT Compliance</p>
 <p>Under the new guidance, there are certain instances where Kickstarter
 will act as a deemed supplier and is therefore obligated to collect VAT
 from EU-based backers, including:</p>
@@ -11789,7 +11746,7 @@ further type of invoice.</p>
 your printable invoice, please <a
 href="https://help.kickstarter.com/hc/en-us/requests/new">reach out to
 our Support team</a>.</p>
-<p>​My payout has been initiated but I’m not seeing it on the ‘Payouts
+<p>My payout has been initiated but I’m not seeing it on the ‘Payouts
 &amp; Taxes’ page yet?</p>
 <p>The funding summary for a payout will only become available about 48
 hours after the funds have been successfully processed by your bank. If
@@ -11864,7 +11821,7 @@ digital rewards to Canadian backers, Kickstarter (via its subsidiary
 Project Partners, LLC) may be considered a Distribution Platform
 Operator (or provincial equivalent) for Canadian goods and services tax
 (GST) purposes.</p>
-<p>​How does Kickstarter support tax collection in Canada?</p>
+<p>How does Kickstarter support tax collection in Canada?</p>
 <p>Kickstarter’s Pledge Manager uses Avalara to collect the appropriate
 Canadian sales tax—such as GST/HST, QST, or PST—on qualifying
 transactions shipping to Canadian backers. Kickstarter collects these
@@ -11873,7 +11830,7 @@ authorities on your behalf.</p>
 <p>Collected amounts will appear in the backer report. A detailed
 breakdown of the applicable federal and provincial taxes per transaction
 will be made available within 30 days.</p>
-<p>​What are creators responsible for?</p>
+<p>What are creators responsible for?</p>
 <p>Creators must provide accurate information about their rewards,
 including item categorization, description, and market value. This
 information is essential for correctly determining the applicable
@@ -11901,12 +11858,12 @@ href="https://www.revenuquebec.ca/en/online-services/forms-and-publications/curr
 </ul>
 <p>Please contact us at [email protected] for your copy of our jointly
 executed election form, which you should retain with your tax files.</p>
-<p>​What are backers responsible for?</p>
+<p>What are backers responsible for?</p>
 <p>Canadian backers will be responsible for paying the applicable
 GST/HST, PST, or QST on the value of their rewards and the cost of
 shipping, based on their province or territory of residence. Kickstarter
 calculates and collects this tax during checkout.</p>
-<p>​What types of transactions may be subject to goods and services
+<p>What types of transactions may be subject to goods and services
 tax?</p>
 <p>In Canada, goods and services tax (GST) may apply to both physical
 and digital goods, as well as shipping, depending on the destination
@@ -11914,27 +11871,27 @@ province. Tangible items (e.g., merchandise, printed materials, or
 artwork) are generally taxable. Digital products and services are also
 often subject to GST/HST and provincial taxes. Tax rules vary by
 province.</p>
-<p>​How will sales tax be managed for my campaign?</p>
+<p>How will sales tax be managed for my campaign?</p>
 <p>Kickstarter’s Pledge Manager will collect and remit applicable
 Canadian indirect taxes on taxable rewards shipped to Canadian backers.
 As a creator, you will not need to collect these taxes yourself.
 However, it is your responsibility to provide complete and accurate
 information about each item’s value and category. This data will be used
 to determine the tax to charge each backer.</p>
-<p>​Will I receive reports on collected taxes?</p>
+<p>Will I receive reports on collected taxes?</p>
 <p>Yes. Kickstarter will issue reports summarizing the tax collected and
 remitted on your behalf for Canadian backers. These reports can assist
 you with your own accounting and tax compliance obligations, including
 when determining whether you need to register for GST/HST or other
 provincial tax programs.</p>
-<p>​Do I need to include collected sales tax in my tax filings?</p>
+<p>Do I need to include collected sales tax in my tax filings?</p>
 <p>Goods and services tax collected and remitted by Kickstarter on your
 behalf is not part of your revenue and should not be included as income.
 However, you should consult a Canadian tax professional to ensure you
 are meeting all federal and provincial tax obligations—particularly
 around income tax and possible registration thresholds for indirect tax
 purposes.</p>
-<p>​Disclaimer</p>
+<p>Disclaimer</p>
 <p>This content is for general informational purposes only and does not
 constitute legal or tax advice. For guidance specific to your situation,
 please consult a qualified Canadian tax advisor or accountant.</p>
@@ -12040,7 +11997,7 @@ as to some US states, depending on their requirements.</p>
 href="https://www.irs.gov/businesses/understanding-your-form-1099-k">IRS.gov</a>.
 You can also download a blank 1099-K form <a
 href="https://www.irs.gov/pub/irs-pdf/f1099k.pdf">here</a>.</p>
-<p>​State threshold requirements:</p>
+<p>State threshold requirements:</p>
 <p>Alabama, California, Connecticut, Florida, Georgia, Hawaii, Kansas,
 Maine, Mississippi, New York, North Carolina, Oregon, and Tennessee
 require 1099-Ks to be filed for each unique tax identification number
@@ -12057,7 +12014,7 @@ than three charges.</p>
 identification with at least $1000 USD.</p>
 <p>Rhode Island requires 1099-ks to be filed for each unique tax
 identification with at least $100 USD.</p>
-<p>​If you received a 1099-K form, or multiple forms, and are not sure
+<p>If you received a 1099-K form, or multiple forms, and are not sure
 why:</p>
 <p>Kickstarter files a 1099-K for each unique tax identification number
 (TIN), such as a Social Security Number (SSN) or Employer Identification
@@ -12069,11 +12026,9 @@ one meets the IRS threshold and one does not. Each will receive a
 1099-K.</li>
 <li>You have two or more successful projects verified with the same TIN;
 neither are over the IRS threshold individually but, when combined, the
-threshold is met. Each will receive a 1099-K.</li>
-<li>​</li>
+threshold is met. Each will receive a 1099-K. -</li>
 </ul>
-<p>​How will the tax year be determined?</p>
-<p>​</p>
+<p>How will the tax year be determined?</p>
 <p>Calculations for 1099-Ks are based on when a successful project’s
 backings are collected by our payment processor, and are not based on a
 project’s initial payout date, or on any subsequent payout dates for
@@ -12100,7 +12055,7 @@ only.</p>
 (either campaign or Late Pledges), and these meet the State or IRS
 thresholds, you will receive a 1099-K in the following tax year as
 well.</p>
-<p>​How will my 1099-K form be delivered?</p>
+<p>How will my 1099-K form be delivered?</p>
 <p>Kickstarter will deliver forms electronically, or by mail, if
 requested, via <a
 href="https://support.stripe.com/express/topics/1099-tax-forms">Stripe
@@ -12117,7 +12072,7 @@ will be mailed to the address provided during project verification.</p>
 request to confirm the tax information we have on file. If you do need
 to make any updates or corrections, you can do so safely and securely by
 following the prompts within the email.</p>
-<p>​When will I receive my 1099-K form?</p>
+<p>When will I receive my 1099-K form?</p>
 <p>You should receive your 1099-K form by January 31st if, in the prior
 calendar year, you ran a successful US project that met all IRS
 requirements.</p>
@@ -12125,7 +12080,7 @@ requirements.</p>
 31st, please <a
 href="https://help.kickstarter.com/hc/en-us/requests/new">reach out to
 our Support team</a> with the subject, “Question About My 1099-K.”</p>
-<p>​How do I request a correction to my 1099-K form?</p>
+<p>How do I request a correction to my 1099-K form?</p>
 <p>If you have a question about the gross amount calculation shown on
 your form, or if you would like to provide an updated physical address,
 please <a
@@ -12135,7 +12090,7 @@ our Support team</a> with the subject, “Question About My 1099-K.”</p>
 creator’s verified entity (company or individual) retroactively. The
 PAYEE’S name on your 1099-K must match the taxable entity provided
 during project verification.</p>
-<p>​What happens if I receive an unexpected 1099-K from Kickstarter?</p>
+<p>What happens if I receive an unexpected 1099-K from Kickstarter?</p>
 <p>By law, Kickstarter is obligated to send 1099-Ks to the verified
 entities associated with all Kickstarter projects whose collections meet
 State and Federal thresholds. We are unable to make any changes to the
@@ -12151,10 +12106,10 @@ href="https://www.irs.gov/newsroom/actions-to-take-if-a-form-1099-k-is-received-
 <p>If your information was provided to Stripe without your knowledge
 and/or consent, you may want to report it:</p>
 <p><a href="https://www.identitytheft.gov/">identitytheft.gov</a></p>
-<p>​This guide is not intended to and does not constitute legal or tax
+<p>This guide is not intended to and does not constitute legal or tax
 advice. If you have questions regarding your tax obligations, please
 contact an accountant or tax advisor.</p>
-<p>​Further reading:</p>
+<p>Further reading:</p>
 <p><a
 href="https://help.kickstarter.com/hc/en-us/articles/115005139533-What-are-the-tax-implications-of-using-Kickstarter-">What
 are the tax implications of using Kickstarter?</a></p>
@@ -12294,16 +12249,10 @@ Name</li>
 <li>Are you the verified identity tied to the project(s) on this
 account?</li>
 </ol></li>
-<li><ol start="2" type="a">
-<li>What are you requesting to change? (Profile Name, Verified Name,
+<li>b) What are you requesting to change? (Profile Name, Verified Name,
 Both)</li>
-</ol></li>
-<li><ol start="3" type="a">
-<li>Why are you requesting a profile/verified name change?</li>
-</ol></li>
-<li><ol start="4" type="a">
-<li>What would you like your profile/verified name changed to?</li>
-</ol></li>
+<li>c) Why are you requesting a profile/verified name change?</li>
+<li>d) What would you like your profile/verified name changed to?</li>
 </ul>
 <p>Once the ticket is submitted a member of our Trust &amp; Safety team
 will review the details of your request.</p>
@@ -12319,12 +12268,10 @@ to set up your phone to generate a code via an authentication app.</p>
 <p>With two-factor authentication enabled, you’ll get a verification
 code whenever you try to access your account from an unfamiliar device
 and you’ll need to enter that code in order to continue.</p>
-<p>​</p>
-<p>​If you are unable to log in after changing devices, or you are having
+<p>If you are unable to log in after changing devices, or you are having
 trouble generating a code, please <a
 href="https://help.kickstarter.com/hc/en-us/requests/new">contact our
 Support team</a>.</p>
-<p>​</p>
 <h3 id="how-can-i-keep-my-account-secure">How can I keep my account
 secure?</h3>
 <p>Enabling <a
@@ -12443,7 +12390,7 @@ confirm.</p>
 cause existing URLs to break. For instance, if you are linking to your
 Kickstarter profile from somewhere else on the web, it would be a good
 idea to update this after resetting your vanity URL.</p>
-<p>​Interested in getting your project’s final URL before launching? Find
+<p>Interested in getting your project’s final URL before launching? Find
 out how in <a
 href="https://help.kickstarter.com/hc/en-us/articles/115005134494-Can-I-get-my-project-s-URL-before-I-launch-">this
 article</a>.</p>
@@ -12532,7 +12479,7 @@ there’s a lot that you can do continue spreading the word:</p>
 <ul>
 <li>Ask friends and family to share your project with their own
 networks</li>
-<li>​Getting your project shared beyond your immediate audience can
+<li>Getting your project shared beyond your immediate audience can
 really help.</li>
 <li>Activate any connections that you have with press or bloggers</li>
 <li>Make sure to only focus on outlets relevant to your project.</li>
@@ -12542,12 +12489,11 @@ your messaging around your project. <a
 href="https://www.kickstarter.com/blog/21-tips-for-sharing-your-project-on-the-internet?ref=faq_creator_fundingstalled">This
 post</a> can help with ideas.</li>
 <li>Learn from what a fellow creator tried</li>
-<li><a
-href="https://medium.com/kickstarter-tips/campus-convo-what-did-you-do-to-get-through-your-projects-plateau-e55d959c6728">​</a>Many
+<li>Many
 creators have experienced a funding plateau, check out how others
 handled it.</li>
 <li>And most importantly, stay calm!</li>
-<li>​No one can tell your project’s story and get people more excited
+<li>No one can tell your project’s story and get people more excited
 about it than you can.</li>
 </ul>
 <h3 id="setting-up-your-projects-pre-launch-page">Setting up your
@@ -12607,7 +12553,7 @@ href="https://www.kickstarter.com/discover/advanced?ref=discovery_overlay&amp;so
 Projects”</a> section. We generally recommend setting up and sharing
 your pre-launch page at least one week ahead of your intended launch
 date.</p>
-<p>​How will potential backers be notified, and as a creator can I
+<p>How will potential backers be notified, and as a creator can I
 contact them directly?</p>
 <p>When shared with your community, potential backers will have the
 option to follow your pre-launch page and be notified when your campaign
@@ -12622,7 +12568,7 @@ visible to anyone who visits your project page, and a notification will
 be sent to all current followers when it’s published. You can find the
 steps for posting a pre-launch update <a
 href="https://help.kickstarter.com/hc/en-us/articles/360013033694-How-do-I-post-a-project-update">here</a>.</p>
-<p>​Will my preview page URL and pre-launch page URL be the same?</p>
+<p>Will my preview page URL and pre-launch page URL be the same?</p>
 <p>The URLs for your project’s preview page (when sharing is turned on)
 and pre-launch page will be different, meaning you’ll be able to share
 both links. For instance, you may wish to share the project preview with
@@ -12632,7 +12578,7 @@ pre-launch page more publicly to help build excitement. The “Notify me
 on launch” functionality works the same for both pages, so when someone
 follows your project from either page, they’ll get the launch
 notification email.</p>
-<p>​Deactivating your pre-launch page</p>
+<p>Deactivating your pre-launch page</p>
 <p>If you decide that now is not the right time for your campaign, you
 can deactivate your pre-launch page (any project followers will still be
 followers if you re-activate that same pre-launch page later on). To do
@@ -12694,7 +12640,7 @@ control or endorse those sites, and are not responsible for their
 content or their privacy and marketing practices. As a reminder,
 Kickstarter employees will never contact you via direct messages with
 unsolicited offers.</p>
-<p>​I received a direct message from someone claiming to be a Kickstarter
+<p>I received a direct message from someone claiming to be a Kickstarter
 employee offering promotion and marketing services, is this
 legitimate?</p>
 <p>No, Kickstarter employees will never contact you via direct messages
@@ -12728,7 +12674,7 @@ messages to our Trust &amp; Safety team for investigation. Our Trust and
 Safety team may take proactive action on suspected spam accounts, and
 their associated pledges, to prevent pledges that may inflate or
 otherwise misrepresent the number of or amount pledged by backers.</p>
-<p>​Pledges that were referred to my campaign by a marketing partner are
+<p>Pledges that were referred to my campaign by a marketing partner are
 coming through then subsequently being canceled. What’s happening?</p>
 <p>Kickstarter’s Trust &amp; Safety team proactively monitors pledges,
 to ensure these pledges are sincere. If our team determines a backer has
@@ -12801,7 +12747,7 @@ something to Kickstarter?</h3>
 <p>We appreciate you bringing anything out of the ordinary to our
 attention. We’ve outlined how you can help to keep Kickstarter a safe
 and fun place to launch and back projects below.</p>
-<p>​How do I report a project?</p>
+<p>How do I report a project?</p>
 <p>If you need to notify us of a project that you feel is in violation
 of <a
 href="https://www.kickstarter.com/rules?ref=faq-basics_howreport">Our
@@ -12840,14 +12786,14 @@ closely monitoring the project in question.</p>
 <p>Please note: At this time the “Concerns about rewards, project
 completion or creator communication.” option is not available to select
 when reporting a project via the Kickstarter app.</p>
-<p>​How do I report spam messages?</p>
+<p>How do I report spam messages?</p>
 <p>If you receive a message through Kickstarter that appears to be spam,
 or is outside of our <a
 href="https://www.kickstarter.com/help/community?ref=faq-basics_howreport">Community
 Guidelines</a>, please make sure to mark it as spam by clicking the
 “Report spam” button on the message. This helps to flag any spam
 messages to our Trust &amp; Safety team for investigation.</p>
-<p>​How do I report comments on a project?</p>
+<p>How do I report comments on a project?</p>
 <p>If you notice any comments on your project page that appear to be
 violating our <a
 href="https://www.kickstarter.com/help/community">Community
@@ -12860,7 +12806,7 @@ taken the comment will be restored and it will not be possible to report
 it again. The comment will now show as “Reported” on the project
 page.</p>
 <p>Please note: Only creators can report comments on their project.</p>
-<p>​How do I report a backer that is violating Community Guidelines?</p>
+<p>How do I report a backer that is violating Community Guidelines?</p>
 <p>If you believe a backer is violating our <a
 href="https://www.kickstarter.com/help/community">Community
 Guidelines</a>, please feel free to report them. Our Trust &amp; Safety
@@ -12871,7 +12817,7 @@ necessary.</p>
 option to “Report spam or abusive behavior”.</p>
 <p>If you are the project creator, you can report a backer by clicking
 the “Report” button on the backer’s comment.</p>
-<p>​Please note that it is only possible to submit a report for a
+<p>Please note that it is only possible to submit a report for a
 specific project once. Creators will be able to report multiple comments
 on their project, but each comment can only be reported one time. If
 you’ve tried to report a project, a comment, or an abusive backer, for
@@ -13036,7 +12982,7 @@ href="https://help.kickstarter.com/hc/en-us/articles/115005135874-How-do-I-issue
 the backer</a> in full. When a full refund is issued to a backer, they
 will be dropped from your project and any comments they have left on
 your project will be removed from view.</p>
-<p>​Please note that only a creator can remove a backer or issue a
+<p>Please note that only a creator can remove a backer or issue a
 refund. Collaborators of a project will not have access to these
 actions.</p>
 <h3 id="i-cant-find-an-answer-to-my-question-what-should-i-do">I can’t
@@ -13089,7 +13035,7 @@ a link.</p>
 <p>The safety of our creators is important to us, so we’ve compiled the
 following tips and information to help:</p>
 <h4
-id="i-received-a-message-on-kickstarter-claiming-to-be-from-kickstarter-support-andor-trust-safety-is-this-real">​I
+id="i-received-a-message-on-kickstarter-claiming-to-be-from-kickstarter-support-andor-trust-safety-is-this-real">I
 received a message on Kickstarter claiming to be from Kickstarter
 Support and/or Trust &amp; Safety, is this real?</h4>
 <p>Kickstarter Support and Kickstarter Trust &amp; Safety will never
@@ -13098,7 +13044,7 @@ about your account status, project, or with any unsolicited offers;
 please do not respond or engage with these messages, nor click any
 links. Please also mark the message(s) as spam. Our Trust &amp; Safety
 team will investigate and remove these accounts from the platform.</p>
-<h4 id="how-can-i-tell-if-an-email-is-really-from-kickstarter">​How can I
+<h4 id="how-can-i-tell-if-an-email-is-really-from-kickstarter">How can I
 tell if an email is really from Kickstarter?</h4>
 <p>All legitimate communication from Kickstarter will only come from an
 <span class="citation"
@@ -13113,7 +13059,7 @@ href="https://www.ic3.gov/">ic3.gov</a></p>
 accounts here: <a
 href="https://support.google.com/mail/contact/abuse">support.google.com</a></p>
 <h4
-id="i-received-an-email-from-someone-claiming-to-be-a-kickstarter-trusted-partner.-how-can-i-verify-that-they-are-legitimate">​I
+id="i-received-an-email-from-someone-claiming-to-be-a-kickstarter-trusted-partner.-how-can-i-verify-that-they-are-legitimate">I
 received an email from someone claiming to be a Kickstarter Trusted
 Partner. How can I verify that they are legitimate?</h4>
 <p>If someone contacts you claiming to represent a Kickstarter Trusted
@@ -13138,18 +13084,18 @@ results from previous campaigns. Check their references’ <a
 href="https://help.kickstarter.com/en-us/articles/16236550-what-information-can-be-found-in-the-about-the-creator-section">project
 pages</a> to confirm that they’re listed as a collaborator, and review
 their past campaign results to evaluate their experience.</p>
-<h4 id="does-kickstarter-offer-a-mentorship-program-for-creators">​Does
+<h4 id="does-kickstarter-offer-a-mentorship-program-for-creators">Does
 Kickstarter offer a mentorship program for creators?</h4>
 <p>No, Kickstarter does not offer a mentorship program for creators. If
 someone contacts you claiming to be part of a mentorship program, they
 are not affiliated with us and should be reported, and marked as
 spam.</p>
 <h4
-id="should-i-ever-send-money-to-someone-claiming-to-represent-kickstarter">​Should
+id="should-i-ever-send-money-to-someone-claiming-to-represent-kickstarter">Should
 I ever send money to someone claiming to represent Kickstarter?</h4>
 <p>No. We will never ask you to send payments in exchange for backers,
 services, features, or opportunities.</p>
-<h4 id="what-should-i-do-if-i-receive-a-suspicious-email">​What should I
+<h4 id="what-should-i-do-if-i-receive-a-suspicious-email">What should I
 do if I receive a suspicious email?</h4>
 <ul>
 <li>Mark the email as spam</li>
@@ -13233,7 +13179,7 @@ day period, you are able to provide a different card to be charged if
 the original one was declined. However, if you don’t provide a new card,
 we’ll automatically retry the original card one more time at the end of
 the 7 days.</p>
-<p>​I selected to pay with Pledge Over Time, what happens if one of the
+<p>I selected to pay with Pledge Over Time, what happens if one of the
 payments fails?</p>
 <p>If one of your Pledge Over Time payment attempts fails, we will
 notify you to fix your payment within 7 days for charge 1, and 14 days
@@ -13244,7 +13190,7 @@ Refunds of these payments will be up to the creator’s discretion.</p>
 pledge refunded, you’ll need to <a
 href="https://help.kickstarter.com/hc/en-us/articles/360011239834-How-to-message-a-project-creator">reach
 out to the creator</a> directly.</p>
-<p>​What happens if my pledge is dropped?</p>
+<p>What happens if my pledge is dropped?</p>
 <p>If at the end of the window to fix a payment you have been unable to
 resolve the payment issue, your pledge will show as dropped and you’ll
 no longer be a backer of the project.</p>
@@ -13341,7 +13287,6 @@ can check the status of a pledge in your <a
 href="https://www.kickstarter.com/profile/backings">Backed projects
 page</a>.</p>
 <p>Why would a project be suspended?</p>
-<p>​</p>
 <p>A project may be suspended if our Trust &amp; Safety team uncovers
 evidence that it is in violation of Kickstarter’s rules, including but
 not limited to:</p>
@@ -13384,52 +13329,43 @@ pledge collection begins and each backer’s pledge will enter into one of
 the following states:</p>
 <ul>
 <li>Collected: The pledge was successfully collected and the backer is
-showing as active in the Backer Report.</li>
-<li>​</li>
+showing as active in the Backer Report. -</li>
 <li>Pledged: For projects with Pledge Over Time enabled, backers who
 selected this option at checkout will have this status until their final
-payment is complete and their pledge status changes to “Collected”.</li>
-<li>​</li>
+payment is complete and their pledge status changes to “Collected”.
+-</li>
 <li>Cancelled: The pledge was cancelled by the backer while the project
 was still live. Backers who cancel can pledge again, if they want to, as
-long as the project hasn’t ended yet.</li>
-<li>​</li>
+long as the project hasn’t ended yet. -</li>
 <li>Errored: The pledge failed to collect upon the project reaching its
 deadline. When a backer’s payment can’t be collected, we’ll send them
 instructions on <a
 href="https://help.kickstarter.com/hc/en-us/articles/115005133293-A-project-I-m-backing-just-succeeded-and-my-pledge-was-declined-What-do-I-do-">how
 to fix their pledge</a> and will continue to do so every 48 hours for 7
 days. They can also fix their pledge by logging into their Kickstarter
-account and clicking on the “Fix Payment” banner at the top of the
-page.</li>
-<li>​</li>
+account and clicking on the “Fix Payment” banner at the top of the page.
+-</li>
 <li>Backers with errored pledges will have 7 days from the project’s
 deadline to update their payment method. At the end of this period,
 we’ll automatically try to collect their pledge again. If this attempt
 fails, the backer will be dropped from the campaign and it will no
-longer be possible to collect their pledge.</li>
-<li>​</li>
+longer be possible to collect their pledge. -</li>
 <li>Please note: Pledge Over Time backers will have 7 days to fix their
-payment for charge 1, and 14 days for charges 2 and 3.</li>
-<li>​</li>
+payment for charge 1, and 14 days for charges 2 and 3. -</li>
 <li>Authentication required: This status is less common, and in these
 instances, backers are required to complete some additional verification
 via their card issuer to ensure that the charge is approved and the
-pledge can be collected.</li>
-<li>​</li>
+pledge can be collected. -</li>
 <li>Dropped: The pledge failed to collect, even after the 7 day grace
-period, and the backer has now been removed from the campaign.</li>
-<li>​</li>
+period, and the backer has now been removed from the campaign. -</li>
 <li>For Pledge Over Time backers the grace period is 7 days for charge
 1, and 14 days for charges 2 and 3. If one of the three payments can not
-be collected, the backer will be removed from the campaign.</li>
-<li>​</li>
+be collected, the backer will be removed from the campaign. -</li>
 <li>You’re welcome to reach out to dropped backers and try to arrange an
 alternative method for them to support your project. Please note,
 however, that any additional contributions beyond the funding deadline
 won’t be reflected on Kickstarter – not on the backer’s account or in
-your Backer Report.</li>
-<li>​</li>
+your Backer Report. -</li>
 <li>Disputed: The pledge has been collected successfully, but the charge
 is being challenged by the backer and their bank as a chargeback. In
 these cases, it’s likely the backer does not recognize the charge as
@@ -13461,7 +13397,7 @@ merchant. If, after doing so, you are still unsure about a charge,
 please contact our <a
 href="https://help.kickstarter.com/hc/en-us/requests/new">Support
 team</a>.</p>
-<p>​Why are charges from Kickstarter displayed as ‘recurring’ on banking
+<p>Why are charges from Kickstarter displayed as ‘recurring’ on banking
 statements?</p>
 <p>When pledges are listed as a “recurring” charge on a statement, this
 is because on Kickstarter, credit cards are not charged until a later
@@ -13790,7 +13726,6 @@ project</h3>
 opossum plush toy, or a wooden chopping board in the shape of
 California. All you need to do now is pick your best craft idea and get
 creating!</p>
-<p>​</p>
 <ul>
 <li>As a first step, we recommend checking out our <a
 href="https://www.kickstarter.com/help/handbook">Creator
@@ -13891,7 +13826,6 @@ much time you should be spending on your video.</p>
 a deep breath and celebrate the work you’ve done so far. Remember that
 first spark that inspired your project and the many steps you’ve taken
 to bring it to life. You’ve got this!</p>
-<p>​</p>
 <ul>
 <li>As a first step, we recommend checking out our <a
 href="https://www.kickstarter.com/help/handbook">Creator
@@ -13997,7 +13931,6 @@ life!</p>
 run a Design &amp; Technology project</h3>
 <p>Hi there,</p>
 <p>Welcome to Kickstarter!</p>
-<p>​</p>
 <p>We’re Kickstarter’s Design &amp; Tech team. We work with designers,
 engineers, and inventors to help them bring their ideas to life.</p>
 <p>If you’re looking for some inspiration, there’s so much here to
@@ -14015,7 +13948,6 @@ href="https://www.kickstarter.com/projects/genusee/genusee-eyewear-made-in-flint
 eyeglasses</a>, and citizen science projects like <a
 href="https://www.kickstarter.com/projects/bentolab/bento-lab-a-dna-laboratory-for-everybody">Bento
 Lab’s biotech toolkit</a>. And that’s just scratching the surface.</p>
-<p>​</p>
 <ul>
 <li>As a first step, we recommend checking out our <a
 href="https://www.kickstarter.com/help/handbook">Creator
@@ -14214,7 +14146,6 @@ between.</li>
 href="https://www.kickstarter.com/newsletters/arts_culture">Kickstarter
 Arts</a> to receive a monthly newsletter curated by Kickstarter’s Arts
 team.</p>
-<p>​</p>
 <p>Ready to take the plunge and start your Fashion project? Go ahead and
 <a href="https://www.kickstarter.com/start?ref=help">begin building it
 now</a> - we’re excited to see your creative idea come to life!</p>
@@ -14319,7 +14250,6 @@ conceivable corner of the food-universe have used Kickstarter to tell
 their story, build an audience, and embrace their creative independence.
 Whether you’re a homebrewer, a sustainable farmer, or a molecular
 gastronomist, there’s a seat for you at this table.</p>
-<p>​</p>
 <ul>
 <li>As a first step, we recommend checking out our <a
 href="https://www.kickstarter.com/help/handbook">Creator
@@ -14412,7 +14342,6 @@ project</h3>
 include the weird, the whimsical, and the creative.</p>
 <p>We love to hear from our community about what they’re working on also
 - feel free to email us with your thoughts at [email protected].</p>
-<p>​</p>
 <ul>
 <li>As a first step, we recommend checking out our <a
 href="https://www.kickstarter.com/help/handbook">Creator
@@ -14519,7 +14448,6 @@ rewards to coordinating your outreach strategy. Whether you’re launching
 a new digital media empire, funding a new season of your podcast, or
 putting together a sweet little zine, these tips and tricks will help
 set you up for success.</p>
-<p>​</p>
 <ul>
 <li>As a first step, make sure to check out our <a
 href="https://www.kickstarter.com/creators/publishing">Publishing &amp;
@@ -14746,7 +14674,6 @@ making a campaign in the Arts, Photography, and Fashion categories.</p>
 sportswear line, or building a new monument for your community, see how
 some of our favorite past creators priced their rewards, planned
 outreach, and made their project possible.</p>
-<p>​</p>
 <ul>
 <li>As a first step, we recommend checking out our <a
 href="https://www.kickstarter.com/help/handbook">Creator
@@ -14962,7 +14889,6 @@ making a campaign in the Arts, Photography, and Fashion categories.</p>
 sportswear line, or building a new monument for your community, see how
 some of our favorite past creators priced their rewards, planned
 outreach, and made their project possible.</p>
-<p>​</p>
 <ul>
 <li>As a first step, we recommend checking out our <a
 href="https://www.kickstarter.com/help/handbook">Creator
@@ -15104,7 +15030,7 @@ our community. If you believe that your personal circumstances may
 supersede our policy, please follow the steps <a
 href="https://help.kickstarter.com/hc/en-us/articles/115005126954-How-can-I-change-my-profile-name-">in
 this article</a> to submit your request.</p>
-<p>​Can a project be edited after it has ended?</p>
+<p>Can a project be edited after it has ended?</p>
 <p>When a project ends, the “Campaign” tab (the page with the project’s
 description, rewards, and funding details) is preserved and no further
 edits can be made. If there is new information you would like to share
@@ -15116,7 +15042,7 @@ welcome to use our <a
 href="https://www.kickstarter.com/spotlight?ref=faq_creator_editcomplete">Spotlight
 feature</a> to share news, updates, links to finished work, and anything
 else you wish to share about your project.</p>
-<p>​Can a project’s deadline be extended?</p>
+<p>Can a project’s deadline be extended?</p>
 <p>In March 2020 we started offering deadline extensions for project’s
 struggling to reach their goal. These extensions are at the discretion
 of the Support team and can only be applied to projects that meet our
@@ -15135,7 +15061,7 @@ Support team</a>.</p>
 funding deadline. If your goal was not reached you are more than welcome
 to <a
 href="https://help.kickstarter.com/hc/en-us/articles/115005138993-How-do-I-relaunch-a-project-">relaunch</a>.</p>
-<p>​I accidentally launched my project, what can I do?</p>
+<p>I accidentally launched my project, what can I do?</p>
 <p>Unfortunately, once a project has launched it’s not possible to
 revert the live status. If you’re not ready for your project to be live
 yet, you are free to <a
@@ -15201,8 +15127,6 @@ href="https://developers.google.com/analytics/devguides/collection/ga4/reference
 Analytics 4</a></p>
 <p>Pre-launch: Backer navigates to a pre-launch page on the web or in
 mobile apps.</p>
-<p>​</p>
-<p>​</p>
 <p>ViewContent</p>
 <p>ViewContent</p>
 <p>page_view (web), screen_view (mobile)</p>
@@ -15210,44 +15134,33 @@ mobile apps.</p>
 <p>Lead</p>
 <p>Project: Backer navigates to a Project page on the web or in mobile
 apps.</p>
-<p>​</p>
-<p>​</p>
 <p>ViewContent</p>
 <p>ViewContent</p>
 <p>page_view (web), screen_view (mobile)</p>
 <p>Checkout: A backer clicks on the “Back this project” button and is
 taken to the reward selection step of the checkout page.</p>
-<p>​</p>
-<p>​</p>
 <p>InitiateCheckout</p>
 <p>InitiateCheckout</p>
 <p>page_view (web), screen_view (mobile)</p>
 <p>Payments: A backer is going through a checkout flow and on the Pledge
 Summary page selects the option to Add Payment Info (web) or selects New
 Payment method option (mobile).</p>
-<p>​</p>
-<p>​</p>
 <p>AddPaymentInfo</p>
 <p>AddPaymentInfo</p>
 <p>add_payment_info</p>
 <p>Thanks page: A backer has successfully backed a project and is taken
 to the Thanks page/screen (web and mobile).</p>
-<p>​</p>
-<p>​</p>
 <p>Purchase</p>
 <p>Purchase</p>
 <p>Purchase</p>
-<p>​Meta/Facebook Event Descriptions</p>
+<p>Meta/Facebook Event Descriptions</p>
 <p>Event</p>
-<p>​</p>
 <p>Description</p>
 <p>Event Properties</p>
 <p><a
 href="https://developers.facebook.com/docs/meta-pixel/reference#:~:text=SUBSCRIBE-,ViewContent,-A%20visit%20to">ViewContent</a></p>
 <p>ViewContent is defined as a view of your project page, rewards
 selection page, or pre-launch page that is being tracked.</p>
-<p>​</p>
-<p>​</p>
 <p>content_ids, content_category, content_name, content_type, contents,
 currency, value</p>
 <p><a
@@ -15258,33 +15171,25 @@ href="https://www.facebook.com/business/help/402791146561655?id=1205376682832142
 href="https://developers.facebook.com/docs/meta-pixel/reference#:~:text=Object%20custom_event_type%20value-,AddPaymentInfo,-When%20payment%20information">AddPaymentInfo</a></p>
 <p>When payment information is selected or a new payment method is
 added.</p>
-<p>​</p>
-<p>​</p>
 <p>content_category, content_ids, contents, currency, value</p>
 <p><a
 href="https://developers.facebook.com/docs/meta-pixel/reference#:~:text=LEAD-,Purchase,-When%20a%20purchase">Purchase</a></p>
 <p>The completion of a purchase, usually signified by receiving order or
 purchase confirmation, or a transaction receipt. For example, landing on
 a Thank You or confirmation page.</p>
-<p>​</p>
-<p>​</p>
 <p>content_ids, content_name, content_type, contents, currency,
 num_items, value</p>
-<p>​Google Analytics Event Descriptions</p>
+<p>Google Analytics Event Descriptions</p>
 <p>Event</p>
 <p>Description</p>
 <p>Properties</p>
 <p><a
 href="https://developers.google.com/analytics/devguides/collection/ga4/reference/events?client_type=gtag#add_payment_info">add_payment_info</a></p>
 <p>A user adds payment info during checkout.</p>
-<p>​</p>
-<p>​</p>
 <p>currency, value, items</p>
 <p><a
 href="https://developers.google.com/analytics/devguides/collection/ga4/reference/events?client_type=gtag#purchase">Purchase</a></p>
 <p>A backer successfully completes a pledge.</p>
-<p>​</p>
-<p>​</p>
 <p>currency, transaction_id, value, shipping (optional parameter),
 items</p>
 <p>page_view</p>
@@ -15295,13 +15200,11 @@ project page or pre-launch page, this is counted as an additional
 pageview. If a user navigates to a different page and then returns to
 your project page or pre-launch page, a second pageview is recorded as
 well.</p>
-<p>​</p>
-<p>​</p>
 <p>page_location (page URL), page_referrer (previous page URL)</p>
 <p>screen_view</p>
 <p>firebase_screen, firebase_previous_screen</p>
-<p>​Further reading:</p>
-<p>​<a
+<p>Further reading:</p>
+<p><a
 href="https://help.kickstarter.com/hc/en-us/articles/115005135074-How-do-I-track-my-project-s-conversion-rate-">How
 do I track my project’s conversion rate?</a></p>
 <h3 id="how-are-the-backer-numbers-assigned">How are the backer numbers
@@ -15432,13 +15335,13 @@ project meets the criteria, you can <a
 href="https://help.kickstarter.com/hc/en-us/requests/new">submit this
 request to our Support team</a>.</p>
 <p>Further reading:</p>
-<p>​<a
+<p><a
 href="https://help.kickstarter.com/hc/en-us/articles/115005134914-When-and-how-should-I-start-planning-my-promotion-strategy-">When
 and how should I start planning my promotion strategy?</a></p>
-<p>​<a
+<p><a
 href="https://help.kickstarter.com/hc/en-us/articles/115005134874-How-can-I-spread-the-word-about-my-project-">How
 can I spread the word about my project?</a></p>
-<p>​<a
+<p><a
 href="https://help.kickstarter.com/hc/en-us/articles/1260804500390-How-can-I-make-sure-my-project-is-included-in-a-prompt-">How
 can I make sure my project is included in a prompt?</a></p>
 <h3
@@ -15469,11 +15372,11 @@ necessary for a creator to communicate with backers about their project,
 and fulfill their rewards. This includes backer-specific referral data
 on dropped pledges.</p>
 <h4
-id="can-i-create-custom-referral-tags-before-my-project-launches">​Can I
+id="can-i-create-custom-referral-tags-before-my-project-launches">Can I
 create custom referral tags before my project launches?</h4>
 <p>Yes! You can create custom referral tags ahead of launching your
 project on the Promotion tab of your project editor.</p>
-<h4 id="is-there-a-limit-on-how-many-custom-ref-tags-i-can-add">​Is there
+<h4 id="is-there-a-limit-on-how-many-custom-ref-tags-i-can-add">Is there
 a limit on how many custom ref tags I can add?</h4>
 <p>The current limit is 20,000.</p>
 <h4
@@ -15709,7 +15612,7 @@ your promotion efforts are paying off, and where your backers are
 finding your project.</p>
 <p>Important Notice: Google’s Universal Analytics was deprecated on July
 1, 2023.</p>
-<p>​How do I set up Google Analytics 4 for my project?</p>
+<p>How do I set up Google Analytics 4 for my project?</p>
 <p>To set up a Google Analytics 4 property for your project, you will
 need a Google tag ID (tracking ID). This usually starts with “G-”. To
 find your tracking ID follow the below steps:</p>
@@ -15733,7 +15636,7 @@ center article</a> from Google if you need more help finding this
 information.</p>
 <p>Allow up to 24 hours from when you link your tracking ID for the data
 to populate in your Google Analytics account.</p>
-<p>​Important things to note about your Google Analytics
+<p>Important things to note about your Google Analytics
 configuration:</p>
 <ul>
 <li>Kickstarter will never send any data for users who have not provided
@@ -15763,7 +15666,7 @@ laws.</li>
 href="https://support.google.com/analytics/#topic=3544906">Analytics
 Help Center</a> for more information on getting started with this
 powerful tool.</p>
-<p>​When can I add Google Analytics to my project?</p>
+<p>When can I add Google Analytics to my project?</p>
 <p>You can add your Google Analytics tracking ID ahead of launching your
 project by navigating to the Promotion tab in your project editor. If
 your project is already live, you can also enter this information
@@ -15774,7 +15677,7 @@ page.</p>
 tracking ID to your project page.</p>
 <p>Please note: It is not possible for a collaborator to add a Google
 Analytics tracking ID to a project.</p>
-<p>​What URL should I enter as I’m setting up my Google Analytics
+<p>What URL should I enter as I’m setting up my Google Analytics
 property settings?</p>
 <p>When adding a property to your Google Analytics you should use your
 main project URL. This can be <a
@@ -15785,7 +15688,7 @@ in the Promotion tab.</p>
 href="https://support.google.com/analytics/#topic=3544906">Analytics
 Help Center</a> for more information on getting started with this
 powerful tool.</p>
-<p>​How do I track events across the Kickstarter mobile apps?</p>
+<p>How do I track events across the Kickstarter mobile apps?</p>
 <p>The Google Analytics 4 implementation listed above will capture
 events that come from Kickstarter.com. However, to track events from our
 iOS and Android apps you will need to connect your Google Analytics API
@@ -15802,11 +15705,11 @@ href="https://support.google.com/analytics/answer/6132368">Admin</a>”</li>
 <li>Now, navigate to Kickstarter and to the Promotion tab of your
 project editor, and enter your Secret Value</li>
 </ul>
-<p>​Further reading:</p>
-<p>​<a
+<p>Further reading:</p>
+<p><a
 href="https://help.kickstarter.com/hc/en-us/articles/115005135074-How-do-I-track-my-project-s-conversion-rate-">How
 do I track my project’s conversion rate?</a></p>
-<p>​<a
+<p><a
 href="https://help.kickstarter.com/hc/en-us/articles/12276371651611-Google-and-Meta-Marketing-Event-Types-and-Schemas">Google
 and Meta Marketing Event Types and Schemas</a></p>
 <h3
@@ -15864,8 +15767,7 @@ follow these steps:</p>
 <li>Choose the Pixel you want to implement the Conversions API for</li>
 <li>Select the ‘Settings’ tab</li>
 <li>Find the Conversions API section and click on the “Generate access
-token” link under ‘Set up direct integration’</li>
-<li>​
+token” link under ‘Set up direct integration’ -
 <ul>
 <li>Note: The “Generate access token” link is only visible to users with
 the correct account permissions for the business. The link is hidden
@@ -15924,10 +15826,10 @@ tools menu, located on the left-hand side of your project page.</p>
 <p>After a project has ended it will no longer be possible to add your
 Pixel to your project page.</p>
 <p>Further reading:</p>
-<p>​<a
+<p><a
 href="https://help.kickstarter.com/hc/en-us/articles/115005135074-How-do-I-track-my-project-s-conversion-rate-">How
 do I track my project’s conversion rate?</a></p>
-<p>​<a
+<p><a
 href="https://help.kickstarter.com/hc/en-us/articles/12276371651611-Google-and-Meta-Marketing-Event-Types-and-Schemas">Google
 and Meta Marketing Event Types and Schemas</a></p>
 <h3 id="what-is-meta-pixel-and-how-do-i-set-it-up-on-my-project">What is
@@ -16038,10 +15940,10 @@ tools menu, located on the left-hand side of your project page.</p>
 <p>After a project has ended it will no longer be possible to add your
 Pixel to your project page.</p>
 <p>Further reading:</p>
-<p>​<a
+<p><a
 href="https://help.kickstarter.com/hc/en-us/articles/115005135074-How-do-I-track-my-project-s-conversion-rate-">How
 do I track my project’s conversion rate?</a></p>
-<p>​<a
+<p><a
 href="https://help.kickstarter.com/hc/en-us/articles/12276371651611-Google-and-Meta-Marketing-Event-Types-and-Schemas">Google
 and Meta Marketing Event Types and Schemas</a></p>
 <h3 id="where-can-i-find-my-project-on-kickstarter">Where can I find my
@@ -16097,7 +15999,7 @@ that are dropped after your campaign has ended.</p>
 <p>You can also check your project’s backer report for a complete list
 of your backers, their respective pledge amounts, and which reward tier
 or add-ons they have selected.</p>
-<h4 id="how-do-i-keep-track-of-fulfillment">​How do I keep track of
+<h4 id="how-do-i-keep-track-of-fulfillment">How do I keep track of
 fulfillment?</h4>
 <p>You can keep track of your project’s fulfillment with the help of the
 ‘Status’ column on the backer report. For more information about the
@@ -16247,28 +16149,26 @@ bars, and even felt porn magazines.</li>
 <p>Ready to take the plunge and start your project? Go ahead and <a
 href="https://www.kickstarter.com/start?ref=help">begin building it
 now</a> - we’re excited to see your creative idea come to life!</p>
-<p>​</p>
-<p>​</p>
 <p>Other recommend Help Center articles:</p>
 <p>Tax</p>
-<p>​<a
+<p><a
 href="https://help.kickstarter.com/hc/en-us/articles/115005139493-Are-creators-based-in-the-UK-and-Germany-responsible-for-VAT-">Are
 creators based in the UK and Germany responsible for VAT?</a></p>
 <p>Currency</p>
-<p>​Can I choose my project’s display currency?</p>
-<p>​<a
+<p>Can I choose my project’s display currency?</p>
+<p><a
 href="https://help.kickstarter.com/hc/en-us/articles/115005128334-Is-there-a-maximum-reward-tier-value-">Is
 there a maximum reward tier value?</a></p>
 <p>Online payments</p>
-<p>​<a
+<p><a
 href="https://help.kickstarter.com/hc/en-us/articles/115005126434-Common-Pledge-Problems">Common
 Pledge Problems</a></p>
 <p>Shipping</p>
-<p>​<a
+<p><a
 href="https://help.kickstarter.com/hc/en-us/articles/115005134073-How-do-I-charge-shipping-on-my-rewards-">How
 do I charge shipping on my rewards?</a></p>
 <p>GDPR</p>
-<p>​<a
+<p><a
 href="https://help.kickstarter.com/hc/en-us/articles/360012254254-As-a-Kickstarter-creator-how-can-I-comply-with-data-privacy-rules-">As
 a Kickstarter creator, how can I comply with data privacy rules?</a></p>
 </main>

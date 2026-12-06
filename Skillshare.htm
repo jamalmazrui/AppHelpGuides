@@ -1,14 +1,20 @@
 ﻿<!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US" xml:lang="en-US">
 <head>
   <meta charset="utf-8" />
-  <meta name="generator" content="pandoc" />
+  <meta name="generator" content="pandoc 3.14" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
   <title>Skillshare help</title>
   <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
     html {
       color: #1a1a1a;
+      color: light-dark(#1a1a1a, #fdfdfd);
       background-color: #fdfdfd;
+      background-color: light-dark(#fdfdfd, #1a1a1a);
+      color-scheme: light dark;
     }
     body {
       margin: 0 auto;
@@ -31,33 +37,17 @@
         font-size: 1.8em;
       }
     }
-    @media print {
-      html {
-        background-color: white;
-      }
-      body {
-        background-color: transparent;
-        color: black;
-        font-size: 12pt;
-      }
-      p, h2, h3 {
-        orphans: 3;
-        widows: 3;
-      }
-      h2, h3, h4 {
-        page-break-after: avoid;
-      }
-    }
     p {
       margin: 1em 0;
     }
-    a {
-      color: #1a1a1a;
-    }
-    a:visited {
-      color: #1a1a1a;
+    a, a:visited {
+      color: inherit;
     }
     img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
       max-width: 100%;
     }
     h1, h2, h3, h4, h5, h6 {
@@ -80,10 +70,14 @@
     blockquote {
       margin: 1em 0 1em 1.7em;
       padding-left: 1em;
-      border-left: 2px solid #e6e6e6;
+      border-left: 2px solid;
+      border-color: #e6e6e6;
+      border-color: light-dark(#e6e6e6, #4c4c4c);
       color: #606060;
+      color: light-dark(#606060, #b6b6b6);
     }
     code {
+      white-space: pre-wrap;
       font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
       font-size: 85%;
       margin: 0;
@@ -103,8 +97,8 @@
      overflow: visible;
     }
     hr {
-      background-color: #1a1a1a;
       border: none;
+      border-top: 1px solid currentColor;
       height: 1px;
       margin: 1em 0;
     }
@@ -121,11 +115,11 @@
     }
     tbody {
       margin-top: 0.5em;
-      border-top: 1px solid #1a1a1a;
-      border-bottom: 1px solid #1a1a1a;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
     }
     th {
-      border-top: 1px solid #1a1a1a;
+      border-top: 1px solid currentColor;
       padding: 0.25em 0.5em 0.25em 0.5em;
     }
     td {
@@ -147,10 +141,19 @@
     #TOC a:not(:hover) {
       text-decoration: none;
     }
-    code{white-space: pre-wrap;}
     span.smallcaps{font-variant: small-caps;}
-    div.columns{display: flex; gap: min(4vw, 1.5em);}
-    div.column{flex: auto; overflow-x: auto;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
     div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
     /* The extra [class] is a hack that increases specificity enough to
        override a similar rule in reveal.js */
@@ -161,8 +164,27 @@
       margin: 0 0.8em 0.2em -1.6em;
       vertical-align: middle;
     }
-    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
-  </style>
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
 </head>
 <body>
 <nav id="TOC" role="doc-toc" aria-label="Contents">
@@ -172,904 +194,60 @@ help</a>
 <ul>
 <li><a href="#contents" id="toc-contents">Contents</a></li>
 <li><a href="#basics-of-teaching" id="toc-basics-of-teaching">Basics of
-Teaching</a>
-<ul>
-<li><a href="#complete-list-of-categories-on-skillshare"
-id="toc-complete-list-of-categories-on-skillshare">Complete List of
-Categories on Skillshare</a></li>
-<li><a href="#get-started-with-teaching"
-id="toc-get-started-with-teaching">Get Started With Teaching</a></li>
-<li><a href="#how-do-i-access-creator-hub"
-id="toc-how-do-i-access-creator-hub">How do I access Creator
-Hub?</a></li>
-<li><a href="#how-do-i-apply-to-teach-a-class-on-skillshare"
-id="toc-how-do-i-apply-to-teach-a-class-on-skillshare">How do I apply to
-teach a class on Skillshare?</a></li>
-<li><a href="#how-do-i-update-my-skillshare-profile-as-a-teacher"
-id="toc-how-do-i-update-my-skillshare-profile-as-a-teacher">How do I
-update my Skillshare profile as a teacher?</a></li>
-<li><a href="#how-learning-on-skillshare-works"
-id="toc-how-learning-on-skillshare-works">How Learning on Skillshare
-Works</a></li>
-<li><a href="#in-demand-topics" id="toc-in-demand-topics">In-Demand
-Topics</a></li>
-<li><a href="#what-is-a-staff-pick" id="toc-what-is-a-staff-pick">What
-is a Staff Pick?</a></li>
-<li><a href="#who-owns-my-class-content"
-id="toc-who-owns-my-class-content">Who owns my class content?</a></li>
-</ul></li>
+Teaching</a></li>
 <li><a href="#billing-payments" id="toc-billing-payments">Billing &amp;
-Payments</a>
-<ul>
-<li><a href="#can-i-buy-skillshare-memberships-in-bulk"
-id="toc-can-i-buy-skillshare-memberships-in-bulk">Can I buy Skillshare
-memberships in bulk?</a></li>
-<li><a
-href="#can-i-get-a-refund-for-my-skillshare-subscription-or-purchase"
-id="toc-can-i-get-a-refund-for-my-skillshare-subscription-or-purchase">Can
-I get a refund for my Skillshare subscription or purchase?</a></li>
-<li><a href="#can-i-purchase-individual-classes"
-id="toc-can-i-purchase-individual-classes">Can I purchase individual
-classes?</a></li>
-<li><a href="#how-do-i-cancel-my-skillshare-subscription"
-id="toc-how-do-i-cancel-my-skillshare-subscription">How do I cancel my
-Skillshare subscription?</a></li>
-<li><a href="#how-do-i-purchase-a-skillshare-membership"
-id="toc-how-do-i-purchase-a-skillshare-membership">How do I purchase a
-Skillshare membership?</a></li>
-<li><a href="#how-do-i-redeem-a-discount-code"
-id="toc-how-do-i-redeem-a-discount-code">How do I redeem a discount
-code?</a></li>
-<li><a href="#how-do-i-update-my-payment-method"
-id="toc-how-do-i-update-my-payment-method">How do I update my payment
-method?</a></li>
-<li><a href="#how-do-i-view-my-billing-history-and-download-my-receipts"
-id="toc-how-do-i-view-my-billing-history-and-download-my-receipts">How
-do I view my billing history and download my receipts?</a></li>
-<li><a
-href="#important-update-action-needed-to-restore-your-skillshare-access"
-id="toc-important-update-action-needed-to-restore-your-skillshare-access">Important
-Update: Action Needed to Restore Your Skillshare Access</a></li>
-<li><a href="#requesting-a-custom-invoice"
-id="toc-requesting-a-custom-invoice">Requesting a custom
-invoice</a></li>
-<li><a href="#tax-faqs" id="toc-tax-faqs">Tax FAQs</a></li>
-<li><a href="#unexpected-charges-from-skillshare"
-id="toc-unexpected-charges-from-skillshare">Unexpected charges from
-Skillshare</a></li>
-<li><a href="#what-does-skillshare-cost"
-id="toc-what-does-skillshare-cost">What does Skillshare cost?</a></li>
-<li><a href="#what-happens-if-my-credit-card-expires"
-id="toc-what-happens-if-my-credit-card-expires">What happens if my
-credit card expires?</a></li>
-<li><a href="#what-information-will-i-receive-about-my-membership"
-id="toc-what-information-will-i-receive-about-my-membership">What
-information will I receive about my membership?</a></li>
-<li><a href="#when-will-i-be-charged-for-my-skillshare-membership"
-id="toc-when-will-i-be-charged-for-my-skillshare-membership">When will I
-be charged for my Skillshare membership?</a></li>
-</ul></li>
-<li><a href="#contact-us" id="toc-contact-us">Contact Us</a>
-<ul>
-<li><a href="#content-notification-processes"
-id="toc-content-notification-processes">Content Notification
-Processes</a></li>
-<li><a href="#how-can-i-get-in-touch-with-skillshare"
-id="toc-how-can-i-get-in-touch-with-skillshare">How can I get in touch
-with Skillshare?</a></li>
-</ul></li>
+Payments</a></li>
+<li><a href="#contact-us" id="toc-contact-us">Contact Us</a></li>
 <li><a href="#continue-your-teaching-journey-1"
 id="toc-continue-your-teaching-journey-1">Continue Your Teaching
-Journey</a>
-<ul>
-<li><a href="#build-your-skillshare-channel"
-id="toc-build-your-skillshare-channel">Build Your Skillshare
-Channel</a></li>
-<li><a href="#establish-your-teacher-brand-grow-your-following"
-id="toc-establish-your-teacher-brand-grow-your-following">Establish Your
-Teacher Brand &amp; Grow Your Following</a></li>
-<li><a href="#teacher-programs" id="toc-teacher-programs">Teacher
-Programs</a></li>
-<li><a href="#update-a-published-class"
-id="toc-update-a-published-class">Update a Published Class</a></li>
-</ul></li>
+Journey</a></li>
 <li><a href="#engage-your-students-1"
-id="toc-engage-your-students-1">Engage Your Students</a>
-<ul>
-<li><a href="#add-a-class-resource" id="toc-add-a-class-resource">Add a
-Class Resource</a></li>
-<li><a href="#can-i-contact-my-students-directly"
-id="toc-can-i-contact-my-students-directly">Can I contact my students
-directly?</a></li>
-<li><a
-href="#can-i-respond-to-an-individual-review-or-flag-it-to-skillshare"
-id="toc-can-i-respond-to-an-individual-review-or-flag-it-to-skillshare">Can
-I respond to an individual review or flag it to Skillshare?</a></li>
-<li><a href="#creative-ideas-for-student-engagement"
-id="toc-creative-ideas-for-student-engagement">Creative Ideas for
-Student Engagement</a></li>
-<li><a href="#facilitate-discussions"
-id="toc-facilitate-discussions">Facilitate Discussions</a></li>
-<li><a href="#give-feedback-on-student-projects"
-id="toc-give-feedback-on-student-projects">Give Feedback on Student
-Projects</a></li>
-<li><a href="#how-do-i-post-a-discussion-in-my-class-or-to-my-followers"
-id="toc-how-do-i-post-a-discussion-in-my-class-or-to-my-followers">How
-do I post a discussion in my class or to my followers?</a></li>
-<li><a
-href="#how-do-i-see-reviews-on-my-classes-that-were-added-through-skillshares-previous-review-system"
-id="toc-how-do-i-see-reviews-on-my-classes-that-were-added-through-skillshares-previous-review-system">How
-do I see reviews on my classes that were added through Skillshare’s
-previous review system?</a></li>
-<li><a href="#how-is-the-level-of-my-class-determined"
-id="toc-how-is-the-level-of-my-class-determined">How is the level of my
-class determined?</a></li>
-<li><a href="#receive-student-reviews"
-id="toc-receive-student-reviews">Receive Student Reviews</a></li>
-<li><a href="#what-if-i-want-to-host-a-giveaway-on-skillshare"
-id="toc-what-if-i-want-to-host-a-giveaway-on-skillshare">What if I want
-to host a giveaway on Skillshare?</a></li>
-<li><a href="#where-are-my-class-reviews-displayed"
-id="toc-where-are-my-class-reviews-displayed">Where are my class reviews
-displayed?</a></li>
-</ul></li>
+id="toc-engage-your-students-1">Engage Your Students</a></li>
 <li><a href="#film-edit-your-class-videos"
 id="toc-film-edit-your-class-videos">Film &amp; Edit Your Class
-Videos</a>
-<ul>
-<li><a href="#edit-your-class" id="toc-edit-your-class">Edit Your
-Class</a></li>
-<li><a href="#film-your-class" id="toc-film-your-class">Film Your
-Class</a></li>
-<li><a href="#prepare-to-film" id="toc-prepare-to-film">Prepare to
-Film</a></li>
-<li><a href="#select-the-right-equipment"
-id="toc-select-the-right-equipment">Select the Right Equipment</a></li>
-<li><a href="#set-up-your-space" id="toc-set-up-your-space">Set Up Your
-Space</a></li>
-<li><a href="#teach-with-confidence"
-id="toc-teach-with-confidence">Teach With Confidence</a></li>
-<li><a
-href="#what-settings-should-i-use-for-recording-and-exporting-my-videos"
-id="toc-what-settings-should-i-use-for-recording-and-exporting-my-videos">What
-settings should I use for recording and exporting my videos?</a></li>
-</ul></li>
+Videos</a></li>
 <li><a href="#getting-started" id="toc-getting-started">Getting
-Started</a>
-<ul>
-<li><a href="#community-guidelines"
-id="toc-community-guidelines">Community Guidelines</a></li>
-<li><a href="#how-do-i-become-a-skillshare-student"
-id="toc-how-do-i-become-a-skillshare-student">How do I become a
-Skillshare student?</a></li>
-<li><a href="#how-do-i-become-a-skillshare-teacher"
-id="toc-how-do-i-become-a-skillshare-teacher">How do I become a
-Skillshare teacher?</a></li>
-<li><a href="#how-do-skillshare-subscriptions-pricing-and-refunds-work"
-id="toc-how-do-skillshare-subscriptions-pricing-and-refunds-work">How do
-Skillshare subscriptions, pricing, and refunds work?</a></li>
-<li><a href="#how-does-skillshare-work"
-id="toc-how-does-skillshare-work">How does Skillshare work?</a></li>
-<li><a href="#reporting-a-violation"
-id="toc-reporting-a-violation">Reporting a Violation</a></li>
-<li><a href="#search-faq" id="toc-search-faq">Search FAQ</a></li>
-<li><a href="#skillshare-channel-on-comcast"
-id="toc-skillshare-channel-on-comcast">Skillshare Channel on
-Comcast</a></li>
-<li><a href="#skillshare-gift-membership-terms-and-conditions"
-id="toc-skillshare-gift-membership-terms-and-conditions">Skillshare Gift
-Membership Terms and Conditions</a></li>
-<li><a href="#skillshares-creative-feed"
-id="toc-skillshares-creative-feed">Skillshare’s Creative Feed</a></li>
-<li><a href="#what-are-skillshare-achievements"
-id="toc-what-are-skillshare-achievements">What are Skillshare
-Achievements?</a></li>
-<li><a href="#what-does-a-skillshare-membership-include"
-id="toc-what-does-a-skillshare-membership-include">What does a
-Skillshare membership include?</a></li>
-<li><a href="#what-is-skillshare" id="toc-what-is-skillshare">What is
-Skillshare?</a></li>
-<li><a href="#where-is-skillshare-available"
-id="toc-where-is-skillshare-available">Where is Skillshare
-available?</a></li>
-<li><a href="#who-are-skillshares-teachers"
-id="toc-who-are-skillshares-teachers">Who are Skillshare’s
-teachers?</a></li>
-<li><a href="#who-is-the-skillshare-team"
-id="toc-who-is-the-skillshare-team">Who is the Skillshare team?</a></li>
-</ul></li>
+Started</a></li>
 <li><a href="#getting-started-with-your-teams-account"
 id="toc-getting-started-with-your-teams-account">Getting Started with
-your Team’s Account</a>
-<ul>
-<li><a
-href="#what-are-the-details-of-the-skillshare-for-teams-starter-plan"
-id="toc-what-are-the-details-of-the-skillshare-for-teams-starter-plan">What
-are the details of the Skillshare for Teams Starter Plan?</a></li>
-<li><a
-href="#what-if-someone-on-my-skillshare-for-teams-plan-has-a-technical-issue"
-id="toc-what-if-someone-on-my-skillshare-for-teams-plan-has-a-technical-issue">What
-if someone on my Skillshare for Teams plan has a technical
-issue?</a></li>
-</ul></li>
-<li><a href="#gift-cards" id="toc-gift-cards">Gift Cards</a>
-<ul>
-<li><a href="#gift-memberships-faq" id="toc-gift-memberships-faq">Gift
-Memberships FAQ</a></li>
-<li><a href="#what-is-a-gift-membership"
-id="toc-what-is-a-gift-membership">What is a gift membership?</a></li>
-</ul></li>
+your Team’s Account</a></li>
+<li><a href="#gift-cards" id="toc-gift-cards">Gift Cards</a></li>
 <li><a href="#host-1-on-1-sessions" id="toc-host-1-on-1-sessions">Host
-1-on-1 Sessions</a>
-<ul>
-<li><a href="#best-practices-for-hosting-1-on-1-sessions"
-id="toc-best-practices-for-hosting-1-on-1-sessions">Best Practices for
-Hosting 1-on-1 Sessions</a></li>
-<li><a href="#how-1-on-1-sessions-work"
-id="toc-how-1-on-1-sessions-work">How 1-on-1 Sessions Work</a></li>
-<li><a
-href="#how-can-i-message-someone-who-has-booked-a-1-on-1-session-with-me"
-id="toc-how-can-i-message-someone-who-has-booked-a-1-on-1-session-with-me">How
-can I message someone who has booked a 1-on-1 Session with me?</a></li>
-<li><a
-href="#how-can-i-offer-1-on-1-sessions-at-a-bundled-discounted-price"
-id="toc-how-can-i-offer-1-on-1-sessions-at-a-bundled-discounted-price">How
-can I offer 1-on-1 Sessions at a bundled, discounted price?</a></li>
-<li><a href="#how-can-i-reschedule-or-cancel-a-1-on-1-session-as-a-host"
-id="toc-how-can-i-reschedule-or-cancel-a-1-on-1-session-as-a-host">How
-can I reschedule or cancel a 1-on-1 Session as a host?</a></li>
-<li><a
-href="#how-can-i-set-screen-sharing-permissions-for-1-on-1-sessions"
-id="toc-how-can-i-set-screen-sharing-permissions-for-1-on-1-sessions">How
-can I set screen sharing permissions for 1-on-1 Sessions?</a></li>
-<li><a href="#how-do-i-accept-a-1-on-1-session-booking"
-id="toc-how-do-i-accept-a-1-on-1-session-booking">How do I accept a
-1-on-1 Session booking?</a></li>
-<li><a href="#how-do-i-add-booking-questions-to-my-1-on-1-session"
-id="toc-how-do-i-add-booking-questions-to-my-1-on-1-session">How do I
-add booking questions to my 1-on-1 Session?</a></li>
-<li><a href="#how-do-i-customize-my-availability-for-a-1-on-1-session"
-id="toc-how-do-i-customize-my-availability-for-a-1-on-1-session">How do
-I customize my availability for a 1-on-1 Session?</a></li>
-<li><a
-href="#how-do-i-integrate-my-calendar-to-skillshare-to-help-me-manage-my-bookings"
-id="toc-how-do-i-integrate-my-calendar-to-skillshare-to-help-me-manage-my-bookings">How
-do I integrate my calendar to Skillshare to help me manage my
-bookings?</a></li>
-<li><a href="#how-do-i-publish-a-new-1-on-1-session"
-id="toc-how-do-i-publish-a-new-1-on-1-session">How do I publish a new
-1-on-1 Session?</a></li>
-<li><a href="#plan-and-price-your-1-on-1-session"
-id="toc-plan-and-price-your-1-on-1-session">Plan and Price Your 1-on-1
-Session</a></li>
-<li><a href="#promote-your-1-on-1-session"
-id="toc-promote-your-1-on-1-session">Promote Your 1-on-1
-Session</a></li>
-<li><a
-href="#what-video-conferencing-platform-will-i-use-for-my-1-on-1-sessions"
-id="toc-what-video-conferencing-platform-will-i-use-for-my-1-on-1-sessions">What
-video conferencing platform will I use for my 1-on-1 Sessions?</a></li>
-<li><a href="#why-isnt-my-1-on-1-session-showing-up-on-skillshare"
-id="toc-why-isnt-my-1-on-1-session-showing-up-on-skillshare">Why isn’t
-my 1-on-1 Session showing up on Skillshare?</a></li>
-</ul></li>
+1-on-1 Sessions</a></li>
 <li><a href="#managing-your-account"
-id="toc-managing-your-account">Managing Your Account</a>
-<ul>
-<li><a href="#can-account-ownership-be-transferred"
-id="toc-can-account-ownership-be-transferred">Can account ownership be
-transferred?</a></li>
-<li><a href="#how-can-i-reset-my-password"
-id="toc-how-can-i-reset-my-password">How can I reset my
-password?</a></li>
-<li><a href="#how-do-i-change-my-email-address"
-id="toc-how-do-i-change-my-email-address">How do I change my email
-address?</a></li>
-<li><a href="#how-do-i-change-my-password"
-id="toc-how-do-i-change-my-password">How do I change my
-password?</a></li>
-<li><a href="#how-do-i-change-the-name-on-my-skillshare-profile"
-id="toc-how-do-i-change-the-name-on-my-skillshare-profile">How do I
-change the name on my Skillshare profile?</a></li>
-<li><a href="#how-do-i-delete-my-account"
-id="toc-how-do-i-delete-my-account">How do I delete my account?</a></li>
-<li><a href="#how-do-i-download-my-skillshare-data"
-id="toc-how-do-i-download-my-skillshare-data">How do I download my
-Skillshare data?</a></li>
-<li><a href="#how-do-i-make-my-profile-private"
-id="toc-how-do-i-make-my-profile-private">How do I make my profile
-private?</a></li>
-<li><a href="#how-do-i-manage-my-email-notifications"
-id="toc-how-do-i-manage-my-email-notifications">How do I manage my email
-notifications?</a></li>
-<li><a href="#how-do-i-sign-out-of-my-account"
-id="toc-how-do-i-sign-out-of-my-account">How do I sign out of my
-account?</a></li>
-<li><a href="#how-do-i-update-my-skillshare-profile-as-a-student"
-id="toc-how-do-i-update-my-skillshare-profile-as-a-student">How do I
-update my Skillshare profile as a student?</a></li>
-<li><a href="#profile-guidelines" id="toc-profile-guidelines">Profile
-Guidelines</a></li>
-<li><a href="#what-should-i-add-to-my-skillshare-profile"
-id="toc-what-should-i-add-to-my-skillshare-profile">What should I add to
-my Skillshare profile?</a></li>
-<li><a href="#why-cant-i-log-in-to-my-account"
-id="toc-why-cant-i-log-in-to-my-account">Why can’t I log in to my
-account?</a></li>
-</ul></li>
-<li><a href="#mobile-app" id="toc-mobile-app">Mobile App</a>
-<ul>
-<li><a href="#can-i-post-a-project-from-the-app"
-id="toc-can-i-post-a-project-from-the-app">Can I post a project from the
-app?</a></li>
-<li><a href="#how-can-i-stream-skillshare-classes"
-id="toc-how-can-i-stream-skillshare-classes">How can I stream Skillshare
-classes?</a></li>
-<li><a
-href="#how-do-i-cancel-my-skillshare-membership-if-i-signed-up-through-the-app"
-id="toc-how-do-i-cancel-my-skillshare-membership-if-i-signed-up-through-the-app">How
-do I cancel my Skillshare membership if I signed up through the
-app?</a></li>
-<li><a href="#how-do-i-download-videos-for-offline-viewing"
-id="toc-how-do-i-download-videos-for-offline-viewing">How do I download
-videos for offline viewing?</a></li>
-<li><a href="#what-are-the-osdevice-requirements-for-the-app"
-id="toc-what-are-the-osdevice-requirements-for-the-app">What are the
-OS/device requirements for the app?</a></li>
-<li><a href="#what-features-are-available-on-the-app"
-id="toc-what-features-are-available-on-the-app">What features are
-available on the app?</a></li>
-<li><a href="#what-is-background-audio"
-id="toc-what-is-background-audio">What is Background Audio?</a></li>
-<li><a href="#where-can-i-download-the-skillshare-app"
-id="toc-where-can-i-download-the-skillshare-app">Where can I download
-the Skillshare app?</a></li>
-</ul></li>
+id="toc-managing-your-account">Managing Your Account</a></li>
+<li><a href="#mobile-app" id="toc-mobile-app">Mobile App</a></li>
 <li><a href="#navigating-skillshare-classes"
-id="toc-navigating-skillshare-classes">Navigating Skillshare Classes</a>
-<ul>
-<li><a href="#can-i-share-a-class" id="toc-can-i-share-a-class">Can I
-share a class?</a></li>
-<li><a
-href="#does-skillshare-provide-certification-upon-completion-of-a-class"
-id="toc-does-skillshare-provide-certification-upon-completion-of-a-class">Does
-Skillshare provide certification upon completion of a class?</a></li>
-<li><a href="#how-can-i-find-my-projects"
-id="toc-how-can-i-find-my-projects">How can I find my projects?</a></li>
-<li><a href="#how-do-i-access-class-materials-or-additional-resources"
-id="toc-how-do-i-access-class-materials-or-additional-resources">How do
-I access class materials or additional resources?</a></li>
-<li><a href="#how-do-i-adjust-the-quality-of-the-video"
-id="toc-how-do-i-adjust-the-quality-of-the-video">How do I adjust the
-quality of the video?</a></li>
-<li><a href="#how-do-i-change-the-language-i-see-on-skillshare"
-id="toc-how-do-i-change-the-language-i-see-on-skillshare">How do I
-change the language I see on Skillshare?</a></li>
-<li><a href="#how-do-i-contact-my-teacher"
-id="toc-how-do-i-contact-my-teacher">How do I contact my
-teacher?</a></li>
-<li><a href="#how-do-i-edit-or-delete-my-class-review"
-id="toc-how-do-i-edit-or-delete-my-class-review">How do I edit or delete
-my class review?</a></li>
-<li><a href="#how-do-i-enable-subtitles"
-id="toc-how-do-i-enable-subtitles">How do I enable subtitles?</a></li>
-<li><a href="#how-do-i-find-a-class-to-take"
-id="toc-how-do-i-find-a-class-to-take">How do I find a class to
-take?</a></li>
-<li><a href="#how-do-i-find-the-classes-ive-watched"
-id="toc-how-do-i-find-the-classes-ive-watched">How do I find the classes
-I’ve watched?</a></li>
-<li><a href="#how-do-i-follow-my-teacher"
-id="toc-how-do-i-follow-my-teacher">How do I follow my teacher?</a></li>
-<li><a href="#how-do-i-interact-with-other-students"
-id="toc-how-do-i-interact-with-other-students">How do I interact with
-other students?</a></li>
-<li><a href="#how-do-i-leave-a-class-review"
-id="toc-how-do-i-leave-a-class-review">How do I leave a class
-review?</a></li>
-<li><a href="#how-do-i-mark-a-class-as-completed"
-id="toc-how-do-i-mark-a-class-as-completed">How do I mark a class as
-completed?</a></li>
-<li><a href="#how-do-i-post-and-edit-a-project"
-id="toc-how-do-i-post-and-edit-a-project">How do I post and edit a
-project?</a></li>
-<li><a href="#how-do-i-save-a-class-for-later"
-id="toc-how-do-i-save-a-class-for-later">How do I save a class for
-later?</a></li>
-<li><a href="#how-do-i-start-a-class"
-id="toc-how-do-i-start-a-class">How do I start a class?</a></li>
-<li><a href="#how-do-i-turn-off-notifications-for-a-class"
-id="toc-how-do-i-turn-off-notifications-for-a-class">How do I turn off
-notifications for a class?</a></li>
-<li><a href="#how-do-i-update-my-creative-interests"
-id="toc-how-do-i-update-my-creative-interests">How do I update my
-creative interests?</a></li>
-<li><a href="#how-do-i-use-lists-to-organize-my-saved-classes"
-id="toc-how-do-i-use-lists-to-organize-my-saved-classes">How do I use
-lists to organize my saved classes?</a></li>
-<li><a href="#how-do-i-use-notes" id="toc-how-do-i-use-notes">How do I
-use Notes?</a></li>
-<li><a href="#keyboard-shortcuts" id="toc-keyboard-shortcuts">Keyboard
-shortcuts</a></li>
-<li><a href="#what-type-of-information-can-i-provide-in-my-class-review"
-id="toc-what-type-of-information-can-i-provide-in-my-class-review">What
-type of information can I provide in my class review?</a></li>
-</ul></li>
+id="toc-navigating-skillshare-classes">Navigating Skillshare
+Classes</a></li>
 <li><a href="#plan-your-class-1" id="toc-plan-your-class-1">Plan Your
-Class</a>
-<ul>
-<li><a href="#choose-your-class-topic"
-id="toc-choose-your-class-topic">Choose Your Class Topic</a></li>
-<li><a href="#class-planning-template"
-id="toc-class-planning-template">Class Planning Template</a></li>
-<li><a href="#craft-your-class-project"
-id="toc-craft-your-class-project">Craft Your Class Project</a></li>
-<li><a href="#experiment-with-class-formats"
-id="toc-experiment-with-class-formats">Experiment with Class
-Formats</a></li>
-<li><a href="#give-your-class-a-title"
-id="toc-give-your-class-a-title">Give Your Class a Title</a></li>
-<li><a href="#outline-your-class" id="toc-outline-your-class">Outline
-Your Class</a></li>
-<li><a href="#write-your-class-description"
-id="toc-write-your-class-description">Write Your Class
-Description</a></li>
-</ul></li>
+Class</a></li>
 <li><a href="#promote-your-teaching"
-id="toc-promote-your-teaching">Promote Your Teaching</a>
-<ul>
-<li><a href="#build-your-brand-through-your-teacher-profile"
-id="toc-build-your-brand-through-your-teacher-profile">Build Your Brand
-Through Your Teacher Profile</a></li>
-<li><a href="#how-skillshare-promotes-your-teaching"
-id="toc-how-skillshare-promotes-your-teaching">How Skillshare Promotes
-Your Teaching</a></li>
-<li><a
-href="#how-to-categorize-merchandise-and-optimize-your-class-on-skillshare"
-id="toc-how-to-categorize-merchandise-and-optimize-your-class-on-skillshare">How
-to Categorize, Merchandise, and Optimize Your Class on
-Skillshare</a></li>
-<li><a href="#launch-share-promote-marketing-your-class"
-id="toc-launch-share-promote-marketing-your-class">Launch, Share,
-Promote: Marketing Your Class</a></li>
-<li><a href="#optimize-teacher-referrals"
-id="toc-optimize-teacher-referrals">Optimize Teacher Referrals</a></li>
-<li><a href="#why-cover-images-matter"
-id="toc-why-cover-images-matter">Why Cover Images Matter</a></li>
-</ul></li>
+id="toc-promote-your-teaching">Promote Your Teaching</a></li>
 <li><a href="#revenue-payments" id="toc-revenue-payments">Revenue &amp;
-Payments</a>
-<ul>
-<li><a href="#can-i-make-my-class-available-for-free"
-id="toc-can-i-make-my-class-available-for-free">Can I make my class
-available for free?</a></li>
-<li><a href="#earn-from-your-referrals"
-id="toc-earn-from-your-referrals">Earn From Your Referrals</a></li>
-<li><a href="#earn-from-your-skillshare-shop"
-id="toc-earn-from-your-skillshare-shop">Earn from Your Skillshare
-Shop</a></li>
-<li><a href="#earn-from-your-teaching"
-id="toc-earn-from-your-teaching">Earn From Your Teaching</a></li>
-<li><a
-href="#how-can-i-get-a-copy-of-my-1099-or-1042-s-for-tax-reporting-purposes"
-id="toc-how-can-i-get-a-copy-of-my-1099-or-1042-s-for-tax-reporting-purposes">How
-can I get a copy of my 1099 or 1042-S for tax reporting
-purposes?</a></li>
-<li><a href="#how-do-i-create-a-discount-code"
-id="toc-how-do-i-create-a-discount-code">How do I create a discount
-code?</a></li>
-<li><a href="#how-do-i-edit-my-payout-settings"
-id="toc-how-do-i-edit-my-payout-settings">How do I edit my payout
-settings?</a></li>
-<li><a href="#how-do-students-access-my-class"
-id="toc-how-do-students-access-my-class">How do students access my
-class?</a></li>
-<li><a
-href="#i-received-a-reward-or-bonus-on-my-monthly-payment.-how-do-i-track-that"
-id="toc-i-received-a-reward-or-bonus-on-my-monthly-payment.-how-do-i-track-that">I
-received a reward or bonus on my monthly payment. How do I track
-that?</a></li>
-<li><a href="#understanding-partnership-revenue"
-id="toc-understanding-partnership-revenue">Understanding Partnership
-Revenue</a></li>
-<li><a href="#when-and-how-do-i-receive-payments-from-skillshare"
-id="toc-when-and-how-do-i-receive-payments-from-skillshare">When and how
-do I receive payments from Skillshare?</a></li>
-<li><a
-href="#where-can-i-find-my-performance-earnings-and-class-statistics"
-id="toc-where-can-i-find-my-performance-earnings-and-class-statistics">Where
-can I find my performance, earnings, and class statistics?</a></li>
-<li><a href="#where-can-i-find-my-referral-links"
-id="toc-where-can-i-find-my-referral-links">Where can I find my referral
-links?</a></li>
-<li><a
-href="#why-am-i-being-asked-to-provide-a-power-of-attorney-form-when-registering-for-tipalti"
-id="toc-why-am-i-being-asked-to-provide-a-power-of-attorney-form-when-registering-for-tipalti">Why
-am I being asked to provide a power of attorney form when registering
-for Tipalti?</a></li>
-<li><a href="#why-didnt-i-receive-a-payment-this-month"
-id="toc-why-didnt-i-receive-a-payment-this-month">Why didn’t I receive a
-payment this month?</a></li>
-<li><a
-href="#why-do-i-need-to-fill-out-a-w-8w-9-form-to-receive-payments"
-id="toc-why-do-i-need-to-fill-out-a-w-8w-9-form-to-receive-payments">Why
-do I need to fill out a W-8/W-9 form to receive payments?</a></li>
-<li><a href="#will-i-be-taxed-on-my-skillshare-earnings"
-id="toc-will-i-be-taxed-on-my-skillshare-earnings">Will I be taxed on my
-Skillshare earnings?</a></li>
-</ul></li>
+Payments</a></li>
 <li><a href="#sell-digital-products" id="toc-sell-digital-products">Sell
-Digital Products</a>
-<ul>
-<li><a href="#can-i-offer-a-class-resource-as-a-digital-product"
-id="toc-can-i-offer-a-class-resource-as-a-digital-product">Can I offer a
-class resource as a digital product?</a></li>
-<li><a href="#can-i-sell-a-class-on-skillshare-as-a-digital-product"
-id="toc-can-i-sell-a-class-on-skillshare-as-a-digital-product">Can I
-sell a class on Skillshare as a digital product?</a></li>
-<li><a href="#how-digital-products-work"
-id="toc-how-digital-products-work">How Digital Products Work</a></li>
-<li><a href="#how-do-i-publish-a-new-digital-product"
-id="toc-how-do-i-publish-a-new-digital-product">How do I publish a new
-digital product?</a></li>
-<li><a
-href="#how-should-i-handle-usage-rights-or-licenses-on-digital-products-i-offer-on-skillshare"
-id="toc-how-should-i-handle-usage-rights-or-licenses-on-digital-products-i-offer-on-skillshare">How
-should I handle usage rights or licenses on digital products I offer on
-Skillshare?</a></li>
-<li><a href="#make-a-digital-product-that-sells"
-id="toc-make-a-digital-product-that-sells">Make a Digital Product That
-Sells</a></li>
-<li><a href="#promote-your-digital-product"
-id="toc-promote-your-digital-product">Promote Your Digital
-Product</a></li>
-<li><a href="#use-visuals-to-show-off-your-digital-product"
-id="toc-use-visuals-to-show-off-your-digital-product">Use Visuals to
-Show Off Your Digital Product</a></li>
-<li><a href="#what-are-the-supported-file-types-for-digital-products"
-id="toc-what-are-the-supported-file-types-for-digital-products">What are
-the supported file types for digital products?</a></li>
-</ul></li>
+Digital Products</a></li>
 <li><a href="#skillshare-for-teams-plans"
-id="toc-skillshare-for-teams-plans">Skillshare for Teams Plans</a>
-<ul>
-<li><a
-href="#what-features-benefits-are-included-in-skillshare-for-teams-plans"
-id="toc-what-features-benefits-are-included-in-skillshare-for-teams-plans">What
-features &amp; benefits are included in Skillshare For Teams
-plans?</a></li>
-<li><a href="#what-team-plans-are-available-for-purchase"
-id="toc-what-team-plans-are-available-for-purchase">What team plans are
-available for purchase?</a></li>
-<li><a
-href="#whats-the-difference-between-a-team-plan-and-an-individual-plan"
-id="toc-whats-the-difference-between-a-team-plan-and-an-individual-plan">What’s
-the difference between a Team plan and an Individual plan?</a></li>
-</ul></li>
+id="toc-skillshare-for-teams-plans">Skillshare for Teams Plans</a></li>
 <li><a href="#skillshare-shop" id="toc-skillshare-shop">Skillshare
-Shop</a>
-<ul>
-<li><a
-href="#do-i-need-to-have-a-skillshare-membership-to-purchase-a-1-on-1-session-or-a-digital-product"
-id="toc-do-i-need-to-have-a-skillshare-membership-to-purchase-a-1-on-1-session-or-a-digital-product">Do
-I need to have a Skillshare membership to purchase a 1-on-1 Session or a
-digital product?</a></li>
-<li><a
-href="#how-can-i-join-a-live-session-if-i-cant-be-there-live-will-i-be-able-to-see-the-recording-later"
-id="toc-how-can-i-join-a-live-session-if-i-cant-be-there-live-will-i-be-able-to-see-the-recording-later">How
-can I join a Live Session? If I can’t be there live, will I be able to
-see the recording later?</a></li>
-<li><a href="#how-can-i-purchase-a-digital-product-on-skillshare"
-id="toc-how-can-i-purchase-a-digital-product-on-skillshare">How can I
-purchase a digital product on Skillshare?</a></li>
-<li><a href="#how-do-i-join-a-1-on-1-session-after-i-register"
-id="toc-how-do-i-join-a-1-on-1-session-after-i-register">How do I join a
-1-on-1 Session after I register?</a></li>
-<li><a href="#how-do-i-purchase-a-1-on-1-session"
-id="toc-how-do-i-purchase-a-1-on-1-session">How do I purchase a 1-on-1
-Session?</a></li>
-<li><a
-href="#how-long-do-i-have-access-to-digital-products-ive-purchased-on-skillshare"
-id="toc-how-long-do-i-have-access-to-digital-products-ive-purchased-on-skillshare">How
-long do I have access to digital products I’ve purchased on
-Skillshare?</a></li>
-<li><a
-href="#skillshare-1-on-1-sessions-participant-terms-and-conditions"
-id="toc-skillshare-1-on-1-sessions-participant-terms-and-conditions">Skillshare
-1-on-1 Sessions Participant Terms and Conditions</a></li>
-<li><a href="#skillshare-live-sessions-participant-terms-and-conditions"
-id="toc-skillshare-live-sessions-participant-terms-and-conditions">Skillshare
-Live Sessions Participant Terms and Conditions</a></li>
-<li><a
-href="#what-if-i-need-to-cancel-or-reschedule-my-upcoming-1-on-1-session"
-id="toc-what-if-i-need-to-cancel-or-reschedule-my-upcoming-1-on-1-session">What
-if I need to cancel or reschedule my upcoming 1-on-1 session?</a></li>
-<li><a
-href="#what-is-the-refund-policy-for-1-on-1-sessions-and-digital-products"
-id="toc-what-is-the-refund-policy-for-1-on-1-sessions-and-digital-products">What
-is the refund policy for 1-on-1 Sessions and digital products?</a></li>
-<li><a href="#what-is-the-skillshare-shop"
-id="toc-what-is-the-skillshare-shop">What is the Skillshare
-Shop?</a></li>
-</ul></li>
+Shop</a></li>
 <li><a href="#student-referrals" id="toc-student-referrals">Student
-Referrals</a>
-<ul>
-<li><a href="#how-do-i-send-a-referral-invitation"
-id="toc-how-do-i-send-a-referral-invitation">How do I send a referral
-invitation?</a></li>
-<li><a href="#skillshare-student-referral-program-terms-and-conditions"
-id="toc-skillshare-student-referral-program-terms-and-conditions">Skillshare
-Student Referral Program Terms and Conditions</a></li>
-</ul></li>
+Referrals</a></li>
 <li><a href="#teacher-announcements"
-id="toc-teacher-announcements">Teacher Announcements</a>
-<ul>
-<li><a
-href="#announcing-skillshares-acquisition-of-superpeer-to-provide-new-creator-tools-march-2024"
-id="toc-announcing-skillshares-acquisition-of-superpeer-to-provide-new-creator-tools-march-2024">Announcing
-Skillshare’s Acquisition of Superpeer to Provide New Creator Tools
-(March 2024)</a></li>
-<li><a
-href="#changing-the-skillshare-teacher-fund-back-to-revenue-share-december-2023"
-id="toc-changing-the-skillshare-teacher-fund-back-to-revenue-share-december-2023">Changing
-the Skillshare Teacher Fund Back to Revenue Share (December
-2023)</a></li>
-<li><a
-href="#class-performance-requirement-for-all-skillshare-classes-updated-june-2025"
-id="toc-class-performance-requirement-for-all-skillshare-classes-updated-june-2025">Class
-Performance Requirement for All Skillshare Classes (Updated June
-2025)</a></li>
-<li><a
-href="#coming-soon-creator-hub-your-new-home-for-managing-content-on-skillshare"
-id="toc-coming-soon-creator-hub-your-new-home-for-managing-content-on-skillshare">Coming
-Soon! Creator Hub: Your New Home for Managing Content on
-Skillshare</a></li>
-<li><a href="#digital-products-now-available-on-skillshare-august-2024"
-id="toc-digital-products-now-available-on-skillshare-august-2024">Digital
-Products Now Available on Skillshare (August 2024)</a></li>
-<li><a
-href="#important-updates-to-skillshare-teacher-payments-january-2022"
-id="toc-important-updates-to-skillshare-teacher-payments-january-2022">Important
-Updates to Skillshare Teacher Payments (January 2022)</a></li>
-<li><a href="#interruption-in-teacher-referrals-from-india-january-2022"
-id="toc-interruption-in-teacher-referrals-from-india-january-2022">Interruption
-in Teacher Referrals from India (January 2022)</a></li>
-<li><a href="#introducing-a-new-teacher-payment-model-september-2022"
-id="toc-introducing-a-new-teacher-payment-model-september-2022">Introducing
-a New Teacher Payment Model (September 2022)</a></li>
-<li><a
-href="#introducing-new-policies-processes-for-ensuring-quality-content-on-skillshare-updated-july-2024"
-id="toc-introducing-new-policies-processes-for-ensuring-quality-content-on-skillshare-updated-july-2024">Introducing
-New Policies &amp; Processes for Ensuring Quality Content on Skillshare
-(Updated July 2024)</a></li>
-<li><a href="#introducing-the-teacher-hub-october-2023"
-id="toc-introducing-the-teacher-hub-october-2023">Introducing the
-Teacher Hub (October 2023)</a></li>
-<li><a href="#a-new-way-to-stay-connected-on-skillshare"
-id="toc-a-new-way-to-stay-connected-on-skillshare">A New Way to Stay
-Connected on Skillshare</a></li>
-<li><a
-href="#skillshare-available-in-french-german-portuguese-and-spanish-march-2022"
-id="toc-skillshare-available-in-french-german-portuguese-and-spanish-march-2022">Skillshare
-Available in French, German, Portuguese, and Spanish (March
-2022)</a></li>
-<li><a
-href="#skillshare-explores-ai-partnerships-to-expand-teacher-revenue-opportunities-february-2025"
-id="toc-skillshare-explores-ai-partnerships-to-expand-teacher-revenue-opportunities-february-2025">Skillshare
-Explores AI Partnerships to Expand Teacher Revenue Opportunities
-(February 2025)</a></li>
-<li><a
-href="#skillshare-launches-subtitles-in-french-german-portuguese-and-spanish-june-2021"
-id="toc-skillshare-launches-subtitles-in-french-german-portuguese-and-spanish-june-2021">Skillshare
-Launches Subtitles in French, German, Portuguese, and Spanish (June
-2021)</a></li>
-<li><a
-href="#skillshare-teacher-earnings-update-effective-january-1-2026"
-id="toc-skillshare-teacher-earnings-update-effective-january-1-2026">Skillshare
-Teacher Earnings Update (Effective January 1, 2026)</a></li>
-<li><a
-href="#skillshare-transitioning-away-from-offering-a-free-class-experience-august-2021"
-id="toc-skillshare-transitioning-away-from-offering-a-free-class-experience-august-2021">Skillshare
-Transitioning Away From Offering a Free Class Experience (August
-2021)</a></li>
-<li><a href="#sunsetting-superpeer-as-a-standalone-site-december-2024"
-id="toc-sunsetting-superpeer-as-a-standalone-site-december-2024">Sunsetting
-Superpeer as a Standalone Site (December 2024)</a></li>
-<li><a href="#teacher-news-archive"
-id="toc-teacher-news-archive">Teacher News Archive</a></li>
-<li><a
-href="#update-faq-adapting-the-teacher-referral-bonus-february-2022"
-id="toc-update-faq-adapting-the-teacher-referral-bonus-february-2022">Update
-&amp; FAQ: Adapting the Teacher Referral Bonus (February 2022)</a></li>
-<li><a
-href="#update-on-engagement-earnings-and-the-skillshare-teacher-fund-january-2023"
-id="toc-update-on-engagement-earnings-and-the-skillshare-teacher-fund-january-2023">Update
-on Engagement Earnings and the Skillshare Teacher Fund (January
-2023)</a></li>
-<li><a href="#update-to-skillshare-teacher-earnings"
-id="toc-update-to-skillshare-teacher-earnings">Update to Skillshare
-Teacher Earnings</a></li>
-<li><a href="#updates-to-class-creator-tool-june-2021"
-id="toc-updates-to-class-creator-tool-june-2021">Updates to Class
-Creator Tool (June 2021)</a></li>
-<li><a
-href="#updating-skillshares-browse-experience-with-a-new-classification-system-july-2024"
-id="toc-updating-skillshares-browse-experience-with-a-new-classification-system-july-2024">Updating
-Skillshare’s Browse Experience with a New Classification System (July
-2024)</a></li>
-</ul></li>
+id="toc-teacher-announcements">Teacher Announcements</a></li>
 <li><a href="#teacher-events-offers"
-id="toc-teacher-events-offers">Teacher Events &amp; Offers</a>
-<ul>
-<li><a
-href="#rising-teacher-fall-2025-challenge-the-great-lock-in-edition"
-id="toc-rising-teacher-fall-2025-challenge-the-great-lock-in-edition">Rising
-Teacher Fall 2025 Challenge: The Great Lock-in Edition</a></li>
-<li><a href="#rising-teacher-fall-publishing-sprint-2026"
-id="toc-rising-teacher-fall-publishing-sprint-2026">Rising Teacher Fall
-Publishing Sprint 2026</a></li>
-<li><a href="#teacher-community-webinars"
-id="toc-teacher-community-webinars">Teacher Community Webinars</a></li>
-<li><a href="#top-teacher-fall-publishing-challenge-2026"
-id="toc-top-teacher-fall-publishing-challenge-2026">Top Teacher Fall
-Publishing Challenge 2026</a></li>
-</ul></li>
+id="toc-teacher-events-offers">Teacher Events &amp; Offers</a></li>
 <li><a href="#teaching-policies" id="toc-teaching-policies">Teaching
-Policies</a>
-<ul>
-<li><a href="#adobe-trademark-guidelines-for-classes-on-adobe-products"
-id="toc-adobe-trademark-guidelines-for-classes-on-adobe-products">Adobe
-Trademark Guidelines for Classes on Adobe Products</a></li>
-<li><a
-href="#assumption-of-risk-and-waiver-of-liability-for-in-person-events"
-id="toc-assumption-of-risk-and-waiver-of-liability-for-in-person-events">Assumption
-of Risk and Waiver of Liability for In-Person Events</a></li>
-<li><a
-href="#can-i-publish-a-class-that-is-available-for-free-off-of-skillshare"
-id="toc-can-i-publish-a-class-that-is-available-for-free-off-of-skillshare">Can
-I publish a class that is available for free off of Skillshare?</a></li>
-<li><a href="#class-and-content-guidelines"
-id="toc-class-and-content-guidelines">Class and Content
-Guidelines</a></li>
-<li><a href="#class-moderation" id="toc-class-moderation">Class
-Moderation</a></li>
-<li><a href="#identity-verification"
-id="toc-identity-verification">Identity Verification</a></li>
-<li><a href="#intellectual-property-guidelines-for-skillshare-teachers"
-id="toc-intellectual-property-guidelines-for-skillshare-teachers">Intellectual
-Property Guidelines for Skillshare Teachers</a></li>
-<li><a href="#language-accessibility-guidelines"
-id="toc-language-accessibility-guidelines">Language Accessibility
-Guidelines</a></li>
-<li><a
-href="#skillshares-ai-principles-supporting-our-creative-community"
-id="toc-skillshares-ai-principles-supporting-our-creative-community">Skillshare’s
-AI Principles: Supporting Our Creative Community</a></li>
-<li><a href="#teacher-payment-policy"
-id="toc-teacher-payment-policy">Teacher Payment Policy</a></li>
-<li><a
-href="#what-can-i-do-if-my-skillshare-class-is-hosted-on-another-site-without-my-permission"
-id="toc-what-can-i-do-if-my-skillshare-class-is-hosted-on-another-site-without-my-permission">What
-can I do if my Skillshare class is hosted on another site without my
-permission?</a></li>
-</ul></li>
+Policies</a></li>
 <li><a href="#team-administration" id="toc-team-administration">Team
-Administration</a>
-<ul>
-<li><a href="#can-i-download-a-list-of-my-team-members"
-id="toc-can-i-download-a-list-of-my-team-members">Can I download a list
-of my team members?</a></li>
-<li><a href="#can-i-search-and-filter-for-team-members"
-id="toc-can-i-search-and-filter-for-team-members">Can I search and
-filter for team members?</a></li>
-<li><a href="#how-do-i-buy-more-seats"
-id="toc-how-do-i-buy-more-seats">How do I buy more seats?</a></li>
-<li><a href="#how-do-i-change-a-team-members-role"
-id="toc-how-do-i-change-a-team-members-role">How do I change a team
-member’s role?</a></li>
-<li><a href="#how-do-i-invite-users-to-my-team-using-a-csv"
-id="toc-how-do-i-invite-users-to-my-team-using-a-csv">How do I invite
-users to my team using a CSV?</a></li>
-<li><a href="#how-do-i-invite-users-to-my-team"
-id="toc-how-do-i-invite-users-to-my-team">How do I invite users to my
-team?</a></li>
-<li><a href="#how-do-i-remove-team-members"
-id="toc-how-do-i-remove-team-members">How do I remove team
-members?</a></li>
-<li><a href="#how-do-i-resend-pending-invitations"
-id="toc-how-do-i-resend-pending-invitations">How do I resend pending
-invitations?</a></li>
-<li><a href="#how-does-admin-access-work-on-skillshare-for-teams"
-id="toc-how-does-admin-access-work-on-skillshare-for-teams">How does
-Admin access work on Skillshare for Teams?</a></li>
-<li><a href="#transferring-ownership-of-your-team"
-id="toc-transferring-ownership-of-your-team">Transferring ownership of
-your team</a></li>
-</ul></li>
+Administration</a></li>
 <li><a href="#technical-troubleshooting"
-id="toc-technical-troubleshooting">Technical Troubleshooting</a>
-<ul>
-<li><a href="#browser-and-mobile-app-requirements"
-id="toc-browser-and-mobile-app-requirements">Browser and mobile app
-requirements</a></li>
-<li><a href="#i-received-a-suspicious-email-is-it-from-skillshare"
-id="toc-i-received-a-suspicious-email-is-it-from-skillshare">I Received
-a Suspicious Email — Is It From Skillshare?</a></li>
-<li><a
-href="#scam-alert-fake-skillshare-influencer-and-sponsorship-emails"
-id="toc-scam-alert-fake-skillshare-influencer-and-sponsorship-emails">Scam
-Alert: Fake Skillshare Influencer and Sponsorship Emails</a></li>
-<li><a href="#why-are-my-videos-blurry"
-id="toc-why-are-my-videos-blurry">Why are my videos blurry?</a></li>
-<li><a href="#why-arent-my-videos-playing"
-id="toc-why-arent-my-videos-playing">Why aren’t my videos
-playing?</a></li>
-<li><a href="#why-cant-i-receive-emails-from-skillshare"
-id="toc-why-cant-i-receive-emails-from-skillshare">Why can’t I receive
-emails from Skillshare?</a></li>
-<li><a href="#why-cant-i-reset-my-password"
-id="toc-why-cant-i-reset-my-password">Why can’t I reset my
-password?</a></li>
-</ul></li>
+id="toc-technical-troubleshooting">Technical Troubleshooting</a></li>
 <li><a href="#upload-your-class-content"
-id="toc-upload-your-class-content">Upload Your Class Content</a>
-<ul>
-<li><a href="#how-can-i-delete-my-class"
-id="toc-how-can-i-delete-my-class">How can I delete my class?</a></li>
-<li><a href="#how-can-i-edit-my-class-subtitles-and-transcripts"
-id="toc-how-can-i-edit-my-class-subtitles-and-transcripts">How can I
-edit my class subtitles and transcripts?</a></li>
-<li><a href="#how-do-i-attach-a-resource-to-my-class"
-id="toc-how-do-i-attach-a-resource-to-my-class">How do I attach a
-resource to my class?</a></li>
-<li><a href="#how-do-i-edit-my-class-once-its-published"
-id="toc-how-do-i-edit-my-class-once-its-published">How do I edit my
-class once it’s published?</a></li>
-<li><a href="#how-do-i-publish-my-class-to-skillshare"
-id="toc-how-do-i-publish-my-class-to-skillshare">How do I publish my
-class to Skillshare?</a></li>
-<li><a href="#how-do-i-start-a-new-class-draft"
-id="toc-how-do-i-start-a-new-class-draft">How do I start a new class
-draft?</a></li>
-<li><a href="#how-do-i-update-my-class-cover-image"
-id="toc-how-do-i-update-my-class-cover-image">How do I update my class
-cover image?</a></li>
-<li><a href="#step-by-step-uploading-guide"
-id="toc-step-by-step-uploading-guide">Step-by-Step Uploading
-Guide</a></li>
-<li><a href="#where-can-i-find-my-class-draft"
-id="toc-where-can-i-find-my-class-draft">Where can I find my class
-draft?</a></li>
-<li><a href="#where-do-i-enter-my-teacher-bio-and-profile-photo"
-id="toc-where-do-i-enter-my-teacher-bio-and-profile-photo">Where do I
-enter my teacher bio and profile photo?</a></li>
-<li><a href="#why-are-my-videos-taking-a-long-time-to-process"
-id="toc-why-are-my-videos-taking-a-long-time-to-process">Why are my
-videos taking a long time to process?</a></li>
-<li><a href="#why-do-i-see-an-upload-error-on-my-video"
-id="toc-why-do-i-see-an-upload-error-on-my-video">Why do I see an upload
-error on my video?</a></li>
-</ul></li>
-<li><a href="#miscellaneous" id="toc-miscellaneous">Miscellaneous</a>
-<ul>
-<li><a href="#corporate-gift-cards-faq"
-id="toc-corporate-gift-cards-faq">Corporate Gift Cards FAQ</a></li>
-<li><a href="#legal-terms-and-policies-for-students"
-id="toc-legal-terms-and-policies-for-students">Legal Terms and Policies
-for Students</a></li>
-<li><a href="#legal-terms-and-policies-for-teachers"
-id="toc-legal-terms-and-policies-for-teachers">Legal Terms and Policies
-for Teachers</a></li>
-<li><a href="#new-team-administration-update"
-id="toc-new-team-administration-update">New Team Administration
-Update</a></li>
-<li><a href="#payments-and-subscriptions-for-team-plans"
-id="toc-payments-and-subscriptions-for-team-plans">Payments and
-Subscriptions for Team plans</a></li>
-<li><a href="#what-is-insights" id="toc-what-is-insights">What is
-Insights?</a></li>
-</ul></li>
+id="toc-upload-your-class-content">Upload Your Class Content</a></li>
+<li><a href="#miscellaneous"
+id="toc-miscellaneous">Miscellaneous</a></li>
 </ul></li>
 </ul>
 </nav>
@@ -3802,7 +2980,7 @@ work with others.</p>
 Classes are Primed for Discovery</h4>
 <ul>
 <li>Class Title: Use keywords students search for. “Loose Watercolor
-Florals” beats “Watercolor Painting.”</li>
+Florals” beats”Watercolor Painting.”</li>
 <li>Class Description: Lead with benefits. “You’ll paint five finished
 florals and learn to work fast and loose.”</li>
 <li>Filters &amp; Searchable Attributes: Use all available tags with
@@ -6817,7 +5995,6 @@ screen?, select Allow. Tip: You may also want to consult <a
 href="https://support.apple.com/en-mo/guide/mac-help/mchld6aa7d23/mac">Apple’s
 article on setting permissions to allow screen recording</a>.</li>
 </ul>
-<p>​</p>
 <h4 id="enabling-sharing-permissions-in-windows-based-browsers">Enabling
 Sharing Permissions in Windows-based Browsers</h4>
 <p>At the moment Windows doesn’t have any system-level permissions for
@@ -6832,7 +6009,7 @@ of the following:</p>
 <li>Check to make sure permissions have been set for the browser you are
 using.</li>
 <li>In System Preferences, try deselecting the browser and then
-selecting it again. ​</li>
+selecting it again.</li>
 </ul>
 <h3 id="how-do-i-accept-a-1-on-1-session-booking">How do I accept a
 1-on-1 Session booking?</h3>
