@@ -1,0 +1,2669 @@
+﻿<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US" xml:lang="en-US">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>DB Browser for SQLite help</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      color: light-dark(#1a1a1a, #fdfdfd);
+      background-color: #fdfdfd;
+      background-color: light-dark(#fdfdfd, #1a1a1a);
+      color-scheme: light dark;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a, a:visited {
+      color: inherit;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid;
+      border-color: #e6e6e6;
+      border-color: light-dark(#e6e6e6, #4c4c4c);
+      color: #606060;
+      color: light-dark(#606060, #b6b6b6);
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid currentColor;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
+    }
+    th {
+      border-top: 1px solid currentColor;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+</head>
+<body>
+<nav id="TOC" role="doc-toc" aria-label="Contents">
+<ul>
+<li><a href="#db-browser-for-sqlite-help"
+id="toc-db-browser-for-sqlite-help">DB Browser for SQLite help</a>
+<ul>
+<li><a href="#contents" id="toc-contents">Contents</a></li>
+<li><a href="#browsing-and-editing-data"
+id="toc-browsing-and-editing-data">Browsing and editing data</a></li>
+<li><a href="#getting-started" id="toc-getting-started">Getting
+started</a></li>
+<li><a href="#keyboard-shortcuts" id="toc-keyboard-shortcuts">Keyboard
+shortcuts</a></li>
+</ul></li>
+</ul>
+</nav>
+<main>
+<h1 id="db-browser-for-sqlite-help">DB Browser for SQLite help</h1>
+<p>This guide holds the documentation of DB Browser for SQLite (DB4S),
+the free, open-source tool with a spreadsheet-like view of SQLite
+databases, gathered from its GitHub wiki in December 2026: browsing and
+editing data, executing SQL, keyboard shortcuts, encrypted databases and
+the rest of the pages for its users. Pages on building and releasing it
+are left out.</p>
+<p>The help text belongs to its publisher and is gathered here unchanged
+for accessible reading. This guide’s own arrangement and wording are
+available under <a
+href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA
+4.0</a>.</p>
+<h2 id="contents">Contents</h2>
+<ul>
+<li>Browsing and editing data
+<ul>
+<li><a href="#browse-data">Browse Data</a></li>
+<li><a href="#changelog">CHANGELOG</a></li>
+<li><a href="#command-line-interface">Command Line Interface</a></li>
+<li><a href="#compiling-on-ubuntu-16.04-with-qt-creator">Compiling on
+Ubuntu 16.04 with Qt Creator</a></li>
+<li><a href="#conditional-formats">Conditional Formats</a></li>
+<li><a href="#debugging-a-crash-on-windows">Debugging a crash on
+Windows</a></li>
+<li><a href="#display-formats">Display Formats</a></li>
+<li><a href="#encodings">Encodings</a></li>
+<li><a href="#encrypted-databases">Encrypted Databases</a></li>
+<li><a href="#frequently-asked-questions">Frequently Asked
+Questions</a></li>
+<li><a href="#licensing">Licensing</a></li>
+<li><a href="#notes-for-compiling-on-opensuse">Notes for compiling on
+OpenSuSE</a></li>
+<li><a href="#notes-for-compiling-on-windows">Notes for compiling on
+Windows</a></li>
+<li><a href="#plot-dock">Plot Dock</a></li>
+<li><a href="#project-files">Project Files</a></li>
+<li><a href="#regular-expressions">Regular Expressions</a></li>
+<li><a href="#running-an-integrity-check">Running an Integrity
+Check</a></li>
+<li><a href="#spatialite-on-windows">SpatiaLite on Windows</a></li>
+<li><a href="#sqlite-versions-for-previous-downloads">SQLite versions
+for previous downloads</a></li>
+<li><a href="#transactions">Transactions</a></li>
+<li><a href="#tutorials">Tutorials</a></li>
+<li><a href="#using-the-filters">Using the Filters</a></li>
+<li><a href="#video-tutorials">Video tutorials</a></li>
+<li><a href="#views">Views</a></li>
+<li><a href="#windows-file-associations">Windows File
+Associations</a></li>
+</ul></li>
+<li>Getting started
+<ul>
+<li><a
+href="#compiling-db4s-on-ubuntu-to-use-a-pre-installed-version-of-sqlite">Compiling
+DB4S on Ubuntu To Use A Pre Installed Version of SQLite</a></li>
+<li><a href="#extracting-installer-contents">Extracting installer
+contents</a></li>
+<li><a href="#home">Home</a></li>
+<li><a href="#install-visual-studio-2017">Install Visual Studio
+2017</a></li>
+<li><a href="#preferences">Preferences</a></li>
+<li><a href="#silent-mode-installation-on-windows">Silent Mode
+installation on Windows</a></li>
+</ul></li>
+<li>Keyboard shortcuts
+<ul>
+<li><a href="#keyboard-shortcuts">Keyboard shortcuts</a></li>
+<li><a href="#windows-keyboard-shortcuts">Windows Keyboard
+Shortcuts</a></li>
+</ul></li>
+</ul>
+<h2 id="browsing-and-editing-data">Browsing and editing data</h2>
+<h3 id="browse-data">Browse Data</h3>
+<h4 id="sorting-columns">Sorting columns</h4>
+<ul>
+<li><p>It is now possible to sort by multiple columns in the Browse Data
+tab. You can configure any number of sort keys. Their order will appear
+in the column headers.</p></li>
+<li><p>Simply clicking a column header resets any old sort orders and
+sorts by just the clicked column. To add another sort key hold the Ctrl
+/ cmd key while clicking the column header. Holding the Ctrl / cmd key
+and clicking a column header which is already in the list of columns for
+sorting changes the sort order of that column.</p></li>
+<li><p>All the columns used for sorting are stored in your Project
+Files.</p></li>
+</ul>
+<h4 id="resizing-columns">Resizing columns</h4>
+<p>By default, columns are automatically resized to fit column headings
+and contents, up to a maximum. You can individually alter the column
+width dragging the column edge. You can double-click the column resize
+bar to automatically size the column to fit the column heading and
+contents, ignoring the maximum limit used by default.</p>
+<p>You can highlight multiple columns (they have to be adjacent, not
+non-adjacent columns) and double-click the column resize bar, but this
+will have the effect of resizing all columns to the size of the column
+you double-clicked on, which isn’t perfect, so select the largest
+column.</p>
+<p>You can highlight all columns by clicking the square to the left of
+the first column.</p>
+<p>Once all your columns have the desired width, you can use the “Save
+Project” feature for saving this setting for later loading.</p>
+<h4 id="highlighting-multiple-columns">Highlighting multiple
+columns</h4>
+<p>To highlight a group of adjacent columns you can use the context menu
+that appears when you right-click on a column header. Put the cursor on
+the header of the first column and choose “Select column” from the
+context menu. Then move to the last column, hold down Shift and do the
+same.</p>
+<p>Another way to highlight multiple columns is to use the shortcut
+Ctrl+Space. Start by highlighting a group of cells in the data area that
+span the columns required. Then type Ctrl+Space. The highlight changes
+to whole columns.</p>
+<h4 id="additional-operations-on-columns">Additional operations on
+columns</h4>
+<p>You can do a secondary-button click on the column header to get
+additional operations:</p>
+<ul>
+<li>Show <a
+href="https://www.sqlite.org/lang_createtable.html#rowid">row-id</a>
+column</li>
+<li>Freeze columns</li>
+<li>Hide column</li>
+<li>Show all columns</li>
+<li>Select column</li>
+<li>Edit display format</li>
+<li>Set encoding</li>
+<li>Set encoding for all tables</li>
+<li>Copy column name to the clipboard</li>
+</ul>
+<h3 id="changelog">CHANGELOG</h3>
+<h4 id="changelog-for-db4s">CHANGELOG for DB4S</h4>
+<p>All notable changes to the Database Browser for SQLite -DB4S -
+project are documented in this file.</p>
+<p>The format is based on <a
+href="https://keepachangelog.com/en/1.1.0/">Keep a Changelog</a>, and
+this project adheres to <a
+href="https://semver.org/spec/v2.0.0.html">Semantic Versioning</a>.</p>
+<h5 id="unreleased">[Unreleased]</h5>
+<ul>
+<li><a
+href="https://github.com/sqlitebrowser/sqlitebrowser/releases/tag/continuous">github.com</a></li>
+<li><a
+href="https://github.com/sqlitebrowser/sqlitebrowser/releases/tag/nightly">github.com</a></li>
+</ul>
+<h6 id="added">Added</h6>
+<ul>
+<li>A JSON column display format using SQLite’s <code>json()</code>
+function. (<a
+href="https://github.com/sqlitebrowser/sqlitebrowser/commit/a1b5a9d035f765b65be3d7062c2c497dbe539f33">a1b5a9d0</a>)</li>
+<li>A preference to enable or disable word wrapping in table cells.
+Wrapping is enabled by default. (<a
+href="https://github.com/sqlitebrowser/sqlitebrowser/commit/5096be740e1c345b94325212b1a10f4f86781792">5096be74</a>,
+<a
+href="https://github.com/sqlitebrowser/sqlitebrowser/commit/c9481bf29140b2260bdcd45e391b72e01b9c5969">c9481bf2</a>)</li>
+<li>An advanced CSV import option to replace non-alphanumeric characters
+in column names with underscores, while preserving Unicode letters and
+numbers. (<a
+href="https://github.com/sqlitebrowser/sqlitebrowser/commit/43bbfe26d75fb1c9a7059d3014c079f90d612337">43bbfe26</a>,
+<a
+href="https://github.com/sqlitebrowser/sqlitebrowser/commit/675eb2cc49f732189e7ba72e1454f8aed711ca31">675eb2cc</a>)</li>
+<li>An option to automatically refresh Browse Data when a database
+opened in read-only mode changes on disk. This option is disabled by
+default. (<a
+href="https://github.com/sqlitebrowser/sqlitebrowser/commit/6ec047a66360051fd7ad5bacb8ad1fdde4b5e3d9">6ec047a6</a>)</li>
+<li>Find Column in Browse Data: search column names, move between
+matches, and optionally match case. The matching column is selected and
+scrolled into view. (<a
+href="https://github.com/sqlitebrowser/sqlitebrowser/commit/23a6d0e8f79010c14d20abf25e04ee76dcd217a7">23a6d0e8</a>)</li>
+<li>Help ΓåÆ Check for UpdatesΓÇª for checking for a newer release
+manually. Manual checks can show an ignored release without clearing
+your saved ignored-version preferences. (<a
+href="https://github.com/sqlitebrowser/sqlitebrowser/commit/c6ce01b3c5702db28f79ea95a506b8eb2f5edd95">c6ce01b3</a>,
+<a
+href="https://github.com/sqlitebrowser/sqlitebrowser/commit/42dbf5415e7f50258ccc62670916731bb764f019">42dbf541</a>)</li>
+<li>Independent logarithmic scales for the X and Y axes in the Plot
+dock. (<a
+href="https://github.com/sqlitebrowser/sqlitebrowser/commit/62b2ef56aaf6807606530d103e3269d2ec38d42e">62b2ef56</a>,
+<a
+href="https://github.com/sqlitebrowser/sqlitebrowser/commit/6c8c13affe6f5ea45adeef44d44c12803ea172af">6c8c13af</a>)</li>
+<li>INSERT statement templates in the DB Schema dock, alongside SELECT
+statements and object names, for drag and drop or clipboard copying. (<a
+href="https://github.com/sqlitebrowser/sqlitebrowser/commit/ff830e7f5f0fed2f8c93baa74a4fe6745c2a1e65">ff830e7f</a>,
+<a
+href="https://github.com/sqlitebrowser/sqlitebrowser/commit/b3aba3719c8591843540e4d32498cd4f901c878c">b3aba371</a>)</li>
+<li>Plist as JSON and Plist as JSON (Deserialized) display formats in
+the <code>formats</code> extension, with the corresponding
+<code>plistToJson()</code> and <code>plistDeserializedToJson()</code>
+SQL functions. (<a
+href="https://github.com/sqlitebrowser/sqlitebrowser/commit/c37e1e7aec3aef7e72de7d410be7cfc6da1747be">c37e1e7a</a>,
+<a
+href="https://github.com/sqlitebrowser/sqlitebrowser/commit/73045fbff82dd64ac74cff20412554329a498152">73045fbf</a>)</li>
+<li>SQL editor call tips for additional SQLite functions, including
+<code>concat()</code>, <code>concat_ws()</code>, <code>format()</code>,
+<code>octet_length()</code>, <code>unhex()</code>, and
+<code>string_agg()</code>. (<a
+href="https://github.com/sqlitebrowser/sqlitebrowser/commit/3866328111a33d0ca2a72bb61d3335ac649c6c4d">38663281</a>)</li>
+</ul>
+<h6 id="changed">Changed</h6>
+<ul>
+<li>CHECK constraint editing now assigns names to newly added
+constraints and provides clearer Add/Remove controls. (<a
+href="https://github.com/sqlitebrowser/sqlitebrowser/commit/e2fcd337dea84c295bab199aa5ae874009d8b88e">e2fcd337</a>,
+<a
+href="https://github.com/sqlitebrowser/sqlitebrowser/commit/ba4e74a1e5037ae459a0999c9a362e7047879d38">ba4e74a1</a>)</li>
+<li>JSON auto-formatting in the cell editor now has a Sort Keys option.
+Turn it off to preserve the original key order; sorting remains enabled
+by default. (<a
+href="https://github.com/sqlitebrowser/sqlitebrowser/commit/4f2b4a152685fa717502ebfbc31db75a8c12b4ff">4f2b4a15</a>)</li>
+<li>Shortcuts that conflicted with AltGr input have been changed:</li>
+<li>use <code>F3</code> for the global filter, <code>Ctrl+0</code> to
+reset the window layout, and <code>Alt+Shift+W</code> as the alternative
+Close Database shortcut. <code>Ctrl+F4</code> remains available for
+Close Database. (<a
+href="https://github.com/sqlitebrowser/sqlitebrowser/commit/51c37deb8ba57cea06cf203a4de14e4fcad0aa88">51c37deb</a>,
+<a
+href="https://github.com/sqlitebrowser/sqlitebrowser/commit/1a89154f576a178d535b6a8a6f490e172cc0ba6c">1a89154f</a>)</li>
+<li>SQLCipher password and settings lookup now prefers
+<code>.db4s.env</code> over <code>.env</code>. An optional preference
+enables searching parent folders for <code>.db4s.env</code>;
+parent-folder lookup is disabled by default.</li>
+<li>When a local <code>.db4s.env</code> exists, it takes precedence even
+if it has no entry for the requested database. Ensure that it contains
+the required entries. (<a
+href="https://github.com/sqlitebrowser/sqlitebrowser/commit/8814966a8d23fa4d3ea0a94a29e73d855aa379b3">8814966a</a>,
+<a
+href="https://github.com/sqlitebrowser/sqlitebrowser/commit/45daafd5bad83c5604d035265b431d0e04d2a0f3">45daafd5</a>,
+<a
+href="https://github.com/sqlitebrowser/sqlitebrowser/commit/23806c696328b7f71e312752611794247c54d3fc">23806c69</a>)</li>
+<li>The <code>Ctrl+Shift+1</code>ΓÇô<code>Ctrl+Shift+9</code> shortcuts
+that toggle the read-only mode of recent files are now optional and
+disabled by default, reducing conflicts with keyboard layouts. (<a
+href="https://github.com/sqlitebrowser/sqlitebrowser/commit/085e823d15d46cf3557410d2598c11a3adcec8a6">085e823d</a>)</li>
+</ul>
+<h6 id="removed">Removed</h6>
+<ul>
+<li>DBHub.io service has been discontinued, so the related features have
+been removed.</li>
+<li>For more details, please refer to the following blog post: <a
+href="https://sqlitebrowser.org/blog/dbhub-shutdown/">sqlitebrowser.org</a></li>
+</ul>
+<h6 id="fixed">Fixed</h6>
+<h6 id="browsing-data-and-editing-structure">Browsing data and editing
+structure</h6>
+<ul>
+<li>Fix a crash when deleting a newly added CHECK constraint, and
+correct iteration over constraints when modifying table columns. (<a
+href="https://github.com/sqlitebrowser/sqlitebrowser/commit/e2fcd337dea84c295bab199aa5ae874009d8b88e">e2fcd337</a>,
+<a
+href="https://github.com/sqlitebrowser/sqlitebrowser/commit/6ee2eac9949bca76561e3bfd05dee228d43b219c">6ee2eac9</a>)</li>
+<li>Fix a crash when saving a project after an attached database has
+been detached. (<a
+href="https://github.com/sqlitebrowser/sqlitebrowser/commit/37dcb65c7845f32f9e13bb949c0248e6bea5de7f">37dcb65c</a>,
+<a
+href="https://github.com/sqlitebrowser/sqlitebrowser/commit/222e430e8311329a46d97e284b2cfdf0e6224175">222e430e</a>)</li>
+<li>Fix inline record insertion in databases without an
+<code>sqlite_sequence</code> table. (<a
+href="https://github.com/sqlitebrowser/sqlitebrowser/commit/27179d769de5ad5236be75e94a96bc5012e7039b">27179d76</a>)</li>
+<li>Handle database object names that differ only in letter case,
+resolving related table-browsing failures. (<a
+href="https://github.com/sqlitebrowser/sqlitebrowser/commit/222e430e8311329a46d97e284b2cfdf0e6224175">222e430e</a>)</li>
+<li>Make Modify and Delete act on the table or view currently displayed
+in Browse Data. (<a
+href="https://github.com/sqlitebrowser/sqlitebrowser/commit/2f3f65b0267d39b2c58c4e2fe4f2c46d5f069f88">2f3f65b0</a>)</li>
+<li>Preserve manually adjusted column widths when table data is loaded.
+(<a
+href="https://github.com/sqlitebrowser/sqlitebrowser/commit/aec140384824ad5b00692ae208f2321eee0eb598">aec14038</a>)</li>
+<li>Preserve nonnumeric text in columns with numeric affinity, such as
+textual timestamps in DATETIME columns, instead of incorrectly
+converting it to zero. (<a
+href="https://github.com/sqlitebrowser/sqlitebrowser/commit/868a0e83eb9f3616acd86b32e903cd2a4618217b">868a0e83</a>)</li>
+<li>Prevent repeated Apply Changes prompts when filtering with pending
+cell edits. (<a
+href="https://github.com/sqlitebrowser/sqlitebrowser/commit/0d5fe45a61bdae1737b19e58c947baff66df8a26">0d5fe45a</a>)</li>
+</ul>
+<h6 id="import-export-and-clipboard">Import, export, and clipboard</h6>
+<ul>
+<li>Exclude generated columns from SQL exports, so exported files can be
+imported again instead of failing with “table X has N columns but M
+values were supplied” or “cannot INSERT into generated column”. (<a
+href="https://github.com/sqlitebrowser/sqlitebrowser/commit/106d7cb2ade0435b8153b62185cf4e2c2c8eb9f2">106d7cb</a>,
+<a
+href="https://github.com/sqlitebrowser/sqlitebrowser/commit/25c6eff0d0c1ab1abf37c3258e79cb232caf8c35">25c6eff</a>)</li>
+<li>Exclude SQLite internal tables whose names start with
+<code>sqlite_</code> from SQL exports. (<a
+href="https://github.com/sqlitebrowser/sqlitebrowser/commit/19d975af8fbeb50a9ac0db40ea854e72a3325157">19d975af</a>)</li>
+<li>Fill in a default file name when importing an SQL file into a new
+database, and show the file dialog again, instead of aborting the
+import, when an existing file is chosen. (<a
+href="https://github.com/sqlitebrowser/sqlitebrowser/commit/8096e46329f0b94c0d576255f5a3aa958fce7e81">8096e46</a>,
+<a
+href="https://github.com/sqlitebrowser/sqlitebrowser/commit/6c0fe0ddf5b30f5786fd4f2eda315aa23cfe11aa">6c0fe0d</a>)</li>
+<li>Fix importing clipboard data as CSV when temporary files cannot be
+created in the current folder, including when launching from Finder on
+macOS. (<a
+href="https://github.com/sqlitebrowser/sqlitebrowser/commit/00f6daef8c170a357e21aad904408f4fca9ee7ef">00f6daef</a>)</li>
+<li>Fix parsing of pasted text containing double quotes. (<a
+href="https://github.com/sqlitebrowser/sqlitebrowser/commit/6de9190da27a02eadc8e9e9426d2fa4c678e9728">6de9190d</a>)</li>
+<li>Generate correct SQL literals when copying or dragging table data
+from the DB Schema dock, preserving <code>NULL</code>, numeric, and
+binary values and correctly escaping text. (<a
+href="https://github.com/sqlitebrowser/sqlitebrowser/commit/73d3e07ff8a29965ac7f825d68b21c4e35561a51">73d3e07f</a>)</li>
+<li>Generate valid <code>CREATE VIRTUAL TABLE IF NOT EXISTS</code>
+statements when exporting virtual tables with Keep old schema enabled.
+(<a
+href="https://github.com/sqlitebrowser/sqlitebrowser/commit/3390185eae88b84f500a7bb1219a15da21c75d5a">3390185e</a>)</li>
+<li>Improve plist conversion robustness and preserve original input
+values when they cannot be converted as supported plists. (<a
+href="https://github.com/sqlitebrowser/sqlitebrowser/commit/c37e1e7aec3aef7e72de7d410be7cfc6da1747be">c37e1e7a</a>,
+<a
+href="https://github.com/sqlitebrowser/sqlitebrowser/commit/73045fbff82dd64ac74cff20412554329a498152">73045fbf</a>)</li>
+</ul>
+<h6 id="interface-and-preferences">Interface and preferences</h6>
+<ul>
+<li>Correct out-of-range numeric preference values to the nearest
+allowed value. (<a
+href="https://github.com/sqlitebrowser/sqlitebrowser/commit/f37fd5d1b526ca9dce7c0f5be3fbf4d7d26870c6">f37fd5d1</a>)</li>
+<li>Correctly initialize schema drag-and-drop/copy settings and limit
+the schema dock’s Copy shortcut to that widget. (<a
+href="https://github.com/sqlitebrowser/sqlitebrowser/commit/6751104a7f8b1745537d92ded10d66f4d02e7d4e">6751104a</a>,
+<a
+href="https://github.com/sqlitebrowser/sqlitebrowser/commit/986830f7e4b88f33f8ce031b7accc274f3346cb7">986830f7</a>)</li>
+<li>Correctly load PRAGMA values when opening a database while Edit
+Pragmas is active, and restore the tab’s left-aligned layout. (<a
+href="https://github.com/sqlitebrowser/sqlitebrowser/commit/8690b8a6f5a03ef2b49c143fb651ff313218905e">8690b8a6</a>,
+<a
+href="https://github.com/sqlitebrowser/sqlitebrowser/commit/4346838529f19fa8ef4eeea483591296fdf4e11e">43468385</a>)</li>
+<li>Correctly remember the last-used folder in file dialogs, including
+Execute SQL dialogs. (<a
+href="https://github.com/sqlitebrowser/sqlitebrowser/commit/94b2f23517e59fdd8dd222989f704bef2c9460a2">94b2f235</a>,
+<a
+href="https://github.com/sqlitebrowser/sqlitebrowser/commit/4405d32ccb3a834303bf20efdd0f322854fcd7bf">4405d32c</a>)</li>
+<li>Display the “Collation needed” dialog as plain text so collation
+names cannot be interpreted as rich-text markup. (<a
+href="https://github.com/sqlitebrowser/sqlitebrowser/commit/705dab7de278e16d1a0c776affd243dbc3712194">705dab7d</a>)</li>
+<li>Fill in the correct default project file name when saving a project
+for a database file without an extension, instead of cutting off its
+last character. (<a
+href="https://github.com/sqlitebrowser/sqlitebrowser/commit/8096e46329f0b94c0d576255f5a3aa958fce7e81">8096e46</a>)</li>
+<li>Fix progress reporting when preparing print previews and avoid
+opening a preview after preparation is cancelled. (<a
+href="https://github.com/sqlitebrowser/sqlitebrowser/commit/22650108f0d26edd2484b632617d1705a19e6853">22650108</a>,
+<a
+href="https://github.com/sqlitebrowser/sqlitebrowser/commit/7a2b94b8875d503dbb06240658df45de364a5bc4">7a2b94b8</a>)</li>
+<li>Mark SQL tabs as saved only after the project file has been written
+successfully, and show an error message if writing the project file
+fails. (<a
+href="https://github.com/sqlitebrowser/sqlitebrowser/commit/9e0d3a6f226671345c7f9eaf78f3177ad386fb2a">9e0d3a6</a>)</li>
+<li>Save settings written during application shutdown and correctly
+restore the cell editor’s word-wrap setting. (<a
+href="https://github.com/sqlitebrowser/sqlitebrowser/commit/1edd9fb549c1cf8eeb4720be6e8ae629ed783a6e">1edd9fb5</a>,
+<a
+href="https://github.com/sqlitebrowser/sqlitebrowser/commit/7518ce2da8fab93ecb11b27a05d2707c47cfd409">7518ce2d</a>)</li>
+</ul>
+<h6 id="sql-execution-and-editing">SQL execution and editing</h6>
+<ul>
+<li>Always ask before closing an individual SQL tab with unsaved
+content, including when project save prompts are disabled. (<a
+href="https://github.com/sqlitebrowser/sqlitebrowser/commit/61ec43b2ce9e9410ad412be92381b480311123b2">61ec43b2</a>,
+<a
+href="https://github.com/sqlitebrowser/sqlitebrowser/commit/409fe8bc03944a16b379ab281c6b23628b6112f8">409fe8bc</a>)</li>
+<li>Correct an additional <code>VACUUM</code> execution case where the
+final statement could be treated as cancelled. (<a
+href="https://github.com/sqlitebrowser/sqlitebrowser/commit/e8595ba293312aceff8ab218a64af2e72759c7c3">e8595ba2</a>)</li>
+<li>Display SQLite errors that occur while fetching query results,
+including invalid JSON path errors, and improve handling of empty
+statements and trailing blank lines. (<a
+href="https://github.com/sqlitebrowser/sqlitebrowser/commit/0a0b0f4276a957c8f97a6ab6760c72d1b23701dc">0a0b0f42</a>,
+<a
+href="https://github.com/sqlitebrowser/sqlitebrowser/commit/bcf4364cd8354d0754b76c82b945478e2f5e5822">bcf4364c</a>)</li>
+<li>Fix a crash when logging SQL query results with stale editor
+positions, for example after the editor text changed during execution.
+(<a
+href="https://github.com/sqlitebrowser/sqlitebrowser/commit/624c2547023d50a409540682562f58dbbb3ce819">624c254</a>,
+<a
+href="https://github.com/sqlitebrowser/sqlitebrowser/commit/9dda0687c5213556f4cbc26f83f26e80be0a9606">9dda068</a>)</li>
+<li>Keep SQL tabs’ modified-state asterisks separate from their names
+when renaming or duplicating tabs and saving projects. (<a
+href="https://github.com/sqlitebrowser/sqlitebrowser/commit/791a2d874e4edc43bad8c9cf857230c2da3d148f">791a2d87</a>)</li>
+<li>Refresh the database structure after executing <code>ANALYZE</code>.
+(<a
+href="https://github.com/sqlitebrowser/sqlitebrowser/commit/84d67afbcd0982fc3bd37382b3b6c6b9cbe28547">84d67afb</a>)</li>
+</ul>
+<h6 id="translations">Translations</h6>
+<p>Updated and expanded translations for:</p>
+<ul>
+<li>Brazilian Portuguese. (<a
+href="https://github.com/sqlitebrowser/sqlitebrowser/commit/3e3e367a33da2098e52a366314471582562a3005">3e3e367a</a>,
+<a
+href="https://github.com/sqlitebrowser/sqlitebrowser/commit/a793da86142ce5d761b008ab580171a2896b9afb">a793da86</a>)</li>
+<li>Punjabi. (<a
+href="https://github.com/sqlitebrowser/sqlitebrowser/commit/b5b9f26138b4d76ebcfca6a0ae81619a98a3dc23">b5b9f26</a>,
+<a
+href="https://github.com/sqlitebrowser/sqlitebrowser/commit/e90824f7bfc7f7d1d6f168668b4885feba5bf848">e90824f</a>)</li>
+<li>Russian. (<a
+href="https://github.com/sqlitebrowser/sqlitebrowser/commit/1d8e9fb874239be9f0ac7b2beeb3cd6fef7ddf07">1d8e9fb8</a>)</li>
+<li>Traditional Chinese (Taiwan). (<a
+href="https://github.com/sqlitebrowser/sqlitebrowser/commit/b5b49c70271cfdd362594fd1c568dd154c618091">b5b49c70</a>)</li>
+<li>Turkish. (<a
+href="https://github.com/sqlitebrowser/sqlitebrowser/commit/2b93615d24c7b95b299f95bfe2d5c41ee09cf404">2b93615d</a>)</li>
+</ul>
+<h6 id="platform-and-build-improvements">Platform and build
+improvements</h6>
+<ul>
+<li>Add ARM64 Linux AppImage build support, alongside x86_64 builds. (<a
+href="https://github.com/sqlitebrowser/sqlitebrowser/commit/4c432a07b592446fd19bb5d52c60d5b870a768d1">4c432a07</a>)</li>
+<li>The Developer ID used for macOS code signing has changed: <a
+href="https://github.com/sqlitebrowser/sqlitebrowser/discussions/4044">github.com</a></li>
+</ul>
+<h5 id="utc">[3.13.1] - 2024-09-16 UTC</h5>
+<p><a
+href="https://github.com/sqlitebrowser/sqlitebrowser/releases/tag/v3.13.1">github.com</a></p>
+<p>Release version of DB4S - DB Browser for SQLite. The basic features
+of the program are described in the <a
+href="https://github.com/sqlitebrowser/sqlitebrowser">README.</a></p>
+<p>Download release versions from <a
+href="https://sqlitebrowser.org/dl/">sqlitebrowser.org</a></p>
+<h3 id="command-line-interface">Command Line Interface</h3>
+<p>DB Browser for SQLite has a command line interface.</p>
+<p>Usage:
+<code>sqlitebrowser [options] [&amp;lt;database&gt;|&amp;lt;project&gt;|csv-file]</code></p>
+<p>Possible command line arguments:</p>
+<p>Short option</p>
+<p>Long option</p>
+<p>Argument</p>
+<p>Description</p>
+<p>-h</p>
+<p>–help</p>
+<p>Show command line options</p>
+<p>-q</p>
+<p>–quit</p>
+<p>Exit application after running scripts</p>
+<p>-s</p>
+<p>–sql</p>
+<p>file</p>
+<p>Execute this SQL file after opening the DB</p>
+<p>N/A</p>
+<p>–import-csv</p>
+<p>file</p>
+<p>Import this CSV file into the passed DB or into a new DB</p>
+<p>-t</p>
+<p>–table</p>
+<p>table</p>
+<p>Browse this table, or use it as target of a data import</p>
+<p>-R</p>
+<p>–read-only</p>
+<p>Open database in read-only mode</p>
+<p>-S</p>
+<p>–settings</p>
+<p>settings_file</p>
+<p>Run application based on this settings file</p>
+<p>-o</p>
+<p>–option</p>
+<p>group/settings=value</p>
+<p>Run application with this setting temporarily set to value</p>
+<p>-O</p>
+<p>–save-option</p>
+<p>group/settings=value</p>
+<p>Run application saving this value for this setting</p>
+<p>-v</p>
+<p>–version</p>
+<p>Display the current version</p>
+<p>N/A</p>
+<p>database</p>
+<p>Open this SQLite database</p>
+<p>N/A</p>
+<p>project</p>
+<p>Open this project file (*.sqbpro)</p>
+<p>N/A</p>
+<p>csv-file</p>
+<p>Import this CSV file into an in-memory database</p>
+<h4 id="examples">Examples</h4>
+<p>Open a project file using the font DejaVu for the data browser:</p>
+<p><code>sqlitebrowser -o databrowser/font=DejaVu sample.sqbpro</code></p>
+<p>Open the Library DB read-only and browse the table loans:</p>
+<p><code>sqlitebrowser -R -t loans Library.db</code></p>
+<p>Open the Aquariums DB, execute the Aquariums_preload.sql file and
+quit:</p>
+<p><code>sqlitebrowser -s Aquariums_preload.sql -q Aquariums.db</code></p>
+<h4 id="settings-option">Settings option</h4>
+<p>The possible values for the argument of the <code>--option</code>
+option can be found in the source file <a
+href="https://github.com/sqlitebrowser/sqlitebrowser/blob/master/src/Settings.cpp">Settings.cpp</a>.
+The provided values are applied only to the current session, but you can
+enter Preferences for saving them for future sessions.</p>
+<p>These are sample values for the 3.11 version using the format:</p>
+<pre><code>[group]
+setting=value</code></pre>
+<p>Note: all the color settings can be specified using hexadecimal
+notation or by their common names (when recognized).</p>
+<pre><code>[%General]
+DBFileExtensions=SQLite database files (*.db *.sqlite *.sqlite3 *.db3)
+language=es_ES
+toolbarStyle=2
+
+[checkversion]
+enabled=true
+
+[databrowser]
+bin_bg_colour=@Variant(\0\0\0\x43\x1\xff\xff\xfc\xfc\xfc\xfc\xfc\xfc\0\0)
+bin_fg_colour=@Variant(\0\0\0\x43\x1\xff\xff\xc0\xc0\xc0\xc0\xc0\xc0\0\0)
+blob_text=BLOB
+complete_threshold=1000
+filter_delay=200
+filter_escape=\\
+font=DejaVu Sans
+fontsize=10
+null_bg_colour=@Variant(\0\0\0\x43\x1\xff\xff\xfc\xfc\xfc\xfc\xfc\xfc\0\0)
+null_fg_colour=@Variant(\0\0\0\x43\x1\xff\xff\xc0\xc0\xc0\xc0\xc0\xc0\0\0)
+null_text=NULL
+reg_bg_colour=@Variant(\0\0\0\x43\x1\xff\xff\xfc\xfc\xfc\xfc\xfc\xfc\0\0)
+reg_fg_colour=@Variant(\0\0\0\x43\x1\xff\xff!!!!!!\0\0)
+symbol_limit=5000
+
+[db]
+defaultencoding=UTF-8
+defaultfieldtype=0
+defaultlocation=/home/mgr
+defaultsqltext=
+foreignkeys=true
+hideschemalinebreaks=true
+prefetchsize=50000
+savedefaultlocation=2
+
+[editor]
+auto_completion=true
+error_indicators=true
+font=DejaVu Sans Mono
+fontsize=9
+horizontal_tiling=false
+identifier_quotes=0
+tabsize=4
+upper_keywords=true
+wrap_lines=0
+
+[extensions]
+disableregex=false
+enable_load_extension=false
+list=@Invalid()
+
+[log]
+fontsize=9
+
+[remote]
+active=true
+client_certificates=@Invalid()
+clonedirectory=/home/mgr/.local/share/sqlitebrowser/DB Browser for SQLite
+
+[syntaxhighlighter]
+background_bold=false
+background_colour=#fcfcfc
+background_italic=false
+background_underline=false
+comment_bold=false
+comment_colour=#008000
+comment_italic=false
+comment_underline=false
+currentline_bold=false
+currentline_colour=#ececf5
+currentline_italic=false
+currentline_underline=false
+foreground_bold=false
+foreground_colour=#212121
+foreground_italic=false
+foreground_underline=false
+function_bold=true
+function_colour=#0000ff
+function_italic=false
+function_underline=false
+identifier_bold=false
+identifier_colour=#800080
+identifier_italic=false
+identifier_underline=false
+keyword_bold=true
+keyword_colour=#000080
+keyword_italic=false
+keyword_underline=false
+string_bold=false
+string_colour=#ff0000
+string_italic=false
+string_underline=false
+table_bold=true
+table_colour=#008080
+table_italic=false
+table_underline=false</code></pre>
+<h3 id="compiling-on-ubuntu-16.04-with-qt-creator">Compiling on Ubuntu
+16.04 with Qt Creator</h3>
+<h4 id="how-to-compile-db-browser-for-sqlite-on-ubuntu-16.04">How to
+compile DB Browser for SQLite on Ubuntu 16.04</h4>
+<p>Ubuntu 16.04.x comes with an old version of Qt (5.5), causing some
+bad issues for DB Browser for SQLite (DB4S):</p>
+<ul>
+<li><a
+href="https://github.com/sqlitebrowser/sqlitebrowser/issues/920">github.com</a></li>
+<li><a
+href="https://github.com/sqlitebrowser/sqlitebrowser/issues/1001">github.com</a></li>
+</ul>
+<p>Not everyone will hit those problems, but if it happens to you there
+is a solution. 😄</p>
+<p>If you compile DB4S yourself using the steps shown below, you’ll have
+a working DB4S without the above issues.</p>
+<h5 id="install-the-ubuntu-software-needed-for-compiling-db4s">Install
+the Ubuntu software needed for compiling DB4S</h5>
+<pre><code>$ sudo apt install build-essential git cmake libsqlite3-dev qt5-default \
+       qttools5-dev-tools</code></pre>
+<h5 id="get-the-latest-db4s-source-code">Get the latest DB4S source
+code</h5>
+<p>Clone the sqlitebrowser/sqlitebrowser git repo:</p>
+<pre><code>$ git clone https://github.com/sqlitebrowser/sqlitebrowser</code></pre>
+<h5 id="download-and-install-qt-5.7-or-above">Download and install Qt
+5.7 or above</h5>
+<p>Grab the Qt installer then run it:</p>
+<pre><code>$ wget http://www.mirrorservice.org/sites/download.qt-project.org/archive/online_installers/2.0/qt-unified-linux-x64-2.0.5-2-online.run
+$ chmod 755 qt-unified-linux-x64-2.0.5-2-online.run
+$ ./qt-unified-linux-x64-2.0.5-2-online.run</code></pre>
+<p>The Qt installer will appear:</p>
+<p>If you have an (optional) Qt account, you can fill in the details.
+Otherwise just click the “Skip” button:</p>
+<p>The Qt installer “welcome” screen will appear now. Click next through
+the next few screens, until it asks where you want to install:</p>
+<p>By default, Qt will install into a “Qt” directory in your home
+folder. That seems to work well, but if you need to change it for some
+reason then this screen is where you do it. Click “Next” once you’re
+happy with the chosen location:</p>
+<p>This screen will have several component selected by default. You
+don’t need anything other than <code>Desktop gcc 64-bit</code> (or
+32-bit if compiling on 32-bit Ubuntu), and Qt Creator (down the bottom).
+The rest you can safely de-select before clicking “Next” to
+continue:</p>
+<p>Agree to the Qt license conditions (if you’re ok with them), then
+click Next:</p>
+<p>Click “Install” to begin the actual installation process:</p>
+<p>Qt is now installed. Leave the “Launch Qt Creator” option enabled so
+it gets launched automatically when you click “Finish”:</p>
+<h5 id="build-db-browser-for-sqlite">Build DB Browser for SQLite</h5>
+<p>The welcome screen for Qt Creator appears. Click the “Open Project”
+button near the middle top, browse into the “sqlitebrowser” folder, then
+select the <code>CMakeLists.txt</code> file, and open it (note that the
+screenshots are outdated. Please open the <code>CMakeLists.txt</code>
+file instead of the <code>sqlitebrowser.pro</code> file. Also the UI of
+Qt Creator might have changed slightly if you are using a newer
+version):</p>
+<p>A screen called “Configure Project” will appear. There are three main
+checkboxes in it → <code>Debug</code>, <code>Release</code>, and
+<code>Profile</code>. Unselect the <code>Debug</code> and
+<code>Profile</code> ones, so only <code>Release</code> is left enabled.
+Then click the <code>Configure Project</code> button:</p>
+<p>This drops you into the “Edit” layout, with no documents open. Click
+the “Projects” tab on the left to switch to the projects layout so we
+can make further changes:</p>
+<p>You’re now in the Projects layout, which shows the “Build Settings”
+by default. “Shadow build” will be enabled. We don’t want that, so
+disable it:</p>
+<p>This screenshot shows “Shadow build” disabled, which is what we
+want:</p>
+<p>Now from the Qt Creator menu in the top bar, choose Build → Build
+All:</p>
+<p>DB Browser for SQLite is now being built. It can take a few minutes,
+so be patient until it completes:</p>
+<p>If all goes well, the build should finish without errors, looking
+somewhat like this:</p>
+<p>If the build process finishes with any errors though, sometimes
+running Build → Build All again (as per the previous step) fixes the
+problem, and is worth trying.</p>
+<p>If you want SQLCipher support, follow <a
+href="https://github.com/sqlitebrowser/sqlitebrowser/wiki/Win64-setup-%E2%80%94-Compiling-SQLCipher#7-compile-sqlcipher-into-db4s">this
+step</a>.</p>
+<h5 id="install-db-browser-for-sqlite">Install DB Browser for
+SQLite</h5>
+<p>Still needs writing</p>
+<h3 id="conditional-formats">Conditional Formats</h3>
+<ul>
+<li><p>This feature allows you to configure conditional formats in the
+Browse Data tab. With this, you can set colours, font, font size, text
+alignment, and more depending on the values of the cell. It works very
+similarly to what you might know from your spreadsheet
+application.</p></li>
+<li><p>Conditional formats are set per column and multiple formats can
+be configured for each column. Conditional formats can select for
+anything that can be filtered for, e.g. equals, does not equal, less
+than, more than, LIKE, etc.</p></li>
+<li><p>To set a conditional format you can right-click a cell or
+right-click a filter bar, then click ‘Edit Conditional Formats…’ to open
+the dialog. If you are currently filtering the view, you can also
+right-click the filter bar and click ‘Use for Conditional Format’ to
+quickly add a conditional format for the current filter
+condition.</p></li>
+<li><p>Your configured conditional formats are saved to your project
+files as well.</p></li>
+<li><p>Additionally there is a new format toolbar which allows you to
+set formats arbitrarily without giving any condition. This allows you to
+format the table contents just like a table in your favourite
+spreadsheet application, e.g. for presentations or printing. The
+formatting toolbar is shown when pressing this button:</p></li>
+<li><p>When using the toolbar, three types of formats can be applied,
+depending on the selection made before pressing one of the buttons:</p>
+<ul>
+<li>If the selection covers individual cells (even entire rows) the
+format is applied only to those cells.</li>
+<li>If the selection covers entire columns:
+<ul>
+<li>If the filter is empty, the format applies to all current and future
+values of the column (a conditional format with an empty condition is
+added).</li>
+<li>If the filter is applied, the format applies conditionally to the
+current and future values passing the filter (a conditional format is
+added using the filter).</li>
+</ul></li>
+</ul></li>
+</ul>
+<p>Notes: Conditional formats are only available from version 3.12
+onwards. See pull request <a
+href="https://github.com/sqlitebrowser/sqlitebrowser/pull/1503">#1503</a>
+and issues <a
+href="https://github.com/sqlitebrowser/sqlitebrowser/issues/1815">#1815</a>
+and <a
+href="https://github.com/sqlitebrowser/sqlitebrowser/issues/1976">#1976</a>
+for background information about this feature.</p>
+<h3 id="debugging-a-crash-on-windows">Debugging a crash on Windows</h3>
+<h4 id="abstract">Abstract</h4>
+<p>This Wiki page aims at providing a step by step tutorial for
+non-programmers on how to provide basic debug information on DB4S on
+Windows. This is particularly relevant for crashes of the application.
+Sometimes a crash cannot be reproduced on a developer’s system and then
+any extra bits of information are going to be a great help.</p>
+<h4 id="initial-situation">Initial situation</h4>
+<p>Let’s assume you’re using either any DB4S release or any DB4S nightly
+build. Let’s further assume that upon some action the application
+crashes on your system. Whenever that happens, please open an issue.
+Usually we’ll be able to reproduce the error and fix it. But sometimes
+this doesn’t work. Now any bits of information help in finding the
+source of the issue. However, in case of a crash newer versions of
+Windows don’t provide much information at all. You’ll usually get a
+dialog saying “DB Browser for SQLite has stopped working and needs to
+close” (or similar).</p>
+<h4 id="installing-windbg">Installing WinDbg</h4>
+<p>There’s a free application by Microsoft called WinDbg. If you use
+Windows 10 you can download it from <a
+href="https://developer.microsoft.com/en-us/windows/hardware/download-windbg">this
+link</a>, if you use an older Windows version you can download it from
+<a
+href="https://developer.microsoft.com/en-us/windows/hardware/windows-driver-kit">here</a>.</p>
+<p>Download and execute the file. The installer will download the actual
+program files during the installation, so you’ll need an Internet
+connection for that. Just proceed through the installation, clicking
+‘Next’ and ‘Accept’ where needed. When you get to the dialog that let’s
+you select the programs to install, you can deselect all items except
+for the “Debugging Tools for Windows” (or similar).</p>
+<p>As soon as the installation has finished you should have a new item
+in your Start Menu to start WinDbg.</p>
+<h4 id="debugging-db4s">Debugging DB4S</h4>
+<p>If you want to debug DB4S you’ll need to start it through WinDbg. In
+order to do this, start WinDbg by clicking the new Start menu item. Now
+open the <code>File</code> menu and click <code>Open executable</code>.
+In the dialog navigate to the DB4S application directory and open the
+<code>DB Browser for SQLite.exe</code> file.</p>
+<p>A couple of messages should appear in the window. As soon as it has
+stopped the application has been loaded and is ready for debugging. If
+this is the case open the <code>Debug</code> menu and click
+<code>Go</code>. Now DB4S should start and run.</p>
+<p>Use the DB4S instance as normal and try to reproduce the crash. This
+should work as before. As soon as DB4S crashes, WinDbg should print some
+messages.</p>
+<p>From this point you cannot use DB4S anymore because it’s in a state
+right before the actual crash. But you can use WinDbg to examine this
+state and extract debug information.</p>
+<h4 id="useful-debug-information">Useful debug information</h4>
+<p>There’s plenty of information WinDbg provides now. What is especially
+useful depends on the issue we’re dealing with. But usually these
+information provide a good starting point:</p>
+<ul>
+<li>All the messages in the <code>Command</code> log window.</li>
+<li>The call stack. This can be shown by opening the <code>View</code>
+menu and clicking <code>Call stack</code> <a
+href="https://docs.microsoft.com/en-us/windows-hardware/drivers/debugger/calls-window">More
+information</a>.</li>
+</ul>
+<h3 id="display-formats">Display Formats</h3>
+<p>This feature allows the user to change the data in the Browse Data
+tab on a per-column basis before displaying it. This means even though
+the data is stored in format X in the database it can be shown in format
+Y in the browser. This should be useful in cases where the original
+format X is hard to read or just not useful in a particular case.</p>
+<p>For activating the display format, you have to right-click on the
+header of a column.</p>
+<p>Select “Edit display format” to open a dialog which offers a
+(limited) list of pre-defined formats.</p>
+<p>Select the desired display format from the list.</p>
+<p>Click OK and the selected format is then applied to the display of
+the column.</p>
+<p>Some considerations have to be taken into account when using display
+formats:</p>
+<ul>
+<li>Data is not editable (or only via the Edit Dialog) because it isn’t
+transformed back yet.</li>
+<li>Display format customization is supported starting version 3.12.0
+(issue <a
+href="https://github.com/sqlitebrowser/sqlitebrowser/issues/573">#573</a>).
+You can use any format function you like from the <a
+href="https://www.sqlite.org/lang_corefunc.html">SQLite set of
+functions</a> or from any loaded extension. The combo-box will change
+its text to “Custom” in that case.</li>
+<li>There is a different customizable style for columns, for which a
+format has been set (v3.13.0 and greater). (issue <a
+href="https://github.com/sqlitebrowser/sqlitebrowser/issues/3404">#3404</a>)</li>
+</ul>
+<h3 id="encodings">Encodings</h3>
+<p>By default, DB Browser for SQLite displays text in UTF-8 encoding
+(which includes ASCII as subset). But your data could be stored in other
+encodings, like ISO-8859-1 or IBM851. In that case, the encoding has to
+be indicated to the data browser, otherwise the cell contents could be
+displayed as ‘’BLOB’’. That can be done in this way:</p>
+<ul>
+<li>Click with left button in the column header and choose ‘Set
+encoding’ or ‘Set encoding for all tables’.</li>
+<li>In the dialog window, choose the proper encoding for the data and
+click OK.</li>
+<li>Save the project to remember this setting.</li>
+</ul>
+<h3 id="encrypted-databases">Encrypted Databases</h3>
+<h4 id="introduction">Introduction</h4>
+<p>DB Browser for SQLite can be downloaded with SQLCipher support on Mac
+OSX and Windows, or if you compile it yourself you can get support on
+Linux.</p>
+<p>On Windows, you are free to install SQLCipher during the .MSI setup
+by selecting the option or to choose between the portable standalone “DB
+Browser for SQLite.exe” and “DB Browser for SQLCipher.exe” in the same
+directory.</p>
+<p>You can get more information on SQLCipher from <a
+href="https://www.zetetic.net/sqlcipher/">zetetic.net</a> or their
+GitHub repository at <a
+href="https://github.com/sqlcipher/sqlcipher">github.com</a>.</p>
+<h4 id="encrypting">Encrypting</h4>
+<p>You can only encrypt an existing database, so if you want a new
+encrypted database you first need to create a new database file and then
+encrypt it.</p>
+<p>Providing you have a SQLCipher version of DB Browser for SQLite you
+simply need to select “Set Encryption” from the “Tools” menu and enter
+your chosen password.</p>
+<h4 id="third-party-support">Third Party Support</h4>
+<p>There are many third party components that will read/write SQLite
+databases, but there is no standard encryption method used, if they
+support encryption. This means that a database encrypted with SQLCipher
+via DB Browser for SQLite may not be able to be opened in another
+application, and vice versa - SQLCipher only recognises 256-bit AES, so
+databases encrypted in other applications may not be able to be
+decrypted. If this is the case, DB Browser for SQLite will display the
+message, “Invalid file format”.</p>
+<h5 id="platform-support">Platform Support</h5>
+<p>SQLCipher has broad platform support for with C/C++, Obj-C, QT,
+Win32/.NET, Java, Python, Ruby, Linux, Mac OS X, iPhone/iOS, Android,
+Xamarin.iOS, and Xamarin.Android.</p>
+<h4 id="what-are-raw-keys">What are “Raw keys”?</h4>
+<p>As a rule of thumb, most users will probably use a normal
+passphrase.</p>
+<pre><code>e.g. if they want to encrypt a database that keeps track of their weight,
+     exercise times or whatever</code></pre>
+<p>Applications and libraries might prefer using raw keys for their
+data.</p>
+<pre><code>e.g. the data files of a Unity game</code></pre>
+<p>The normal passphrase is a feature SQLCipher offers to allow
+easy-to-remember passwords. As far as I (<span class="citation"
+data-cites="MKleusberg">@MKleusberg</span>) know these passwords then
+get translated into a raw key internally.</p>
+<p>Now imagine you want to open a database from some application that
+encrypted it using the raw key method.</p>
+<pre><code>i.e. skipping the SQLCipher passphrase feature</code></pre>
+<p>DB4S would ask you for the password to the database and, since there
+is no ‘normal passphrase’, you could only enter the raw key that you
+happen to know.</p>
+<p>Without the <code>Raw key</code> option, SQLCipher would take your
+raw key, interpret it as a normal passphrase and translate it into some
+key that corresponds to this passphrase.</p>
+<p>But of course this translation doesn’t yield the encryption key for
+the database.</p>
+<p>By setting the <code>raw key</code> mode this translation step is
+deactivated.</p>
+<p>This means the key you enter is used as-is to decrypt the database,
+so SQLCipher won’t interfere by making a key of your key, instead of
+using it directly.</p>
+<h4 id="bypass-the-password-prompt-using-a-dotenv-file">Bypass the
+password prompt using a dotenv file</h4>
+<p>You can make DB4S automatically open an encrypted database file by
+creating a file named <code>.db4s.env</code> (legacy <code>.env</code>
+file name is still supported for now, but only when present right next
+to the database file) next to the database file (by default), or in one
+of its parent folders (if the <code>Database</code> &gt;
+<code>Search parent folders for .db4s.env SQLCipher passwords</code>
+option is enabled), specifying the password and optional settings.</p>
+<p>Caution</p>
+<p>Be aware that this means having the password in plaintext right next
+to the database! Use this optional feature at your own risk.</p>
+<p>Warning</p>
+<p>Historically, DB4S supported having an <code>.env</code> file right
+next to the database file, but since 2026-06-22, the app looks for a
+<code>.db4s.env</code> file instead. The legacy <code>.env</code> file
+still works for now, but NOT when it’s in a parent folder.</p>
+<p>The required format of the contents of the file is:</p>
+<pre><code>&lt;database_file_name&gt; = &lt;password&gt;
+[&lt;database_file_name&gt;_&lt;setting&gt; = &lt;value&gt;]</code></pre>
+<p>where:</p>
+<ul>
+<li><code>&amp;lt;database_file_name&gt;</code> is the exact name of the
+database file, including the extension,</li>
+<li><code>&amp;lt;password&gt;</code> is the password of the
+database,</li>
+<li><code>&amp;lt;setting&gt;</code> is the name of the setting, which
+can be one of:
+<ul>
+<li><code>keyFormat</code>:
+<ul>
+<li><code>0</code> for passphrase</li>
+<li><code>1</code> for raw key</li>
+</ul></li>
+<li><code>pageSize</code></li>
+<li><code>kdfIter</code></li>
+<li><code>hmacAlgorithm</code></li>
+<li><code>kdfAlgorithm</code></li>
+<li><code>plaintextHeaderSize</code></li>
+</ul></li>
+<li><code>&amp;lt;value&gt;</code> is the value of the respective
+setting and</li>
+<li>all the setting lines are optional.</li>
+</ul>
+<p>So a file for an SQLCipher 4 encrypted database with default settings
+would look like:</p>
+<pre><code>myDatabase.sqlite = AStr0ngPaßw0rd</code></pre>
+<p>and for one with custom settings would look like:</p>
+<pre><code>anotherDatabase.sqlite = AStr0ng3rPaßw0rd
+anotherDatabase.sqlite_pageSize = 2048
+anotherDatabase.sqlite_kdfIter = 128000</code></pre>
+<p>For your convenience, here are the current defaults:</p>
+<ul>
+<li>SQLCipher 3:
+<ul>
+<li><code>pageSize</code> = <code>1024</code></li>
+<li><code>kdfIter</code> = <code>64000</code></li>
+<li><code>hmacAlgorithm</code> = <code>SHA1</code></li>
+<li><code>kdfAlgorithm</code> = <code>SHA1</code></li>
+<li><code>plaintextHeaderSize</code> = <code>0</code></li>
+</ul></li>
+<li>SQLCipher 4:
+<ul>
+<li><code>pageSize</code> = <code>4096</code></li>
+<li><code>kdfIter</code> = <code>256000</code></li>
+<li><code>hmacAlgorithm</code> = <code>SHA512</code></li>
+<li><code>kdfAlgorithm</code> = <code>SHA512</code></li>
+<li><code>plaintextHeaderSize</code> = <code>0</code></li>
+</ul></li>
+</ul>
+<h3 id="frequently-asked-questions">Frequently Asked Questions</h3>
+<p>We haven’t compiled much of a FAQ yet, but please feel welcome to
+contribute it in this wiki page.</p>
+<p>Meanwhile, taking a look at the list of answered questions in <a
+href="https://github.com/sqlitebrowser/sqlitebrowser/issues?q=is%3Aclosed+is%3Aissue+label%3Aquestion">issues</a>
+or <a
+href="https://github.com/sqlitebrowser/sqlitebrowser/discussions/categories/q-a?discussions_q=is%3Aopen+category%3AQ%26A+is%3Aanswered">discussions</a>
+could solve your doubt. Otherwise, you could ask a <a
+href="https://github.com/sqlitebrowser/sqlitebrowser/discussions/new?category=q-a">new
+question</a> to our community.</p>
+<h4 id="how-do-i-copyduplicate-a-table-and-its-contents">How do I
+copy/duplicate a table and its contents?</h4>
+<p>Paste the following into the “Execute SQL” tab, changing Destination
+and Source to match the relevant tables.</p>
+<p><code>INSERT INTO Destination SELECT * FROM Source;</code></p>
+<h3 id="licensing">Licensing</h3>
+<p>The DB Browser for SQLite project is licensed under both “Mozilla
+Public License Version 2” and “GNU General Public License Version 3 or
+later”.</p>
+<p>This means that when you are creating something from this project you
+can choose whichever of the two licenses best suits you, or you can use
+both of them if you wish. There are places where a Mozilla or GPL
+license is not permitted, which is why the dual license is useful.</p>
+<h4 id="licenses">Licenses</h4>
+<p>Links to the actual licenses used:</p>
+<ul>
+<li><a href="http://opensource.org/licenses/MPL-2.0">opensource.org</a>
+- Mozilla</li>
+<li><a href="https://www.mozilla.org/MPL/2.0/">mozilla.org</a> -
+Mozilla</li>
+<li><a href="http://opensource.org/licenses/GPL-3.0">opensource.org</a>
+- GNU</li>
+<li><a
+href="http://www.gnu.org/licenses/gpl-3.0-standalone.html">gnu.org</a> -
+GNU</li>
+</ul>
+<h4 id="footnote">Footnote</h4>
+<p>The file sqlitebrowser.desktop.appdata.xml is technically licensed
+under “Creative Commons Zero v1.0 Universal” (see <a
+href="https://creativecommons.org/publicdomain/zero/1.0/">creativecommons.org</a>)
+which is normal for AppData files.</p>
+<h3 id="notes-for-compiling-on-opensuse">Notes for compiling on
+OpenSuSE</h3>
+<h4
+id="notes-for-compiling-on-opensuse-notes-for-compiling-on-opensuse">Notes
+for compiling on OpenSuSE</h4>
+<h5 id="leap-42.2">Leap 42.2</h5>
+<p>These steps work for compiling the latest source code:</p>
+<pre><code>$ sudo zypper install antlr3c-devel git patterns-openSUSE-devel_qt5 sqlite3-devel
+$ git clone https://github.com/sqlitebrowser/sqlitebrowser
+$ cd sqlitebrowser
+$ cmake -Wno-dev -DFORCE_INTERNAL_QSCINTILLA=ON
+$ make
+$ sudo make install
+...
+Install the project...
+-- Install configuration: &quot;Release&quot;
+-- Installing: /usr/local/bin/sqlitebrowser
+-- Up-to-date: /usr/local/share/icons/hicolor/256x256/apps/sqlitebrowser.png
+-- Up-to-date: /usr/local/share/applications/sqlitebrowser.desktop
+-- Up-to-date: /usr/local/share/appdata/sqlitebrowser.desktop.appdata.xml</code></pre>
+<p>Note, we use <code>-DFORCE_INTERNAL_QSCINTILLA=ON</code> to ensure
+our bundled version of QScintilla is used. Leap 42.2 does provide a
+version of QScintilla, but it’s compiled using Qt4 which will screw
+things up for us if used.</p>
+<p>The finished result is installed as
+<code>/usr/local/bin/sqlitebrowser</code>, with a menu entry shortcut
+added in the “Development” Category:</p>
+<h5 id="tumbleweed">Tumbleweed</h5>
+<p>The above instructions also work for OpenSuSE Tumbleweed, with one
+exception.</p>
+<p>On Tumbleweed, the shortcut in the “Development” Category doesn’t
+appear in the UI. The program itself works fine though when launched
+manually from the command line.</p>
+<h3 id="notes-for-compiling-on-windows">Notes for compiling on
+Windows</h3>
+<h4 id="these-are-initial-notes-for-compiling-on-windows">These are
+initial notes for compiling on Windows</h4>
+<ul>
+<li>MS Visual Studio 2013 (as both compiler + IDE) works</li>
+<li>Complete setup, build, and packaging <a
+href="https://github.com/sqlitebrowser/sqlitebrowser/wiki/Setting-up-a-Win64-development-environment-for-DB4S">instructions
+are here</a>.</li>
+<li>Qt Creator (as IDE) works, using MSVC 2013 as the compiler</li>
+<li>Instructions for setting it up and building haven’t yet been written
+up</li>
+</ul>
+<h5 id="windows-xp-compatibility">Windows XP compatibility</h5>
+<p>When compiling 32-bit builds, Windows XP compatibility can be enabled
+for them.</p>
+<h6 id="cmake">CMake</h6>
+<p><a
+href="http://cmake.3232098.n2.nabble.com/Windows-XP-CMake-VS2013-td7586295.html">This
+post</a> mentions adding <code>-T vc120_xp</code> to the cmake command
+line as one way to make it happen.</p>
+<h6 id="msvc-2013">MSVC 2013</h6>
+<p>Using the MSVC 2013 IDE, it can be achieved like this:</p>
+<h5 id="related-issues-in-our-repo">Related Issue(s) in our repo</h5>
+<ul>
+<li><a
+href="https://github.com/sqlitebrowser/sqlitebrowser/issues/482#issuecomment-169941468">github.com</a></li>
+</ul>
+<h5 id="other-notes">Other notes</h5>
+<ul>
+<li>Conan looks like it might be useful for dependency management - <a
+href="https://www.conan.io">conan.io</a>. <a
+href="https://github.com/conan-io/conan">It’s Open Source</a>.</li>
+</ul>
+<h3 id="plot-dock">Plot Dock</h3>
+<p>DB Browser for SQLite allows you to plot simple graphs based on table
+or query data.</p>
+<p>The Plot Dock is the place to configure and plot the graphs. The
+first step is to browse the table that you want to use for plotting, or
+execute a query that will give you the data for plotting. If the Plot
+Dock is not visible, use Ctrl+D or select the View | Plot menu
+entry.</p>
+<h4 id="configuring-the-plot">Configuring the plot</h4>
+<p>The upper table in the dock shows the list of columns of the
+currently browsed table or the just executed query. You can select the
+columns that you want to be used as X or Y axis for the plot pane below.
+The table shows detected axis type that will affect the resulting plot.
+For the Y axis you can only select numeric columns, but for the X axis
+you will be able to select:</p>
+<ul>
+<li>Date/Time: strings with format “yyyy-MM-dd hh:mm:ss” or
+“yyyy-MM-ddThh:mm:ss”</li>
+<li>Date: strings with format “yyyy-MM-dd”</li>
+<li>Time: strings with format “hh:mm:ss”</li>
+<li>Label: other string formats. Selecting this column as X axis will
+produce a Bars plot with the column values as labels for the bars</li>
+<li>Numeric: integer or real values Double-clicking the Y cells, you can
+change the used color for that graph.</li>
+</ul>
+<p>The lower pane of the dock will draw a plot when you select the X and
+Y values above. You can only select an X axis, but you can select as
+many Y axis as you want for the plot.</p>
+<p>You can select different line type and point shapes using the lists
+in the lowest line.</p>
+<h4 id="interacting-with-the-plot">Interacting with the plot</h4>
+<p>You can use the following action to interact with the plot:</p>
+<ul>
+<li>Click on points to select them in the plot and in the table.
+Ctrl+Click for selecting a range of points.</li>
+<li>Use mouse-wheel for zooming and mouse drag for changing the axis
+range.</li>
+<li>Select the axes or axes labels to drag and zoom only in that
+orientation.</li>
+<li>Use the button with arrows in the lowest part to reload all data and
+reset the plot to zoom 0.</li>
+</ul>
+<h4 id="bar-charts">Bar charts</h4>
+<p>If you select an X column of Label type, you will get a bar chart
+using those values as labels for the bars.</p>
+<p>Using the context menu, you can toggle between stacked and grouped
+bars and activate the legend.</p>
+<h4 id="export-options">Export options</h4>
+<p>You can export the plot in different image formats using the “Save
+current plot…” button .</p>
+<p>Using the context menu, you can:</p>
+<ul>
+<li>print the plot or export it to PDF, selecting the “Print…” option
+.</li>
+<li>copy the plot as image to the system clipboard, selecting the “Copy”
+option .</li>
+</ul>
+<h3 id="project-files">Project Files</h3>
+<p>Project files (*.sqbpro) contain settings and options that are
+‘outside’ normal database files, for example, filter options for the
+‘Browse Data’ tab, previously opened SQL tabs in the ‘Execute SQL’ tab
+and various PRAGMA settings.</p>
+<p>Normally when you open a database (<em>.db, </em>.SQLite) file, DB4S
+shows you the first table in the ‘Browse Data’ tab, resets any filters
+(so shows you all the available records), resets any PRAGMAs, and closes
+any SQL tabs in the ‘Execute SQL’ tab. This can be frustrating if you
+perform the same actions on the same database repeatedly. Instead, you
+can use project files to store these settings.</p>
+<h4 id="saving-a-project-file">Saving A Project File</h4>
+<p>Open a database as normal, and set the required filters, and open SQL
+tabs to display/set necessary records as required. From the ‘File’ menu
+select ‘Save Project’.</p>
+<p>You will be prompted to save a *.sqbpro file. A default filename will
+be the database name. (The extension ‘.sqbpro’ will be automatically
+suffixed.)</p>
+<h4 id="loading-a-project-file">Loading A Project File</h4>
+<p>Loading a project file automatically loads the database it is linked
+to, so you do not need to open a database and then open the project
+file. Simply click on ‘File’ and select ‘Open Project’.</p>
+<p>The database will be automatically opened, the last tab you were
+viewing will be selected, any filters used on the ‘Browse Data’ tab will
+be applied (and records refreshed to show these), SQL tabs will be
+reopened on the ‘Execute SQL’ tab, and any PRAGMA options will be
+set.</p>
+<h4 id="automatically-opening-the-last-opened-project">Automatically
+opening the last opened project</h4>
+<p>You can configure DB Browser to open always the last opened project
+when starting the aplication (version <a
+href="https://github.com/sqlitebrowser/sqlitebrowser/releases/tag/v3.13.1">v3.13.1</a>,
+issue <a
+href="https://github.com/sqlitebrowser/sqlitebrowser/issues/3623">#3623</a>).
+Check “File | Recent Files | Automatically load the last opened DB file
+at startup”.</p>
+<h4 id="saved-settings-and-format">Saved Settings and Format</h4>
+<p>The complete list of settings saved in a project file are the
+following (version 3.11):</p>
+<ul>
+<li>The main database file and any attached database file.</li>
+<li>PRAGMA values that are not saved in the database itself.</li>
+<li>Currently selected tab</li>
+<li>“Database Structure” tab: column widths and expanded items</li>
+<li>“Browse Data” tab:
+<ul>
+<li>Currently browsed table</li>
+<li>For each table, the following attributes: Show Row Id option,
+encoding, column for X axis in Plot Dock, Unlock View Primary Key
+option; and the following lists of column properties:
+<ul>
+<li>Sort columns and sort directions</li>
+<li>Column widths</li>
+<li>Applied Filters</li>
+<li>Display Formats</li>
+<li>Hidden columns</li>
+<li>Selected columns for Y axis for Plot Dock</li>
+</ul></li>
+</ul></li>
+<li>“Execute SQL” tab: name and content of editor tabs and currently
+selected editor tab.</li>
+</ul>
+<p>The project files are written in XML and you can write them yourself,
+provided that you follow the same format as written by DB4S. This is a
+formatted example for the version 3.11:</p>
+<pre><code>&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;
+&lt;sqlb_project&gt;
+  &lt;db path=&quot;/home/mgr/sqlitebrowser/pitchfork.db&quot; readonly=&quot;0&quot; foreign_keys=&quot;1&quot; case_sensitive_like=&quot;1&quot; temp_store=&quot;0&quot; wal_autocheckpoint=&quot;1000&quot; synchronous=&quot;2&quot;/&gt;
+  &lt;attached/&gt;
+  &lt;window&gt;
+    &lt;current_tab id=&quot;1&quot;/&gt;
+  &lt;/window&gt;
+  &lt;tab_structure&gt;
+    &lt;column_width id=&quot;0&quot; width=&quot;300&quot;/&gt;
+    &lt;column_width id=&quot;1&quot; width=&quot;0&quot;/&gt;
+    &lt;column_width id=&quot;2&quot; width=&quot;100&quot;/&gt;
+    &lt;column_width id=&quot;3&quot; width=&quot;1509&quot;/&gt;
+    &lt;column_width id=&quot;4&quot; width=&quot;0&quot;/&gt;
+    &lt;expanded_item id=&quot;0&quot; parent=&quot;1&quot;/&gt;
+    &lt;expanded_item id=&quot;1&quot; parent=&quot;1&quot;/&gt;
+    &lt;expanded_item id=&quot;2&quot; parent=&quot;1&quot;/&gt;
+    &lt;expanded_item id=&quot;3&quot; parent=&quot;1&quot;/&gt;
+  &lt;/tab_structure&gt;
+  &lt;tab_browse&gt;
+    &lt;current_table name=&quot;reviews&quot;/&gt;
+    &lt;default_encoding codec=&quot;&quot;/&gt;
+    &lt;browse_table_settings&gt;
+      &lt;table schema=&quot;main&quot; name=&quot;artists&quot; show_row_id=&quot;0&quot; encoding=&quot;&quot; plot_x_axis=&quot;&quot; unlock_view_pk=&quot;&quot;&gt;
+        &lt;sort&gt;
+          &lt;column index=&quot;2&quot; mode=&quot;0&quot;/&gt;
+        &lt;/sort&gt;
+        &lt;column_widths&gt;
+          &lt;column index=&quot;2&quot; value=&quot;243&quot;/&gt;
+        &lt;/column_widths&gt;
+        &lt;filter_values/&gt;
+        &lt;display_formats/&gt;
+        &lt;hidden_columns/&gt;
+        &lt;plot_y_axes/&gt;
+      &lt;/table&gt;
+      &lt;table schema=&quot;main&quot; name=&quot;content&quot; show_row_id=&quot;0&quot; encoding=&quot;&quot; plot_x_axis=&quot;&quot; unlock_view_pk=&quot;&quot;&gt;
+        &lt;sort&gt;
+          &lt;column index=&quot;0&quot; mode=&quot;0&quot;/&gt;
+        &lt;/sort&gt;
+        &lt;column_widths&gt;
+          &lt;column index=&quot;2&quot; value=&quot;626&quot;/&gt;
+        &lt;/column_widths&gt;
+        &lt;filter_values/&gt;
+        &lt;display_formats/&gt;
+        &lt;hidden_columns/&gt;
+        &lt;plot_y_axes/&gt;
+      &lt;/table&gt;
+      &lt;table schema=&quot;main&quot; name=&quot;genres&quot; show_row_id=&quot;0&quot; encoding=&quot;&quot; plot_x_axis=&quot;&quot; unlock_view_pk=&quot;&quot;&gt;
+        &lt;sort&gt;
+          &lt;column index=&quot;0&quot; mode=&quot;0&quot;/&gt;
+        &lt;/sort&gt;
+        &lt;column_widths/&gt;
+        &lt;filter_values&gt;
+          &lt;column index=&quot;2&quot; value=&quot;&amp;lt;&amp;gt;NULL&quot;/&gt;
+        &lt;/filter_values&gt;
+        &lt;display_formats/&gt;
+        &lt;hidden_columns/&gt;
+        &lt;plot_y_axes/&gt;
+      &lt;/table&gt;
+      &lt;table schema=&quot;main&quot; name=&quot;labels&quot; show_row_id=&quot;0&quot; encoding=&quot;&quot; plot_x_axis=&quot;&quot; unlock_view_pk=&quot;&quot;&gt;
+        &lt;sort&gt;
+          &lt;column index=&quot;0&quot; mode=&quot;0&quot;/&gt;
+        &lt;/sort&gt;
+        &lt;column_widths/&gt;
+        &lt;filter_values&gt;
+          &lt;column index=&quot;2&quot; value=&quot;=self-released&quot;/&gt;
+        &lt;/filter_values&gt;
+        &lt;display_formats/&gt;
+        &lt;hidden_columns/&gt;
+        &lt;plot_y_axes/&gt;
+      &lt;/table&gt;
+      &lt;table schema=&quot;main&quot; name=&quot;reviews&quot; show_row_id=&quot;0&quot; encoding=&quot;&quot; plot_x_axis=&quot;pub_year&quot; unlock_view_pk=&quot;&quot;&gt;
+        &lt;sort&gt;
+          &lt;column index=&quot;13&quot; mode=&quot;0&quot;/&gt;
+        &lt;/sort&gt;
+        &lt;column_widths&gt;
+          &lt;column index=&quot;1&quot; value=&quot;75&quot;/&gt;
+          &lt;column index=&quot;2&quot; value=&quot;190&quot;/&gt;
+          &lt;column index=&quot;3&quot; value=&quot;137&quot;/&gt;
+          &lt;column index=&quot;4&quot; value=&quot;137&quot;/&gt;
+          &lt;column index=&quot;5&quot; value=&quot;68&quot;/&gt;
+        &lt;/column_widths&gt;
+        &lt;filter_values&gt;
+          &lt;column index=&quot;7&quot; value=&quot;&quot;/&gt;
+          &lt;column index=&quot;13&quot; value=&quot;&quot;/&gt;
+        &lt;/filter_values&gt;
+        &lt;display_formats&gt;
+          &lt;column index=&quot;2&quot; value=&quot;upper(&amp;quot;title&amp;quot;)&quot;/&gt;
+          &lt;column index=&quot;3&quot; value=&quot;&quot;/&gt;
+        &lt;/display_formats&gt;
+        &lt;hidden_columns/&gt;
+        &lt;plot_y_axes&gt;
+          &lt;y_axis name=&quot;score&quot; line_style=&quot;0&quot; point_shape=&quot;5&quot; colour=&quot;#004586&quot; active=&quot;1&quot;/&gt;
+        &lt;/plot_y_axes&gt;
+      &lt;/table&gt;
+      &lt;table schema=&quot;main&quot; name=&quot;years&quot; show_row_id=&quot;0&quot; encoding=&quot;&quot; plot_x_axis=&quot;&quot; unlock_view_pk=&quot;&quot;&gt;
+        &lt;sort&gt;
+          &lt;column index=&quot;0&quot; mode=&quot;0&quot;/&gt;
+        &lt;/sort&gt;
+        &lt;column_widths/&gt;
+        &lt;filter_values/&gt;
+        &lt;display_formats/&gt;
+        &lt;hidden_columns/&gt;
+        &lt;plot_y_axes/&gt;
+      &lt;/table&gt;
+    &lt;/browse_table_settings&gt;
+  &lt;/tab_browse&gt;
+  &lt;tab_sql&gt;
+    &lt;sql name=&quot;SQL 1&quot;&gt;SELECT avg(&quot;score&quot;), pub_year FROM reviews GROUP BY pub_year;&lt;/sql&gt;
+    &lt;current_tab id=&quot;0&quot;/&gt;
+  &lt;/tab_sql&gt;
+&lt;/sqlb_project&gt;</code></pre>
+<h3 id="regular-expressions">Regular Expressions</h3>
+<p>This article is about using regular expression in sql queries. You
+can also use <a
+href="https://github.com/sqlitebrowser/sqlitebrowser/wiki/Using-the-Filters#regular-expression-filter">Regular
+Expressions in Filters</a> within the GUI.</p>
+<p><a href="https://www.sqlite.org/">SQLite</a> supports regular
+expressions in the <code>where</code> clause of a query.
+<code>regexp</code> is a reserved word as part of the language syntax
+but it is not quite “out of the box”, as it requires a function to be
+hooked at run-time.</p>
+<p>DB Browser for SQLite (DB4S) provides this hooked function using a
+standard regular expression engine from Qt, the GUI framework on which
+DB4S is built, to provide a rich Perl-like pattern matching syntax.</p>
+<p>The following query will return every Product where the Description
+ends with “Kg” or “kg” (the regexp specifies either of those strings at
+the end, signified by the “$”).</p>
+<pre><code>    select * from Products where Description regexp &#39;(kg|Kg)$&#39;</code></pre>
+<p>DB4S supports these modifiers as a prefix to the regexp pattern:
+<code>(?modifiers)pattern</code></p>
+<ul>
+<li><code>i</code> case insensitive</li>
+<li><code>m</code> multi-line mode</li>
+<li><code>s</code> . matches </li>
+<li><code>U</code> swap meaning of greediness modifiers syntax</li>
+</ul>
+<p>Examples:</p>
+<pre><code>SELECT * FROM test WHERE something REGEXP &#39;(?i)el&#39;; -- case insensitive</code></pre>
+<p>This query will return every match beginning of string(^)</p>
+<pre><code>SELECT name FROM student WHERE name REGEXP &#39;^sa&#39;; -- Gives all the names starting with ‘sa’.Example- sam,samarth.</code></pre>
+<p>This query will return every match ending with string($)</p>
+<pre><code>SELECT name FROM student WHERE name REGEXP &#39;on$&#39;; -- Gives all the names ending with ‘on’.</code></pre>
+<p>This query will return every match which contain any character listed
+between the square brackets([abc]):</p>
+<pre><code>SELECT name FROM student_tbl WHERE name REGEXP &#39;[jz]&#39;; -- Gives all the names containing ‘j’ or ‘z’.Example – Lorentz, Rajs.</code></pre>
+<p>Useful references:</p>
+<ul>
+<li><a
+href="https://www.sqlite.org/lang_expr.html#regexp">sqlite.org</a> -
+Official SQLite documentation</li>
+<li><a
+href="http://en.wikipedia.org/wiki/Regular_expression">en.wikipedia.org</a>
+- Handy reference and introduction</li>
+</ul>
+<p>Version Notes:</p>
+<ul>
+<li>DB Browser for SQLite supports regexp modifier syntax
+<code>(?modifiers)pattern</code> starting with version 3.12.</li>
+<li>If you get the message “no such function: regexp” you may have
+checked “Disable Regular Expression extension” on the Extensions tab of
+the Preferences dialog, or you are using a version of DB4S prior to
+3.6,(released in April 2015).</li>
+</ul>
+<h3 id="running-an-integrity-check">Running an Integrity Check</h3>
+<p>Note: See the official SQLite documentation on the integrity check
+here: <a href="https://www.sqlite.org/pragma.html">sqlite.org</a></p>
+<p>A database consists of records, and indexes that point to these
+records. If DB4S crashes during an operation (for example, while adding
+or deleting records) then the database could become corrupted.</p>
+<p>This section is only relevant if you use the normal (default) journal
+modes. For all journal modes, see this page: <a
+href="https://www.sqlite.org/pragma.html">sqlite.org</a></p>
+<p>In the same directory where the database lives, should be a journal
+file. This is usually the same name as the database file, prefixed with
+‘-journal’.</p>
+<p>If you open a database where the journal file already exists (either
+due to another DB4S instance or application making amendments to the
+database or a previous session) you’ll receive the above “Could not open
+database file” warning. If another instance is not running and the
+journal file was from a previously crashed session, then you can attempt
+to delete the journal file.</p>
+<p>Warning This is not a recommended method. Depending on what was
+happening at the time of the crash, the database is in an unknown state.
+Ideally, you should revert to a known good backup.</p>
+<p>To confirm if the database is at least consistent with the records
+and internal indexes, we can run an ‘integrity check’. This is only a
+check - if it does find an error, it’s not like chkdsk in DOS which
+corrects any errors. Errors can only be corrected by reverting to an
+earlier backup copy.</p>
+<h4 id="perform-an-integrity-check">Perform an integrity check</h4>
+<p>A database has to be opened. You cannot perform an integrity check on
+a database that cannot be opened.</p>
+<p>Click ‘Tools’ and then ‘Integrity check’.</p>
+<p>A message will appear asking you to confirm, with the opportunity to
+visit the official <a href="https://www.sqlite.org/pragma.html">SQLite
+documentation</a>.</p>
+<p>After confirming the dialog, a new SQL tab will be opened and the
+command ‘pragma integrity_check’ will be executed. The result of this
+command will be shown in the results pane.</p>
+<h3 id="spatialite-on-windows">SpatiaLite on Windows</h3>
+<p>It’s possible to use SpatiaLite on Windows by downloading the
+official <code>mod_spatialite</code> binaries. You can download the
+binaries at the bottom of the page <a
+href="http://www.gaia-gis.it/gaia-sins/">here</a>.</p>
+<p>Direct download links:</p>
+<ul>
+<li><a
+href="http://www.gaia-gis.it/gaia-sins/windows-bin-x86/mod_spatialite-5.0.1-win-x86.7z">32bit
+Download</a></li>
+<li><a
+href="http://www.gaia-gis.it/gaia-sins/windows-bin-amd64/mod_spatialite-5.0.1-win-amd64.7z">64bit
+Download</a></li>
+</ul>
+<p>Because the <code>mod_spatialite</code> library was built as multiple
+DLLs, you have to make sure Windows can find all of them. DB4S will load
+an absolute path to the <code>mod_spatialite.dll</code>, and
+<code>mod_spatialite.dll</code> in turn loads the rest of the shared
+libraries like <code>libgeos_c-1.dll</code>, <code>libproj-9.dll</code>
+and others. In order to find these dependent .dll’s, they must be
+located in a directory Windows will search.</p>
+<p>There are 2 different ways to get it to work:</p>
+<ul>
+<li>Add the directory containing the .dll files to your
+<code>%PATH%</code>. Windows searches <code>%PATH%</code> for dll files
+so it will be able to locate all of them. This has the side-effect of
+any program being able to use them.</li>
+<li>Copy the .dll files to the same directory containing
+<code>DB Browser for SQLite.exe</code>.
+e.g. <code>C:\Program Files\DB Browser for SQLite</code> or
+<code>C:\Program Files (x86)\DB Browser for SQLite</code> whichever
+version you have installed (32bit or 64bit).</li>
+</ul>
+<p>You will also want to make sure you use the correct x86 or x64 dll
+files that correspond to the version of DB4S you have.</p>
+<h4 id="alternative-instructions-with-screenshots">Alternative
+instructions, with screenshots</h4>
+<ul>
+<li><a
+href="http://www.fulcrumapp.com/blog/working-with-geodata/#tools-for-working-with-sqlite">Working
+with Geospatial Data</a> - This guide by <a
+href="https://github.com/bmcbride"><span class="citation"
+data-cites="bmcbride">@bmcbride</span></a> has a set of step-by-step
+instructions + screenshots showing how to install SpatiaLite.</li>
+</ul>
+<h4 id="workaround-for-windows-10-failure">Workaround for Windows 10
+failure</h4>
+<p>If you’re using Windows 10 and the SpatiaLite extention fails to
+load, there is a workaround:</p>
+<p>As <a href="https://github.com/karim"><span class="citation"
+data-cites="karim">@karim</span></a> <a
+href="https://github.com/sqlitebrowser/sqlitebrowser/issues/267#issuecomment-395773272">points
+out</a>, Spatialite includes an older version of
+<code>libstdc++-6.dll</code>, which works fine in Windows 7 but not
+Windows 10.</p>
+<p>This file comes from MinGW, the compiler they use to build the
+extension. Replacing it with a newer version works.</p>
+<ul>
+<li>Delete <code>libstdc++_64-6.dll</code> from DB4S folder</li>
+<li>Go to <a
+href="https://sourceforge.net/projects/mingw-w64/files/">sourceforge.net</a>
+and download one of x86_64-win32-seh files
+<ul>
+<li>Or use this direct link <a
+href="https://sourceforge.net/projects/mingw-w64/files/Toolchains%20targetting%20Win64/Personal%20Builds/mingw-builds/8.1.0/threads-win32/seh/x86_64-8.1.0-release-win32-seh-rt_v6-rev0.7z">here</a></li>
+</ul></li>
+<li>Extract it somewhere and look into the <code>bin</code> folder</li>
+<li>Copy both <code>libstdc++-6.dll</code> and
+<code>libgcc_s_seh-1.dll</code> to DB4S folder</li>
+<li>Rename <code>libstdc++-6.dll</code> to
+<code>libstdc++_64-6.dll</code></li>
+<li>Try to load the module again. This time it should work.</li>
+</ul>
+<p>Credit goes to <a
+href="http://blog.jrg.com.br/2016/04/25/Fixing-spatialite-loading-problem/">blog.jrg.com.br</a></p>
+<h3 id="sqlite-versions-for-previous-downloads">SQLite versions for
+previous downloads</h3>
+<p>We’ve released various versions of DB Browser for SQLite over the
+years (notably since 2017) covering various versions of SQLite,
+SQLCipher and Qt. If you need a specific version, please consult this
+table.</p>
+<p>Two versions of DB Browser for SQLite are created - a SQLCipher
+version which supports encryption, and a ‘standard’ version which
+doesn’t. The SQLCipher version is built from the SQLCipher library which
+is built with a different SQLite version than the standard version,
+which uses the latest version available at the time.</p>
+<p>Download links will be added at a later date.</p>
+<p>Version</p>
+<p>Build Date</p>
+<p>Application Type</p>
+<p>SQLCipher Version</p>
+<p>SQLite Version</p>
+<p>Qt Version</p>
+<p>Download Link</p>
+<p>3.12.2</p>
+<p>2 May 2021</p>
+<p>SQLCipher</p>
+<p>4.4.3</p>
+<p>3.34.1</p>
+<p>5.12.8</p>
+<p>-</p>
+<p>3.12.2</p>
+<p>2 May 2021</p>
+<p>Standard</p>
+<p>3.35.5</p>
+<p>5.12.8</p>
+<p>-</p>
+<p>3.12.1</p>
+<p>17 Oct 2020</p>
+<p>SQLCipher</p>
+<p>4.4</p>
+<p>3.31</p>
+<p>5.12.8</p>
+<p>-</p>
+<p>3.12.1</p>
+<p>17 Oct 2020</p>
+<p>Standard</p>
+<p>3.33</p>
+<p>5.12.8</p>
+<p>-</p>
+<p>3.12.0</p>
+<p>14 Jun 2020</p>
+<p>SQLCipher</p>
+<p>4.4.0</p>
+<p>3.31</p>
+<p>5.12.8</p>
+<p>-</p>
+<p>3.12.0</p>
+<p>14 Jun 2020</p>
+<p>Standard</p>
+<p>3.32.2</p>
+<p>5.12.8</p>
+<p>-</p>
+<p>3.11.2</p>
+<p>3 Apr 2019</p>
+<p>SQLCipher</p>
+<p>4.1</p>
+<p>3.27.2</p>
+<p>5.7.1</p>
+<p>-</p>
+<p>3.11.2</p>
+<p>3 Apr 2019</p>
+<p>Standard</p>
+<p>3.27.2</p>
+<p>5.7.1</p>
+<p>-</p>
+<p>3.11.1</p>
+<p>18 Feb 2019</p>
+<p>SQLCipher</p>
+<p>4.0.1</p>
+<p>3.26</p>
+<p>5.7.1</p>
+<p>-</p>
+<p>3.11.1</p>
+<p>18 Feb 2019</p>
+<p>Standard</p>
+<p>3.27.1</p>
+<p>5.7.1</p>
+<p>-</p>
+<p>3.11.0</p>
+<p>2 Feb 2019</p>
+<p>SQLCipher</p>
+<p>4.0.1</p>
+<p>3.26</p>
+<p>5.7.1</p>
+<p>-</p>
+<p>3.11.0</p>
+<p>2 Feb 2019</p>
+<p>Standard</p>
+<p>3.26</p>
+<p>5.7.1</p>
+<p>-</p>
+<p>3.10.1</p>
+<p>20 Sep 2017</p>
+<p>SQLCipher</p>
+<p>3.15.2</p>
+<p>3.15.2</p>
+<p>5.7.1</p>
+<p>-</p>
+<p>3.10</p>
+<p>18 Aug 2017</p>
+<p>SQLCipher</p>
+<p>3.15.2</p>
+<p>3.15.2</p>
+<p>5.7.1</p>
+<p>-</p>
+<p>3.9.1 (XP)</p>
+<p>14 May 2017</p>
+<p>SQLCipher</p>
+<p>3.11</p>
+<p>3.11</p>
+<p>5.7.1</p>
+<p>-</p>
+<p>3.9.1</p>
+<p>2 Oct 2016</p>
+<p>SQLCipher</p>
+<p>3.11</p>
+<p>3.11</p>
+<p>5.7</p>
+<p>-</p>
+<h3 id="transactions">Transactions</h3>
+<p>DB4S uses transactions so that you can group related changes together
+and, if necessary, revert unwanted actions. Before carrying out an
+action that would change the database, the program automatically issues
+a <a href="https://www.sqlite.org/lang_savepoint.html">SAVEPOINT</a>
+command. This enables the Write Changes and Revert Changes buttons. All
+subsequent changes to the database are included in this transaction. The
+changes are cached, so you can see them in DB4S, but they are not
+visible to other programs accessing the same database file.</p>
+<p>When you are ready, you can click Write Changes, which issues a
+RELEASE command to commit the data permanently. If you have made a
+mistake, you can hit Revert Changes, which issues a ROLLBACK command to
+remove all pending changes.</p>
+<p>Note that DB4S does not use nested transactions. All pending changes
+form part of a single transaction, which is opened with the first change
+and closed when you commit or revert. If you use custom code in the
+‘Execute SQL’ tab, beware of opening and closing transactions which may
+interfere with the way this works.</p>
+<h3 id="tutorials">Tutorials</h3>
+<p>These are some third-party tutorials on how to use DB Browser for
+SQLite:</p>
+<ul>
+<li><a
+href="https://datacarpentry.org/sql-socialsci/02-db-browser.html">Datacarpentry
+- Data Management with SQL for Social Scientists - Using DB Browser for
+SQLite</a></li>
+<li><a
+href="https://www.boxplotanalytics.com/using-db-browser-for-sqlite/">boxplot
+- Using DB Browser for SQLite</a></li>
+<li><a
+href="https://medium.com/data-science/an-easy-way-to-get-started-with-databases-on-your-own-computer-46f01709561">towards
+data science - An Easy Way to Get Started with Databases on Your Own
+Computer</a></li>
+</ul>
+<h3 id="using-the-filters">Using the Filters</h3>
+<h4 id="introduction-1">Introduction</h4>
+<p>When browsing a table a filter row consisting of one input field per
+column is shown between the table header and the actual table data.
+These fields allow you to perform quick filters in the currently
+selected table. The filter is performed as soon as you start typing (you
+can configure the delay time in Preferences).</p>
+<h4 id="visual-example">Visual example</h4>
+<p>This section provides some examples for people not familiar with
+SQL.</p>
+<p>Consider the following table:</p>
+<p>If you want to filter for those records where Field2 contains ‘b’,
+type ‘b’ in the column’s filter:</p>
+<p>To filter for ‘b’ exactly, type ‘=b’.</p>
+<p>Typing ‘%’ can be used as a wildcard. ‘b%’ filters for records
+starting with ‘b’, ‘%b’ filters for records ending in ‘b’ and ‘%b%’
+filters for records containing a ‘b’ at any position (this is the
+default filter option). You are free to use as many ‘%’ wildcards as you
+wish and in any combination. Here’s an example:</p>
+<p>By default, we perform a ‘containing’ filter for numbers and a
+‘containing’ (non-case sensitive) filter for text. You can change the
+case sensitivity in the Pragmas tab (release 3.11 or later). You can
+override the default ‘containing’ search by specifying a comparison
+operator. You can do so by adding one of the supported operators at the
+beginning of your query. Have a look at this example where we filter for
+those records with a value greater than one in Field3:</p>
+<p>For a full list of supported operators, see the table below. You can
+combine multiple filters by using two or more input fields. By doing so
+a record must meet all criteria to be still shown:</p>
+<h4 id="supported-operators">Supported operators</h4>
+<p>There are no default comparison operators used. When filtering for
+both numbers and text, wildcards (‘%’) are allowed. The supported
+operators are:</p>
+<p>Operator</p>
+<p>Description</p>
+<p>Notes</p>
+<blockquote>
+
+</blockquote>
+<p>Greater than</p>
+<p>&lt;</p>
+<p>Less than</p>
+<blockquote>
+<p>=</p>
+</blockquote>
+<p>Equal to or greater</p>
+<p>&lt;=</p>
+<p>Equal to or less</p>
+<p>=</p>
+<p>Equal to</p>
+<p>Unlike the default behaviour this performs a 100% exact search,
+i.e. case-dependent and ‘%’ characters not treated as wildcards but as
+normal characters.</p>
+<p>&lt;&gt;</p>
+<p>Unequal</p>
+<p>This is the opposite of the ‘=’ operator, that is no wildcards
+allowed and case-dependent search.</p>
+<h4 id="range-operators">Range Operators</h4>
+<p>NOTE - Range operators were added to DB4S on the 3.10 release.</p>
+<p>When filtering for numbers, a range operator can be specified by
+using the ~ operator, for example, if filtering for 1 to 5, type
+‘1~5’:</p>
+<h4 id="use-in-filter-expression-helper-options">“Use in Filter
+Expression” helper options</h4>
+<p>For quick selection of the ‘equal to’ filter, you can click on any
+cell with the secondary mouse button and select the “Use as Exact
+Filter” option to get all the rows whose value in that column is the
+same as the chosen cell. Then you can modify the filter as you want. In
+the same context menu, you can select all the available filters through
+the “Use in Filter Expression” submenu using the current cell as a value
+for the operator.</p>
+<p>NOTE - Release 3.11</p>
+<h4 id="regular-expression-filter">Regular-expression filter</h4>
+<p>You can filter the column using a <a
+href="https://en.wikipedia.org/wiki/Regular_expression">regular
+expression</a>. You only have to enclose the regular expression in ‘/’
+characters, like in <code>/regexp/</code>. Examples:</p>
+<p>Example</p>
+<p>Description</p>
+<p><code>/[a-zA-Z]/</code></p>
+<p>Contains any letter</p>
+<p><code>/^[a-zA-Z]*$/</code></p>
+<p>Contains only letters or is empty</p>
+<p><code>/Sat|Sun/</code></p>
+<p>Contains the word <code>Sat</code> or the word <code>Sun</code></p>
+<p><code>/^Sat/</code></p>
+<p>Begins with <code>Sat</code></p>
+<p><code>/Sun$/</code></p>
+<p>Ends with <code>Sun</code></p>
+<p><code>/^(?!^.*US.*$)/</code></p>
+<p>Exclude all cells containing <code>US</code></p>
+<p><code>/^((?!^Microsoft Office\$|^Adobe Reader\$).)*\$/</code></p>
+<p>Exclude all cells that don’t contain either
+(<code>Microsoft Office</code> OR <code>Adobe Reader</code>)</p>
+<p>If you want to use a “Containing” filter which has to include
+<code>/something/</code>, just use <code>\/something\/</code> to escape
+the character <code>/</code> and avoid the regular-expression
+interpretation.</p>
+<p>NOTE - Release 3.12</p>
+<h4 id="filter-in-any-column">Filter in any column</h4>
+<p>Finally, there is a new field: ‘Filter in any column’. Type any
+number of words here to limit the view to only those rows which contain
+all these words, no matter in which column. This is super useful when
+looking for a certain value in a table without knowing in which column
+it could be.</p>
+<p>NOTE - Release 3.12</p>
+<h4 id="a-look-behind-the-scenes">A look behind the scenes</h4>
+<p>For those familiar with the SQL syntax the filters are very easy to
+understand. The filters are translated into the WHERE part of the SELECT
+statement, joined by AND operators. The default comparison operator is
+LIKE but can be overridden as described in the table above. We
+automatically detect a numeric search and omit the quote characters
+around the filter term in this case while adding them when filtering for
+text. Single quote characters are automatically escaped and can be
+safely used in a filter query. In case of any doubt you might want to
+check the generated SQL statement using the SQL Log panel - just make
+sure it is set to showing SQL submitted by the ‘Application’.</p>
+<h3 id="video-tutorials">Video tutorials</h3>
+<p>Some third-party video tutorials regarding DB Browser for SQLite.</p>
+<ul>
+<li>English
+<ul>
+<li>3.12 release</li>
+<li>3.10 release</li>
+<li>3.9 release</li>
+</ul></li>
+<li>Italiano
+<ul>
+<li>3.11 Release</li>
+</ul></li>
+<li>Español
+<ul>
+<li>3.10 Release</li>
+</ul></li>
+<li>العربية</li>
+<li>Ελληνική γλώσσα</li>
+</ul>
+<h4 id="english">English</h4>
+<h5 id="release">3.12 release</h5>
+<p><a
+href="https://dev.to/linuxguist/learn-sql-quickly-join-data-easily-with-this-simple-method-get-into-11-new-professions--223g">Article</a></p>
+<h5 id="release-1">3.10 release</h5>
+<h5 id="release-2">3.9 release</h5>
+<h4 id="italiano">Italiano</h4>
+<h5 id="release-3">3.11 Release</h5>
+<h4 id="español">Español</h4>
+<h5 id="release-4">3.10 Release</h5>
+<h4 id="العربية">العربية</h4>
+<h4 id="ελληνική-γλώσσα">Ελληνική γλώσσα</h4>
+<h3 id="views">Views</h3>
+<h4 id="introduction-2">Introduction</h4>
+<p>A view is a virtual table based on the result-set of an SQL query. A
+view contains rows and columns, just like a real table. The fields in a
+view are fields from one or more real tables in the database. You can
+add SQL functions, WHERE, and JOIN statements to a view and present the
+data as if the data were coming from one single table.</p>
+<h5 id="example-view-statement">Example VIEW Statement</h5>
+<pre><code>    CREATE VIEW view_name AS
+    SELECT column1, column2, ...
+    FROM table_name
+    WHERE condition;</code></pre>
+<p>The primary advantage of a view is that it always shows live data.
+When you query a view, it recreates the necessary data, pulling in the
+data as required. The main use of a view is incorporating data from
+numerous tables and viewing it as one table. This aids debugging data
+enormously.</p>
+<h4 id="creating-a-view">Creating A View</h4>
+<p>You can create a view from the ‘Execute SQL’ tab, either by entering
+a ‘CREATE VIEW’ SQL statement as above, or by entering the necessary
+‘SELECT’ statements, and clicking the ‘Save as View’ button in the
+toolbar.</p>
+<p>This doesn’t save the actual results, but the SQL entered to obtain
+those results. If you add additional records this will be shown in the
+view when it is re-queried.</p>
+<p>You will be asked to provide a name for the view. This can be any
+descriptive name, but cannot be the same name as an existing view, table
+or index.</p>
+<p>When saved, the view appears in the ‘Database Structure’ tab in the
+‘Views’ section of the tree.</p>
+<h4 id="querying-a-view">Querying A View</h4>
+<p>In the ‘Browse Data’ tab, select the required view. The resultant
+data will be live, pulled from the necessary tables.</p>
+<h4 id="amending-views">Amending Views</h4>
+<p>There is no GUI currently to amend a view. However, you can copy the
+create statement by right-clicking on the view in the ‘Database
+Structure’ tab, copying that to the ‘Execute SQL’ tab, amending as
+required, and re-saving as a new view.</p>
+<h4 id="editing-data-in-a-view">Editing Data In A View</h4>
+<p>Traditionally, the data in a view is ‘read only’, as the data can
+potentially be pulled from multiple tables. As you can use one or more
+fields from one or more tables, when you edit a record, DB4S has no way
+of knowing which field in which table you are editing. However, its
+possible to edit a view if you provide triggers to instruct SQLite how
+the insertion/deletion or update in the referenced tables must be
+done.</p>
+<p>Quoting from the SQLite.org page:</p>
+<p><a
+href="https://www.sqlite.org/lang_createview.html">sqlite.org</a></p>
+<p>You cannot DELETE, INSERT, or UPDATE a view. Views are read-only in
+SQLite. However, in many cases you can use an INSTEAD OF trigger on the
+view to accomplish the same thing.</p>
+<p><a
+href="https://www.sqlite.org/lang_createtrigger.html#instead_of_trigger">sqlite.org</a></p>
+<p>Triggers may be created on views, as well as ordinary tables, by
+specifying INSTEAD OF in the CREATE TRIGGER statement. If one or more ON
+INSERT, ON DELETE or ON UPDATE triggers are defined on a view, then it
+is not an error to execute an INSERT, DELETE or UPDATE statement on the
+view, respectively. Instead, executing an INSERT, DELETE or UPDATE on
+the view causes the associated triggers to fire. The real tables
+underlying the view are not modified (except possibly explicitly, by a
+trigger program).</p>
+<p>Once you have defined the “INSTEAD OF” triggers you have to indicate
+DB4S which field would be used as a unique field to identify the records
+being edited.</p>
+<p>From the ‘Browse Data’ tab, and when browsing a view, right click on
+the column headings and select ‘Unlock view editing’.</p>
+<p>You will be prompted to enter a unique column in the view to identify
+each row. Depending on the table in which the field derives from, this
+may change if you plan to edit multiple fields in the view.</p>
+<h3 id="windows-file-associations">Windows File Associations</h3>
+<p>The Windows file association can be a bit fiddly - sometimes, if you
+install several copies of DB Browser for SQLite (various nightlies,
+betas, etc) Windows isn’t sure which version you want to use … and
+doesn’t help by displaying several similar names:</p>
+<p>Sometimes, even telling Windows which ‘app’ you want to use, it
+doesn’t save it properly, so ignores you.</p>
+<p>It is therefore recommended to download and install NirSoft File
+Types Manager (http://www.nirsoft.net/utils/file_types_manager.html).
+This is a free utility which easily edits associations. It works on all
+versions of Windows, right back to Windows 98. DB4S doesn’t run on
+Windows 98….</p>
+<p>After downloading the 91 KB .ZIP file, run the filetypesman.exe - it
+can be run directly from the .ZIP file.</p>
+<p>Search for either ‘.db’ or ‘.sqlite’ (or whichever file extension you
+use for SQLite databases)</p>
+<p>Notice how .db and .db3 are associated with different types -
+sqliteDatabase and SQLite3 database. File extensions can either have
+their own explicit associations, or be assigned to a ‘group’. This is
+where the general confusion and mess comes in. It is easier to assign to
+a group, so we’ll cover that method first.</p>
+<h4 id="creating-a-new-file-type">Creating A New File Type</h4>
+<p>File Type Man can’t edit the file type itself (ironically…) it can
+just assign extensions TO file types. Creating a file type is relatively
+easy though. Copy this code into a text file called ‘sql.reg’:</p>
+<pre><code>Windows Registry Editor Version 5.00
+
+[HKEY_CLASSES_ROOT\SQLiteDatabase\shell\open\command]
+@=&quot;\&quot;C:\\Program Files\\DB Browser for SQLite\\DB Browser for SQLite.exe\&quot; \&quot;%1\&quot;&quot;</code></pre>
+<p>Notice how the  character is an ‘escape character’ used in
+conjunction with quotes and backslashes. So each quote and backslash
+should be prefixed with an ****. Edit the path as required. Save the
+file, and double click on it. Windows will ask if you want to import
+it.</p>
+<p>Click ‘Yes’ and on ‘OK’ on the next confirmation message.</p>
+<p>Back to File Type Man, and with the extension you want to edit,
+remove any actions from the file extensions, by right clicking the
+action and selecting ‘delete’ (or selecting it and pressing the [DELETE]
+button on the keyboard):</p>
+<p>(note how .sqlite files have yet another file type and explicit
+associations)</p>
+<p>Set the required extensions to have the ‘SQLiteDatabase’ file type.
+Double click the extension and ensure ‘UserChoice’ is empty:</p>
+<p>Right click the extension and select ‘Replace File Type for Selected
+Extension’</p>
+<p>From the ‘Select another file type’ dialog, select
+‘SQLiteDatabase’</p>
+<p>Note (as in my example) the file type might be at the top, rather
+than in alphabetical order. Just because… (I did say Windows was
+weird…)</p>
+<p>Phew. Almost there. Click OK.</p>
+<p>FileTypesMan now shows .db extensions associated with
+SQLiteDatabases, which has an ‘action’ pointing to the correct .exe
+file:</p>
+<p>Repeat this for .sqlite or .db3 - depending on what other file
+extensions you use. Double click a .db file to ensure it opens
+correctly.</p>
+<p>In future, if you need to change where SQLiteDatabase types open, all
+you need to do is edit the sql.reg file, double click it, and the
+changes will take effect immediately.</p>
+<h4 id="adding-additional-actions">Adding Additional Actions</h4>
+<p>When you double click a ‘.db’ file, it will open the program
+associated with the ‘Open’ action. Its useful (if you’ve downloaded a
+beta or nightly version) to have the option of opening a database in
+that version. Simply create a new action. Select the required extension
+which belongs to a file type (like ‘.db’ in the above example). Right
+click in the action area and select ‘New Action’.</p>
+<p>Ensure the destination is enclosed in quotes. This time you don’t
+need the  escape character. Don’t forget to suffix the .exe file with
+“%1” - this is a placeholder for the database filename when Windows runs
+DB4S.</p>
+<p>This now gives you an extra option when right clicking .db or .sqlite
+files (any extension belonging to the same file type as the one you
+edited)</p>
+<h2 id="getting-started">Getting started</h2>
+<h3
+id="compiling-db4s-on-ubuntu-to-use-a-pre-installed-version-of-sqlite">Compiling
+DB4S on Ubuntu To Use A Pre Installed Version of SQLite</h3>
+<p>DB4S is kept as up-to-date as possible with the latest version of
+SQLite, but if you have a newer version installed, you can compile DB4S
+to use this specific version instead. The following instructions are for
+Ubuntu. Please also read <a
+href="https://github.com/sqlitebrowser/sqlitebrowser/blob/master/BUILDING.md#ubuntu-linux">these
+build instructions</a>.</p>
+<p>To use a different version of SQLite, add
+<code>-DCMAKE_SYSTEM_PREFIX_PATH=&amp;lt;prefix&gt;</code> (where
+<code>&amp;lt;prefix&gt;</code> is the SQLite installed directory) to
+the CMake invocation.</p>
+<p>(If you use the default installation directory, which is usually
+<code>/usr/local</code>, this isn’t required)</p>
+<pre><code>mkdir build &amp;&amp; cd build
+cmake -DCMAKE_SYSTEM_PREFIX_PATH=&lt;prefix&gt; ..
+make</code></pre>
+<p>Credit to <a
+href="https://github.com/longnguyen2004">longnguyen2004</a> for the
+detailed instructions.</p>
+<h3 id="extracting-installer-contents">Extracting installer
+contents</h3>
+<p>To extract the contents of the MSI installers on Windows use this
+command (from either PowerShell or the command line):</p>
+<pre><code>msiexec /a &quot;path\to\installer.msi&quot; /q TARGETDIR=D:\where\to\extract</code></pre>
+<p>It doesn’t need admin rights, and will create a “DB Browser for
+SQLite” folder inside the folder name you specify.</p>
+<p>DB4S will happily run when launched from that folder, as it doesn’t
+really care where it’s installed.</p>
+<p>This lets you install DB4S into a folder of your choice. Potentially
+useful when using a computer you don’t have Admin rights on. 😄</p>
+<p>Note: If the application failed to start because it is missing some
+system files, move the .dll files inside “System64” folder to “DB
+Browser for SQLite”.</p>
+<p>Thanks to <a href="https://github.com/karim"><span class="citation"
+data-cites="karim">@karim</span></a> <a
+href="https://github.com/sqlitebrowser/dbhub.io/issues/116#issuecomment-425618621">for
+this handy tip</a>. 😄</p>
+<h3 id="home">Home</h3>
+<p>Welcome to the DB Browser for SQLite wiki!</p>
+<p>See <a href="http://sqlitebrowser.org">sqlitebrowser.org</a> for the
+full history, background and an overview.</p>
+<p>There is information on SQLite itself at <a
+href="http://www.sqlite.org">sqlite.org</a>, which includes the official
+language overview.</p>
+<p>Please feel welcome to create or update anything (related to the
+project) here. 😄 See <a
+href="https://github.com/sqlitebrowser/sqlitebrowser/issues/226">issue
+#226</a> for a list of ideas.</p>
+<h4 id="for-users">For Users</h4>
+<h5 id="basic-usage">Basic usage</h5>
+<ul>
+<li><a
+href="https://github.com/sqlitebrowser/sqlitebrowser/wiki/Keyboard-shortcuts">Keyboard
+shortcuts</a> - The keyboard shortcuts present in DB4S</li>
+<li>Browse Data - How to use the “Browse Data” tab</li>
+<li><a
+href="https://github.com/sqlitebrowser/sqlitebrowser/wiki/Using-the-Filters">Using
+Filters</a> - How to use the Filters in the Browse Data tab</li>
+<li><a
+href="https://github.com/sqlitebrowser/sqlitebrowser/wiki/Regular-Expressions">Using
+Regular Expressions</a> - How to use Regular Expressions for powerful
+queries</li>
+<li>Display Formats - How to configure how data is displayed</li>
+<li>Encodings - How to display text in different encodings</li>
+<li>Conditional Formats - How to apply text formatting to cell data</li>
+<li>Plot Dock - How to plot graphs using table or query data</li>
+<li>Views - How to create them, and what they’re for</li>
+<li>Transactions - How to commit or revert database changes</li>
+<li>Tutorials - Some third-party text tutorials that might be
+helpful</li>
+<li>Video tutorials - Some third-party video tutorials that also might
+be helpful</li>
+</ul>
+<h5 id="advanced-topics">Advanced topics</h5>
+<ul>
+<li>Licensing - How our licenses work</li>
+<li>Windows File Associations - Making Windows file associations</li>
+<li>Encrypted Databases - How to use Encrypted Databases</li>
+<li>Extracting Installer Contents - How to extract the contents of .msi
+installers. Useful for installing without Admin rights.</li>
+<li><a
+href="https://github.com/sqlitebrowser/sqlitebrowser/wiki/Silent-Mode-installation-on-Windows">Silent
+mode installation on Windows</a> - How to install DB4S silently on
+Windows. Useful for easy deployment</li>
+<li><a
+href="https://github.com/sqlitebrowser/sqlitebrowser/wiki/Debugging-a-crash-on-Windows">Providing
+debug information</a> - How to gather useful debugging information for
+reporting DB4S crashes</li>
+<li>SpatiaLite on Windows - The steps needed for installing the
+SpatiaLite extension to SQLite, on Windows</li>
+<li>Project Files - Save your frequently used SQL scripts with the
+database … and other options</li>
+<li>Command Line Interface - You can start DB4S passing some useful
+parameters</li>
+<li>Running an Integrity Check - Confirming the database is healthy</li>
+<li>Frequently Asked Questions</li>
+</ul>
+<h4 id="for-developers">For Developers</h4>
+<ul>
+<li><a
+href="https://github.com/sqlitebrowser/sqlitebrowser/wiki/Notes-for-compiling-on-OpenSuSE">Compiling
+on OpenSuSE</a> - Simple instructions for compiling on OpenSuSE Leap
+42.2 and Tumbleweed</li>
+<li><a
+href="https://github.com/sqlitebrowser/sqlitebrowser/wiki/Compiling-on-Ubuntu-16.04-with-Qt-Creator">Compiling
+on Ubuntu 16.04</a> - Simple instructions for compiling on Ubuntu 16.04
+using Qt Creator and the latest Qt Version</li>
+<li><a
+href="https://github.com/sqlitebrowser/sqlitebrowser/wiki/Compiling-DB4S-on-Ubuntu-To-Use-A-Pre-Installed-Version-of-SQLite">Compiling
+on Ubuntu to use a pre-installed version of SQLite</a></li>
+<li>Compiling on Debian</li>
+<li>Compiling on Debian Stretch with SQLCipher support</li>
+<li><a
+href="https://github.com/sqlitebrowser/sqlitebrowser/wiki/Win64-setup-%E2%80%94-Compiling-SQLCipher">Compiling
+SQLCipher on Windows</a> - How to compile SQLCipher on Windows</li>
+<li><a
+href="https://github.com/sqlitebrowser/sqlitebrowser/wiki/Setting-up-a-Win64-development-environment-for-DB4S">Dev
+environment setup on Windows using MSVC 2013 or 2017</a> - How to set up
+a development environment for DB4S on 64-bit Windows, based on using
+MSVC. Lots of screenshots.</li>
+<li>Merging Commits - How to merge the commits on your fork into one
+commit for a pull request</li>
+<li>Translations - How to add a new translation or update an existing
+one.</li>
+<li><a
+href="https://github.com/sqlitebrowser/sqlitebrowser/wiki/Notes-for-setting-up-your-build-environment-on-OSX">Notes
+for compiling on OSX</a> - Presently being developed too. Assistance is
+very welcome. 😀</li>
+<li>Notes for compiling on Windows - Presently being developed.
+Assistance is very welcome.</li>
+<li><a
+href="https://github.com/sqlitebrowser/sqlitebrowser/wiki/Release-process">Our
+Release Process</a> - Checklist / steps to follow when creating new DB
+Browser for SQLite releases
+<ul>
+<li>Notarizing our macOS releases - Steps to follow for notarizing our
+macOS releases</li>
+</ul></li>
+<li>Source code highlights - Work in progress. Overview of parts of the
+codebase.</li>
+</ul>
+<h4 id="other">Other</h4>
+<ul>
+<li>Our nightly build scripts
+<ul>
+<li><a
+href="https://github.com/sqlitebrowser/sqlitebrowser/tree/master/installer/macos">macOS</a></li>
+<li><a
+href="https://github.com/deepsidhu1313/db4s-build-ppa-packages">Ubuntu</a></li>
+</ul></li>
+<li><a
+href="https://github.com/sqlitebrowser/sqlitebrowser/wiki/_history">Wiki
+History</a> - See change history for the full wiki</li>
+</ul>
+<h3 id="install-visual-studio-2017">Install Visual Studio 2017</h3>
+<p>Note: For Visual Studio 2013 installation instructions click <a
+href="https://github.com/sqlitebrowser/sqlitebrowser/wiki/Win64-setup-%E2%80%94-Step-2-%E2%80%94-Install-MSVC2013">here</a>.</p>
+<h4 id="install-visual-studio-2017-install-visual-studio-2017">Install
+Visual Studio 2017</h4>
+<p>Starting with Visual Studio 2017 Microsoft <a
+href="https://docs.microsoft.com/en-us/visualstudio/install/install-visual-studio">no
+longer provides .iso images</a> for Visual Studio. Instead, they offer a
+web installer that can be used to install Visual Studio or create a <a
+href="https://docs.microsoft.com/en-us/visualstudio/install/install-vs-inconsistent-quality-network">local
+cache</a> (called layout) of the installation for later use.</p>
+<p>A full download of Visual Studio including recommended and optional
+downloads is a huge download (more than 100GB). That’s probably why they
+stopped offering .iso images. Visual Studio now splits itself into
+dozens of components and some of these components are grouped into
+workloads to make installation easier (more on this later).</p>
+<p>In this wiki we will show you how to download and install Visual
+Studio 2017 using the web installer. We will only download the required
+components (around 1GB) that are needed to successfully build DB Browser
+for SQLite.</p>
+<p>First, go to <a
+href="https://www.visualstudio.com/downloads/">visualstudio.com</a> and
+click Free download under “Visual Studio Community 2017”. This will
+download Visual Studio Installer (only 1.5MB) bootstrapper
+(<code>vs_Community.exe</code>).</p>
+<p>Run the bootstrapper (<code>vs_Community.exe</code>) to install
+Visual Studio Installer.</p>
+<p>This will download the installer (not Visual Studio) that will be
+used to install Visual Studio. So wait for it to finish downloading.</p>
+<p>The installer is now downloaded and ready to use.</p>
+<p>Click Install under Visual Studio Community 2017.</p>
+<p>Now we need to select the required components to install. By default,
+Visual Studio core editor is selected. This is the absolute minimum to
+install Visual Studio and it cannot be removed. It is basically just a
+code editor, nothing more.</p>
+<p>Select Desktop development with C++ to install this workload. It will
+include some optional components as well.</p>
+<p>Keep VC++ 2017 version 15.7 v14.14 latest v141 tools only and uncheck
+the rest.</p>
+<p>Click Install and wait for it to finish installing.</p>
+<p>Congratulations! 🎉</p>
+<p>Visual Studio 2017 is now installed and ready to use. 😃</p>
+<h3 id="preferences">Preferences</h3>
+<h4 id="introduction-3">Introduction</h4>
+<p>DB4S has a number of options to change how the program operates,
+split across a number of different tabs. The preferences dialog is
+opened by clicking ‘Edit’ on the main menu bar, and selecting
+‘Preferences’.</p>
+<h4 id="general">General</h4>
+<p>Default Location | When you open a database, DB4S will either
+remember the last location you opened a database from, or use a default
+location regardless of where you last opened a database.</p>
+<p>Language | This lets you select one of eighteen possible languages -
+English, Arabic, Chinese, Czech, Dutch, French, German, Italian,
+Japanese, Korean, Polish, Portuguese, Russian, Spanish, Turkish or
+Ukranian.</p>
+<p>This wouldn’t be possible without the fantastic help of our volunteer
+translators, so a heartfelt thanks to them. 🥰</p>
+<p>Font size | This affects the general font size within the application
+(menus, button text, general labels, etc).</p>
+<p>Toolbar style | Each tab (database structure, browse data, etc) has a
+toolbar, and it can be set to be shown in one of four ways.</p>
+<p>“Only display the icon”</p>
+<p>“Only display the text”</p>
+<p>“The text appears beside the icon”</p>
+<p>“The text appears under the icon”</p>
+<p>Each tab can have a different setting.</p>
+<p>Show remote options | This hides both the remote panel and the
+‘Remote’ option from the ‘View’ menu.</p>
+<p>Automatic updates | This checks at the start of the application
+loading whether there is an updated version of DB4S available.</p>
+<p>DB file extensions | Click ‘Manage’ to amend what file extensions are
+used in the ‘Open database’ and ‘Save database’ dialogs.</p>
+<h4 id="database">Database</h4>
+<p>Database encoding | This sets the encoding for the database.</p>
+<p>You can test the encoding with this pragma:</p>
+<p><code>PRAGMA encoding;</code></p>
+<p>You cannot change the encoding for an existing database. To create a
+new database with a specific encoding, open an SQLite connection to a
+blank file, run this pragma:</p>
+<p><code>PRAGMA encoding = "UTF-8";</code></p>
+<p>And then create your database.</p>
+<p>Foreign keys | This enables internal checks on foreign keys.</p>
+<p>** Remove line breaks in schema view ** | This either shows the
+schema in the ‘Database structure’ tab on one line or multiple.</p>
+<p>compared to</p>
+<p>Prefetch block size | This is the number of records returned when
+viewing a table in the ‘Browse data’ tab. If for example a table
+contains 500 records and this value is set to 100, DB4S will download
+100 records. When the user scrolls down and further records are
+required, another ‘batch’ of 100 records is read.</p>
+<p>Setting this to a smaller value makes the initial viewing of tables
+more responsive, but does require more reads to the database if the grid
+is heavily scrolled.</p>
+<p>Default field type | This is the default field type used when
+creating a new field in a table.</p>
+<p>Database structure font size | This is the font size used on the
+‘Database structure’ treeview.</p>
+<p>SQL to execute after opening a database | This SQL will get executed
+after opening a database, for example, setting a PRAGMA value.</p>
+<p>(other pages to follow)</p>
+<h3 id="silent-mode-installation-on-windows">Silent Mode installation on
+Windows</h3>
+<h4 id="quiet-installation-on-windows">Quiet installation on
+Windows</h4>
+<p>DB Browser for SQLite can be installed in “quiet mode” on Windows,
+for easier deployment to multiple PCs.</p>
+<p>This is done by passing <code>/quiet</code> to the installer on the
+command line:</p>
+<pre><code>msiexec /i c:\full_path\to\setup_file\DB.Browser.for.SQLite-3.9.1-win64.exe /quiet</code></pre>
+<p>DB Browser for SQLite will then install using default values.</p>
+<p>Passing options to the MSI installer can be done using
+<code>PROPERTY=value</code>.</p>
+<p>The following are supported:</p>
+<ul>
+<li><code>SHORTCUT_SQLITE_DESKTOP</code></li>
+<li><code>SHORTCUT_SQLCIPHER_DESKTOP</code></li>
+<li><code>SHORTCUT_SQLITE_PROGRAMMENU</code></li>
+<li><code>SHORTCUT_SQLCIPHER_PROGRAMMENU</code></li>
+</ul>
+<p>To enable desktop shortcuts for both SQLite and SQLCipher you can do
+this:</p>
+<p><code>msiexec /i DB4S.msi SHORTCUT_SQLITE_DESKTOP=1 SHORTCUT_SQLCIPHER_DESKTOP=1</code></p>
+<h5 id="implementation-details">Implementation details</h5>
+<p>Our silent install capability comes from using the standard MSI
+(Windows Installer) to create our installers.</p>
+<p>You can also override the default values (eg which directory to
+install to) by providing further options on the command line.</p>
+<h2 id="keyboard-shortcuts">Keyboard shortcuts</h2>
+<h3 id="keyboard-shortcuts-1">Keyboard shortcuts</h3>
+<h4 id="abstract-1">Abstract</h4>
+<p>This Wiki page aims at listing the more ‘hidden’ keyboard shortcuts.
+By this I mean those shortcuts that aren’t obviously visible in the
+menus (e.g. Ctrl + N for a new database), that aren’t simply Alt
+accelerators (e.g. Alt + E for clicking the button with the underlined
+E), and that aren’t typical for all GUI application (e.g. Tab for
+changing focus).</p>
+<h4 id="notes">Notes</h4>
+<p>Mac users have to press ⌘ instead of Ctrl</p>
+<p>Note that for some key combinations where a symbol is used, you might
+need to add the Shift or the AltGr key to the combination if your
+keyboard layout requires it to enter the symbol.</p>
+<p>For example, Ctrl+” is the shortcut for duplicating a row. However,
+some keyboard layouts need the Shift key pressed in order to trigger a
+“. For example, in the Spanish (Spain) and British keyboard layouts,
+you’ll need to actually press Ctrl+Shift+2.</p>
+<h4 id="main-window">Main window</h4>
+<ul>
+<li>Ctrl + N creates a new database.</li>
+<li>Ctrl + Tab goes to the next tab.</li>
+<li>Ctrl + 1, Ctrl + 2, etc. opens the recent file whose position in the
+list is the number used in the shortcut.</li>
+<li>Ctrl + F4 or Ctrl + Alt + W to close the database file (version
+3.13).</li>
+<li>Ctrl + Shift + W or Ctrl + Shift + F4 to close the project
+(including the database file) (version 3.13).</li>
+</ul>
+<p>These shortcuts work only for versions previous to 3.13:</p>
+<ul>
+<li>Alt + 0 restores the window layout used by the application by
+default (version 3.12).</li>
+<li>Alt + 1 switches to the ‘Database Structure’ tab.</li>
+<li>Alt + 2 switches to the ‘Browse Data’ tab.</li>
+<li>Alt + 3 switches to the ‘Edit Pragmas’ tab.</li>
+<li>Alt + 4 switches to the ‘Execute SQL’ tab.</li>
+</ul>
+<p>In v3.13, use the underscored accelerators for tab switching, and
+Ctrl + Alt + 0 for restoring the window layout (Ctrl + 0 since
+v3.13.2).</p>
+<h5 id="database-structure-tab">Database Structure tab</h5>
+<ul>
+<li>Ctrl + R and F5 refresh the database structure.</li>
+</ul>
+<h5 id="browse-data-tab">Browse Data tab</h5>
+<ul>
+<li>Ctrl + R and F5 refresh the currently browsed table.</li>
+<li>Ctrl + Space selects the entire columns of the currently selected
+cells.</li>
+<li>Shift + Space selects the entire rows of the currently selected
+cells.</li>
+<li>Ctrl + ” duplicates the currently selected record.</li>
+<li>Ctrl + ’ copies the data from the cell above the current (version
+3.11).</li>
+<li>Ctrl + PageUp and Ctrl + PageDown switch the currently browsed table
+to the previous or the next table.</li>
+<li>Delete and Backspace delete the content of the current cell(s),
+setting it to an empty string.</li>
+<li>Alt + Delete and Alt + Backspace delete the content of the current
+cell(s), setting them to NULL.</li>
+<li>Tab moves to the next cell when the table browser is focused. When
+being on the last cell, a new row is inserted automatically.</li>
+<li>F2 enters the cell editor mode.</li>
+<li>Ctrl + Shift + Left mouse button follows the “link”, that means:
+<ul>
+<li>If the column contains a foreign key, the referenced table is opened
+in a new data browser and the related row is filtered.</li>
+<li>Otherwise, the cell content is interpreted as a URL or local file
+name, and it’s opened in the browser or the default application,
+respectively.</li>
+</ul></li>
+<li>Ctrl + Shift + F sets focus to the filter line header (version
+3.13).</li>
+<li>Ctrl + Alt + F (version 3.13.0 and 3.13.1) or F3 (since version
+3.13.2) sets focus to the global filter line.</li>
+</ul>
+<h5 id="edit-pragmas-tab">Edit Pragmas tab</h5>
+<ul>
+<li>Ctrl + R and F5 refresh the pragma values.</li>
+</ul>
+<h5 id="execute-sql-tab">Execute SQL tab</h5>
+<ul>
+<li>Ctrl + Return executes the SQL commands.</li>
+<li>Ctrl + R and F5 execute the SQL commands.</li>
+<li>Shift + F5 executes the SQL commands on the current line only.</li>
+<li>Ctrl + W closes the current SQL tab.</li>
+</ul>
+<h4 id="edit-dialog-and-edit-pane">Edit dialog and edit pane</h4>
+<ul>
+<li>Ctrl + Return clicks the Apply button.</li>
+<li>Insert toggles overwrite mode in both text editor and hex
+editor.</li>
+<li>Ctrl + F opens the Find dialog (version 3.12).</li>
+<li>Ctrl + H opens the Find/Replace dialog (version 3.12).</li>
+</ul>
+<h4 id="edit-table-dialog">Edit Table dialog</h4>
+<ul>
+<li>Ctrl + Return clicks the OK button.</li>
+</ul>
+<h4 id="sql-json-and-xml-editors">SQL, JSON and XML editors</h4>
+<p>Key</p>
+<p>Command</p>
+<p>Down</p>
+<p>Move down one line</p>
+<p>Shift+Down</p>
+<p>Extend selection down one line</p>
+<p>Alt+Shift+Down</p>
+<p>Extend rectangular selection down one line</p>
+<p>Ctrl+Down</p>
+<p>Scroll view down one line</p>
+<p>Up</p>
+<p>Move up one line</p>
+<p>Shift+Up</p>
+<p>Extend selection up one line</p>
+<p>Alt+Shift+Up</p>
+<p>Extend rectangular selection up one line</p>
+<p>Ctrl+Up</p>
+<p>Scroll view up one line</p>
+<p>Ctrl+]</p>
+<p>Move down one paragraph</p>
+<p>Ctrl+Shift+]</p>
+<p>Extend selection down one paragraph</p>
+<p>Ctrl+[</p>
+<p>Move up one paragraph</p>
+<p>Ctrl+Shift+[</p>
+<p>Extend selection up one paragraph</p>
+<p>Left</p>
+<p>Move left one character</p>
+<p>Shift+Left</p>
+<p>Extend selection left one character</p>
+<p>Alt+Shift+Left</p>
+<p>Extend rectangular selection left one character</p>
+<p>Right</p>
+<p>Move right one character</p>
+<p>Shift+Right</p>
+<p>Extend selection right one character</p>
+<p>Alt+Shift+Right</p>
+<p>Extend rectangular selection right one character</p>
+<p>Ctrl+Left</p>
+<p>Move left one word</p>
+<p>Ctrl+Shift+Left</p>
+<p>Extend selection left one word</p>
+<p>Ctrl+Right</p>
+<p>Move right one word</p>
+<p>Ctrl+Shift+Right</p>
+<p>Extend selection right one word</p>
+<p>Ctrl+<br />
+</p>
+<p>Move right one word part</p>
+<p>Ctrl+Shift+<br />
+</p>
+<p>Extend selection right one word part</p>
+<p>Alt+Home</p>
+<p>Move to start of display line</p>
+<p>Move to first visible character in document line</p>
+<p>Shift+Home</p>
+<p>Extend selection to first visible character in document line</p>
+<p>Alt+Shift+Home</p>
+<p>Extend rectangular selection to first visible character in document
+line</p>
+<p>End</p>
+<p>Move to end of document line</p>
+<p>Shift+End</p>
+<p>Extend selection to end of document line</p>
+<p>Alt+Shift+End</p>
+<p>Extend rectangular selection to end of document line</p>
+<p>Alt+End</p>
+<p>Move to end of display line</p>
+<p>Ctrl+Home</p>
+<p>Move to start of document</p>
+<p>Ctrl+Shift+Home</p>
+<p>Extend selection to start of document</p>
+<p>Ctrl+End</p>
+<p>Move to end of document</p>
+<p>Ctrl+Shift+End</p>
+<p>Extend selection to end of document</p>
+<p>PgUp</p>
+<p>Move up one page</p>
+<p>Shift+PgUp</p>
+<p>Extend selection up one page</p>
+<p>Alt+Shift+PgUp</p>
+<p>Extend rectangular selection up one page</p>
+<p>PgDown</p>
+<p>Move down one page</p>
+<p>Shift+PgDown</p>
+<p>Extend selection down one page</p>
+<p>Alt+Shift+PgDown</p>
+<p>Extend rectangular selection down one page</p>
+<p>Del</p>
+<p>Delete current character</p>
+<p>Backspace</p>
+<p>Delete previous character</p>
+<p>Ctrl+Backspace</p>
+<p>Delete word to left</p>
+<p>Ctrl+Del</p>
+<p>Delete word to right</p>
+<p>Ctrl+Shift+Backspace</p>
+<p>Delete line to left</p>
+<p>Ctrl+Shift+Del</p>
+<p>Delete line to right</p>
+<p>Ctrl+Shift+L</p>
+<p>Delete current line</p>
+<p>Ctrl+L</p>
+<p>Cut current line</p>
+<p>Ctrl+Shift+T</p>
+<p>Copy current line (before v3.13)</p>
+<p>Ctrl+Shift+Insert</p>
+<p>Copy current line (after v3.13)</p>
+<p>Ctrl+Shift+T</p>
+<p>Open SQL file in new tab (before v3.13)</p>
+<p>Ctrl+T</p>
+<p>Transpose current and previous lines</p>
+<p>Ctrl+A</p>
+<p>Select all</p>
+<p>Ctrl+D</p>
+<p>Duplicate selection</p>
+<p>Ctrl+U</p>
+<p>Convert selection to lower case</p>
+<p>Ctrl+Shift+U</p>
+<p>Convert selection to upper case</p>
+<p>Ctrl+X</p>
+<p>Cut selection</p>
+<p>Ctrl+C</p>
+<p>Copy selection</p>
+<p>Ctrl+V</p>
+<p>Paste</p>
+<p>Ins</p>
+<p>Toggle insert/overtype</p>
+<p>Return</p>
+<p>Insert newline</p>
+<p>Tab</p>
+<p>Indent one level</p>
+<p>Shift+Tab</p>
+<p>De-indent one level</p>
+<p>Esc</p>
+<p>Cancel</p>
+<p>Ctrl+Z</p>
+<p>Undo last command</p>
+<p>Ctrl+Y</p>
+<p>Redo last command</p>
+<p>Ctrl++</p>
+<p>Zoom in</p>
+<p>Ctrl+-</p>
+<p>Zoom out</p>
+<p>Ctrl + F</p>
+<p>Open the Find dialog (version 3.12) or the search bar in the Execute
+SQL editors</p>
+<p>Ctrl + H</p>
+<p>Open the Find/Replace dialog</p>
+<h3 id="windows-keyboard-shortcuts">Windows Keyboard Shortcuts</h3>
+<p>DB Browser for SQLite has a number of keyboard shortcuts.</p>
+<p>Create a new database - Ctrl+N</p>
+<p>Open a database - Ctrl+O</p>
+<p>Close a database - Ctrl+W</p>
+<p>Write changes - Ctrl+S Print - Ctrl+P</p>
+<p>Exit - Ctrl+Q</p>
+<p>View SQL Log pane - Ctrl+L</p>
+<p>View Plot pane - Ctrl+D</p>
+<p>View DB Schema pane - Ctrl+I</p>
+<p>View Database Cell pane - Ctrl+E</p>
+<p>View toolbar - Ctrl+T</p>
+<p>Refresh data (Browse Data tab) - Ctrl+R</p>
+<p>Execute SQL - F5 / Ctrl+Return</p>
+<p>Execute SQL (Current line) - Shift+F5</p>
+<p>Find in SQL editor - Ctrl+F</p>
+<p>Find next - Return / F3</p>
+<p>Find previous - Shift+F3</p>
+<p>Zoom in - Ctrl+KP +</p>
+<p>Zoom out - Ctrl+KP -</p>
+<p>Note: macOS uses cmd instead of Ctrl</p>
+</main>
+</body>
+</html>
