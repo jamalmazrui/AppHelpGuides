@@ -1,8 +1,8 @@
 ﻿<!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US" xml:lang="en-US">
 <head>
   <meta charset="utf-8" />
-  <meta name="generator" content="pandoc 3.12.1" />
+  <meta name="generator" content="pandoc 3.14" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
   <title>WeasyPrint help</title>
   <style>
@@ -35,27 +35,6 @@
       }
       h1 {
         font-size: 1.8em;
-      }
-    }
-    @media print {
-      html {
-        color-scheme: light only;
-      }
-      html, body, pre, code {
-        background-color: transparent;
-      }
-      body, a, a:visited, blockquote {
-        color: black;
-      }
-      pre, code {
-        padding: 0;
-      }
-      p, h2, h3 {
-        orphans: 3;
-        widows: 3;
-      }
-      h2, h3, h4 {
-        page-break-after: avoid;
       }
     }
     p {
@@ -163,6 +142,12 @@
       text-decoration: none;
     }
     span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
     div.columns{display: flex; gap: 1.5em;}
     div.column{flex: auto;}
     @media screen {
@@ -179,7 +164,27 @@
       margin: 0 0.8em 0.2em -1.6em;
       vertical-align: middle;
     }
-  </style>
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
 </head>
 <body>
 <nav id="TOC" role="doc-toc" aria-label="Contents">
@@ -235,16 +240,16 @@ closely.</p>
 <p><a
 href="https://github.com/Kozea/WeasyPrint/edit/main/docs/api_reference.rst">Edit
 this page</a></p>
-<h4 id="api-reference-1">API Reference¶</h4>
+<h4 id="api-reference-1">API Reference</h4>
 <p>This page is for WeasyPrint 70.0. See changelog for older versions.</p>
-<h5 id="api-stability">API Stability¶</h5>
+<h5 id="api-stability">API Stability</h5>
 <p>Everything described here is considered “public”: this is what you
 can rely on. We will try to maintain backward-compatibility, and we
 really often do, but there is no hard promise.</p>
 <p>Anything else should not be used outside of WeasyPrint itself. We
 reserve the right to change it or remove it at any point. Use it at your
 own risk, or have dependency to a specific WeasyPrint version.</p>
-<h5 id="versioning">Versioning¶</h5>
+<h5 id="versioning">Versioning</h5>
 <p>WeasyPrint provides frequent major releases, and minor releases with
 only bug fixes. Versioning is close to what many browsers do, including
 Firefox and Chrome: big major numbers, small minor numbers.</p>
@@ -259,7 +264,7 @@ that, for web developers, are to read the changelog and to check that
 their pages are correctly rendered.</p>
 <p>More about this choice can be found in issue <a
 href="https://github.com/Kozea/WeasyPrint/issues/900">#900</a>.</p>
-<h5 id="command-line-api">Command-line API¶</h5>
+<h5 id="command-line-api">Command-line API</h5>
 <p>weasyprint.__main__.main(argv=sys.argv)¶</p>
 <p>The <code>weasyprint</code> program takes at least two arguments:</p>
 <pre><code>weasyprint [options] &lt;input&gt; &lt;output&gt;</code></pre>
@@ -271,7 +276,7 @@ href="https://github.com/Kozea/WeasyPrint/issues/900">#900</a>.</p>
 <p>Print system information and exit.</p>
 <p>–version¶</p>
 <p>Print WeasyPrint’s version number and exit.</p>
-<h6 id="rendering-options">Rendering options¶</h6>
+<h6 id="rendering-options">Rendering options</h6>
 <p>-s <stylesheet>, –stylesheet <stylesheet>¶</p>
 <p>URL or filename for a user CSS stylesheet.</p>
 <p>This option can be passed multiple times.</p>
@@ -319,7 +324,7 @@ space.</p>
 <p>-c <cache-folder>, –cache-folder <cache-folder>¶</p>
 <p>Store cache on disk instead of memory, folder is created if needed
 and cleaned after the PDF is generated.</p>
-<h6 id="html-options">HTML options¶</h6>
+<h6 id="html-options">HTML options</h6>
 <p>-e <encoding>, –encoding <encoding>¶</p>
 <p>Force the input character encoding.</p>
 <p>-m <media-type>, –media-type <media-type>¶</p>
@@ -328,7 +333,7 @@ data-cites="media">@media</span>, defaults to print.</p>
 <p>-u <base-url>, –base-url <base-url>¶</p>
 <p>Base for relative URLs in the HTML input, defaults to the input’s own
 filename or URL or the current directory for stdin.</p>
-<h6 id="url-fetcher-options">URL fetcher options¶</h6>
+<h6 id="url-fetcher-options">URL fetcher options</h6>
 <p>-t <timeout>, –timeout <timeout>¶</p>
 <p>Set timeout in seconds for HTTP requests.</p>
 <p>–allowed-protocols <allowed-protocols>¶</p>
@@ -338,7 +343,7 @@ URLs.</p>
 <p>Do not follow HTTP redirects.</p>
 <p>–fail-on-http-errors¶</p>
 <p>Abort document rendering on any HTTP error.</p>
-<h5 id="python-api">Python API¶</h5>
+<h5 id="python-api">Python API</h5>
 <p>class weasyprint.HTML(input, **kwargs)¶</p>
 <p>HTML document parsed by tinyhtml5.</p>
 <p>You can just create an instance with a positional argument:
@@ -866,14 +871,14 @@ rules.</p>
 <p>Keep a list of counter styles defined by <code>@counter-style</code>
 rules, indexed by their names.</p>
 <p>See https://www.w3.org/TR/css-counter-styles-3/.</p>
-<h5 id="supported-features">Supported Features¶</h5>
-<h6 id="urls">URLs¶</h6>
+<h5 id="supported-features">Supported Features</h5>
+<h6 id="urls">URLs</h6>
 <p>WeasyPrint can read normal files, HTTP, FTP and <a
 href="https://en.wikipedia.org/wiki/Data_URI_scheme">data URIs</a>. It
 will follow HTTP redirects but more advanced features like cookies and
 authentication are currently not supported, although a custom URL fetcher can help.</p>
-<h6 id="html">HTML¶</h6>
-<h6 id="supported-html-tags">Supported HTML Tags¶</h6>
+<h6 id="html">HTML</h6>
+<h6 id="supported-html-tags">Supported HTML Tags</h6>
 <p>Many HTML elements are implemented in CSS through the HTML5 <a
 href="https://github.com/Kozea/WeasyPrint/blob/main/weasyprint/css/html5_ua.css">User-Agent
 stylesheet</a>.</p>
@@ -904,7 +909,7 @@ attributes, and others. If the document generated by WeasyPrint is
 missing some of the features you expect from the HTML, try to enable
 this option.</p></li>
 </ul>
-<h6 id="stylesheet-origins">Stylesheet Origins¶</h6>
+<h6 id="stylesheet-origins">Stylesheet Origins</h6>
 <p>HTML documents are rendered with stylesheets from three origins:</p>
 <ul>
 <li>The HTML5 <a
@@ -921,7 +926,7 @@ unless you use <a
 href="https://www.w3.org/TR/CSS21/cascade.html#important-rules">!important</a>
 in declarations to raise their priority.</li>
 </ul>
-<h6 id="pdf">PDF¶</h6>
+<h6 id="pdf">PDF</h6>
 <p>In addition to text, raster and vector graphics, WeasyPrint’s PDF
 files can contain hyperlinks, bookmarks, attachments and forms.</p>
 <p>Hyperlinks will be clickable in PDF viewers that support them. They
@@ -952,7 +957,7 @@ used as description of the attachment.</p>
 the generated documents are not guaranteed to be valid, and users have
 the responsibility to check that they follow the rules listed by the
 related specifications.</p>
-<h6 id="fonts">Fonts¶</h6>
+<h6 id="fonts">Fonts</h6>
 <p>WeasyPrint can use any font that <a
 href="https://www.pango.org/">Pango</a> can find installed on the
 system. Fonts are automatically embedded in PDF files and are subset by
@@ -987,13 +992,13 @@ way Pango handles this case, the .notdef glyph may be rendered with an
 incorrect width (advance), but the layout of the other glyphs is
 correct. Text search and selection work as if the glyph was
 available.</p>
-<h6 id="css">CSS¶</h6>
+<h6 id="css">CSS</h6>
 <p>WeasyPrint supports many of the <a
 href="https://www.w3.org/Style/CSS/current-work">CSS specifications</a>
 written by the W3C. You will find in this chapter a comprehensive list
 of the specifications or drafts with at least one feature implemented in
 WeasyPrint.</p>
-<h6 id="css-level-2-revision-1">CSS Level 2 Revision 1¶</h6>
+<h6 id="css-level-2-revision-1">CSS Level 2 Revision 1</h6>
 <p>The <a href="https://www.w3.org/TR/CSS21/">CSS Level 2 Revision 1</a>
 specification, best known as CSS 2.1, is pretty well supported by
 WeasyPrint. Since version 0.11, it passes the famous <a
@@ -1028,7 +1033,7 @@ To the best of our knowledge, everything else that applies to the print
 media is supported. Please report a bug if you find this list
 incomplete.</li>
 </ul>
-<h6 id="selectors-level-3-4">Selectors Level 3 / 4¶</h6>
+<h6 id="selectors-level-3-4">Selectors Level 3 / 4</h6>
 <p>With the exceptions noted here, all <a
 href="https://www.w3.org/TR/selectors-3/">Selectors Level 3</a> are
 supported.</p>
@@ -1045,7 +1050,7 @@ Level 4</a> is supported, except:</p>
 <li>column selector (<code>||</code>, <code>:nth-col()</code>,
 <code>:nth-last-col()</code>).</li>
 </ul>
-<h6 id="css-text-module-level-3-4">CSS Text Module Level 3 / 4¶</h6>
+<h6 id="css-text-module-level-3-4">CSS Text Module Level 3 / 4</h6>
 <p>The <a href="https://www.w3.org/TR/css-text-3/">CSS Text Module Level
 3</a> and <a href="https://www.w3.org/TR/css-text-4/">CSS Text Module
 Level 4</a> are working drafts defining “properties for text
@@ -1114,7 +1119,7 @@ character;</p></li>
 <code>white-space</code> property; and</p></li>
 <li><p>the <code>text-spacing</code> property.</p></li>
 </ul>
-<h6 id="css-fonts-module-level-3-4">CSS Fonts Module Level 3 / 4¶</h6>
+<h6 id="css-fonts-module-level-3-4">CSS Fonts Module Level 3 / 4</h6>
 <p>The <a href="https://www.w3.org/TR/css-fonts-3/">CSS Fonts Module
 Level 3</a> is a candidate recommendation describing “how font
 properties are specified and how font resources are loaded
@@ -1143,7 +1148,7 @@ rule and the values of <code>font-variant-alternates</code> other than
 Level 4</a> we only support the <code>font-variation-settings</code>
 property enabling specific font variations.</p>
 <h6 id="css-paged-media-module-level-3">CSS Paged Media Module Level
-3¶</h6>
+3</h6>
 <p>The <a href="https://drafts.csswg.org/css-page-3/">CSS Paged Media
 Module Level 3</a> is a working draft including features for paged media
 “describing how:</p>
@@ -1168,7 +1173,7 @@ href="https://github.com/Kozea/WeasyPrint/issues/93">#93</a>);</p></li>
 <li><p>the named pages.</p></li>
 </ul>
 <h6 id="css-generated-content-for-paged-media-module">CSS Generated
-Content for Paged Media Module¶</h6>
+Content for Paged Media Module</h6>
 <p>The <a href="https://www.w3.org/TR/css-gcpm-3/">CSS Generated Content
 for Paged Media Module</a> (GCPM) is a working draft defining “new
 properties and values, so that authors may bring new techniques (running
@@ -1193,7 +1198,7 @@ calls can be defined using the <code>::footnote-marker</code> and
 way footnotes are displayed using the <code>footnote-display</code>
 property (<code>compact</code> is not supported), and influence over the
 rendering of difficult pages with <code>footnote-policy</code>.</p>
-<h6 id="css-notes">CSS Notes¶</h6>
+<h6 id="css-notes">CSS Notes</h6>
 <p>The <a
 href="https://css-print-lab.github.io/specs/notes-in-css-print/">CSS
 Notes Module</a> is an unofficial draft “for the creation and
@@ -1209,7 +1214,7 @@ features of page floats.</p>
 <code>::note-callback</code> pseudo-elements are supported.</p>
 <p>The <code>note-policy</code> property is not implemented.</p>
 <h6 id="css-generated-content-module-level-3">CSS Generated Content
-Module Level 3¶</h6>
+Module Level 3</h6>
 <p>The <a href="https://www.w3.org/TR/css-content-3/">CSS Generated
 Content Module Level 3</a> is a working draft helping “authors [who]
 sometimes want user agents to render content that does not come from the
@@ -1260,7 +1265,7 @@ are also supported:</p>
 <ul>
 <li>quotes (<code>content: *-quote</code>);</li>
 </ul>
-<h6 id="css-color-module-level-4-5">CSS Color Module Level 4 / 5¶</h6>
+<h6 id="css-color-module-level-4-5">CSS Color Module Level 4 / 5</h6>
 <p>The <a href="https://www.w3.org/TR/css-color-4/">CSS Color Module
 Level 4</a> is a recommendation defining “CSS properties which allow
 authors to specify the foreground color and opacity of the text content
@@ -1284,7 +1289,7 @@ custom color spaces (ICC profiles), <code>contrast-color()</code>,
 <p>WeasyPrint does not support the <code>color-mix()</code> and
 <code>contrast-color()</code> properties.</p>
 <h6 id="css-transforms-module-level-1">CSS Transforms Module Level
-1¶</h6>
+1</h6>
 <p>The <a href="https://drafts.csswg.org/css-transforms-1/">CSS
 Transforms Module Level 1</a> working draft “describes a coordinate
 system within each element is positioned. This coordinate space can be
@@ -1304,7 +1309,7 @@ transformations (<code>matrix3d</code>, <code>rotate3d</code>,
 <code>translate3d</code>, <code>translateZ</code>, <code>scale3d</code>,
 <code>scaleZ</code>).</p>
 <h6 id="css-backgrounds-and-borders-module-level-3">CSS Backgrounds and
-Borders Module Level 3¶</h6>
+Borders Module Level 3</h6>
 <p>The CSS Backgrounds and Borders Module Level 3 is a candidate
 recommendation defining properties dealing “with the decoration of the
 border area and with the background of the content, padding and border
@@ -1339,7 +1344,7 @@ situations (very large or uneven border radii, very large blur regions,
 etc.) Real Gaussian blur requires raster images that are not adapted to
 WeasyPrint’s vector PDF output.</p>
 <h6 id="css-image-values-and-replaced-content-module-level-3-4">CSS
-Image Values and Replaced Content Module Level 3 / 4¶</h6>
+Image Values and Replaced Content Module Level 3 / 4</h6>
 <p>The <a href="https://www.w3.org/TR/css-images-3/">Image Values and
 Replaced Content Module Level 3</a> is a candidate recommendation
 introducing “additional ways of representing 2D images, for example as a
@@ -1364,7 +1369,7 @@ properties are supported.</p>
 <p>The <code>image-rendering</code> and <code>image-orientation</code>
 properties are supported.</p>
 <h6 id="css-box-sizing-module-level-3">CSS Box Sizing Module Level
-3¶</h6>
+3</h6>
 <p>The <a href="https://www.w3.org/TR/css-sizing-3/">CSS Box Sizing
 Module Level 3</a> is a candidate recommendation extending “the CSS
 sizing properties with keywords that represent content-based ‘intrinsic’
@@ -1373,7 +1378,7 @@ sizes and context-based ‘extrinsic’ sizes.”</p>
 WeasyPrint: <code>box-sizing</code>.</p>
 <p>The <code>min-content</code>, <code>max-content</code> and
 <code>fit-content()</code> sizing values are not supported.</p>
-<h6 id="css-overflow-module-level-3">CSS Overflow Module Level 3¶</h6>
+<h6 id="css-overflow-module-level-3">CSS Overflow Module Level 3</h6>
 <p>The <a
 href="https://www.w3.org/TR/2020/WD-css-overflow-3-20200603/">CSS
 Overflow Module Level 3</a> is a working draft containing “the features
@@ -1386,7 +1391,7 @@ of CSS relating to scrollable overflow handling in visual media.”</p>
 <code>line-clamp</code>, <code>max-lines</code> and
 <code>continue</code> properties are supported.</p>
 <h6 id="css-values-and-units-module-level-3-4">CSS Values and Units
-Module Level 3 / 4¶</h6>
+Module Level 3 / 4</h6>
 <p>The <a href="https://www.w3.org/TR/css3-values/">CSS Values and Units
 Module Level 3</a> defines various units and keywords used in “value
 definition field of each CSS property”.</p>
@@ -1415,7 +1420,7 @@ size (without page margins).</p>
 <p>All the mathematical functions (<code>calc()</code>…) are
 supported.</p>
 <h6 id="css-multi-column-layout-module">CSS Multi-column Layout
-Module¶</h6>
+Module</h6>
 <p>The <a href="https://www.w3.org/TR/css-multicol-1/">CSS Multi-column
 Layout Module</a> “describes multi-column layouts in CSS, a style sheet
 language for the web. Using functionality described in the
@@ -1438,7 +1443,7 @@ children of columns.</p>
 <p>The <code>column-fill</code> property is supported, with a column
 balancing algorithm that should be efficient with simple cases.</p>
 <h6 id="css-fragmentation-module-level-3-4">CSS Fragmentation Module
-Level 3 / 4¶</h6>
+Level 3 / 4</h6>
 <p>The <a href="https://www.w3.org/TR/css-break-3/">CSS Fragmentation
 Module Level 3</a> “describes the fragmentation model that partitions a
 flow into pages, columns, or regions. It builds on the Page model module
@@ -1459,7 +1464,7 @@ as it should be with ‘slice’ value.</p>
 <p>The <code>margin-break</code> property is supported.</p>
 <h6
 id="css-custom-properties-for-cascading-variables-module-level-1">CSS
-Custom Properties for Cascading Variables Module Level 1¶</h6>
+Custom Properties for Cascading Variables Module Level 1</h6>
 <p>The <a href="https://www.w3.org/TR/css-variables/">CSS Custom
 Properties for Cascading Variables Module Level 1</a> “introduces
 cascading variables as a new primitive value type that is accepted by
@@ -1467,7 +1472,7 @@ all CSS properties, and custom properties for defining them.”</p>
 <p>The custom properties and the <code>var()</code> notation are
 supported.</p>
 <h6 id="css-text-decoration-module-level-3-4">CSS Text Decoration Module
-Level 3 / 4¶</h6>
+Level 3 / 4</h6>
 <p>The <a href="https://www.w3.org/TR/css-text-decor-3/">CSS Text
 Decoration Module Level 3</a> “contains the features of CSS relating to
 text decoration, such as underlines, text shadows, and emphasis
@@ -1484,7 +1489,7 @@ subject.</p>
 <code>text-emphasis-*</code>, <code>text-shadow</code>) are not
 supported.</p>
 <h6 id="css-flexible-box-layout-module-level-1">CSS Flexible Box Layout
-Module Level 1¶</h6>
+Module Level 1</h6>
 <p>The <a href="https://www.w3.org/TR/css-flexbox-1/">CSS Flexible Box
 Layout Module Level 1</a> “describes a CSS box model optimized for user
 interface design”, also known as “flexbox”.</p>
@@ -1494,7 +1499,7 @@ interface design”, also known as “flexbox”.</p>
 The <code>flex</code> and <code>flex-flow</code> shorthands are
 supported too.</p>
 <h6 id="css-grid-layout-module-level-2">CSS Grid Layout Module Level
-2¶</h6>
+2</h6>
 <p>The <a href="https://www.w3.org/TR/css-grid-2/">CSS Grid Layout
 Module Level 2</a> “defines a two-dimensional grid-based layout system,
 optimized for user interface design”.</p>
@@ -1545,7 +1550,7 @@ cases,</p></li>
 <li><p>fragmentation in rows.</p></li>
 </ul>
 <h6 id="css-logical-properties-and-values-module-level-1">CSS Logical
-Properties and Values Module Level 1¶</h6>
+Properties and Values Module Level 1</h6>
 <p>The CSS Logical Properties and Values Module Level 1 “defines how to
 map between flow-relative and physical terms.”</p>
 <p>All the logical properties and shorthands based on
@@ -1554,7 +1559,7 @@ map between flow-relative and physical terms.”</p>
 not supported, the <code>block</code> and <code>inline</code> axes
 always correspond to the vertical and horizontal axes.</p>
 <h6 id="css-basic-user-interface-module-level-4">CSS Basic User
-Interface Module Level 4¶</h6>
+Interface Module Level 4</h6>
 <p>The <a href="https://www.w3.org/TR/css-ui-4/">CSS Basic User
 Interface Module Level 4</a> “enables authors to style user interface
 related properties and values.”</p>
@@ -1575,7 +1580,7 @@ for text inputs, check boxes, text areas, and select only).</p>
 <p><a
 href="https://github.com/Kozea/WeasyPrint/edit/main/docs/contribute.rst">Edit
 this page</a></p>
-<h4 id="contribute-1">Contribute¶</h4>
+<h4 id="contribute-1">Contribute</h4>
 <p>You want to add some code to WeasyPrint, launch its tests or improve
 its documentation? Thank you very much! Here are some tips to help you
 play with WeasyPrint in good conditions.</p>
@@ -1589,7 +1594,7 @@ venv/bin/pip install -e &#39;.[doc,test]&#39;</code></pre>
 <pre><code>venv/bin/python</code></pre>
 <p>Running WeasyPrint might look something like this:</p>
 <pre><code>venv/bin/python -m weasyprint example.html example.pdf</code></pre>
-<h5 id="code-issues">Code &amp; Issues¶</h5>
+<h5 id="code-issues">Code &amp; Issues</h5>
 <p>If you’ve found a bug in WeasyPrint, it’s time to report it, and to
 fix it if you can!</p>
 <p>You can report bugs and feature requests on <a
@@ -1598,7 +1603,7 @@ add or fix some code, please fork the repository and create a pull
 request, we’ll be happy to review your work.</p>
 <p>You can find more information about the code architecture in the Dive into the Source
 section.</p>
-<h5 id="tests">Tests¶</h5>
+<h5 id="tests">Tests</h5>
 <p>Tests are stored in the <code>tests</code> folder at the top of the
 repository. They use the <a href="https://docs.pytest.org/">pytest</a>
 library.</p>
@@ -1611,7 +1616,7 @@ you’re on Linux.</p>
 <p>WeasyPrint also uses <a href="https://docs.astral.sh/ruff/">ruff</a>
 to check the coding style:</p>
 <pre><code>venv/bin/python -m ruff check</code></pre>
-<h5 id="documentation">Documentation¶</h5>
+<h5 id="documentation">Documentation</h5>
 <p>Documentation is stored in the <code>docs</code> folder at the top of
 the repository. It relies on the <a
 href="https://www.sphinx-doc.org/">Sphinx</a> library.</p>
@@ -1627,8 +1632,8 @@ open this file in a browser to see the final rendering.</p>
 <p><a
 href="https://github.com/Kozea/WeasyPrint/edit/main/docs/going_further.rst">Edit
 this page</a></p>
-<h4 id="going-further-1">Going Further¶</h4>
-<h5 id="why-weasyprint">Why WeasyPrint?¶</h5>
+<h4 id="going-further-1">Going Further</h4>
+<h5 id="why-weasyprint">Why WeasyPrint?</h5>
 <p>Automatic document generation is a common need of many applications,
 even if a lot of operations do not require printed paper anymore.</p>
 <p>Invoices, tickets, leaflets, diplomas, documentation, books… All
@@ -1676,7 +1681,7 @@ page of the web.)</p>
 rendering. This is a lot of work, but we feel we can get something
 useful much quicker than “Let’s build a rendering engine!” may seem.</p>
 <p>Simon is often right.</p>
-<h5 id="why-python">Why Python?¶</h5>
+<h5 id="why-python">Why Python?</h5>
 <p>Python is a really good language to design a small, OS-agnostic
 parser. As it is object-oriented, it gives the possibility to follow the
 specification with high-level classes and a small amount of very simple
@@ -1687,7 +1692,7 @@ of Python</a> helped a lot to keep our sanity (both in our code and in
 our heads): code simplicity, maintainability and flexibility are the
 most important goals for this library, as they give the ability to stay
 really close to the specification and to fix bugs easily.</p>
-<h5 id="dive-into-the-source">Dive into the Source¶</h5>
+<h5 id="dive-into-the-source">Dive into the Source</h5>
 <p>This chapter is a high-level overview of WeasyPrint’s source code.
 For more details, see the various docstrings or even the code itself.
 When in doubt, feel free to ask!</p>
@@ -1710,12 +1715,12 @@ and are drawn on a PDF page.</li>
 <li>Metadata −such as document information, attachments, embedded files,
 hyperlinks, and PDF trim and bleed boxes− are added to the PDF.</li>
 </ul>
-<h6 id="parsing-html">Parsing HTML¶</h6>
+<h6 id="parsing-html">Parsing HTML</h6>
 <p>Not much to see here. The <code>HTML</code> class
 handles step 1 and gives a tree of HTML elements. Although the actual
 API is different, this tree is conceptually the same as what web
 browsers call the DOM.</p>
-<h6 id="parsing-css">Parsing CSS¶</h6>
+<h6 id="parsing-css">Parsing CSS</h6>
 <p>As with HTML, CSS stylesheets are parsed in the <code>CSS</code> class with
 an external library, <a
 href="https://pypi.python.org/pypi/tinycss2">tinycss2</a>.</p>
@@ -1735,7 +1740,7 @@ have an underscore character.</li>
 <li>Selectors are pre-compiled with <a
 href="https://pypi.python.org/pypi/cssselect2">cssselect2</a>.</li>
 </ul>
-<h6 id="the-cascade">The Cascade¶</h6>
+<h6 id="the-cascade">The Cascade</h6>
 <p>After that and still in the <code>css</code> package, the <a
 href="https://www.w3.org/TR/CSS21/cascade.html">cascade</a> (that’s the
 C in CSS!) applies the stylesheets to the element tree. Selectors
@@ -1763,7 +1768,7 @@ href="https://docs.python.org/3/library/constants.html#None"><code>None</code></
 for “normal” elements. Style dict objects are dicts mapping property
 names to the computed values. (The return value is not the dict itself,
 but a convenience <code>style_for</code> function for accessing it.)</p>
-<h6 id="formatting-structure">Formatting Structure¶</h6>
+<h6 id="formatting-structure">Formatting Structure</h6>
 <p>The <a href="https://www.w3.org/TR/CSS21/visuren.html">visual
 formatting model</a> explains how elements (from the ElementTree tree)
 generate boxes (in the formatting structure). This is step 4 above.
@@ -1794,7 +1799,7 @@ agent stylesheet</a>.</p>
 <code>formatting_structure.build.build_formatting_structure</code>
 function returns the box for the root element (and, through its
 <code>children</code> attribute, the whole tree).</p>
-<h6 id="layout">Layout¶</h6>
+<h6 id="layout">Layout</h6>
 <p>Step 5 is the layout. You could say the everything else is glue code
 and this is where the magic happens.</p>
 <p>During the layout the document’s content is, well, laid out on pages.
@@ -1820,7 +1825,7 @@ and <code>margin_width</code> that give other metrics that can be useful
 in various parts of the code.</p>
 <p>The final result of the layout is a list of <code>PageBox</code>
 objects.</p>
-<h6 id="stacking-drawing">Stacking &amp; Drawing¶</h6>
+<h6 id="stacking-drawing">Stacking &amp; Drawing</h6>
 <p>In step 6, the boxes are reordered by the <code>stacking</code>
 module to observe <a
 href="https://www.w3.org/TR/CSS21/zindex.html">stacking rules</a> such
@@ -1831,7 +1836,7 @@ absolute coordinates on the page from the layout step, the logic here
 should be minimal. If you find yourself adding a lot of logic here,
 maybe it should go in the layout or stacking instead.</p>
 <p>The code lives in the <code>draw</code> module.</p>
-<h6 id="metadata">Metadata¶</h6>
+<h6 id="metadata">Metadata</h6>
 <p>Finally (step 7), the <code>pdf</code> adds metadata to the PDF file:
 document information, attachments, hyperlinks, embedded files, trim box
 and bleed box.</p>
@@ -1843,8 +1848,8 @@ and bleed box.</p>
 <p><a
 href="https://github.com/Kozea/WeasyPrint/edit/main/docs/changelog.rst">Edit
 this page</a></p>
-<h4 id="changelog-1">Changelog¶</h4>
-<h5 id="version-70.0">Version 70.0¶</h5>
+<h4 id="changelog-1">Changelog</h4>
+<h5 id="version-70.0">Version 70.0</h5>
 <p>Released on 2026-09-08.</p>
 <p>This is a security update (CVE-2026-55073, GHSA-r543-q48m-4c9j).</p>
 <p>We strongly recommend to upgrade WeasyPrint to the latest version if
@@ -2086,7 +2091,7 @@ automatic PDF regeneration on source changes Contributors:</p></li>
 <li><p>Charlie S.</p></li>
 <li><p>Kai DeLorenzo</p></li>
 </ul>
-<h5 id="version-69.0">Version 69.0¶</h5>
+<h5 id="version-69.0">Version 69.0</h5>
 <p>Released on 2026-06-02.</p>
 <p>This is a security update (CVE-2026-49452).</p>
 <p>We strongly recommend to upgrade WeasyPrint to the latest version if
@@ -2233,7 +2238,7 @@ command-line option for papersize and orientation Contributors:</p></li>
 <li><p>PDFBolt</p></li>
 <li><p>Kai DeLorenzo</p></li>
 </ul>
-<h5 id="version-68.1">Version 68.1¶</h5>
+<h5 id="version-68.1">Version 68.1</h5>
 <p>Released on 2026-02-06.</p>
 <p>Bug fixes:</p>
 <ul>
@@ -2285,7 +2290,7 @@ calc for many properties Contributors:</p></li>
 <li><p>Prothesis Dental Solutions</p></li>
 <li><p>Kai DeLorenzo</p></li>
 </ul>
-<h5 id="version-68.0">Version 68.0¶</h5>
+<h5 id="version-68.0">Version 68.0</h5>
 <p>Released on 2026-01-19.</p>
 <p>This is a security update (CVE-2025-68616).</p>
 <p>We strongly recommend to upgrade WeasyPrint to the latest version if
@@ -2408,7 +2413,7 @@ Python command for Windows installation steps Contributors:</p></li>
 <li><p>Prothesis Dental Solutions</p></li>
 <li><p>Kai DeLorenzo</p></li>
 </ul>
-<h5 id="version-67.0">Version 67.0¶</h5>
+<h5 id="version-67.0">Version 67.0</h5>
 <p>Released on 2025-12-02.</p>
 <p>Dependencies:</p>
 <ul>
@@ -2595,7 +2600,7 @@ Removed reference to defunct site Contributors:</p></li>
 <li><p>Prothesis Dental Solutions</p></li>
 <li><p>Kai DeLorenzo</p></li>
 </ul>
-<h5 id="version-66.0">Version 66.0¶</h5>
+<h5 id="version-66.0">Version 66.0</h5>
 <p>Released on 2025-07-24.</p>
 <p>Features:</p>
 <ul>
@@ -2726,7 +2731,7 @@ bottom margin when calculating footnote overflow Contributors:</p></li>
 <li><p>Charlie S.</p></li>
 <li><p>Alan Villalobos</p></li>
 </ul>
-<h5 id="version-65.1">Version 65.1¶</h5>
+<h5 id="version-65.1">Version 65.1</h5>
 <p>Released on 2025-04-14.</p>
 <p>Bug fixes:</p>
 <ul>
@@ -2773,7 +2778,7 @@ groups Contributors:</p></li>
 <li><p>Charlie S.</p></li>
 <li><p>Alan Villalobos</p></li>
 </ul>
-<h5 id="version-65.0">Version 65.0¶</h5>
+<h5 id="version-65.0">Version 65.0</h5>
 <p>Released on 2025-03-20.</p>
 <p>Dependencies:</p>
 <ul>
@@ -2862,7 +2867,7 @@ Flex layout, with financial support from NLnet. Contributors:</p></li>
 <li><p>Charlie S.</p></li>
 <li><p>Alan Villalobos</p></li>
 </ul>
-<h5 id="version-64.1">Version 64.1¶</h5>
+<h5 id="version-64.1">Version 64.1</h5>
 <p>Released on 2025-02-20.</p>
 <p>Bug fixes:</p>
 <ul>
@@ -2907,7 +2912,7 @@ lines Contributors:</p></li>
 <li><p>Kai DeLorenzo</p></li>
 <li><p>Charlie S.</p></li>
 </ul>
-<h5 id="version-64.0">Version 64.0¶</h5>
+<h5 id="version-64.0">Version 64.0</h5>
 <p>Released on 2025-01-30.</p>
 <p>Features:</p>
 <ul>
@@ -2992,7 +2997,7 @@ use cases in documentation, use Furo theme Contributors:</p></li>
 <li><p>Kai DeLorenzo</p></li>
 <li><p>Charlie S.</p></li>
 </ul>
-<h5 id="version-63.1">Version 63.1¶</h5>
+<h5 id="version-63.1">Version 63.1</h5>
 <p>Released on 2024-12-10.</p>
 <p>Dependencies:</p>
 <ul>
@@ -3066,7 +3071,7 @@ Contributors:</p></li>
 <li><p>Morntag</p></li>
 <li><p>Xavid</p></li>
 </ul>
-<h5 id="version-63.0">Version 63.0¶</h5>
+<h5 id="version-63.0">Version 63.0</h5>
 <p>Released on 2024-10-29.</p>
 <p>Dependencies:</p>
 <ul>
@@ -3239,7 +3244,7 @@ MSYS2 instead of GTK+3 for Windows Contributors:</p></li>
 <li><p>Morntag</p></li>
 <li><p>Xavid</p></li>
 </ul>
-<h5 id="version-62.3">Version 62.3¶</h5>
+<h5 id="version-62.3">Version 62.3</h5>
 <p>Released on 2024-06-21.</p>
 <p>Bug fixes:</p>
 <ul>
@@ -3292,7 +3297,7 @@ Contributors:</p></li>
 <li><p>Morntag</p></li>
 <li><p>Xavid</p></li>
 </ul>
-<h5 id="version-62.2">Version 62.2¶</h5>
+<h5 id="version-62.2">Version 62.2</h5>
 <p>Released on 2024-06-04.</p>
 <p>Features:</p>
 <ul>
@@ -3342,7 +3347,7 @@ Contributors:</p></li>
 <li><p>Morntag</p></li>
 <li><p>Xavid</p></li>
 </ul>
-<h5 id="version-62.1">Version 62.1¶</h5>
+<h5 id="version-62.1">Version 62.1</h5>
 <p>Released on 2024-05-06.</p>
 <p>Bug fixes:</p>
 <ul>
@@ -3376,7 +3381,7 @@ Contributors:</p></li>
 <li><p>Morntag</p></li>
 <li><p>Xavid</p></li>
 </ul>
-<h5 id="version-62.0">Version 62.0¶</h5>
+<h5 id="version-62.0">Version 62.0</h5>
 <p>Released on 2024-04-30.</p>
 <p>Dependencies:</p>
 <ul>
@@ -3479,7 +3484,7 @@ documentation about CSS leader() function Contributors:</p></li>
 <li><p>Morntag</p></li>
 <li><p>Xavid</p></li>
 </ul>
-<h5 id="version-61.2">Version 61.2¶</h5>
+<h5 id="version-61.2">Version 61.2</h5>
 <p>Released on 2024-03-08.</p>
 <p>This is a security update.</p>
 <p>We strongly recommend to upgrade WeasyPrint to the latest version if
@@ -3507,7 +3512,7 @@ you use WeasyPrint 61.0 or 61.1. Older versions are not impacted.</p>
 <li><p>Morntag</p></li>
 <li><p>NBCO</p></li>
 </ul>
-<h5 id="version-61.1">Version 61.1¶</h5>
+<h5 id="version-61.1">Version 61.1</h5>
 <p>Released on 2024-02-26.</p>
 <p>Bug fixes:</p>
 <ul>
@@ -3545,7 +3550,7 @@ href="https://github.com/Kozea/WeasyPrint/pull/2067">#2067</a>: Suggest
 <li><p>Morntag</p></li>
 <li><p>NBCO</p></li>
 </ul>
-<h5 id="version-61.0">Version 61.0¶</h5>
+<h5 id="version-61.0">Version 61.0</h5>
 <p>Released on 2024-02-12.</p>
 <p>Python API:</p>
 <ul>
@@ -3661,7 +3666,7 @@ Contributors:</p></li>
 <li><p>Morntag</p></li>
 <li><p>NBCO</p></li>
 </ul>
-<h5 id="version-60.2">Version 60.2¶</h5>
+<h5 id="version-60.2">Version 60.2</h5>
 <p>Released on 2023-12-11.</p>
 <p>Bug fixes:</p>
 <ul>
@@ -3699,7 +3704,7 @@ Improve SVG text-anchor attribute Contributors:</p></li>
 <li><p>Synapsium</p></li>
 <li><p>DocRaptor</p></li>
 </ul>
-<h5 id="version-60.1">Version 60.1¶</h5>
+<h5 id="version-60.1">Version 60.1</h5>
 <p>Released on 2023-09-29.</p>
 <p>Bug fixes:</p>
 <ul>
@@ -3728,7 +3733,7 @@ crash caused by wrong UTF-8 indices Contributors:</p></li>
 <li><p>Synapsium</p></li>
 <li><p>DocRaptor</p></li>
 </ul>
-<h5 id="version-60.0">Version 60.0¶</h5>
+<h5 id="version-60.0">Version 60.0</h5>
 <p>Released on 2023-09-25.</p>
 <p>New features:</p>
 <ul>
@@ -3818,7 +3823,7 @@ Contributors:</p></li>
 <li><p>Synapsium</p></li>
 <li><p>DocRaptor</p></li>
 </ul>
-<h5 id="version-59.0">Version 59.0¶</h5>
+<h5 id="version-59.0">Version 59.0</h5>
 <p>Released on 2023-05-11.</p>
 <p>This version also includes the changes from unstable b1 version
 listed below.</p>
@@ -3861,7 +3866,7 @@ underline and overline behind text Contributors:</p></li>
 <li><p>Hammerbacher</p></li>
 <li><p>Synapsium</p></li>
 </ul>
-<h5 id="version-59.0b1">Version 59.0b1¶</h5>
+<h5 id="version-59.0b1">Version 59.0b1</h5>
 <p>Released on 2023-04-14.</p>
 <p>This version is experimental, don’t use it in production. If you find
 bugs, please report them!</p>
@@ -3963,7 +3968,7 @@ paragraph about unsupported calc() function Contributors:</p></li>
 <li><p>Hammerbacher</p></li>
 <li><p>Synapsium</p></li>
 </ul>
-<h5 id="version-58.1">Version 58.1¶</h5>
+<h5 id="version-58.1">Version 58.1</h5>
 <p>Released on 2023-03-07.</p>
 <p>Bug fixes:</p>
 <ul>
@@ -4001,7 +4006,7 @@ broken link pointing to samples Contributors:</p></li>
 <li><p>TrainingSparkle</p></li>
 <li><p>Synapsium</p></li>
 </ul>
-<h5 id="version-58.0">Version 58.0¶</h5>
+<h5 id="version-58.0">Version 58.0</h5>
 <p>Released on 2023-02-17.</p>
 <p>This version also includes the changes from unstable b1 version
 listed below.</p>
@@ -4034,7 +4039,7 @@ Contributors:</p></li>
 <li><p>Piotr Horzycki</p></li>
 <li><p>Healthchecks.io</p></li>
 </ul>
-<h5 id="version-58.0b1">Version 58.0b1¶</h5>
+<h5 id="version-58.0b1">Version 58.0b1</h5>
 <p>Released on 2023-02-03.</p>
 <p>This version is experimental, don’t use it in production. If you find
 bugs, please report them!</p>
@@ -4070,7 +4075,7 @@ SVG gradients Contributors:</p></li>
 <li><p>Piotr Horzycki</p></li>
 <li><p>Healthchecks.io</p></li>
 </ul>
-<h5 id="version-57.2">Version 57.2¶</h5>
+<h5 id="version-57.2">Version 57.2</h5>
 <p>Released on 2022-12-23.</p>
 <p>Bug fixes:</p>
 <ul>
@@ -4106,7 +4111,7 @@ Contributors:</p></li>
 <li><p>Gábor Nyers</p></li>
 <li><p>Sidharth Kapur</p></li>
 </ul>
-<h5 id="version-57.1">Version 57.1¶</h5>
+<h5 id="version-57.1">Version 57.1</h5>
 <p>Released on 2022-11-04.</p>
 <p>Dependencies:</p>
 <ul>
@@ -4159,7 +4164,7 @@ documentation spelling Contributors:</p></li>
 <li><p>Gábor</p></li>
 <li><p>Piotr Horzycki</p></li>
 </ul>
-<h5 id="version-57.0">Version 57.0¶</h5>
+<h5 id="version-57.0">Version 57.0</h5>
 <p>Released on 2022-10-18.</p>
 <p>This version also includes the changes from unstable b1 version
 listed below.</p>
@@ -4232,7 +4237,7 @@ Contributors:</p></li>
 <li><p>Gábor</p></li>
 <li><p>Piotr Horzycki</p></li>
 </ul>
-<h5 id="version-57.0b1">Version 57.0b1¶</h5>
+<h5 id="version-57.0b1">Version 57.0b1</h5>
 <p>Released on 2022-09-22.</p>
 <p>This version is experimental, don’t use it in production. If you find
 bugs, please report them!</p>
@@ -4300,7 +4305,7 @@ the original box when breaking waiting children Contributors:</p></li>
 <li><p>Piotr Horzycki</p></li>
 <li><p>Andrew Ittner</p></li>
 </ul>
-<h5 id="version-56.1">Version 56.1¶</h5>
+<h5 id="version-56.1">Version 56.1</h5>
 <p>Released on 2022-07-24.</p>
 <p>Bug fixes:</p>
 <ul>
@@ -4331,7 +4336,7 @@ gradients with opacity set Contributors:</p></li>
 <li><p>Piotr Horzycki</p></li>
 <li><p>Andrew Ittner</p></li>
 </ul>
-<h5 id="version-56.0">Version 56.0¶</h5>
+<h5 id="version-56.0">Version 56.0</h5>
 <p>Released on 2022-07-07.</p>
 <p>This version also includes the changes from unstable b1 version
 listed below.</p>
@@ -4377,7 +4382,7 @@ Minor bugfixes for split table rows Contributors:</p></li>
 <li><p>Gábor</p></li>
 <li><p>Piotr Horzycki</p></li>
 </ul>
-<h5 id="version-56.0b1">Version 56.0b1¶</h5>
+<h5 id="version-56.0b1">Version 56.0b1</h5>
 <p>Released on 2022-06-17.</p>
 <p>This version is experimental, don’t use it in production. If you find
 bugs, please report them!</p>
@@ -4440,7 +4445,7 @@ Launch tests in parallel by default Contributors:</p></li>
 <li><p>Gábor</p></li>
 <li><p>Piotr Horzycki</p></li>
 </ul>
-<h5 id="version-55.0">Version 55.0¶</h5>
+<h5 id="version-55.0">Version 55.0</h5>
 <p>Released on 2022-05-12.</p>
 <p>This version also includes the changes from unstable b1 version
 listed below.</p>
@@ -4489,7 +4494,7 @@ relative paths for SVG files stored as data URLs Contributors:</p></li>
 <li><p>Gábor</p></li>
 <li><p>Piotr Horzycki</p></li>
 </ul>
-<h5 id="version-55.0b1">Version 55.0b1¶</h5>
+<h5 id="version-55.0b1">Version 55.0b1</h5>
 <p>Released on 2022-04-15.</p>
 <p>This version is experimental, don’t use it in production. If you find
 bugs, please report them!</p>
@@ -4591,7 +4596,7 @@ Contributors:</p></li>
 <li><p>Piotr Horzycki</p></li>
 <li><p>DeivGuerrero</p></li>
 </ul>
-<h5 id="version-54.3">Version 54.3¶</h5>
+<h5 id="version-54.3">Version 54.3</h5>
 <p>Released on 2022-04-04.</p>
 <p>Bug fixes:</p>
 <ul>
@@ -4624,7 +4629,7 @@ discarded text-align values Contributors:</p></li>
 <li><p>Piotr Horzycki</p></li>
 <li><p>DeivGuerrero</p></li>
 </ul>
-<h5 id="version-54.2">Version 54.2¶</h5>
+<h5 id="version-54.2">Version 54.2</h5>
 <p>Released on 2022-02-27.</p>
 <p>Bug fixes:</p>
 <ul>
@@ -4673,7 +4678,7 @@ patterns with use tags Contributors:</p></li>
 <li><p>Piotr Horzycki</p></li>
 <li><p>DeivGuerrero</p></li>
 </ul>
-<h5 id="version-54.1">Version 54.1¶</h5>
+<h5 id="version-54.1">Version 54.1</h5>
 <p>Released on 2022-01-31.</p>
 <p>New features:</p>
 <ul>
@@ -4714,7 +4719,7 @@ absolute flex boxes Contirbutors:</p></li>
 <li><p>Gábor</p></li>
 <li><p>Piotr Horzycki</p></li>
 </ul>
-<h5 id="version-54.0">Version 54.0¶</h5>
+<h5 id="version-54.0">Version 54.0</h5>
 <p>Released on 2022-01-08.</p>
 <p>This version also includes the changes from unstable b1 version
 listed below.</p>
@@ -4750,7 +4755,7 @@ Fix support of fonts with SVG emojis Contirbutors:</p></li>
 <li><p>Gábor</p></li>
 <li><p>Piotr Horzycki</p></li>
 </ul>
-<h5 id="version-54.0b1">Version 54.0b1¶</h5>
+<h5 id="version-54.0b1">Version 54.0b1</h5>
 <p>Released on 2021-12-13.</p>
 <p>This version is experimental, don’t use it in production. If you find
 bugs, please report them!</p>
@@ -4839,7 +4844,7 @@ Contirbutors:</p></li>
 <li><p>Gábor</p></li>
 <li><p>Piotr Horzycki</p></li>
 </ul>
-<h5 id="version-53.4">Version 53.4¶</h5>
+<h5 id="version-53.4">Version 53.4</h5>
 <p>Released on 2021-11-14.</p>
 <p>Bug fixes:</p>
 <ul>
@@ -4892,7 +4897,7 @@ Set SVG ratio when width and height are 0 Contributors:</p></li>
 </ul></li>
 <li><p>Gábor</p></li>
 </ul>
-<h5 id="version-53.3">Version 53.3¶</h5>
+<h5 id="version-53.3">Version 53.3</h5>
 <p>Released on 2021-09-10.</p>
 <p>Bug fixes:</p>
 <ul>
@@ -4926,7 +4931,7 @@ marker-start being drawn on mid vertices Contributors:</p></li>
 <li><p>Florian Demmer</p></li>
 <li><p>Yanal-Yves Fargialla</p></li>
 </ul>
-<h5 id="version-53.2">Version 53.2¶</h5>
+<h5 id="version-53.2">Version 53.2</h5>
 <p>Released on 2021-08-27.</p>
 <p>New features:</p>
 <ul>
@@ -4955,7 +4960,7 @@ package deployed on PyPI Contributors:</p></li>
 <li><p>Florian Demmer</p></li>
 <li><p>Yanal-Yves Fargialla</p></li>
 </ul>
-<h5 id="version-53.1">Version 53.1¶</h5>
+<h5 id="version-53.1">Version 53.1</h5>
 <p>Released on 2021-08-22.</p>
 <p>Bug fixes:</p>
 <ul>
@@ -4991,7 +4996,7 @@ Contributors:</p></li>
 <li><p>Florian Demmer</p></li>
 <li><p>Yanal-Yves Fargialla</p></li>
 </ul>
-<h5 id="version-53.0">Version 53.0¶</h5>
+<h5 id="version-53.0">Version 53.0</h5>
 <p>Released on 2021-07-31.</p>
 <p>This version also includes the changes from unstable b1 and b2
 versions listed below.</p>
@@ -5086,7 +5091,7 @@ documentation for installation Contributors:</p></li>
 <li><p>Yanal-Yves Fargialla</p></li>
 <li><p>Yevhenii Hyzyla</p></li>
 </ul>
-<h5 id="version-53.0b2">Version 53.0b2¶</h5>
+<h5 id="version-53.0b2">Version 53.0b2</h5>
 <p>Released on 2021-05-30.</p>
 <p>This version is experimental, don’t use it in production. If you find
 bugs, please report them!</p>
@@ -5150,7 +5155,7 @@ typos Contributors:</p></li>
 <li><p>Yanal-Yves Fargialla</p></li>
 <li><p>Yevhenii Hyzyla</p></li>
 </ul>
-<h5 id="version-53.0b1">Version 53.0b1¶</h5>
+<h5 id="version-53.0b1">Version 53.0b1</h5>
 <p>Released on 2021-04-22.</p>
 <p>This version is experimental, don’t use it in production. If you find
 bugs, please report them!</p>
@@ -5210,7 +5215,7 @@ documentation Contributors:</p></li>
 <li><p>Des images et des mots</p></li>
 <li><p>Yevhenii Hyzyla</p></li>
 </ul>
-<h5 id="version-52.5">Version 52.5¶</h5>
+<h5 id="version-52.5">Version 52.5</h5>
 <p>Released on 2021-04-17.</p>
 <p>Bug fixes:</p>
 <ul>
@@ -5239,7 +5244,7 @@ with Pango 1.48.3+ Contributors:</p></li>
 <li><p>Des images et des mots</p></li>
 <li><p>Yevhenii Hyzyla</p></li>
 </ul>
-<h5 id="version-52.4">Version 52.4¶</h5>
+<h5 id="version-52.4">Version 52.4</h5>
 <p>Released on 2021-03-11.</p>
 <p>Bug fixes:</p>
 <ul>
@@ -5267,7 +5272,7 @@ Remove last word before ellipses when hyphenated Contributors:</p></li>
 <li><p>KontextWork</p></li>
 <li><p>Michele Mostarda</p></li>
 </ul>
-<h5 id="version-52.3">Version 52.3¶</h5>
+<h5 id="version-52.3">Version 52.3</h5>
 <p>Released on 2021-03-02.</p>
 <p>Bug fixes:</p>
 <ul>
@@ -5293,7 +5298,7 @@ Contributors:</p></li>
 <li><p>KontextWork</p></li>
 <li><p>Michele Mostarda</p></li>
 </ul>
-<h5 id="version-52.2">Version 52.2¶</h5>
+<h5 id="version-52.2">Version 52.2</h5>
 <p>Released on 2020-12-06.</p>
 <p>Bug fixes:</p>
 <ul>
@@ -5326,7 +5331,7 @@ Add a nice gif to please gdk-pixbuf 2.42.0 Contributors:</p></li>
 <li><p>Florian Demmer</p></li>
 <li><p>Moritz Mahringer</p></li>
 </ul>
-<h5 id="version-52.1">Version 52.1¶</h5>
+<h5 id="version-52.1">Version 52.1</h5>
 <p>Released on 2020-11-02.</p>
 <p>Bug fixes:</p>
 <ul>
@@ -5341,7 +5346,7 @@ Fix URL handling with tinycss2 Contributors:</p></li>
 <li><p>Florian Demmer</p></li>
 <li><p>Moritz Mahringer</p></li>
 </ul>
-<h5 id="version-52">Version 52¶</h5>
+<h5 id="version-52">Version 52</h5>
 <p>Released on 2020-10-29.</p>
 <p>Dependencies:</p>
 <ul>
@@ -5464,7 +5469,7 @@ GitHub Actions instead of Travis Contributors:</p></li>
 <li><p>Florian Demmer</p></li>
 <li><p>Moritz Mahringer</p></li>
 </ul>
-<h5 id="version-51">Version 51¶</h5>
+<h5 id="version-51">Version 51</h5>
 <p>Released on 2019-12-23.</p>
 <p>Dependencies:</p>
 <ul>
@@ -5510,7 +5515,7 @@ Contributors:</p></li>
 <li><p>Felix Schwarz</p></li>
 <li><p>Tontyna</p></li>
 </ul>
-<h5 id="version-50">Version 50¶</h5>
+<h5 id="version-50">Version 50</h5>
 <p>Released on 2019-09-19.</p>
 <p>New features:</p>
 <ul>
@@ -5539,7 +5544,7 @@ stack order when using a reverse flex direction Contributors:</p></li>
 <li><p>Lucie Anglade</p></li>
 <li><p>Guillaume Ayoub</p></li>
 </ul>
-<h5 id="version-49">Version 49¶</h5>
+<h5 id="version-49">Version 49</h5>
 <p>Released on 2019-09-11.</p>
 <p>Performance:</p>
 <ul>
@@ -5638,7 +5643,7 @@ sample for forms Contributors:</p></li>
 <li><p>Thomas Dexter</p></li>
 <li><p>Tontyna</p></li>
 </ul>
-<h5 id="version-48">Version 48¶</h5>
+<h5 id="version-48">Version 48</h5>
 <p>Released on 2019-07-08.</p>
 <p>Dependencies:</p>
 <ul>
@@ -5693,7 +5698,7 @@ href="https://github.com/Kozea/WeasyPrint/issues/854">#854</a>: Add a
 <li><p>Lucie Anglade</p></li>
 <li><p>theopeek</p></li>
 </ul>
-<h5 id="version-47">Version 47¶</h5>
+<h5 id="version-47">Version 47</h5>
 <p>Released on 2019-04-12.</p>
 <p>New features:</p>
 <ul>
@@ -5714,7 +5719,7 @@ crash when flex items are replaced boxes</p></li>
 href="https://github.com/Kozea/WeasyPrint/issues/835">#835</a>: Fix
 <code>margin-break: auto</code></p></li>
 </ul>
-<h5 id="version-46">Version 46¶</h5>
+<h5 id="version-46">Version 46</h5>
 <p>Released on 2019-03-20.</p>
 <p>New features:</p>
 <ul>
@@ -5758,7 +5763,7 @@ Documentation:</p></li>
 <li><p><a href="https://github.com/Kozea/WeasyPrint/pull/815">#815</a>:
 Add documentation about custom <code>url_fetcher</code></p></li>
 </ul>
-<h5 id="version-45">Version 45¶</h5>
+<h5 id="version-45">Version 45</h5>
 <p>Released on 2019-02-20.</p>
 <p>WeasyPrint now has a <a
 href="https://github.com/Kozea/WeasyPrint/blob/master/CODE_OF_CONDUCT.rst">code
@@ -5827,7 +5832,7 @@ paragraph about fontconfig error</p></li>
 Fix list of dependencies for Alpine</p></li>
 <li><p>Fix API documentation of HTML and CSS classes</p></li>
 </ul>
-<h5 id="version-44">Version 44¶</h5>
+<h5 id="version-44">Version 44</h5>
 <p>Released on 2018-12-29.</p>
 <p>Bug fixes:</p>
 <ul>
@@ -5845,7 +5850,7 @@ Small documentation fixes</p></li>
 <li><p><a href="https://github.com/Kozea/WeasyPrint/pull/735">#735</a>:
 Fix broken links in NEWS.rst</p></li>
 </ul>
-<h5 id="version-43">Version 43¶</h5>
+<h5 id="version-43">Version 43</h5>
 <p>Released on 2018-11-09.</p>
 <p>Bug fixes:</p>
 <ul>
@@ -5855,7 +5860,7 @@ Make empty strings clear previous values of named strings</li>
 Include tools in packaging This version also includes the changes from
 unstable rc1 and rc2 versions listed below.</li>
 </ul>
-<h5 id="version-43rc2">Version 43rc2¶</h5>
+<h5 id="version-43rc2">Version 43rc2</h5>
 <p>Released on 2018-11-02.</p>
 <p>This version is experimental, don’t use it in production. If you find
 bugs, please report them!</p>
@@ -5879,7 +5884,7 @@ Fix bookmarks and strings set on images</li>
 <li><a href="https://github.com/Kozea/WeasyPrint/issues/723">#723</a>:
 Warn users when string() is not used in page margin</li>
 </ul>
-<h5 id="version-43rc1">Version 43rc1¶</h5>
+<h5 id="version-43rc1">Version 43rc1</h5>
 <p>Released on 2018-10-15.</p>
 <p>This version is experimental, don’t use it in production. If you find
 bugs, please report them!</p>
@@ -5936,7 +5941,7 @@ Don’t crash when there’s no font available</p></li>
 <li><p><a href="https://github.com/Kozea/WeasyPrint/pull/662">#662</a>:
 Fix support of some align values in tables</p></li>
 </ul>
-<h5 id="version-0.42.3">Version 0.42.3¶</h5>
+<h5 id="version-0.42.3">Version 0.42.3</h5>
 <p>Released on 2018-03-27.</p>
 <p>Bug fixes:</p>
 <ul>
@@ -5955,14 +5960,14 @@ Respect text direction and don’t translate rtl columns twice</li>
 <li><a href="https://github.com/Kozea/WeasyPrint/issues/569">#569</a>:
 Get only first line’s width of inline children to get linebox width</li>
 </ul>
-<h5 id="version-0.42.2">Version 0.42.2¶</h5>
+<h5 id="version-0.42.2">Version 0.42.2</h5>
 <p>Released on 2018-02-04.</p>
 <p>Bug fixes:</p>
 <ul>
 <li><a href="https://github.com/Kozea/WeasyPrint/issues/560">#560</a>:
 Fix a couple of crashes and endless loops when breaking lines.</li>
 </ul>
-<h5 id="version-0.42.1">Version 0.42.1¶</h5>
+<h5 id="version-0.42.1">Version 0.42.1</h5>
 <p>Released on 2018-02-01.</p>
 <p>Bug fixes:</p>
 <ul>
@@ -5982,7 +5987,7 @@ Avoid infinite loops in inline_line_width.</li>
 <li><a href="https://github.com/Kozea/WeasyPrint/issues/555">#555</a>:
 Fix margins, borders and padding in column layouts.</li>
 </ul>
-<h5 id="version-0.42">Version 0.42¶</h5>
+<h5 id="version-0.42">Version 0.42</h5>
 <p>Released on 2017-12-26.</p>
 <p>WeasyPrint is not tested with (end-of-life) Python 3.3 anymore.</p>
 <p>This release is probably the last version of the 0.x series.</p>
@@ -6028,7 +6033,7 @@ ignore CSS <span class="citation" data-cites="page">@page</span> rules
 that are imported by an <span class="citation"
 data-cites="import">@import</span> rule.</p></li>
 </ul>
-<h5 id="version-0.41">Version 0.41¶</h5>
+<h5 id="version-0.41">Version 0.41</h5>
 <p>Released on 2017-10-05.</p>
 <p>WeasyPrint now depends on pdfrw &gt;= 0.4.</p>
 <p>New features:</p>
@@ -6065,7 +6070,7 @@ Add missing libpangocairo dependency for Debian and Ubuntu.</p></li>
 href="https://github.com/Kozea/WeasyPrint/commit/a7b17fb">a7b17fb</a>:
 Add documentation on logged rendering steps.</p></li>
 </ul>
-<h5 id="version-0.40">Version 0.40¶</h5>
+<h5 id="version-0.40">Version 0.40</h5>
 <p>Released on 2017-08-17.</p>
 <p>WeasyPrint now depends on cssselect2 instead of cssselect and
 lxml.</p>
@@ -6086,20 +6091,20 @@ Improve speed and memory usage for long documents.</p></li>
 href="https://github.com/Kozea/WeasyPrint/issues/487">#487</a>: Don’t
 crash on local() fonts with a space and no quotes.</p></li>
 </ul>
-<h5 id="version-0.39">Version 0.39¶</h5>
+<h5 id="version-0.39">Version 0.39</h5>
 <p>Released on 2017-06-24.</p>
 <p>Bug fixes:</p>
 <ul>
 <li>Fix the use of WeasyPrint’s URL fetcher with CairoSVG.</li>
 </ul>
-<h5 id="version-0.38">Version 0.38¶</h5>
+<h5 id="version-0.38">Version 0.38</h5>
 <p>Released on 2017-06-16.</p>
 <p>Bug fixes:</p>
 <ul>
 <li><a href="https://github.com/Kozea/WeasyPrint/issues/477">#477</a>:
 Don’t crash on font-face’s src attributes with local functions.</li>
 </ul>
-<h5 id="version-0.37">Version 0.37¶</h5>
+<h5 id="version-0.37">Version 0.37</h5>
 <p>Released on 2017-06-15.</p>
 <p>WeasyPrint now depends on tinycss2 instead of tinycss.</p>
 <p>New features:</p>
@@ -6123,7 +6128,7 @@ incorrect line breaks.</p></li>
 <li><p><a href="https://github.com/Kozea/WeasyPrint/pull/446">#446</a>:
 Let the logging module do the string interpolation.</p></li>
 </ul>
-<h5 id="version-0.36">Version 0.36¶</h5>
+<h5 id="version-0.36">Version 0.36</h5>
 <p>Released on 2017-02-25.</p>
 <p>New features:</p>
 <ul>
@@ -6134,14 +6139,14 @@ Warn user about broken cairo versions. Bug fixes:</p></li>
 <li><p><a href="https://github.com/Kozea/WeasyPrint/pull/411">#411</a>:
 Typos fixed in command-line help.</p></li>
 </ul>
-<h5 id="version-0.35">Version 0.35¶</h5>
+<h5 id="version-0.35">Version 0.35</h5>
 <p>Released on 2017-02-25.</p>
 <p>Bug fixes:</p>
 <ul>
 <li><a href="https://github.com/Kozea/WeasyPrint/pull/410">#410</a>: Fix
 AssertionError in split_text_box.</li>
 </ul>
-<h5 id="version-0.34">Version 0.34¶</h5>
+<h5 id="version-0.34">Version 0.34</h5>
 <p>Released on 2016-12-21.</p>
 <p>Bug fixes:</p>
 <ul>
@@ -6155,7 +6160,7 @@ Correctly close files open by mkstemp.</li>
 Cast the number of columns into int.</li>
 <li>Fix multi-page multi-columns and add related tests.</li>
 </ul>
-<h5 id="version-0.33">Version 0.33¶</h5>
+<h5 id="version-0.33">Version 0.33</h5>
 <p>Released on 2016-11-28.</p>
 <p>New features:</p>
 <ul>
@@ -6176,7 +6181,7 @@ build universal wheels.</p></li>
 href="https://github.com/Kozea/WeasyPrint/issues/388">#388</a>: Fix
 logic when finishing block formatting context.</p></li>
 </ul>
-<h5 id="version-0.32">Version 0.32¶</h5>
+<h5 id="version-0.32">Version 0.32</h5>
 <p>Released on 2016-11-17.</p>
 <p>New features:</p>
 <ul>
@@ -6207,7 +6212,7 @@ installation.</p></li>
 href="https://github.com/Kozea/WeasyPrint/issues/355">#355</a>: Add
 fonts requirements for tests.</p></li>
 </ul>
-<h5 id="version-0.31">Version 0.31¶</h5>
+<h5 id="version-0.31">Version 0.31</h5>
 <p>Released on 2016-08-28.</p>
 <p>New features:</p>
 <ul>
@@ -6225,7 +6230,7 @@ Fix Python 3 compatibility on Windows. Documentation:</p></li>
 href="https://github.com/Kozea/WeasyPrint/issues/329">#329</a>: Add
 documentation about installation on Windows.</p></li>
 </ul>
-<h5 id="version-0.30">Version 0.30¶</h5>
+<h5 id="version-0.30">Version 0.30</h5>
 <p>Released on 2016-07-18.</p>
 <p>WeasyPrint now depends on html5lib-0.999999999.</p>
 <p>Bux fixes:</p>
@@ -6236,7 +6241,7 @@ Cutting lines is broken in page margin boxes.</li>
 <li><a href="https://github.com/Kozea/WeasyPrint/issues/334">#334</a>:
 Newest html5lib 0.999999999 breaks rendering.</li>
 </ul>
-<h5 id="version-0.29">Version 0.29¶</h5>
+<h5 id="version-0.29">Version 0.29</h5>
 <p>Released on 2016-06-17.</p>
 <p>Bug fixes:</p>
 <ul>
@@ -6245,7 +6250,7 @@ Don’t crash with floats with percents in positions.</li>
 <li><a href="https://github.com/Kozea/WeasyPrint/pull/323">#323</a>: Fix
 CairoSVG 2.0 pre-release dependency in Python 2.x.</li>
 </ul>
-<h5 id="version-0.28">Version 0.28¶</h5>
+<h5 id="version-0.28">Version 0.28</h5>
 <p>Released on 2016-05-16.</p>
 <p>Bug fixes:</p>
 <ul>
@@ -6257,7 +6262,7 @@ Fix crashes on some tables</li>
 <li>Don’t crash when rendering ratio-only SVG images</li>
 <li>Fix margins and borders on some tables</li>
 </ul>
-<h5 id="version-0.27">Version 0.27¶</h5>
+<h5 id="version-0.27">Version 0.27</h5>
 <p>Released on 2016-04-08.</p>
 <p>New features:</p>
 <ul>
@@ -6274,7 +6279,7 @@ the Docs.</p></li>
 href="https://github.com/Kozea/WeasyPrint/issues/297">#297</a>: Rewrite
 the CSS chapter of the documentation.</p></li>
 </ul>
-<h5 id="version-0.26">Version 0.26¶</h5>
+<h5 id="version-0.26">Version 0.26</h5>
 <p>Released on 2016-01-29.</p>
 <p>New features:</p>
 <ul>
@@ -6298,7 +6303,7 @@ href="https://github.com/Kozea/WeasyPrint/issues/286">#286</a>:
 AttributeError: ‘Namespace’ object has no attribute
 ‘attachments’.</p></li>
 </ul>
-<h5 id="version-0.25">Version 0.25¶</h5>
+<h5 id="version-0.25">Version 0.25</h5>
 <p>Released on 2015-12-17.</p>
 <p>New features:</p>
 <ul>
@@ -6317,7 +6322,7 @@ Add support for use when frozen.</p></li>
 href="https://github.com/Kozea/WeasyPrint/issues/250">#250</a>: Don’t
 crash when attachments are not available.</p></li>
 </ul>
-<h5 id="version-0.24">Version 0.24¶</h5>
+<h5 id="version-0.24">Version 0.24</h5>
 <p>Released on 2015-08-04.</p>
 <p>New features:</p>
 <ul>
@@ -6340,7 +6345,7 @@ allow unknown units during line-height validation.</p></li>
 <li><p>Fix some wrong conflict resolutions for table borders with inset
 and outset styles.</p></li>
 </ul>
-<h5 id="version-0.23">Version 0.23¶</h5>
+<h5 id="version-0.23">Version 0.23</h5>
 <p>Released on 2014-09-16.</p>
 <p>Bug fixes:</p>
 <ul>
@@ -6357,7 +6362,7 @@ href="https://github.com/Kozea/WeasyPrint/issues/217">#217</a>: Avoid a
 crash on zero-sized background images. Release process:</p></li>
 <li><p>Start testing on Python 3.4 on Travis-CI.</p></li>
 </ul>
-<h5 id="version-0.22">Version 0.22¶</h5>
+<h5 id="version-0.22">Version 0.22</h5>
 <p>Released on 2014-05-05.</p>
 <p>New features:</p>
 <ul>
@@ -6388,7 +6393,7 @@ automatically test all pushes and pull requests.</p></li>
 <li><p>Start testing on Python 3.4 locally. (Travis does not support 3.4
 yet.)</p></li>
 </ul>
-<h5 id="version-0.21">Version 0.21¶</h5>
+<h5 id="version-0.21">Version 0.21</h5>
 <p>Released on 2014-01-11.</p>
 <p>New features:</p>
 <ul>
@@ -6435,14 +6440,14 @@ href="https://github.com/Kozea/WeasyPrint/issues/152">#152</a>: Fix a
 crash on percentage-sized table cells in auto-sized tables. Thanks
 Johannes Duschl!</p></li>
 </ul>
-<h5 id="version-0.20.2">Version 0.20.2¶</h5>
+<h5 id="version-0.20.2">Version 0.20.2</h5>
 <p>Released on 2013-12-18.</p>
 <ul>
 <li>Fix <a
 href="https://github.com/Kozea/WeasyPrint/issues/146">#146</a>: don’t
 crash when drawing really small boxes with dotted/dashed borders</li>
 </ul>
-<h5 id="version-0.20.1">Version 0.20.1¶</h5>
+<h5 id="version-0.20.1">Version 0.20.1</h5>
 <p>Released on 2013-12-16.</p>
 <ul>
 <li>Depend on html5lib &gt;= 0.99 instead of 1.0b3 to fix pip 1.4
@@ -6452,7 +6457,7 @@ don’t crash on space followed by dot at line break.</li>
 <li>Fix <a href="https://github.com/Kozea/WeasyPrint/issues/78">#78</a>:
 nicer colors for border-style: ridge/groove/inset/outset.</li>
 </ul>
-<h5 id="version-0.20">Version 0.20¶</h5>
+<h5 id="version-0.20">Version 0.20</h5>
 <p>Released on 2013-12-14.</p>
 <ul>
 <li>Add support for <code>border-radius</code>.</li>
@@ -6476,7 +6481,7 @@ ids instead of page numbers in PDF bookmarks.</li>
 <li>Add ‘font-stretch’ in the ‘font’ shorthand.</li>
 </ul></li>
 </ul>
-<h5 id="version-0.19.2">Version 0.19.2¶</h5>
+<h5 id="version-0.19.2">Version 0.19.2</h5>
 <p>Released on 2013-06-18.</p>
 <p>Bug fix release:</p>
 <ul>
@@ -6491,7 +6496,7 @@ to <code>text-decoration</code>.</li>
 <li>Fix <a href="https://github.com/Kozea/WeasyPrint/issues/99">#99</a>:
 Regression: JPEG images not loading with cairo 1.8.x.</li>
 </ul>
-<h5 id="version-0.19.1">Version 0.19.1¶</h5>
+<h5 id="version-0.19.1">Version 0.19.1</h5>
 <p>Released on 2013-04-30.</p>
 <p>Bug fix release:</p>
 <ul>
@@ -6507,7 +6512,7 @@ page.</li>
 repeat <code>&lt;thead&gt;</code> and <code>&lt;tfoot&gt;</code>
 elements on every page, even with table border collapsing.</li>
 </ul>
-<h5 id="version-0.19">Version 0.19¶</h5>
+<h5 id="version-0.19">Version 0.19</h5>
 <p>Released on 2013-04-18.</p>
 <ul>
 <li>Add support for <code>linear-gradient()</code> and
@@ -6523,7 +6528,7 @@ min/max-width/height on block-level images.</li>
 <li>Fix <a href="https://github.com/Kozea/WeasyPrint/issues/71">#71</a>:
 Crash when parsing nested functional notation.</li>
 </ul>
-<h5 id="version-0.18">Version 0.18¶</h5>
+<h5 id="version-0.18">Version 0.18</h5>
 <p>Released on 2013-03-30.</p>
 <ul>
 <li>Add support for Level 3 backgrounds, including multiple background
@@ -6544,7 +6549,7 @@ The <code>data:</code> URL scheme is case-insensitive.</li>
 Crash when backtracking for <code>break-before/after: avoid</code>.</li>
 </ul></li>
 </ul>
-<h5 id="version-0.17.1">Version 0.17.1¶</h5>
+<h5 id="version-0.17.1">Version 0.17.1</h5>
 <p>Released on 2013-03-18.</p>
 <p>Bug fixes:</p>
 <ul>
@@ -6562,7 +6567,7 @@ Division by 0 on dashed or dotted border smaller than one dot/dash.</li>
 bad interaction of <code>page-break-before/after: avoid</code> and
 floats.</li>
 </ul>
-<h5 id="version-0.17">Version 0.17¶</h5>
+<h5 id="version-0.17">Version 0.17</h5>
 <p>Released on 2013-02-27.</p>
 <ul>
 <li>Added <a
@@ -6579,7 +6584,7 @@ PyGObject-introspection.</li>
 <li>Fix some cases with floats within inline content.</li>
 </ul></li>
 </ul>
-<h5 id="version-0.16">Version 0.16¶</h5>
+<h5 id="version-0.16">Version 0.16</h5>
 <p>Released on 2012-12-13.</p>
 <ul>
 <li>Add the <code>zoom</code> parameter to <code>HTML.write_pdf</code>
@@ -6589,7 +6594,7 @@ and
 is now tested on 1.8.8 in addition to the latest.</li>
 <li>Fix layout bugs related to line trailing spaces.</li>
 </ul>
-<h5 id="version-0.15">Version 0.15¶</h5>
+<h5 id="version-0.15">Version 0.15</h5>
 <p>Released on 2012-10-09.</p>
 <ul>
 <li>Add a low-level API that enables painting pages individually on any
@@ -6613,7 +6618,7 @@ may be larger than expected with rotations that are not a multiple of 90
 degrees.</li>
 </ul></li>
 </ul>
-<h5 id="version-0.14">Version 0.14¶</h5>
+<h5 id="version-0.14">Version 0.14</h5>
 <p>Released on 2012-08-03.</p>
 <ul>
 <li>Add a public API to choose media type used for <span
@@ -6635,7 +6640,7 @@ directory name.</li>
 <li>Make some tests more robust</li>
 </ul></li>
 </ul>
-<h5 id="version-0.13">Version 0.13¶</h5>
+<h5 id="version-0.13">Version 0.13</h5>
 <p>Released on 2012-07-23.</p>
 <ul>
 <li>Add support for PyGTK, as an alternative to PyGObject +
@@ -6644,7 +6649,7 @@ that not not have packages for PyGObject 3.x yet.</li>
 <li>Bug fix: crash in PDF outlines for some malformed HTML
 documents</li>
 </ul>
-<h5 id="version-0.12">Version 0.12¶</h5>
+<h5 id="version-0.12">Version 0.12</h5>
 <p>Released on 2012-07-19.</p>
 <ul>
 <li>Add support for collapsed borders on tables. This is currently
@@ -6657,7 +6662,7 @@ to generate them on the fly without going through the network. This
 enables the creation of <a
 href="https://packages.python.org/Flask-WeasyPrint/">Flask-WeasyPrint</a>.</li>
 </ul>
-<h5 id="version-0.11">Version 0.11¶</h5>
+<h5 id="version-0.11">Version 0.11</h5>
 <p>Released on 2012-07-04.</p>
 <ul>
 <li>Add support for floats and clear. Together with various bug fixes,
@@ -6676,7 +6681,7 @@ cases.</li>
 unprefixed. The prefixed form (eg. -weasy-size) is ignored but gives a
 specific warning.</li>
 </ul>
-<h5 id="version-0.10">Version 0.10¶</h5>
+<h5 id="version-0.10">Version 0.10</h5>
 <p>Released on 2012-06-25.</p>
 <ul>
 <li>Add <code>get_png_pages()</code> to the public API. It returns each
@@ -6690,7 +6695,7 @@ Start it with <code>python -m weasyprint.navigator</code></li>
 avoid</li>
 <li>Bug fixes</li>
 </ul>
-<h5 id="version-0.9">Version 0.9¶</h5>
+<h5 id="version-0.9">Version 0.9</h5>
 <p>Released on 2012-06-04.</p>
 <ul>
 <li>Relative, absolute and fixed positioning</li>
@@ -6707,7 +6712,7 @@ Content for Paged Media Module</a>.</li>
 </ul>
 <p>The default UA stylesheet sets a matching bookmark level on all
 <code>&lt;h1&gt;</code> to <code>&lt;h6&gt;</code> elements.</p>
-<h5 id="version-0.8">Version 0.8¶</h5>
+<h5 id="version-0.8">Version 0.8</h5>
 <p>Released on 2012-05-07.</p>
 <ul>
 <li>Switch from cssutils to <a
@@ -6725,10 +6730,10 @@ on table-related and page-related boxes.</li>
 tinycss.</li>
 <li>Many bug fixes</li>
 </ul>
-<h5 id="version-0.7.1">Version 0.7.1¶</h5>
+<h5 id="version-0.7.1">Version 0.7.1</h5>
 <p>Released on 2012-03-21.</p>
 <p>Change the license from AGPL to BSD.</p>
-<h5 id="version-0.7">Version 0.7¶</h5>
+<h5 id="version-0.7">Version 0.7</h5>
 <p>Released on 2012-03-21.</p>
 <ul>
 <li>Support page breaks between table rows</li>
@@ -6738,11 +6743,11 @@ properties.</li>
 <li>Bug fixes Only avoiding page breaks before/after an element is still
 missing.</li>
 </ul>
-<h5 id="version-0.6.1">Version 0.6.1¶</h5>
+<h5 id="version-0.6.1">Version 0.6.1</h5>
 <p>Released on 2012-03-01.</p>
 <p>Fix a packaging bug. (Remove use_2to3 in setup.py. We use the same
 codebase for Python 2 and 3.)</p>
-<h5 id="version-0.6">Version 0.6¶</h5>
+<h5 id="version-0.6">Version 0.6</h5>
 <p>Released on 2012-02-29.</p>
 <ul>
 <li>Backward incompatible: completely change the Python API. See the
@@ -6758,7 +6763,7 @@ elements.</li>
 supported)</li>
 <li>Many bug fixes</li>
 </ul>
-<h5 id="version-0.5">Version 0.5¶</h5>
+<h5 id="version-0.5">Version 0.5</h5>
 <p>Released on 2012-02-08.</p>
 <ul>
 <li>Support for the <code>overflow</code> and <code>clip</code>
@@ -6768,7 +6773,7 @@ properties.</li>
 use <code>-weasy-transform</code> and
 <code>-weasy-transform-origin</code>.</li>
 </ul>
-<h5 id="version-0.4">Version 0.4¶</h5>
+<h5 id="version-0.4">Version 0.4</h5>
 <p>Released on 2012-02-07.</p>
 <ul>
 <li>Support <code>text-align: justify</code>, <code>word-spacing</code>
@@ -6787,10 +6792,10 @@ CSS3 (but still with a single background per element)</li>
 prefixed, use <code>-weasy-image-rendering</code>. It only has an effect
 on PNG output.</li>
 </ul>
-<h5 id="version-0.3.1">Version 0.3.1¶</h5>
+<h5 id="version-0.3.1">Version 0.3.1</h5>
 <p>Released on 2011-12-14.</p>
 <p>Compatibility with CairoSVG 0.1.2</p>
-<h5 id="version-0.3">Version 0.3¶</h5>
+<h5 id="version-0.3">Version 0.3</h5>
 <p>Released on 2011-12-13.</p>
 <ul>
 <li>Backward-incompatible change: the ‘size’ property is now prefixed
@@ -6810,7 +6815,7 @@ WeasyPrint’s.</li>
 <li>Add <code>--version</code> to the command-line script.</li>
 <li>Various bug fixes</li>
 </ul>
-<h5 id="version-0.2">Version 0.2¶</h5>
+<h5 id="version-0.2">Version 0.2</h5>
 <p>Released on 2011-11-25.</p>
 <ul>
 <li>Support for tables.</li>
@@ -6821,7 +6826,7 @@ interpreted as text-top and text-bottom.</li>
 and separate border model are supported. There are also no page break
 inside tables so a table higher than a page will overflow.</li>
 </ul>
-<h5 id="version-0.1">Version 0.1¶</h5>
+<h5 id="version-0.1">Version 0.1</h5>
 <p>Released on 2011-10-28.</p>
 <p>First packaged release. Supports “simple” CSS 2.1 pages: there is no
 support for floats, tables, or absolute positioning. Other than that
@@ -6833,9 +6838,9 @@ most of CSS 2.1 is supported, as well as CSS 3 Colors and Selectors.</p>
 <p><a
 href="https://github.com/Kozea/WeasyPrint/edit/main/docs/common_use_cases.rst">Edit
 this page</a></p>
-<h4 id="common-use-cases-1">Common Use Cases¶</h4>
+<h4 id="common-use-cases-1">Common Use Cases</h4>
 <h5 id="regenerate-pdfs-automatically">Regenerate PDFs
-Automatically¶</h5>
+Automatically</h5>
 <p>During development, you can automatically regenerate a PDF whenever
 an HTML or CSS file changes. On Linux, macOS and Windows, install <a
 href="https://watchexec.github.io/">watchexec</a>.</p>
@@ -6846,14 +6851,14 @@ subdirectories, use an extension filter:</p>
 <pre><code>watchexec -e html,css -- python -m weasyprint document.html document.pdf</code></pre>
 <p>Replace the filenames in these examples with your own HTML, CSS and
 PDF paths.</p>
-<h5 id="include-in-web-applications">Include in Web Applications¶</h5>
+<h5 id="include-in-web-applications">Include in Web Applications</h5>
 <p>Using WeasyPrint in web applications sometimes requires attention on
 some details.</p>
-<h6 id="security-problems">Security Problems¶</h6>
+<h6 id="security-problems">Security Problems</h6>
 <p>First of all, rendering untrusted HTML and CSS files can lead to security problems. Please be sure
 to carefully follow the different proposed solutions if you allow your
 users to modify the source of the rendered documents in any way.</p>
-<h6 id="rights-management">Rights Management¶</h6>
+<h6 id="rights-management">Rights Management</h6>
 <p>Another problem is rights management: you often need to render
 templates that can only be accessed by authenticated users, and
 WeasyPrint installed on the server doesn’t send the same cookies as the
@@ -6865,7 +6870,7 @@ href="https://github.com/fdemmer/django-weasyprint">Django-WeasyPrint</a>
 issue with a small amount of code. If you use another framework, you can
 read these extensions and probably find an equivalent workaround.</p>
 <h6 id="server-side-requests-self-signed-ssl-certificates">Server Side
-Requests &amp; Self-Signed SSL Certificates¶</h6>
+Requests &amp; Self-Signed SSL Certificates</h6>
 <p>If your server is requesting data from itself, you may encounter a
 self-signed certificate error, even if you have a valid certificate.</p>
 <p>You need to add yourself as a Certificate Authority, so that your
@@ -6900,7 +6905,7 @@ sudo update-ca-certificates
 # If using Django, it will use the newly signed certificate authority as
 # valid and images will load properly.
 sudo tee -a /etc/environment &lt;&lt;&lt; &#39;export REQUESTS_CA_BUNDLE=/etc/ssl/certs/ca-certificates.crt&#39;</code></pre>
-<h5 id="adjust-document-dimensions">Adjust Document Dimensions¶</h5>
+<h5 id="adjust-document-dimensions">Adjust Document Dimensions</h5>
 <p>WeasyPrint does not provide support for adjusting page size or
 document margins via command-line flags. This is best accomplished with
 the CSS <code>@page</code> at-rule, which can be added to the document
@@ -6917,7 +6922,7 @@ substitution:</p>
 at-rule, such as page numbers, headers, etc. Read more about the <a
 href="https://developer.mozilla.org/en-US/docs/Web/CSS/@page">page</a>
 at-rule.</p>
-<h5 id="generate-specialized-pdfs">Generate Specialized PDFs¶</h5>
+<h5 id="generate-specialized-pdfs">Generate Specialized PDFs</h5>
 <p>WeasyPrint can generate different PDF variants, including PDF/UA and
 PDF/A. The feature is available by using the <code>--pdf-variant</code>
 CLI option, or the <code>pdf_variant</code> Python parameter of <code>HTML.write_pdf</code>.</p>
@@ -6930,7 +6935,7 @@ $ weasyprint document.html --pdf-variant=&quot;pdf/ua-1&quot; document.pdf</code
 <p>Even if WeasyPrint tries to generate valid documents, the result is
 not guaranteed: the HTML, CSS and PDF features chosen by the user must
 follow the limitations defined by the different specifications.</p>
-<h6 id="pdfa-archiving">PDF/A (Archiving)¶</h6>
+<h6 id="pdfa-archiving">PDF/A (Archiving)</h6>
 <p>PDF/A documents are specialized for archiving purposes. They are a
 simple subset of PDF, with a lot of limitations: no audio, video or
 JavaScript, defined color spaces, embedded fonts, etc.</p>
@@ -6947,7 +6952,7 @@ own with the <code>--pdf-identifier</code> CLI option or
 <code>image-rendering: crisp-edges</code> property to avoid
 anti-aliasing, that is forbidden by PDF/A.</p>
 <h6 id="pdfua-universal-accessibility">PDF/UA (Universal
-Accessibility)¶</h6>
+Accessibility)</h6>
 <p>PDF/UA documents are specialized for accessibility purposes. They
 include extra metadata that define document information and content
 structure.</p>
@@ -6957,7 +6962,7 @@ order is also used to define the order of the PDF content.</p>
 <p>Some information is required in your HTML file, including a
 <code>&lt;title&gt;</code> tag, and a <code>lang</code> attribute set on
 the <code>&lt;html&gt;</code> tag.</p>
-<h6 id="pdfx-graphics-exchange">PDF/X (Graphics Exchange)¶</h6>
+<h6 id="pdfx-graphics-exchange">PDF/X (Graphics Exchange)</h6>
 <p>PDF/X documents facilitate graphics exchange and adds
 printing-related requirements such as color profiles.</p>
 <p>The easiest way to fulfill these requirements is to use
@@ -6972,7 +6977,7 @@ colors, you can use the <code>device-cmyk()</code> function:</p>
 <p>If possible, PDF/X-4 should be preferred: it allows transparency
 layers that are forbidden by previous variants.</p>
 <h6 id="factur-x-zugferd-electronic-invoices">Factur-X / ZUGFeRD
-(Electronic Invoices)¶</h6>
+(Electronic Invoices)</h6>
 <p>Factur-X / ZUGFeRD is a Franco-German standard for hybrid e-invoice,
 the first implementation of the European Semantic Standard EN 16931. It
 enables users to include normalized metadata in PDF invoices, such as
@@ -7120,7 +7125,7 @@ document.metadata.xmp_metadata = [xmp_metadata]
 document.write_pdf(&quot;invoice.pdf&quot;, pdf_variant=&quot;pdf/a-3b&quot;)</code></pre>
 <p>Of course, the content of these files has to be adapted to the
 content of real invoices.</p>
-<h5 id="include-pdf-forms">Include PDF Forms¶</h5>
+<h5 id="include-pdf-forms">Include PDF Forms</h5>
 <p>By default, form fields are transformed into pure text and graphical
 shapes when exported to PDF. But WeasyPrint gives the possibility to
 generate real PDF forms that can be filled with a PDF reader. These
@@ -7158,7 +7163,7 @@ style.</p>
 <p>PDF forms support can be quite poor depending on the PDF reader you
 use. If a feature doesn’t work for you, please check that this feature
 is actually supported by your PDF reader before reporting a bug.</p>
-<h5 id="define-pdf-metadata">Define PDF Metadata¶</h5>
+<h5 id="define-pdf-metadata">Define PDF Metadata</h5>
 <p>PDF documents can include various metadata, such as title, authors or
 creation date. The easiest way to define them is to include them in your
 HTML file: these fields are normalized and can be automatically picked
@@ -7185,7 +7190,7 @@ default. You can include them in the PDF info dictionary using the
 HTML(string=&quot;&lt;meta name=&quot;recipe&quot; content=&quot;fries&quot;&gt;&quot;).write_pdf(&quot;recipe.pdf&quot;, custom_metadata=True)
 
 $ weasyprint document.html --custom-metadata document.pdf</code></pre>
-<h5 id="attach-files">Attach Files¶</h5>
+<h5 id="attach-files">Attach Files</h5>
 <p>You can attach files to your generated PDF. These files can be opened
 when a link is clicked in the PDF, or just available in the list of
 attached files in your PDF reader.</p>
@@ -7204,7 +7209,7 @@ class.</p>
 <pre><code>from weasyprint import Attachment, HTML
 attachments = [Attachment(&quot;note.txt&quot;), Attachment(&quot;photo.jpg&quot;)]
 HTML(string=&quot;&lt;p&gt;PDF with attachments&lt;/p&gt;&quot;).write_pdf(&quot;recipe.pdf&quot;, attachments=attachments)</code></pre>
-<h5 id="cache-and-optimize-images">Cache and Optimize Images¶</h5>
+<h5 id="cache-and-optimize-images">Cache and Optimize Images</h5>
 <p>WeasyPrint provides many options to deal with images:
 <code>optimize_images</code>, <code>jpeg_quality</code>,
 <code>dpi</code> and <code>cache</code>.</p>
@@ -7241,7 +7246,7 @@ memory. The <code>--cache-folder</code> CLI option can be used to define
 the folder used to store temporary images. You can also provide this
 folder path as a string for <code>cache</code>.</p>
 <h5 id="improve-rendering-speed-and-memory-use">Improve Rendering Speed
-and Memory Use¶</h5>
+and Memory Use</h5>
 <p>WeasyPrint is often slower than other web engines. Python is the
 usual suspect, but it’s not the main culprit here. Optimization is not the main goal
 of WeasyPrint and it may lead to unbearable long rendering
@@ -7263,7 +7268,7 @@ the rendering time. Moreover, caching images gives the possibility to
 read and optimize images only once, and thus to save time when the same
 image is used multiple times. See Cache and Optimize Images.</li>
 </ul>
-<h5 id="show-log-messages">Show Log Messages¶</h5>
+<h5 id="show-log-messages">Show Log Messages</h5>
 <p>Most errors (unsupported CSS property, missing image…) are not fatal
 and will not prevent a document from being rendered. WeasyPrint uses the
 <a
@@ -7299,7 +7304,7 @@ module for details.</p>
 <p><a
 href="https://github.com/Kozea/WeasyPrint/edit/main/docs/manpage.rst">Edit
 this page</a></p>
-<h4 id="description-1">Description¶</h4>
+<h4 id="description-1">Description</h4>
 <p>weasyprint.__main__.main(argv=sys.argv)</p>
 <p>The <code>weasyprint</code> program takes at least two arguments:</p>
 <pre><code>weasyprint [options] &lt;input&gt; &lt;output&gt;</code></pre>
@@ -7311,7 +7316,7 @@ this page</a></p>
 <p>Print system information and exit.</p>
 <p>–version¶</p>
 <p>Print WeasyPrint’s version number and exit.</p>
-<h5 id="rendering-options-1">Rendering options¶</h5>
+<h5 id="rendering-options-1">Rendering options</h5>
 <p>-s <stylesheet>, –stylesheet <stylesheet>¶</p>
 <p>URL or filename for a user CSS stylesheet.</p>
 <p>This option can be passed multiple times.</p>
@@ -7359,7 +7364,7 @@ space.</p>
 <p>-c <cache-folder>, –cache-folder <cache-folder>¶</p>
 <p>Store cache on disk instead of memory, folder is created if needed
 and cleaned after the PDF is generated.</p>
-<h5 id="html-options-1">HTML options¶</h5>
+<h5 id="html-options-1">HTML options</h5>
 <p>-e <encoding>, –encoding <encoding>¶</p>
 <p>Force the input character encoding.</p>
 <p>-m <media-type>, –media-type <media-type>¶</p>
@@ -7368,7 +7373,7 @@ data-cites="media">@media</span>, defaults to print.</p>
 <p>-u <base-url>, –base-url <base-url>¶</p>
 <p>Base for relative URLs in the HTML input, defaults to the input’s own
 filename or URL or the current directory for stdin.</p>
-<h5 id="url-fetcher-options-1">URL fetcher options¶</h5>
+<h5 id="url-fetcher-options-1">URL fetcher options</h5>
 <p>-t <timeout>, –timeout <timeout>¶</p>
 <p>Set timeout in seconds for HTTP requests.</p>
 <p>–allowed-protocols <allowed-protocols>¶</p>
@@ -7378,7 +7383,7 @@ URLs.</p>
 <p>Do not follow HTTP redirects.</p>
 <p>–fail-on-http-errors¶</p>
 <p>Abort document rendering on any HTTP error.</p>
-<h4 id="about">About¶</h4>
+<h4 id="about">About</h4>
 <p>The Awesome Document Factory</p>
 <p>WeasyPrint is a smart solution helping web developers to create PDF
 documents. It turns simple HTML pages into gorgeous statistical reports,
@@ -7871,8 +7876,8 @@ method)</li>
 <p><a
 href="https://github.com/Kozea/WeasyPrint/edit/main/docs/support.rst">Edit
 this page</a></p>
-<h4 id="support-1">Support¶</h4>
-<h5 id="professional-support">Professional Support¶</h5>
+<h4 id="support-1">Support</h4>
+<h5 id="professional-support">Professional Support</h5>
 <p>You can improve your experience with CourtBouillon’s tools thanks to
 our professional support. You want bugs fixed as soon as possible? Your
 projects would highly benefit from some new features? You or your team
@@ -7884,7 +7889,7 @@ href="https://matrix.to/#/#CourtBouillon_community:gitter.im">chat</a>
 to get in touch and find the best way we can help you. We also propose
 all-in-one <a href="https://weasyprint.org/#packages">consulting
 packages</a> for a long-term, priority support.</p>
-<h5 id="sponsorship">Sponsorship¶</h5>
+<h5 id="sponsorship">Sponsorship</h5>
 <p>With <a href="https://opencollective.com/courtbouillon">donations and
 sponsorship</a>, you help make the projects better. Donations allow the
 CourtBouillon team to have more time dedicated to add new features, fix
@@ -7896,7 +7901,7 @@ bugs, and improve documentation.</p>
 <p><a
 href="https://github.com/Kozea/WeasyPrint/edit/main/docs/index.rst">Edit
 this page</a></p>
-<h4 id="weasyprint-1">WeasyPrint¶</h4>
+<h4 id="weasyprint-1">WeasyPrint</h4>
 <p>The Awesome Document Factory</p>
 <p>WeasyPrint is a smart solution helping web developers to create PDF
 documents. It turns simple HTML pages into gorgeous statistical reports,
@@ -8125,8 +8130,8 @@ Support</li>
 <p><a
 href="https://github.com/Kozea/WeasyPrint/edit/main/docs/first_steps.rst">Edit
 this page</a></p>
-<h4 id="first-steps-1">First Steps¶</h4>
-<h5 id="installation">Installation¶</h5>
+<h4 id="first-steps-1">First Steps</h4>
+<h5 id="installation">Installation</h5>
 <p>WeasyPrint 70.0 depends on:</p>
 <ul>
 <li><a href="https://www.python.org/">Python</a> ≥ 3.10.0</li>
@@ -8146,7 +8151,7 @@ this page</a></p>
 4.59.2 There are many ways to install WeasyPrint, depending on the
 system you use.</li>
 </ul>
-<h6 id="linux">Linux¶</h6>
+<h6 id="linux">Linux</h6>
 <p>The easiest way to install WeasyPrint on Linux is to use the package
 manager of your distribution. WeasyPrint is packaged for recent versions
 of <a
@@ -8175,7 +8180,7 @@ environment</a> using <a href="https://pip.pypa.io/">pip</a>:</p>
 source venv/bin/activate
 pip install weasyprint
 weasyprint --info</code></pre>
-<h6 id="alpine-3.17">Alpine ≥ 3.17¶</h6>
+<h6 id="alpine-3.17">Alpine ≥ 3.17</h6>
 <p>To install WeasyPrint using your distribution’s package:</p>
 <pre><code>apk add weasyprint</code></pre>
 <p>To install WeasyPrint inside a virtualenv using wheels (if possible),
@@ -8185,7 +8190,7 @@ you need the following packages:</p>
 need the following packages:</p>
 <pre><code>apk add py3-pip so:libgobject-2.0.so.0 so:libpango-1.0.so.0 so:libharfbuzz.so.0 so:libharfbuzz-subset.so.0 so:libfontconfig.so.1 so:libpangoft2-1.0.so.0
 apk add gcc musl-dev python3-dev zlib-dev jpeg-dev openjpeg-dev libwebp-dev g++ libffi-dev</code></pre>
-<h6 id="archlinux">Archlinux¶</h6>
+<h6 id="archlinux">Archlinux</h6>
 <p>To install WeasyPrint using your distribution’s package:</p>
 <pre><code>pacman -S python-weasyprint</code></pre>
 <p>To install WeasyPrint inside a virtualenv using wheels (if possible),
@@ -8194,7 +8199,7 @@ you need the following packages:</p>
 <p>To install WeasyPrint inside a virtualenv without using wheels, you
 need the following packages:</p>
 <pre><code>pacman -S python-pip pango gcc libjpeg-turbo openjpeg2</code></pre>
-<h6 id="debian-11">Debian ≥ 11¶</h6>
+<h6 id="debian-11">Debian ≥ 11</h6>
 <p>To install WeasyPrint using your distribution’s package:</p>
 <pre><code>apt install weasyprint</code></pre>
 <p>To install WeasyPrint inside a virtualenv using wheels (if possible),
@@ -8203,7 +8208,7 @@ you need the following packages:</p>
 <p>To install WeasyPrint inside a virtualenv without using wheels, you
 need the following packages:</p>
 <pre><code>apt install python3-pip libpango-1.0-0 libpangoft2-1.0-0 libharfbuzz-subset0 libjpeg-dev libopenjp2-7-dev libffi-dev</code></pre>
-<h6 id="fedora-39">Fedora ≥ 39¶</h6>
+<h6 id="fedora-39">Fedora ≥ 39</h6>
 <p>To install WeasyPrint using your distribution’s package:</p>
 <pre><code>dnf install weasyprint</code></pre>
 <p>To install WeasyPrint inside a virtualenv using wheels (if possible),
@@ -8212,7 +8217,7 @@ you need the following packages:</p>
 <p>To install WeasyPrint inside a virtualenv without using wheels, you
 need the following packages:</p>
 <pre><code>dnf install python3-pip pango gcc python3-devel gcc-c++ zlib-devel libjpeg-devel openjpeg2-devel libffi-devel harfbuzz-vector</code></pre>
-<h6 id="ubuntu-20.04">Ubuntu ≥ 20.04¶</h6>
+<h6 id="ubuntu-20.04">Ubuntu ≥ 20.04</h6>
 <p>To install WeasyPrint using your distribution’s package:</p>
 <pre><code>apt install weasyprint</code></pre>
 <p>To install WeasyPrint inside a virtualenv using wheels (if possible),
@@ -8221,11 +8226,11 @@ you need the following packages:</p>
 <p>To install WeasyPrint inside a virtualenv without using wheels, you
 need the following packages:</p>
 <pre><code>apt install python3-pip libpango-1.0-0 libharfbuzz0b libpangoft2-1.0-0 libharfbuzz-subset0 libffi-dev libjpeg-dev libopenjp2-7-dev</code></pre>
-<h6 id="macos">macOS¶</h6>
+<h6 id="macos">macOS</h6>
 <p>The easiest way to install WeasyPrint on macOS is to use <a
 href="https://brew.sh/">Homebrew</a>:</p>
 <pre><code>brew install weasyprint</code></pre>
-<h6 id="windows">Windows¶</h6>
+<h6 id="windows">Windows</h6>
 <p>To use WeasyPrint on Windows, the easiest way is to use the <a
 href="https://github.com/Kozea/WeasyPrint/releases">executable</a> of
 the latest release.</p>
@@ -8258,11 +8263,11 @@ environment</a> using <a href="https://pip.pypa.io/">pip</a>:</p>
 <p>python -m venv venv venv.bat python -m pip install weasyprint python
 -m weasyprint –info</p></li>
 </ul>
-<h6 id="other-solutions">Other Solutions¶</h6>
+<h6 id="other-solutions">Other Solutions</h6>
 <p>Other solutions are available to install WeasyPrint. These solutions
 are not tested but they are known to work for some use cases on specific
 platforms.</p>
-<h6 id="macports">Macports¶</h6>
+<h6 id="macports">Macports</h6>
 <p>On macOS, you can install WeasyPrint’s dependencies with <a
 href="https://www.macports.org/">Macports</a>:</p>
 <pre><code>sudo port install py-pip pango libffi</code></pre>
@@ -8273,36 +8278,36 @@ environment</a> using <a href="https://pip.pypa.io/">pip</a>:</p>
 source venv/bin/activate
 pip install weasyprint
 weasyprint --info</code></pre>
-<h6 id="conda">Conda¶</h6>
+<h6 id="conda">Conda</h6>
 <p>On Linux and macOS, WeasyPrint is available on <a
 href="https://docs.conda.io/projects/conda/en/latest/">Conda</a>, with
 <a href="https://anaconda.org/conda-forge/weasyprint">a WeasyPrint
 package on Conda Forge</a>.</p>
-<h6 id="wsl">WSL¶</h6>
+<h6 id="wsl">WSL</h6>
 <p>On Windows, you can also use <a
 href="https://docs.microsoft.com/en-us/windows/wsl/">WSL</a> and install
 WeasyPrint the same way it has to be installed on Linux.</p>
-<h6 id="net-wrapper">.NET Wrapper¶</h6>
+<h6 id="net-wrapper">.NET Wrapper</h6>
 <p>On Windows, Bader Albarrak maintains <a
 href="https://github.com/balbarak/WeasyPrint-netcore">a .NET
 wrapper</a>.</p>
-<h6 id="aws">AWS¶</h6>
+<h6 id="aws">AWS</h6>
 <p>Kotify maintains <a
 href="https://github.com/kotify/cloud-print-utils">an AWS Lambda
 layer</a>, see issue <a
 href="https://github.com/Kozea/WeasyPrint/issues/1003">#1003</a> for
 more information.</p>
-<h6 id="docker">Docker¶</h6>
+<h6 id="docker">Docker</h6>
 <p>Luca Vercelli maintains <a
 href="https://github.com/luca-vercelli/WeasyPrint-docker-images/">Docker
 images</a>.</p>
-<h6 id="troubleshooting">Troubleshooting¶</h6>
+<h6 id="troubleshooting">Troubleshooting</h6>
 <p>Most of the installation problems have already been met, and some <a
 href="https://github.com/Kozea/WeasyPrint/issues">issues on GitHub</a>
 could help you to solve them. If the solutions here don’t solve your
 problem, please open a new issue (and don’t add comments to closed
 issues).</p>
-<h6 id="missing-library">Missing Library¶</h6>
+<h6 id="missing-library">Missing Library</h6>
 <p>On Windows or macOS, most of the problems come from unreachable
 libraries. If you get an error like
 <code>cannot load library 'xxx': error xxx</code>, it means that
@@ -8317,13 +8322,13 @@ environment variable:</p>
 <p>Of course, check that the folders you set actually contain the
 <code>.dll</code> (on Windows) or <code>.dylib</code> (on macOS) files
 WeasyPrint requires.</p>
-<h6 id="missing-fonts">Missing Fonts¶</h6>
+<h6 id="missing-fonts">Missing Fonts</h6>
 <p>If no character is drawn in the generated PDF, or if you get squares
 instead of letters, you have to install fonts and make them available to
 WeasyPrint. Following the standard way to install fonts on your system
 should be enough. You can also use <code>@font-face</code> rules to
 explicitly reference fonts using URLs.</p>
-<h5 id="command-line">Command-Line¶</h5>
+<h5 id="command-line">Command-Line</h5>
 <p>Using the WeasyPrint command line interface can be as simple as
 this:</p>
 <pre><code>weasyprint [weasyprint.org](https://weasyprint.org) /tmp/weasyprint-website.pdf</code></pre>
@@ -8338,11 +8343,11 @@ bash or zsh, you can use the shell’s redirection instead:</p>
 <p>If you have many documents to convert you may prefer using the Python
 API in long-lived processes to avoid paying the start-up costs every
 time.</p>
-<h5 id="python-library">Python Library¶</h5>
+<h5 id="python-library">Python Library</h5>
 <p>Attention</p>
 <p>Using WeasyPrint with untrusted HTML or untrusted CSS may lead to
 various security problems.</p>
-<h6 id="quickstart">Quickstart¶</h6>
+<h6 id="quickstart">Quickstart</h6>
 <p>The Python version of the above example goes like this:</p>
 <pre><code>from weasyprint import HTML
 HTML(&#39;[weasyprint.org](https://weasyprint.org/)&#39;).write_pdf(&#39;/tmp/weasyprint-website.pdf&#39;)</code></pre>
@@ -8351,7 +8356,7 @@ HTML(&#39;[weasyprint.org](https://weasyprint.org/)&#39;).write_pdf(&#39;/tmp/we
 HTML(&#39;[weasyprint.org](https://weasyprint.org/)&#39;).write_pdf(&#39;/tmp/weasyprint-website.pdf&#39;,
     stylesheets=[CSS(string=&#39;body { font-family: serif !important }&#39;)])</code></pre>
 <h6 id="instantiating-html-and-css-objects">Instantiating HTML and CSS
-Objects¶</h6>
+Objects</h6>
 <p>If you have a file name, an absolute URL or a readable <a
 href="https://docs.python.org/3/glossary.html#term-file-object">file
 object</a>, you can just pass it to <code>HTML</code> or <code>CSS</code> to create
@@ -8393,7 +8398,7 @@ css = CSS(string=&#39;&#39;&#39;
 html.write_pdf(
     &#39;/tmp/example.pdf&#39;, stylesheets=[css],
     font_config=font_config)</code></pre>
-<h6 id="rendering-to-a-single-file">Rendering to a Single File¶</h6>
+<h6 id="rendering-to-a-single-file">Rendering to a Single File</h6>
 <p>Once you have a <code>HTML</code> object,
 call its <code>HTML.write_pdf()</code>
 method to get the rendered document in a single PDF file.</p>
@@ -8402,7 +8407,7 @@ you pass a file name or a writable <a
 href="https://docs.python.org/3/glossary.html#term-file-object">file
 object</a>, they will write there directly instead. (Warning: with a
 filename, these methods will overwrite existing files silently.)</p>
-<h6 id="rendering-individual-pages">Rendering Individual Pages¶</h6>
+<h6 id="rendering-individual-pages">Rendering Individual Pages</h6>
 <p>If you want more than a single PDF, the <code>HTML.render()</code>
 method gives you a <code>document.Document</code>
 object with access to individual <code>document.Page</code>
@@ -8433,7 +8438,7 @@ def print_outline(bookmarks, indent=0):
             &#39; &#39; * indent, i, bookmark.label.lstrip(&#39;0123456789. &#39;), page))
         print_outline(bookmark.children, indent + 2)
 print_outline(document.make_bookmark_tree())</code></pre>
-<h6 id="url-fetchers">URL Fetchers¶</h6>
+<h6 id="url-fetchers">URL Fetchers</h6>
 <p>WeasyPrint goes through a URL fetcher to fetch external resources
 such as images or CSS stylesheets. The default fetcher can natively open
 file and HTTP URLs, but the HTTP client does not support advanced
@@ -8493,7 +8498,7 @@ instead of a network call for static and media files.</p>
 <p>If a <code>file_obj</code> is given, the resource will be closed
 automatically by the function internally used by WeasyPrint to retrieve
 data.</p>
-<h5 id="security">Security¶</h5>
+<h5 id="security">Security</h5>
 <p>This section has been added thanks to the very useful reports and
 advice from Raz Becker.</p>
 <p>When used with untrusted HTML or untrusted CSS, WeasyPrint can meet
@@ -8505,7 +8510,7 @@ follow basic security rules with WeasyPrint: don’t launch the service as
 root, launch it as a user with limited access to filesystem, network and
 memory. Using a container can also be a simple way to limit the
 possibilities given to an attacker in case of security breach.</p>
-<h6 id="long-renderings">Long Renderings¶</h6>
+<h6 id="long-renderings">Long Renderings</h6>
 <p>WeasyPrint is pretty slow and can take a long time to render long
 documents or specially crafted HTML pages.</p>
 <p>When WeasyPrint used on a server with HTML or CSS files from
@@ -8527,7 +8532,7 @@ if no better option is available,</li>
 <li>truncate and sanitize HTML and CSS input to avoid very long
 documents and access to external URLs.</li>
 </ul>
-<h6 id="infinite-requests">Infinite Requests¶</h6>
+<h6 id="infinite-requests">Infinite Requests</h6>
 <p>WeasyPrint can reach files on the network, for example using
 <code>https://</code> URIs. For various reasons, HTTP requests may take
 a long time and lead to problems similar to Long Renderings.</p>
@@ -8541,7 +8546,7 @@ should:</p>
 <li>use a custom URL fetcher,</li>
 <li>follow solutions listed in Long Renderings.</li>
 </ul>
-<h6 id="infinite-loops">Infinite Loops¶</h6>
+<h6 id="infinite-loops">Infinite Loops</h6>
 <p>WeasyPrint has been hit by a large number of bugs, including infinite
 loops. Specially crafted HTML and CSS files can quite easily lead to
 infinite loops and infinite rendering times.</p>
@@ -8550,7 +8555,7 @@ from untrusted users, you should:</p>
 <ul>
 <li>follow solutions listed in Long Renderings.</li>
 </ul>
-<h6 id="huge-values">Huge Values¶</h6>
+<h6 id="huge-values">Huge Values</h6>
 <p>WeasyPrint doesn’t restrict integer and float values used in CSS.
 Using huge values for some properties (page sizes, font sizes, block
 sizes) can lead to various problems, including infinite rendering times,
@@ -8564,7 +8569,7 @@ from untrusted users, you should:</p>
 <ul>
 <li>follow solutions listed in Long Renderings.</li>
 </ul>
-<h6 id="access-to-local-files">Access to Local Files¶</h6>
+<h6 id="access-to-local-files">Access to Local Files</h6>
 <p>As any web renderer, WeasyPrint can reach files on the local
 filesystem using <code>file://</code> URIs. These files can be shown in
 <code>img</code> or <code>embed</code> tags for example.</p>
@@ -8583,7 +8588,7 @@ solutions,</li>
 URLs or filters access depending on given paths.</li>
 <li>follow solutions listed in Long Renderings.</li>
 </ul>
-<h6 id="attachments">Attachments¶</h6>
+<h6 id="attachments">Attachments</h6>
 <p>WeasyPrint offers different ways to add attachments into the PDFs
 it generates. All the files that WeasyPrint can reach, both local and
 distant, can be included and will be available to PDF readers.</p>
@@ -8602,7 +8607,7 @@ solutions,</li>
 <li>use a custom URL fetcher that filters access depending on given
 paths or giver protocols.</li>
 </ul>
-<h6 id="system-information-leaks">System Information Leaks¶</h6>
+<h6 id="system-information-leaks">System Information Leaks</h6>
 <p>WeasyPrint relies on many libraries that can leak hardware and
 software information. Even when this information looks useless, it can
 be used by attackers to exploit other security breaches.</p>
@@ -8616,7 +8621,7 @@ time used to render documents),</li>
 <li>Python, Pango and other libraries versions (implementation details
 lead to different renderings).</li>
 </ul>
-<h6 id="svg-images">SVG Images¶</h6>
+<h6 id="svg-images">SVG Images</h6>
 <p>Rendering SVG images more or less suffers from the same problems as
 the ones listed here for WeasyPrint.</p>
 <p>Security advices apply for untrusted SVG files as they apply for
