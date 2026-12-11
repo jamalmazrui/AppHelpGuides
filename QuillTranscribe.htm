@@ -1,0 +1,3417 @@
+﻿<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US" xml:lang="en-US">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>QUILL Transcribe help</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      color: light-dark(#1a1a1a, #fdfdfd);
+      background-color: #fdfdfd;
+      background-color: light-dark(#fdfdfd, #1a1a1a);
+      color-scheme: light dark;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a, a:visited {
+      color: inherit;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid;
+      border-color: #e6e6e6;
+      border-color: light-dark(#e6e6e6, #4c4c4c);
+      color: #606060;
+      color: light-dark(#606060, #b6b6b6);
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid currentColor;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
+    }
+    th {
+      border-top: 1px solid currentColor;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+</head>
+<body>
+<nav id="TOC" role="doc-toc" aria-label="Contents">
+<ul>
+<li><a href="#quill-transcribe-help"
+id="toc-quill-transcribe-help">QUILL Transcribe help</a>
+<ul>
+<li><a href="#contents" id="toc-contents">Contents</a></li>
+<li><a href="#release-notes-and-changes"
+id="toc-release-notes-and-changes">Release notes and changes</a></li>
+<li><a href="#user-guide" id="toc-user-guide">User guide</a></li>
+<li><a href="#miscellaneous"
+id="toc-miscellaneous">Miscellaneous</a></li>
+</ul></li>
+</ul>
+</nav>
+<main>
+<h1 id="quill-transcribe-help">QUILL Transcribe help</h1>
+<p>This guide holds Community Access’s own help for QUILL Transcribe,
+its Windows app that types what you say into the program you are using,
+gathered from quillforall.org in December 2026: the user guide, the
+tutorials, the release notes and the changelog. Its sibling guides cover
+the rest of the QUILL family from the same publisher: QUILL, QUILL Cast,
+Quill Converter, Quill Inkwell, QUILL Lite, QUILL Media Player, Quill
+Radio, QUILL Scan, QUILL Studio, QUILL Transcribe and Quill Weather.</p>
+<p>The help text belongs to its publisher and is gathered here unchanged
+for accessible reading. This guide’s own arrangement and wording are
+available under <a
+href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA
+4.0</a>.</p>
+<h2 id="contents">Contents</h2>
+<ul>
+<li>Release notes and changes
+<ul>
+<li><a href="#quill-transcribe-1.0-release-notes">QUILL Transcribe 1.0
+Release Notes</a></li>
+<li><a href="#quill-transcribe-changelog">QUILL Transcribe
+Changelog</a></li>
+</ul></li>
+<li>User guide
+<ul>
+<li><a href="#quill-transcribe-user-guide">QUILL Transcribe User
+Guide</a></li>
+<li><a
+href="#quill-transcribe-user-guide-ai-choose-your-ai-and-ask">QUILL
+Transcribe User Guide: AI: Choose Your AI and Ask</a></li>
+<li><a
+href="#quill-transcribe-user-guide-commands-while-dictating-into-other-programs">QUILL
+Transcribe User Guide: Commands while dictating into other
+programs</a></li>
+<li><a
+href="#quill-transcribe-user-guide-dictate-here-from-quill-cast-and-quill-radio">QUILL
+Transcribe User Guide: Dictate Here from Quill Cast and Quill
+Radio</a></li>
+<li><a href="#quill-transcribe-user-guide-dictating">QUILL Transcribe
+User Guide: Dictating</a></li>
+<li><a href="#quill-transcribe-user-guide-getting-started">QUILL
+Transcribe User Guide: Getting started</a></li>
+<li><a href="#quill-transcribe-user-guide-keyboard-shortcuts">QUILL
+Transcribe User Guide: Keyboard shortcuts</a></li>
+<li><a href="#quill-transcribe-user-guide-licences-and-notices">QUILL
+Transcribe User Guide: Licences and notices</a></li>
+<li><a href="#quill-transcribe-user-guide-models">QUILL Transcribe User
+Guide: Models</a></li>
+<li><a
+href="#quill-transcribe-user-guide-one-microphone-quill-quill-lite-and-quill-transcribe">QUILL
+Transcribe User Guide: One microphone: QUILL, QUILL Lite and QUILL
+Transcribe</a></li>
+<li><a href="#quill-transcribe-user-guide-practice-and-lessons">QUILL
+Transcribe User Guide: Practice and lessons</a></li>
+<li><a href="#quill-transcribe-user-guide-privacy">QUILL Transcribe User
+Guide: Privacy</a></li>
+<li><a
+href="#quill-transcribe-user-guide-profiles-the-kind-of-writing-you-are-doing">QUILL
+Transcribe User Guide: Profiles: the kind of writing you are
+doing</a></li>
+<li><a
+href="#quill-transcribe-user-guide-programs-it-has-been-tested-with">QUILL
+Transcribe User Guide: Programs it has been tested with</a></li>
+<li><a
+href="#quill-transcribe-user-guide-quill-inkwell-and-quill-transcribe">QUILL
+Transcribe User Guide: Quill Inkwell and QUILL Transcribe</a></li>
+<li><a
+href="#quill-transcribe-user-guide-review-before-it-is-typed">QUILL
+Transcribe User Guide: Review before it is typed</a></li>
+<li><a href="#quill-transcribe-user-guide-safe-mode">QUILL Transcribe
+User Guide: Safe Mode</a></li>
+<li><a href="#quill-transcribe-user-guide-settings">QUILL Transcribe
+User Guide: Settings</a></li>
+<li><a
+href="#quill-transcribe-user-guide-the-other-quillville-apps">QUILL
+Transcribe User Guide: The other QuillVille apps</a></li>
+<li><a
+href="#quill-transcribe-user-guide-transcribing-a-recording">QUILL
+Transcribe User Guide: Transcribing a recording</a></li>
+<li><a
+href="#quill-transcribe-user-guide-updates-and-release-channels">QUILL
+Transcribe User Guide: Updates and release channels</a></li>
+<li><a href="#quill-transcribe-user-guide-what-it-promises">QUILL
+Transcribe User Guide: What it promises</a></li>
+<li><a href="#quill-transcribe-user-guide-whats-new">QUILL Transcribe
+User Guide: What’s New</a></li>
+<li><a
+href="#quill-transcribe-user-guide-when-the-focus-moves-paused-not-lost">QUILL
+Transcribe User Guide: When the focus moves: paused, not lost</a></li>
+<li><a href="#quill-transcribe-user-guide-where-it-will-not-type">QUILL
+Transcribe User Guide: Where it will not type</a></li>
+<li><a
+href="#quill-transcribe-user-guide-where-quill-transcribes-own-sounds-play">QUILL
+Transcribe User Guide: Where QUILL Transcribe’s own sounds play</a></li>
+</ul></li>
+<li>Miscellaneous
+<ul>
+<li><a href="#quill-transcribe-tutorials">QUILL Transcribe
+Tutorials</a></li>
+</ul></li>
+</ul>
+<h2 id="release-notes-and-changes">Release notes and changes</h2>
+<h3 id="quill-transcribe-1.0-release-notes">QUILL Transcribe 1.0 Release
+Notes</h3>
+<h4
+id="quill-transcribe-1.0-release-notes-quill-transcribe-1.0-release-notes">QUILL
+Transcribe 1.0 Release Notes</h4>
+<p>Version 1.0.0, the beta, November 2026. Help &gt; About shows the
+exact build you have.</p>
+<p>Imagine dictating straight into your email, a web form, a chat window
+or a spreadsheet cell, with the same speech models you know from QUILL
+and QUILL Lite, and never once copying and pasting. That is QUILL
+Transcribe. It sits in your tray, and when you press your key in any
+field, in any program, what you say is typed right there.</p>
+<p>Here are the moments we think you’ll love. Each has its own part
+further down.</p>
+<h5 id="talk-anywhere">Talk anywhere</h5>
+<p>Put the cursor where you want to write, press Alt+Shift+Backslash,
+and speak. Each phrase is typed when you pause. Press the key again, or
+say “stop dictation”, to stop. Prefer to hold the key while you talk, or
+to say “Quill dictate” to start? Turn either on in More Dictation
+Settings.</p>
+<h5 id="it-never-talks-over-your-screen-reader">It never talks over your
+screen reader</h5>
+<p>A phrase arrives faster than a screen reader can echo it, so you
+would hear “period” after every sentence. QUILL Transcribe quietly
+hushes the echo, so what you hear is your own words, or a soft tone,
+never a stream of punctuation.</p>
+<h5 id="your-words-never-land-in-the-wrong-place">Your words never land
+in the wrong place</h5>
+<p>Move to another program mid-sentence, and QUILL Transcribe stops
+typing and tells you. What you say next is held, not typed anywhere,
+until you choose Resume, Resume in This Field, or Discard.</p>
+<h5 id="fix-it-by-voice-even-in-other-programs">Fix it by voice, even in
+other programs</h5>
+<p>Say “QUILL” before a command and it is never typed: “QUILL scratch
+that”, “replace Tuesday with Wednesday”, “delete last sentence”. They
+work in other programs, on the words QUILL Transcribe typed itself.
+“QUILL review that” (Shift+F4) lets you hear a phrase before it goes
+in.</p>
+<h5 id="the-right-model-chosen-for-you">The right model, chosen for
+you</h5>
+<p>The built-in Moonshine works the moment you install, with no
+internet. Recommended for this computer names the model that suits your
+computer, from our own tests on real voices: on a typical 8 GB computer,
+NVIDIA Parakeet gets about half as many words wrong in English, and a
+fraction as many in Spanish. One button switches to it.</p>
+<h5 id="recordings-too">Recordings, too</h5>
+<p>Transcribe a Recording turns an audio or video file into text in the
+background, and can even translate Spanish into English.</p>
+<h5 id="learn-it-in-minutes">Learn it in minutes</h5>
+<p>Practice Dictation (Ctrl+Shift+P) has its own field and a recognition
+test, and Help &gt; Tutorials (Ctrl+Alt+F1) has five short lessons.</p>
+<p>Your speech stays on your computer unless you choose an internet
+model yourself.</p>
+<h5 id="what-is-in-1.0">What is in 1.0</h5>
+<h6 id="dictation-into-any-program">Dictation into any program</h6>
+<p>Put the cursor where you want to write, press your start and stop
+key, and speak. Each phrase is typed when you pause. Press the key
+again, or say “stop dictation”, to stop.</p>
+<p>The start and stop key is Alt+Shift+Backslash unless you change it.
+To change it, choose File &gt; Start and Stop Key… (Ctrl+Alt+Shift+D):
+type the key, or press Record Key… and press it. If you empty the box,
+the tray menu starts and stops dictation instead: choose Start
+Dictation, switch to the field you want, and dictation starts there.</p>
+<h6 id="quiet-with-your-screen-reader">Quiet with your screen
+reader</h6>
+<p>Your screen reader echoes what is typed, and because a phrase arrives
+faster than it can speak, you would hear only the last character:
+“period” after every sentence. When your phrase feedback is a tone or
+nothing, QUILL Transcribe presses Ctrl on its own straight after the
+words, which every screen reader takes as “stop talking”. When you have
+chosen to hear phrases read back, you hear everything, punctuation
+included.</p>
+<h6 id="paused-never-misplaced">Paused, never misplaced</h6>
+<p>If you move to another field or program while dictating, QUILL
+Transcribe stops typing and tells you. What you say next is held, not
+typed anywhere. Go back and choose Resume to have it typed where you
+started, choose Resume in This Field to write where you are now, or
+discard it.</p>
+<h6 id="the-model-you-chose">The model you chose</h6>
+<p>The built-in Moonshine is chosen for you and works with nothing
+downloaded and no internet; the built-in Whisper is there too, and both
+know Spanish (Moonshine through Whisper’s multilingual model). Choose
+Model (Ctrl+M) shows every model with what matters: whether it runs on
+your computer or sends your speech over the internet, its tier
+(Lightweight, Balanced or High accuracy), which languages it knows, and
+whether it is downloaded. Recommended for this computer names the model
+that suits your computer, and why, from our tests with real recordings.
+Ten larger models, from 141 MB to 1.8 GB, download from the Model
+Library (Ctrl+L) only when you ask.</p>
+<p>The one you choose is the one that runs. If it cannot run, you are
+told, and nothing else is quietly used instead. Use the Built-in Model
+This Time (Ctrl+B) is there when you want to keep going anyway.</p>
+<h6 id="your-own-account-if-you-want-it">Your own account, if you want
+it</h6>
+<p>OpenAI, with your own key, and twelve speech companies, from
+Microsoft Azure to IBM Watson, can do the listening instead. Set them up
+in Dictation Settings (Speech Providers…); keys go to Windows Credential
+Manager. Nothing is sent until you say yes, and No is the default.
+Choose Model does not list the providers yet: choose them in Dictation
+Settings.</p>
+<h6 id="set-up-in-one-page">Set up in one page</h6>
+<p>The first time it opens, QUILL Transcribe asks for a microphone, with
+a quick test, a model, a key if you want one, and whether to start with
+Windows. Skip changes nothing.</p>
+<h6 id="recordings-too-1">Recordings too</h6>
+<p>Transcribe a Recording turns an audio or video file into text in the
+background. Review the transcript, then copy it, save it, or open it in
+QUILL.</p>
+<h6 id="with-quill-inkwell">With Quill Inkwell</h6>
+<p>Only one program dictates at a time. While QUILL Transcribe runs,
+Inkwell’s Dictate Anywhere key is passed to it. The first time it runs,
+QUILL Transcribe brings over the settings and key you chose for Dictate
+Anywhere in Inkwell.</p>
+<h6 id="dictate-here-in-quill-cast-and-quill-radio">Dictate Here in
+Quill Cast and Quill Radio</h6>
+<p>Quill Cast and Quill Radio have no speech engine of their own. Their
+Edit &gt; Dictate Here (Ctrl+F11) asks QUILL Transcribe to dictate into
+the box you are in, starting it in the tray if it is not running.</p>
+<h5 id="if-you-tried-a-test-build">If you tried a test build</h5>
+<p>Everything in QUILL Transcribe is new, but if you tried a test build,
+these are the things that arrived since. The full list, grouped by area,
+is in the changelog (<code>CHANGELOG</code> in the docs folder); each
+part of the user guide named here explains one in full.</p>
+<p>Starting and stopping. The start and stop key is Alt+Shift+Backslash
+from the start, chosen in File &gt; Start and Stop Key…
+(Ctrl+Alt+Shift+D), and every key box has Record Key. Hold the key to
+talk, or say the wake phrase “Quill dictate” (both off until you turn
+them on). Three more keys you can choose ask for Dictation Status,
+resume, or discard held words from the program you are in. A list of
+programs dictation never types into is in More Dictation Settings
+(Alt+N).</p>
+<p>What you hear. Your screen reader no longer says “c” or “period”
+after each phrase. A soft tick plays while a slow phrase is worked on.
+The words heard so far appear on a braille display, and Dictation Status
+(Alt+F9) says what dictation is doing in one sentence. Emoji are typed
+whole.</p>
+<p>Commands and correcting. Say “QUILL” before a command so it is never
+typed (“QUILL scratch that”), or choose Next Phrase Is a Dictation
+Command on the Dictation menu (Alt+D, then M) and say it. Spell an
+address across pauses, say a Markdown link, and insert snippets,
+abbreviations and clips by voice. “Correct that”, “replace Tuesday with
+Wednesday” and “delete last sentence” work in other programs on the
+words QUILL Transcribe typed itself. Dictation profiles (Ctrl+Shift+F),
+a dictation style, and “QUILL review that” (Shift+F4) are there when you
+want them. See “Commands while dictating into other programs”.</p>
+<p>Your words and settings. Your dictation settings can be shared with
+QUILL, QUILL Lite and Quill Inkwell (Alt+Q in More Dictation Settings).
+My Words and Phrases (Alt+Shift+F10) imports and exports. Recent Phrases
+(Shift+F11) keeps what could not be typed until you type or discard it,
+and a dictation history is kept only if you turn it on.</p>
+<p>Models. Recommended for this computer says which model suits your
+computer and why, every model has a tier, and twelve speech providers
+can be used with your own account. See “Models”.</p>
+<p>Advice tested on real speech. The recommendation now rests on tests
+with recordings of real people, not a synthetic voice. For English on a
+computer with 8 GB of memory and four cores it names NVIDIA Parakeet
+Unified 0.6B, which got 3.2 percent of words wrong on audiobooks no
+model was trained on, against 6.5 for the built-in Moonshine. For
+Spanish on 8 GB it names NVIDIA Parakeet TDT 0.6B v3: 4.4 percent wrong,
+against 30.5 for the built-in Whisper. On 4 GB the built-in models are
+still the advice. Moonshine base no longer drops phrases longer than
+about eight and a half seconds, and no longer loses a word where a long
+phrase is cut: the pieces overlap by half a second. See “How we chose:
+tested on real speech”.</p>
+<p>A better Spanish model, said once. The first time you dictate in
+Spanish on a computer that can run Parakeet TDT v3 (in practice, 8 GB of
+memory and four cores), while your Spanish would go to the built-in
+Whisper, you hear one sentence. For example: “For Spanish, NVIDIA
+Parakeet TDT 0.6B v3 gets about 6 percent of words wrong, against 29 for
+the built-in model. It is a 670 MB download in the model list.” Nothing
+is downloaded or changed. You hear it once across every QuillVille
+program, and a computer with 4 GB hears nothing. See “Dictating in
+Spanish”.</p>
+<p>Switch to Recommended Model, and free the old one. The Model Library
+(Ctrl+L) has a new button, Switch to Recommended Model (Alt+H). It makes
+the recommended model your model and changes nothing else. If the model
+is not on this computer yet, nothing is downloaded: you are told, and
+taken to its row so you can download it first. When you move away from a
+downloaded model, in Choose Model or the Model Library, a question
+offers to delete the old one. For example: “Now using NVIDIA Parakeet
+Unified 0.6B. Delete Whisper medium to free 946 MB?” No is the default,
+and the question says that QUILL, QUILL Lite and QUILL Transcribe share
+its files. It is not asked while dictation is running. Remove now says
+how much space was freed. See “The recommendation” and “The Model
+Library”.</p>
+<p>Removed: five English-only models. Distil-Whisper small.en, Whisper
+small.en, Distil-Whisper medium.en, Whisper medium.en and Distil-Whisper
+large-v3 are no longer offered. Whisper base.en and every Whisper model
+without “.en” in its name stay. On real recordings, NVIDIA Parakeet
+Unified 0.6B got 3.2 percent of words wrong on the held-out audiobooks,
+against 3.6 to 6.3 for these five. It also ran faster on one processor
+thread, in the same or a smaller memory tier. If one of them was your
+model, it becomes Parakeet Unified if you have already downloaded it,
+and otherwise the built-in model. Nothing is downloaded, and you are
+told once, the next time dictation starts. The downloaded files are not
+deleted: they stay in
+<code>%LOCALAPPDATA%\QuillVille\Dictation\models</code> (in a portable
+copy, <code>data\dictation\models</code> inside the portable folder), in
+a folder named <code>whisper-small.en-int8</code>,
+<code>whisper-distil-small.en-int8</code>,
+<code>whisper-medium.en-int8</code>,
+<code>whisper-distil-medium.en-int8</code> or
+<code>whisper-distil-large-v3-int8</code>. Delete that folder to free
+the space. To use Parakeet Unified, open the Model Library (Ctrl+L),
+download it, and press Use for Dictation (Alt+U). See “Models removed in
+October 2026”.</p>
+<p>Practice. Practice Dictation (Ctrl+Shift+P) has a field of its own
+and a recognition test, and Help &gt; Tutorials… (Ctrl+Alt+F1) has five
+lessons. See “Practice and lessons”.</p>
+<p>Recordings and sounds. Transcribe a Recording can translate Spanish
+into English (Alt+E), and Review Transcript can type the transcript into
+a field (Alt+F). Options &gt; App Sounds Play On… (Ctrl+Shift+S) chooses
+where QUILL Transcribe’s sounds play, and Alt+Shift+M turns them off. In
+the window, Alt+W opens the Window menu and Discard Held Words is
+Alt+C.</p>
+<h6 id="in-the-last-test-build">In the last test build</h6>
+<p>Help &gt; What’s New (Ctrl+Shift+F1) opens QUILL Transcribe’s
+changelog in your browser, on the same key as in every standalone
+QuillVille app.</p>
+<p>Pinned to the taskbar, QUILL Transcribe opens as itself. Its
+shortcuts now carry its own taskbar identity, as Quill Radio’s have
+since 3.0.2, so pinning the running QUILL Transcribe pins its shortcut.
+An older pin that asks “Several QuillVille apps are installed” now opens
+the app you pick through its own launcher, with all of its settings. To
+replace an old pin, unpin it and pin QUILL Transcribe again after you
+update. Reported on QUILLVille for QUILL Lite; every QuillVille app has
+the fix.</p>
+<p>Sharp at any display scaling. QUILL Transcribe handles each monitor’s
+scaling itself, so its windows stay sharp at 125, 150 and 200 percent
+and on monitors with different scaling.</p>
+<h5 id="good-to-know">Good to know</h5>
+<ul>
+<li>QUILL Transcribe never reads what is already in the other
+program.</li>
+<li>It will not type into password fields, into programs running as
+administrator, into QUILL’s own windows, or into a program on your list
+of programs dictation never types into (More Dictation Settings, Alt+N),
+and it says why.</li>
+<li>Dictation speaks English or Spanish. In Spanish, commands stay in
+English for now.</li>
+<li>Nothing is recorded until you start, and recordings of your voice
+are never kept. Words that could not be typed are kept, sealed for your
+Windows account, until you write or discard them; a history of what you
+said is kept only if you turn it on.</li>
+<li>F1 on any window or control says what it is for, and Help &gt;
+What’s New (Ctrl+Shift+F1) opens the changelog in your browser.</li>
+<li>Stable, Beta or Dev: you choose. Help &gt; Release Channel… (Alt+H,
+L) sets which versions your copy is offered. Every copy starts on
+Stable; joining Beta saves a copy of your settings first, and you can
+come back.</li>
+</ul>
+<p>Questions and problems: Get Help from Support in the Help menu, or <a
+href="mailto:support@community-access.org">support@community-access.org</a>.</p>
+<h5 id="a-note-on-the-shared-runtimes-licence">A note on the shared
+runtime’s licence</h5>
+<p>Installed Transcribe uses the shared QuillVille Runtime, which
+includes PyMuPDF 1.28.2 under AGPL-3.0 through GLOW. Transcribe does not
+itself expose GLOW. The exact source of PyMuPDF, and of every other GPL
+part, is published with each release, and the portable package leaves it
+out.</p>
+<h3 id="quill-transcribe-changelog">QUILL Transcribe Changelog</h3>
+<h4 id="quill-transcribe-changelog-quill-transcribe-changelog">QUILL
+Transcribe Changelog</h4>
+<p>All notable changes to QUILL Transcribe are recorded here, newest
+first. The release notes (<code>release-notes-1.0.md</code>) tell the
+same story as a narrative; this file is the itemized list.</p>
+<h5 id="section">1.0.0 - 2026-11-01</h5>
+<h6 id="recording-transcriptions-survive-a-restart-2026-11-25">Recording
+transcriptions survive a restart (2026-11-25)</h6>
+<ul>
+<li>Ctrl+Shift+PageUp opens Transcriptions on This Computer. The stock,
+modeless list opens a finished transcript and can stop selected active
+work, retry a failed or stopped job, or forget a finished row.</li>
+<li>Recordings chosen together retain a named set. Closing QUILL
+Transcribe requeues the current job; local work resumes at the next
+start, and QUILL can carry it on from the shared QUILL data folder. A
+runner lock prevents both apps from transcribing the same
+recording.</li>
+<li>The durable queue contains paths and non-secret choices only. It
+does not contain transcript text, document content or an API key; Safe
+Mode leaves cloud work queued.</li>
+</ul>
+<h6 id="open-in-quill-says-so-2026-11-24">Open in QUILL says so
+(2026-11-24)</h6>
+<p>Review Transcript’s Open in QUILL said nothing when QUILL opened, and
+nothing when it could not. It now says “Opening the transcript in
+QUILL.” once, opens in QUILL Lite when QUILL is not installed, and with
+neither editor says so and points to Save As (FUX-02).</p>
+<p>Testing rebuild: 1.0.0 (build 3). The packages have not been
+published yet. QUILL Transcribe 1.0.0 is the first public release,
+planned for 1 November 2026; there was no earlier public version, so
+everything below is new in 1.0.0, including what the first test builds
+(builds 1 and 2) already did. Build 3 adds Help &gt; What’s New and
+keeps everything else. The changes are grouped by area; most say where
+in the user guide to read more.</p>
+<h6 id="setup-names-the-place-to-try-dictation-first-2026-11-24">Setup
+names the place to try dictation first (2026-11-24)</h6>
+<ul>
+<li>Finish and Skip in Set Up QUILL Transcribe now end with “Practice
+Dictation (Ctrl+Shift+P) types only into its own box, a safe place to
+begin.”, and Skip names Set Up’s key, Ctrl+Alt+S (FUX-09).</li>
+</ul>
+<h6
+id="dictation-settings-hear-the-feedback-choices-before-keeping-them-2026-11-24">Dictation
+Settings: hear the feedback choices before keeping them
+(2026-11-24)</h6>
+<p>Dictation Settings has a new button, Hear Start, Phrase and Stop,
+after “After each phrase is written, give me”, the start and stop
+sounds, and “Say Dictation on and Dictation off”. It plays what
+dictation will do with those three choices as they are in the window
+now, before you press OK: dictation starting, a phrase being written,
+and dictation stopping, a moment apart. Nothing is saved until OK, so
+Cancel keeps what you had. Press the button again, or Escape, to stop
+it; Escape then leaves the window open. If the app’s sounds are off, or
+every choice is silent, it says so in one sentence. The same window is
+Dictation Settings in QUILL, QUILL Lite, QUILL Transcribe and Quill
+Inkwell.</p>
+<h6 id="the-actual-result-said-once-2026-11-23">The actual result, said
+once (2026-11-23)</h6>
+<ul>
+<li>Activity… (Shift+F9) and Repeat Last Result (F9) are on the Help
+menu. Before, no menu carried them.</li>
+<li>Save As in Review Transcript says the file and its folder (“Saved
+meeting.txt in Documents.”) and keeps it in Activity (Shift+F9) with
+Open Folder; F9 says it again.</li>
+<li>Stopping a recording’s transcription says what is left: “Stopped
+transcribing meeting.mp3. No transcript was kept; transcribe it again to
+start over.”</li>
+</ul>
+<h6 id="a-setting-that-cannot-be-saved-is-said-2026-11-20">A setting
+that cannot be saved is said (2026-11-20)</h6>
+<ul>
+<li>A failed settings save is now reported once in Activity, with Retry
+and Open Folder, instead of a one-off sentence with no way to try again.
+Choosing a key no longer fails with an error when the save fails, and
+Dictation Settings says “Saved” only when it was.</li>
+</ul>
+<h6 id="f11-2026-11-08">F11 (2026-11-08)</h6>
+<ul>
+<li>Speak a Command is now Next Phrase Is a Dictation Command, with no
+key. In QUILL and QUILL Lite, F11 became the Command Key, which never
+touches dictation, so the window that matches their keys gives it up
+too.</li>
+</ul>
+<h6 id="ai-menu-2026-11-03">AI menu (2026-11-03)</h6>
+<ul>
+<li>One AI menu, the same in every app (2026-11-03). The AI menu now
+reads in four groups, in the same order in every QuillVille app: the
+ways to ask; what this app’s AI does; Which AI Am I Using and Choose
+Your AI; and Accounts and Usage, a submenu holding Use My Own AI Key,
+Use My ChatGPT Subscription, Usage and the Privacy Agreement (and, where
+the app has them, Connect or Sign Out and Web Searches Left). Every
+command keeps its key wherever it now sits.</li>
+<li>Your own key is not only OpenAI (2026-11-03). Before you have saved
+a key, Choose Your AI’s own-key row now names every service it can use:
+OpenAI, Google Gemini, Anthropic Claude, OpenRouter, Ollama Cloud, a
+service of your own, or Ollama on this computer, which is free and sends
+nothing. It used to say only OpenAI.</li>
+</ul>
+<h6 id="since-build-3-2026-10-31">Since build 3 (2026-10-31)</h6>
+<ul>
+<li>A second sound scheme: VS Code Signals (2026-11-02). QUILL
+Transcribe plays the QUILL family’s sound scheme, and there are now two:
+Ink, still the default, and VS Code Signals, the accessibility signal
+sounds from Visual Studio Code, used under the MIT licence. Choose in
+the Sound Scheme window of QUILL or QUILL Lite, or in QUILL’s setup
+wizard, and QUILL Transcribe plays it from the next time it starts.
+Anything it has no sound for stays quiet, or is spoken instead.</li>
+<li>Speakers, sections and summary (2026-11-01). Speakers, Sections and
+Summary… on the AI menu (Ctrl+F3) has GitHub Copilot or Codex read a
+transcript as text, name the speakers where the words make it clear, add
+headings, and finish with a summary and an action list. You read the
+whole result before it goes into Review Dictation, as one change Undo
+Change takes back. Only text goes; your voice never does. See “Speakers,
+sections and summary” in the user guide.</li>
+<li>Its own AI menu, and its own sign-in (2026-11-01). QUILL Transcribe
+has an AI menu: Choose Your AI (Ctrl+Shift+F8), Which AI Am I Using
+(Ctrl+F8; twice opens Choose Your AI), Ask (Ctrl+Shift+8), AI Usage and
+the account rows, and an AI line in its window. It signs in to ChatGPT
+as QUILL Transcribe and no longer uses QUILL’s sign-in; Review Dictation
+says so once, the first time it needs a plan you have not signed in to.
+Ask sends the transcript you last reviewed, or this session’s phrases,
+never your voice. Ctrl+1 to Ctrl+9 are the Window menu’s keys, so the AI
+keys are Quill Radio’s and QUILL Cast’s. See “AI: Choose Your AI and
+Ask” in the user guide.</li>
+<li>Shared-runtime licensing. Installed editions use the QuillVille
+Runtime, which includes PyMuPDF 1.28.2 under AGPL-3.0 through the shared
+GLOW dependency; Transcribe does not itself expose GLOW. Its exact
+source, and that of every other GPL, LGPL or AGPL part, is published
+with each release. Portable editions leave GLOW, and with it PyMuPDF,
+out. See Licences and Notices.</li>
+<li>Sharp text at any display scaling (2026-10-31). QUILL Transcribe now
+handles each monitor’s scaling itself instead of letting Windows stretch
+it, so text stays sharp at 125, 150 and 200 percent and on monitors with
+different scaling, and windows and list columns keep their proportions.
+Setting the environment variable <code>QUILL_DPI_UNAWARE</code> to
+<code>1</code> turns this off, for diagnosing a display problem
+(#1702).</li>
+<li>Pygments in the notices (2026-10-31). The shared runtime now bundles
+Pygments, which QUILL and QUILL Lite use to read code and web pages for
+spell check, so QUILL Transcribe’s third-party notices list it.</li>
+</ul>
+<h6 id="dictating-into-other-programs">Dictating into other
+programs</h6>
+<ul>
+<li>Start and stop dictation with a key you choose, from the tray menu,
+or from the window. No key is registered until you choose one.</li>
+<li>Words are typed into the field that had the focus when dictation
+started, and only that field.</li>
+<li>When the focus moves, dictation pauses and holds what you say.
+Resume writes the held words back where you started; Resume in This
+Field moves dictation to the field you are in, after the same checks as
+a new start; Discard Held Words throws them away.</li>
+<li>Starting from the tray or the window waits until you are back in
+another program, and gives up after 20 seconds.</li>
+<li>Password fields, programs running as administrator, and QUILL’s own
+windows are refused with a sentence that says why.</li>
+<li>A phrase Windows did not fully take is reported as possibly
+incomplete, never as written.</li>
+<li>The same commands, punctuation, spelling, capitals and spacing modes
+and word list as dictation in QUILL. Commands that need to read the
+other program’s text are refused politely.</li>
+<li>The start and stop key is Alt+Shift+Backslash from the start. Change
+it, or empty it so the tray menu starts dictation instead, with File
+&gt; Start and Stop Key… (Ctrl+Alt+Shift+D; Alt+F, then K). Every key
+box has Record Key: press the combination you want and it is written out
+for you; typing the key still works. When Windows says your key is
+taken, QUILL Transcribe now sends you to the File menu, where the row
+is, rather than the Dictation menu. User guide: “Keys”.</li>
+<li>Three more keys you can choose, each empty until you choose it in
+the File menu: the Dictation Status Key (Ctrl+Alt+Shift+A), the Resume
+Key (Ctrl+Alt+Shift+U) and the Discard Held Words Key
+(Ctrl+Alt+Shift+Y), so you can ask, resume or discard from the program
+you are working in.</li>
+<li>Hold the key to talk. With Hold the dictation key to talk checked in
+More Dictation Settings (Alt+H, off until you turn it on), hold your
+start and stop key while you speak; letting go stops dictation and keeps
+your last phrase. What you say while the key is down is typed when you
+let go, so nothing reaches the other program while Alt or Ctrl is held.
+A quick press still turns dictation on and off. It is the same setting
+as QUILL’s and QUILL Lite’s. User guide: “Holding the key to talk”.</li>
+<li>The wake phrase. With Listen for the wake phrase while dictation is
+off checked in Dictation Settings (off until you turn it on), say “Quill
+dictate” in the field you want and dictation starts there. While it
+waits, the State field and the tray say Listening for your wake phrase,
+and nothing it hears is written, kept or sent until it hears the phrase.
+It does not listen while QUILL Transcribe, QUILL or QUILL Lite, or a
+program on your never-type list, is in front. User guide: “Starting with
+your voice: the wake phrase”.</li>
+<li>Programs dictation never types into. A list you keep, in More
+Dictation Settings (Alt+N), that starts with the common password
+managers and the Windows sign-in prompts. Dictation and Insert Again
+refuse a listed program by name and type nothing; held words stay held.
+User guide: “Where it will not type”.</li>
+<li>Resume in This Field, from the window or the tray: choosing it again
+cancels the wait, and says your words are still held.</li>
+<li>Programs it has been tested with. A new section of the user guide
+lists Notepad, WordPad, Word, Outlook, Edge, Chrome, Firefox and Visual
+Studio Code, each marked supported, best effort, unsupported or
+untested, with the version and the day it was checked. So far every row
+says untested: a program that was not tried is never listed as
+unsupported.</li>
+</ul>
+<h6 id="what-you-hear-and-what-is-typed">What you hear, and what is
+typed</h6>
+<ul>
+<li>Quiet with your screen reader. Words are typed as the keys of your
+keyboard layout, so a screen reader no longer says “c” before or after
+each phrase. With phrase feedback set to a tone or to nothing, QUILL
+Transcribe presses Ctrl straight after the words, which every screen
+reader takes as “stop talking”, so you no longer hear “period” after
+every phrase. With the read-back on, you still hear everything. User
+guide: “What you hear”.</li>
+<li>Saying the same phrase twice writes it twice. It was taken for the
+screen reader’s echo and dropped.</li>
+<li>A tick while a phrase is worked on. With a large model there can be
+seconds between your pause and the text. When a phrase takes more than a
+second, a soft tick plays once a second until it arrives; the first time
+in a session that one takes four seconds, you hear “Still working on
+that phrase.” On by default here; turn it off in More Dictation
+Settings, Tick while a phrase is being worked on. With What you hear
+after each phrase set to words only there is no tick, only the sentence;
+set to nothing, there is neither.</li>
+<li>A calmer spoken preview. With Show it, and say new words quietly
+chosen for the words heard so far, each word is said once, when the
+model has settled on it.</li>
+<li>Dictation on your braille display. While you work in the other
+program, the words heard so far (“Hearing: …”) and the changes that are
+shown but not said (Command mode, Waiting for a command, Listening for
+your wake phrase) appear on a braille display, without being
+spoken.</li>
+<li>Dictation Status (Alt+F9 in the Dictation menu, as in QUILL and
+QUILL Lite): one sentence with what dictation is doing, the program it
+is writing into, the model, and how many phrases are held. “Speech goes
+to OpenAI.” (or the speech provider’s name) ends the state line while an
+online engine has your speech.</li>
+<li>Emoji arrive whole. An emoji, or any character beyond the first
+65,536 in Unicode such as a rarer Chinese character, is typed as one
+character. A plain edit box such as the Run box (Windows+R) used to
+receive half of it and show a box or nothing. For example, if a word in
+My Words is replaced with a thumbs-up emoji, saying that word in the Run
+box now types the thumbs-up. Limit: a program whose font has no picture
+for an emoji still shows a box, though your screen reader reads it by
+name.</li>
+</ul>
+<h6 id="commands-spelling-and-correcting">Commands, spelling and
+correcting</h6>
+<ul>
+<li>The command word: “QUILL scratch that”. A command starts with QUILL,
+and whatever follows QUILL is never typed into the other program. Said
+on its own, “scratch that” is typed as words (strict mode, on in QUILL
+Transcribe; “stop dictation” always works). If what follows QUILL is not
+a command you hear “Not a command”, and “QUILL type that” types it.
+“QUILL command mode” takes commands without the word until “dictation
+mode” or eight seconds with none. Choices in More Dictation Settings:
+the command word (Alt+C), strict mode (Alt+E) and the seconds (Alt+D).
+User guide: “The command word”.</li>
+<li>Command Key and Speak a Command. An optional system-wide key, empty
+until you choose it in setup or in File &gt; Command Key…
+(Ctrl+Alt+Shift+K): press it in the field and the next thing you say is
+a command; twice, command mode. Dictation &gt; Next Phrase Is a
+Dictation Command (then Speak a Command, on F11) does the same from the
+window. Two new sounds play when QUILL hears the command word and when
+command mode ends.</li>
+<li>Spell an address with pauses. While spelling, each phrase joins the
+letters you spelled just before it, with no space: “QUILL start
+spelling”, “juliet oscar”, “at sign echo x-ray”, “dot charlie oscar”,
+“stop spelling” types <a href="mailto:jo@ex.co">jo@ex.co</a>. Say
+“space” for a space. Limit: a whole word such as “smith” is not a letter
+and is left out; spell it.</li>
+<li>A Markdown link by voice. “open bracket the guide close bracket open
+paren page close paren” types <code>[the guide](page)</code>, with no
+space between the bracket and the parenthesis.</li>
+<li>Snippets, abbreviations and clips by voice, in any program. “insert
+snippet” and its name, “insert abbreviation” and its name, and “paste
+clip” and a number are typed as one phrase, and “QUILL scratch that”
+takes all of it back. A snippet with blanks asks for each blank by name
+and each choice by its options, then types the whole snippet once; say
+skip, scratch that to go back, or cancel. “QUILL read that” reads back
+all of what dictation typed.</li>
+<li>What can I say is a spoken answer while dictating, so dictation is
+not paused, and the Dictation Commands window lists only what works in
+other programs, with your own words and phrases.</li>
+<li>Correcting in another program. “Correct that” and “choose one” to
+“choose three”, “capitalize that”, “all caps that”, “no caps that”,
+“replace Tuesday with Wednesday”, “change that to” and new words,
+“delete last sentence” and “delete previous paragraph” work on the words
+QUILL Transcribe typed there itself: it takes them back with Backspace
+and types the corrected words. It never reads the other program. A
+correction is refused, with one sentence and nothing sent, if the focus
+has moved, if you have typed, clicked or moved the mouse since, or, for
+the commands that retype words, in Word and Outlook, which change words
+as they are typed. User guide: “Correcting in another program”.</li>
+<li>A second opinion for “correct that”. With Moonshine, Whisper or a
+downloaded model, the other built-in engine listens to your last phrase
+again, and you can choose its answer. The sound stays in memory
+only.</li>
+<li>Dictation profiles: Standard, Email, Document, Markdown, Chat,
+Coding and Verbatim, each changing the pause, filler words, punctuation
+and how headings, bold and italic are written. Choose one in Dictation
+&gt; Dictation Profile (Ctrl+Shift+F), the tray menu, More Dictation
+Settings, or by voice (“QUILL email mode”). Lock Profile (Ctrl+Shift+L)
+stops voice switching. Standard, the default, changes nothing. User
+guide: “Profiles: the kind of writing you are doing”.</li>
+<li>Bold and italic by voice: “QUILL bold that” and “QUILL italic that”.
+In the Markdown and Coding profiles they retype the phrase you just
+dictated with asterisks round it; in other profiles they say why they
+cannot format another program.</li>
+<li>Fix it when I correct myself (Alt+X in Dictation Settings, off until
+you turn it on): “meet on Thursday, no, Friday” types “meet on Friday”.
+It happens before anything is typed, on this computer, with no AI.</li>
+<li>Dictation style (Alt+Y in Dictation Settings): Verbatim, Clean or,
+when AI is set up in QUILL, Polished. One choice that sets filler
+removal, fixing your corrections and, for Polished, review first and
+polishing.</li>
+</ul>
+<h6 id="review-and-polish">Review and polish</h6>
+<ul>
+<li>Review before it is typed. Say “QUILL review that” and the last
+phrase is backspaced away and held in the Review Dictation window
+(Shift+F4 in the Dictation menu, as in QUILL and QUILL Lite). Read it,
+change it, keep talking into it, and with AI set up in QUILL, ask the AI
+to change it (“QUILL make it shorter”). “QUILL insert it” or Ctrl+Enter
+goes back to the field you were in and types it there once. You are
+asked before anything is sent to an AI. Send dictation to review first
+(Alt+V in More Dictation Settings) sends everything you say there. User
+guide: “Review before it is typed”.</li>
+<li>Polish what you said, when you ask. Check Allow polishing my
+dictation with AI when I ask (Alt+G in More Dictation Settings, off by
+default). Then “QUILL polish that” opens the last phrase in Review
+Dictation and asks the AI once to fix punctuation, capitals and small
+slips, keeping your words; Polish (Ctrl+P) in the window does the same.
+It never runs by itself.</li>
+</ul>
+<h6 id="your-words-settings-and-history">Your words, settings and
+history</h6>
+<ul>
+<li>Your dictation settings, shared with the family. More Dictation
+Settings has Share dictation settings with every QuillVille program
+(Alt+Q). When it is checked, what you save here is used by QUILL, QUILL
+Lite and Quill Inkwell, and what you save in them is used here within a
+second. Keys, the tray, the working tick, strict mode, what you hear
+after each phrase and every permission to send your speech stay QUILL
+Transcribe’s own. Checked for a new install; unchecked if you had
+already changed your settings. User guide: “Sharing dictation settings
+with the family”.</li>
+<li>The word list’s new home. My Words and Phrases lives in
+<code>%LOCALAPPDATA%\QuillVille\Dictation</code>, copied there from
+QUILL’s data folder the first time it is needed. The old file is left as
+a backup.</li>
+<li>Import and Export in My Words and Phrases (Alt+Shift+F10). Export
+saves your list to a Markdown file or a CSV file with say, write and
+kind columns. Import adds what is new from either, after showing how
+many it will add; nothing you have is replaced, and your list as it was
+is kept as dictation-before-import.md.</li>
+<li>A backslash in your own phrases is kept. A phrase that writes a
+folder, such as “my folder” writing <code>C:\new\temp</code>, used to
+read back as <code>C:</code>, a new line and <code>ew</code>, then a
+tab. It is now saved with each backslash doubled and reads back exactly
+as you typed it. To fix a phrase that already broke, open My Words and
+Phrases, choose it, Edit, and type the folder again. Limit: when you
+edit <code>dictation.md</code> by hand, write <code>\\</code> for a
+backslash before <code>n</code> or <code>t</code>.</li>
+<li>The editors’ dictation keys work here. In the QUILL Transcribe
+window, Ctrl+F11 starts and stops, Alt+Shift+F6 opens Dictation Settings
+and Shift+F5 transcribes a recording; Ctrl+D, Ctrl+, and Ctrl+O still
+work. New here on the editors’ keys: My Words and Phrases
+(Alt+Shift+F10) and Switch Dictation Language (Ctrl+Shift+F11), both in
+the Dictation menu. User guide: “The same keys as QUILL and QUILL
+Lite”.</li>
+<li>Recent Phrases (Shift+F11): the last 20 phrases of this run, newest
+first, with what a correction replaced marked “(before correction)”.
+Insert Again types one into the program you go back to, with the same
+checks as dictation; Copy puts it on the clipboard.</li>
+<li>Nothing you said is lost. Words held while dictation is paused, and
+a phrase Windows stopped typing part-way, are kept on this computer,
+sealed for your Windows account, until you type or discard them, so a
+crash, a sleep or exiting loses nothing. Recent Phrases lists them after
+this run’s phrases, with a review you did not finish, and has Discard
+(Alt+D).</li>
+<li>Dictation history, off unless you want it. Keep a dictation history
+(Alt+Y in More Dictation Settings) keeps the text of what you dictate
+for one, seven or thirty days, never the sound. Clear History (Alt+H) in
+Recent Phrases deletes it after asking; turning it off deletes it
+too.</li>
+</ul>
+<h6 id="models-microphone-and-speech-providers">Models, microphone and
+speech providers</h6>
+<ul>
+<li>Choose Model lists every model, marked as on this computer or over
+the internet, with its languages, size, source, licence and whether it
+is downloaded.</li>
+<li>The chosen model is the one that runs. A missing model, or one that
+will not load, stops the start and says so; Use the Built-in Model This
+Time uses Moonshine for one session, on purpose.</li>
+<li>OpenAI appears only with a saved OpenAI key, and asks before any
+speech is sent.</li>
+<li>The Model Library and Dictation Settings are the same windows QUILL
+uses.</li>
+<li>Choose Microphone, and a four-second microphone test in setup that
+stays on this computer.</li>
+<li>Which model suits this computer, and why. Choose Model (Ctrl+M) and
+Set Up show a read-only Recommended for this computer box: the model
+that suits your computer and dictation language, whether it keeps up,
+about how soon your words appear after you pause, and the download size.
+The Model Library (Ctrl+L) adds What matters most and Show Recommended
+Model. It is only advice; your model never changes by itself. Every
+model is labelled Lightweight, Balanced or High accuracy.</li>
+<li>Speech providers, your own account. Dictation Settings has Speech
+Providers… (Alt+V): twelve speech companies, from Azure and Google to
+Deepgram and Groq, each with only the fields it needs, a Test Connection
+that sends no speech, and keys in Windows Credential Manager. Choose one
+in the Speech engine list there (Choose Model does not list the
+providers yet); you are told what is sent and No is the default. If it
+cannot be reached, your model stays your choice. User guide: “Speech
+providers: your own account”.</li>
+<li>A proper guide to choosing a model. The user guide’s “Models”
+chapter explains every choice: the built-in Moonshine (the default,
+nothing to download) and Whisper, Windows speech recognition, the ten
+downloadable models with their sizes, languages, tiers and memory, the
+recommendation, OpenAI and the speech providers, with a worked example,
+“Dictating in Spanish” (commands stay in English) and “Limits”.</li>
+<li>Advice from real speech. The recommendation, the tiers and the
+figures now come from tests with recordings of real people (22 October
+2026), not a synthetic voice, and the advice says so. For English on a
+computer with 8 GB and four cores it names NVIDIA Parakeet Unified 0.6B:
+3.2 percent of words wrong on audiobooks no model was trained on,
+against 6.5 for the built-in Moonshine. With 8 GB and two cores it names
+Parakeet TDT 0.6B v3. In Spanish on 8 GB it names Parakeet TDT v3: 4.4
+percent wrong, against 30.5 for the built-in Whisper. On 4 GB, or with
+little memory free, it stays with the built-in Moonshine (English) and
+Whisper (Spanish). Shared with QUILL and QUILL Lite. User guide: “How we
+chose: tested on real speech”.</li>
+<li>More memory on an 8 GB computer, and free memory counts. A computer
+with 8 GB may now give dictation 1.6 GB beside the screen reader (it was
+1 GB), and never more than is free when you ask, less half a gigabyte.
+User guide: “The recommendation”.</li>
+<li>Tiers follow real speed. Parakeet TDT v3, Parakeet Unified and
+Whisper base.en are now Lightweight; Nemotron is Balanced. User guide:
+“What the tiers mean”.</li>
+<li>Removed: five English-only models. Distil-Whisper small.en, Whisper
+small.en, Distil-Whisper medium.en, Whisper medium.en and Distil-Whisper
+large-v3. On real recordings Parakeet Unified got 3.2 percent of words
+wrong on the held-out audiobooks, against 3.6 to 6.3 for these, and ran
+faster, in the same or a smaller memory tier. Whisper base.en and the
+multilingual Whisper models stay. If one was your model, it becomes
+Parakeet Unified if that is downloaded, otherwise the built-in model;
+nothing is downloaded, and you are told once, the next time dictation
+starts. Their files are not deleted: they stay in
+<code>%LOCALAPPDATA%\QuillVille\Dictation\models</code> until you delete
+the folder. To use Parakeet Unified, download it from the Model Library
+(Ctrl+L). User guide: “Models removed in October 2026”.</li>
+<li>Moonshine base hears long phrases. It wrote nothing for any phrase
+longer than about eight and a half seconds; it now hears them in pieces
+and joins them. The pieces overlap by half a second (23 October 2026),
+so a word that falls where two pieces meet is no longer lost. User
+guide: “The models you can download”.</li>
+<li>A better Spanish model, said once (23 October 2026). The first time
+you dictate in Spanish on a computer that can run Parakeet TDT v3 (in
+practice 8 GB of memory and four cores), while your Spanish would go to
+the built-in Whisper, you hear one sentence: “For Spanish, NVIDIA
+Parakeet TDT 0.6B v3 gets about 6 percent of words wrong, against 29 for
+the built-in model. It is a 670 MB download in the model list.” (or “It
+is already downloaded; choose it in the model list.”). Nothing is
+downloaded or switched, a 4 GB computer hears nothing, and it is said
+once across every QuillVille program. At most one such sentence is said
+at each start: a downloaded model that gave way to the built-in one,
+then a removed model, then this. Shared with QUILL and QUILL Lite. User
+guide: “Dictating in Spanish”.</li>
+<li>Switch to Recommended Model (23 October 2026). The Model Library
+(Ctrl+L) has a new button beside Show Recommended Model: Switch to
+Recommended Model (Alt+H). It makes the recommended model your model and
+changes nothing else. A model not on this computer yet is never
+downloaded: you hear “… is not on this computer yet. Download it, then
+switch.”, and you are taken to its row. While a download is running, it
+asks you to wait or cancel first. Opened from Dictation Settings, the
+change is kept when you press OK there, and Dictation Settings says
+“Speech engine:” and the model’s name, then “Press OK to keep it.” User
+guide: “The recommendation”.</li>
+<li>Free the old model’s space (23 October 2026). After you choose
+another model in Choose Model or the Model Library, moving away from a
+downloaded model, a question titled Delete Old Speech Model offers to
+delete it, with No as the default: “Now using … Delete … to free …?” It
+says that QUILL, QUILL Lite and QUILL Transcribe share its files. Yes
+deletes them and says how much space was freed. It is not asked while
+dictation is running, or for a built-in engine. Remove now puts the
+space freed in Progress, and focus goes back to the list. Shared with
+QUILL and QUILL Lite. User guide: “The Model Library”.</li>
+</ul>
+<h6 id="practice-and-lessons">Practice and lessons</h6>
+<ul>
+<li>Practice Dictation (Ctrl+Shift+P in the Dictation menu): a window
+with a field of QUILL Transcribe’s own that dictation types into
+straight away, so you can learn and test without writing into another
+program. Start Dictation Here (Alt+H, or Ctrl+F11 in the window) starts
+and stops it. User guide: “Practice Dictation”.</li>
+<li>The recognition test. In Practice Dictation, Read This Sentence
+(Alt+T) clears the field and scores the first thing you say against the
+sentence shown: “All 9 words right”, or how many percent were right and
+which words were heard differently, with three suggestions below 80
+percent. Score the Field (Alt+S) scores everything in the field.</li>
+<li>Tutorials (Ctrl+Alt+F1 in the Help menu): five short lessons (a
+first dictation, pausing and resuming, commands with the command word,
+snippets by voice, and review), in the same Tutorials window as QUILL,
+with a tutorial book beside the user guide.</li>
+</ul>
+<h6 id="recordings">Recordings</h6>
+<ul>
+<li>Transcribe a Recording, with a read-only Review Transcript window to
+copy, save or open the result in QUILL.</li>
+<li>Transcribe a Recording translates into English. For a recording in
+Spanish, check Translate into English (Alt+E) and the transcript comes
+out in English, with the built-in Whisper or a multilingual Whisper you
+downloaded; with any other model the box is unavailable. The same in
+QUILL and QUILL Lite. User guide: “Transcribing a recording”.</li>
+<li>Type a transcript into a field. Review Transcript has Type into a
+Field (Alt+F): the transcript, or the part you selected, is typed into
+the program you go back to, with the same checks as dictation.</li>
+</ul>
+<h6 id="setup-the-window-the-tray-and-sounds">Setup, the window, the
+tray and sounds</h6>
+<ul>
+<li>Set Up QUILL Transcribe: microphone, model, key, and starting with
+Windows, all on one page; Skip changes nothing.</li>
+<li>A calm window: state, model and microphone, what happens next.</li>
+<li>A tray menu that says what dictation is doing and which model it
+uses, and does everything the window does.</li>
+<li>Where QUILL Transcribe’s own sounds play, and Alt+Shift+M to turn
+them off. Options &gt; App Sounds Play On… (Ctrl+Shift+S) offers System
+default, None (no sounds), or any sound card or headset by name. After a
+change one sound plays on the new card. If that card is unplugged the
+sounds play on the system default until it is back, and QUILL Transcribe
+says so once. Alt+Shift+M turns the sounds off and back on, and Options
+&gt; App Sounds shows a check mark while they are on. Your screen reader
+is never moved. Asked for on QUILLVille by Rick Lewis. User guide:
+“Where QUILL Transcribe’s own sounds play”.</li>
+<li>Alt+W opens the Window menu again. The Discard Held Words button
+also claimed Alt+W, so Alt+W threw away held words instead of opening
+the Window menu. The button’s letter is now C (Alt+C). Dictation &gt;
+Discard Held Words (Ctrl+Shift+D) is unchanged.</li>
+</ul>
+<h6 id="quill-transcribe-and-the-quillville-family">QUILL Transcribe and
+the QuillVille family</h6>
+<ul>
+<li>Released on 1 November 2026. From then QUILL Transcribe is part of
+every public QuillVille build: it is on the QuillVille menu of QUILL,
+Quill Radio, Quill Weather, Quill Converter and Quill Inkwell (Alt+Q,
+then T; Alt+U, then T in Quill Converter), on the tray menus of Quill
+Radio, Quill Weather and Quill Inkwell, and offered for download from
+them when it is not installed. Nothing is downloaded until you say yes.
+QUILL Transcribe’s own QuillVille menu opens QUILL, Quill Radio, Quill
+Weather, Quill Converter and Quill Inkwell on Ctrl+Alt+Shift+F7 to F11.
+User guide: “The other QuillVille apps”.</li>
+<li>Dictate Here from Quill Cast and Quill Radio. Their Edit &gt;
+Dictate Here (Ctrl+F11) asks QUILL Transcribe to dictate into the box
+you are in, starting it in the tray if it is not running, and shows in
+every copy. For example, in Quill Radio press Ctrl+F to open Search
+Stations, then Ctrl+F11, and say the station’s name. Ctrl+F11 there
+starts dictation but does not stop it; your own start and stop key does.
+User guide: “Dictate Here from Quill Cast and Quill Radio”.</li>
+<li>One microphone across the family. QUILL, QUILL Lite, QUILL
+Transcribe and Quill Inkwell share one microphone lock, held only while
+one of them is dictating, QUILL’s Locked Dictation (Ctrl+F9) included.
+Your start and stop key while an editor dictates names it and the key
+that stops it: “QUILL Lite is dictating. Press Ctrl+F11 in QUILL Lite to
+stop it, then try again.” Ctrl+F11 in an editor while QUILL Transcribe
+listens opens no second microphone and names your key: “QUILL Transcribe
+is listening. Press Alt+Shift+Backslash to stop it, then try again.”
+Waiting in the tray holds nothing, so the editors dictate as usual. User
+guide: “One microphone: QUILL, QUILL Lite and QUILL Transcribe”.</li>
+<li>QUILL Lite’s window is refused like QUILL’s. QUILL Transcribe does
+not type into QUILL Lite; it says “This is a QUILL window: press
+Ctrl+F11 to dictate here.”</li>
+<li>While QUILL Transcribe runs, Quill Inkwell’s Dictate Anywhere key is
+passed to it, so only one program dictates at a time. The first run
+brings over Inkwell’s Dictate Anywhere settings and key, without
+changing Inkwell.</li>
+<li>QUILL and QUILL Lite’s Dictate in Other Programs hands your editor’s
+dictation settings to QUILL Transcribe while it runs.</li>
+</ul>
+<h6 id="help-updates-and-release-channels">Help, updates and release
+channels</h6>
+<ul>
+<li>Help &gt; What’s New (Ctrl+Shift+F1), new in build 3, opens this
+changelog in your browser, on the same key as in every standalone
+QuillVille app. If the changelog is missing from a build, it says so
+rather than doing nothing. User guide: “What’s New”.</li>
+<li>Release channels: Stable, Beta and Dev (2026-10-24). Help &gt;
+Release Channel… (Alt+H, L) chooses which versions your copy is offered,
+as in QUILL Lite, Quill Radio and QUILL Cast. Joining Beta saves a copy
+of your settings first, and going back to Stable checks it can read
+them. Check for Updates follows the channel. User guide: Updates and
+release channels.</li>
+<li>F1 help on every window and control.</li>
+</ul>
+<h6 id="installing-and-safe-mode">Installing and Safe Mode</h6>
+<ul>
+<li>Runs on Python 3.14, and older runtimes are cleaned up. The shared
+QuillVille runtime this build installs is Python 3.14. The installer
+then removes older runtimes (Python 3.13) that no installed QuillVille
+app uses any more; one that an app or a shortcut still points to is left
+alone. Portable copies carry their own Python and change nothing outside
+their folder.</li>
+<li>Safe Mode listens to nothing, registers no keys and downloads
+nothing.</li>
+</ul>
+<h2 id="user-guide">User guide</h2>
+<h3 id="quill-transcribe-user-guide">QUILL Transcribe User Guide</h3>
+<h4 id="quill-transcribe-user-guide-quill-transcribe-user-guide">QUILL
+Transcribe User Guide</h4>
+<p>QUILL Transcribe types what you say into the program you are using.
+Write an email in Outlook, fill in a form in Edge, Chrome or Firefox,
+add a note in Notepad or a paragraph in Word, all by speaking, without
+leaving the program.</p>
+<p>It uses the same speech models and the same dictation as QUILL and
+QUILL Lite. If you already dictate in QUILL, the words, punctuation and
+commands you know work here too.</p>
+<p>Version 1.0.0, the beta, November 2026: the first public release.
+Help &gt; About shows the exact build you have.</p>
+<h3 id="quill-transcribe-user-guide-ai-choose-your-ai-and-ask">QUILL
+Transcribe User Guide: AI: Choose Your AI and Ask</h3>
+<p>QUILL Transcribe has its own AI menu (Alt+A), the same one Quill
+Radio, QUILL Cast and the editors have.</p>
+<ul>
+<li>Choose Your AI (Ctrl+Shift+F8) picks where the AI comes from:
+QUILL’s free AI, your ChatGPT plan, GitHub Copilot, Codex or your own
+key. Arrow through the list; each row says whether it is in use, signed
+in or not set up. Enter uses the one you are on, or signs in to it.</li>
+<li>Which AI Am I Using (Ctrl+F8) says the AI in use and its model in
+one line. Press it twice quickly to open Choose Your AI.</li>
+<li>Ask (Ctrl+Shift+8) opens a conversation about your dictation. With
+each message goes the transcript you last opened in Review Transcript,
+or, when there is none, the phrases you dictated this session. Your
+voice never goes. Quick questions has Who said what? and What was
+decided?, and What can I do here?, which is answered on this computer
+and sends nothing.</li>
+<li>Speakers, Sections and Summary… (Ctrl+F3) tidies a transcript into
+something you can read back. See the next section.</li>
+<li>Use My ChatGPT Subscription (Alt+F5), Use My Own AI Key (Alt+F2), AI
+Usage (Ctrl+Alt+Shift+F2) and Privacy Agreement (Alt+Shift+F2).</li>
+</ul>
+<p>QUILL Transcribe signs in on its own. Until now QUILL Transcribe used
+QUILL’s ChatGPT sign-in. Now it signs in as itself, as QUILL Transcribe,
+the way every app in the family does, and it never reads QUILL’s
+sign-in. If you used your ChatGPT plan in Review Dictation before, sign
+in once from Choose Your AI; the first time the review needs a plan you
+have not signed in to, it tells you so, once. If you use your own key,
+the provider and model you chose in QUILL are copied over the first
+time, and the key itself stays in Windows Credential Manager as
+before.</p>
+<p>Ctrl+1 to Ctrl+9 are the Window menu’s keys here, so Ask, Which AI
+and Choose Your AI use the same keys as in Quill Radio and QUILL Cast
+rather than the editors’ Ctrl+6, Ctrl+8 and Ctrl+4.</p>
+<h4 id="speakers-sections-and-summary">Speakers, sections and
+summary</h4>
+<p>A long transcript is hard to listen back to: one block of words, no
+idea who is talking or where the subject changes. Speakers, Sections and
+Summary… on the AI menu (Ctrl+F3) hands it to an AI that works through
+it in steps. It names the speakers where what they say makes the name
+clear (if Bo says “thanks, Ann”, Speaker 1 is probably Ann), adds a
+heading wherever the subject changes, and ends with a short summary and
+a list of who is doing what by when. It never makes up a name it cannot
+tell, and it keeps every word that was said.</p>
+<p>It works on the words in Review Dictation when that is open;
+otherwise on the transcript you last opened in Review Transcript;
+otherwise on what you dictated this session. If the transcript came from
+speaker detection, with lines like “Speaker 1 [00:01:05]:”, the AI is
+told which labels are in it.</p>
+<p>This needs GitHub Copilot or Codex. With another AI in use the menu
+row says “(needs Copilot or Codex)”, and pressing it offers to switch.
+The window that opens is the same one as Do a Document Task in QUILL.
+The instruction is already filled in, so Enter starts it; you can type
+something else first, like “the speakers are Ann and Bo, and leave out
+the small talk”.</p>
+<p>Before anything changes, you are asked whether the AI may write into
+Review Dictation (Allow once, Allow for this task, or Don’t allow), and
+then the whole new text is shown to you to read with the arrow keys.
+Enter applies it; Escape leaves everything as it was. Applied, it goes
+into Review Dictation as one change, so Undo Change (Ctrl+Z there) puts
+the words back. If Review Dictation was closed it opens on the
+transcript first, so Undo Change gets you back to the transcript as it
+was. If Review Dictation is holding words kept from last time, nothing
+is written: insert or discard those first.</p>
+<p>Only text goes to the AI. Turning speech into text still happens on
+this computer, or with the speech service you chose, and your voice
+never goes anywhere. The task ends with a sentence saying what was
+done.</p>
+<h3
+id="quill-transcribe-user-guide-commands-while-dictating-into-other-programs">QUILL
+Transcribe User Guide: Commands while dictating into other programs</h3>
+<h4 id="the-command-word">The command word</h4>
+<p>In QUILL Transcribe a command starts with the command word, QUILL:
+“QUILL scratch that”, “QUILL caps on”, “QUILL start spelling”. Said on
+its own, “scratch that” is typed as words, because a command typed into
+an email by mistake is much harder to take back than one in a document.
+Only the stop phrase, “stop dictation”, works without the word, and
+“stop spelling” while you are spelling. This is called strict mode, and
+it is on in QUILL Transcribe; QUILL and QUILL Lite leave it off.</p>
+<ul>
+<li>QUILL counts only as the first word after a pause. “I told Quill
+about it” is typed as words.</li>
+<li>Whatever follows “QUILL” is never typed. If it is not a command, you
+hear the error sound and “Not a command. Say it again, or say QUILL type
+that to write it.” Saying “QUILL type that” types those words after all,
+once.</li>
+<li>To type the word itself, say “literal QUILL”.</li>
+<li>Say “QUILL” on its own and pause, and the next thing you say is a
+command. A short rising tone tells you it was heard.</li>
+<li>“QUILL command mode” takes several commands in a row without the
+word. You hear the tone and “Command mode”, and the State field and the
+tray icon’s name say Command mode. Say “dictation mode” to go back. With
+no command for eight seconds it ends by itself with a falling tone, and
+what you say next is typed.</li>
+<li>The Command Key, if you chose one, does the same from the field you
+are in: press it, then say the command. Press it twice for command mode,
+and once more to go back. If dictation is off, it starts dictation in
+that field first. In the QUILL Transcribe window, Next Phrase Is a
+Dictation Command on the Dictation menu does the same. It has no key: in
+QUILL and QUILL Lite, F11 is now the Command Key, which never touches
+dictation.</li>
+</ul>
+<p>The command word, strict mode, and how long command mode waits are in
+More Dictation Settings (see “Dictation Settings”).</p>
+<h4 id="what-works-in-another-program">What works in another
+program</h4>
+<p>These work in any program, after the command word:</p>
+<ul>
+<li>“stop dictation” (with or without the word)</li>
+<li>“scratch that” - removes the last phrase, but only while you are
+still in the same field</li>
+<li>spelling: “start spelling” and “stop spelling”. While spelling, each
+phrase joins the letters you spelled just before it with no space, so
+you can spell an address a few characters at a time: “juliet oscar”, a
+pause, “at sign echo x-ray”, a pause, “dot charlie oscar” types <a
+href="mailto:jo@ex.co">jo@ex.co</a>. Say “space” for a space; a whole
+word such as “smith” is not a letter and is left out</li>
+<li>capitals and spacing: “caps on”, “all caps on”, “no space on” and
+their “off” forms</li>
+<li>“switch to Spanish” and “switch to English”</li>
+<li>punctuation and layout: “comma”, “period”, “new line”, “new
+paragraph” and the rest. A Markdown link works too: “open bracket the
+guide close bracket open paren page close paren” types
+<code>[the guide](page)</code>, with no space between the bracket and
+the parenthesis</li>
+<li>emoji and rarer characters: a word in My Words that is replaced with
+an emoji is typed as one character, even in a plain box such as the Run
+box (Windows+R). A program whose font has no picture for it may show a
+box, but your screen reader reads it by name</li>
+<li>your snippets, abbreviations and clips: “insert snippet” and the
+snippet’s name, “insert abbreviation” and the abbreviation, “paste clip”
+and a number from one to twelve. They come from the same lists QUILL
+uses, and are typed as one phrase, so “scratch that” takes all of it
+back</li>
+<li>“what can I say” for a short spoken answer</li>
+<li>correcting the words dictation itself typed: “correct that” and
+“choose one” to “choose three”, “capitalize that”, “all caps that”, “no
+caps that”, “replace” some words “with” new ones, “change that to” and
+new words, “delete last sentence” and “delete previous paragraph”. See
+“Correcting in another program” below</li>
+</ul>
+<p>A snippet with blanks asks for each one before anything is typed. Say
+“QUILL insert snippet bug report” and you hear the snippet’s name, how
+many blanks it has, and the first blank’s name, like “Summary?”. Say the
+answer; spoken punctuation works in it. For a choice you hear the
+options, “Choose NVDA, JAWS or Narrator.”: say one, or “choose two”. Say
+“skip” to leave a blank empty, “scratch that” to answer the one before
+again, or “cancel” to type nothing. The command word is allowed before
+an answer but not needed. When the last blank is answered, the whole
+snippet is typed as one phrase, so “QUILL scratch that” takes all of it
+back. A date or time in a snippet comes from this computer’s clock.</p>
+<p>One limit: where a snippet or an abbreviation would put the cursor in
+the middle, the cursor stays at the end, because QUILL Transcribe cannot
+move it inside another program’s text without reading it. For the same
+reason, “QUILL read that” reads back what dictation typed, all of it,
+but “read last sentence” and the other commands that read a document
+work only in QUILL.</p>
+<p>Commands that need to read the other program’s text, such as “select
+that”, “go to”, “correct” and a word, or “copy all”, only work in
+QUILL’s own documents. In another program you hear “That works in
+QUILL’s own documents” and nothing changes.</p>
+<h4 id="correcting-in-another-program">Correcting in another
+program</h4>
+<p>QUILL Transcribe never reads the other program’s text. What it can do
+is remember the words it typed there itself, since the focus last moved,
+and change those: it takes them back with Backspace and types the
+corrected words, starting from the first letter that changes.</p>
+<ul>
+<li>“QUILL correct that”, then “QUILL choose two”: with Moonshine,
+Whisper or a downloaded model, the other built-in engine listens to your
+last phrase again, and you hear both answers, for example “1: the
+whether is nice. 2: the weather is nice. Say choose and the number.”
+With Windows speech recognition you hear its own other guesses. The
+phrase is retyped with the one you choose.</li>
+<li>“QUILL replace Tuesday with Wednesday” looks only in the phrase you
+dictated last. If you said “see you on Tuesday at noon”, Backspace takes
+back “Tuesday at noon” and “Wednesday at noon” is typed. If the words
+are not in that phrase, you hear “Not found.” and nothing changes.</li>
+<li>“QUILL change that to see you Friday” puts the new words in place of
+the last phrase, keeping its capital and closing full stop.</li>
+<li>“QUILL all caps that”, “QUILL capitalize that” and “QUILL no caps
+that” change the capitals of the last phrase.</li>
+<li>“QUILL delete last sentence” and “QUILL delete previous paragraph”
+take back the end of what dictation typed, never anything before
+it.</li>
+</ul>
+<p>With strict mode off, you can say these without QUILL.</p>
+<p>To keep your own typing safe, a correction is refused, with one
+sentence, and nothing is sent, when:</p>
+<ul>
+<li>the focus has moved since dictation typed the words: “The focus has
+moved since dictation typed those words, so they were left alone.”</li>
+<li>you have typed, clicked or moved the mouse since then, because the
+cursor may no longer be where dictation left it: “You have typed or
+clicked since dictation typed those words, so they were left alone.
+Change them with the keyboard, or say them again.” Windows tells QUILL
+Transcribe only when a key or the mouse was last used, never which key.
+Reading keys count too, so if you arrow back to check a word, change it
+with the keyboard instead.</li>
+<li>the program is Word or Outlook, for the commands that retype words.
+Those programs change words as you type them (AutoCorrect), so the count
+of letters to take back could be wrong: “Word can change words as they
+are typed, so dictation does not retype them there. Say scratch that and
+say it again.” “Scratch that” and the two delete commands still work
+there, because they only take words away.</li>
+</ul>
+<p>Whatever a correction replaced goes into Recent Phrases (Shift+F11),
+marked “(before correction)”, so you can type it again with Insert
+Again.</p>
+<h4 id="what-can-i-say">What can I say</h4>
+<p>Saying “what can I say” while you dictate does not open a window,
+because a window would take the focus and pause dictation. Instead you
+hear: “In another program, you can say QUILL scratch that, new line,
+QUILL start spelling, QUILL insert snippet and its name, or stop
+dictation. For the full list, open Dictation Commands from the Dictation
+menu, Ctrl+Shift+C.” With strict mode off, the commands are said without
+QUILL.</p>
+<p>Dictation Commands (Ctrl+Shift+C, in the Dictation menu) lists
+exactly what works in other programs, and nothing that does not,
+followed by your own words and phrases from My Words and Phrases.</p>
+<h3
+id="quill-transcribe-user-guide-dictate-here-from-quill-cast-and-quill-radio">QUILL
+Transcribe User Guide: Dictate Here from Quill Cast and Quill Radio</h3>
+<p>Quill Cast and Quill Radio have no speech engine of their own. Their
+Edit &gt; Dictate Here (Ctrl+F11) asks QUILL Transcribe to dictate into
+the field you are in, such as Cast’s Add Podcast box or Radio’s Search
+Stations box.</p>
+<ul>
+<li>If QUILL Transcribe is running, it starts dictating there, just as
+if you had pressed your start and stop key, and you hear its usual
+“Dictation on”.</li>
+<li>If it is not running, it starts in the tray and begins dictating
+when it is ready; Cast or Radio says “Starting QUILL Transcribe.
+Dictation starts here when it is ready.” The first time, when QUILL
+Transcribe opens its window to set up, it does not start dictating;
+finish setting up, go back to the field and press Ctrl+F11 again.</li>
+<li>If Quill Inkwell is dictating, you hear that Inkwell is dictating,
+and nothing starts.</li>
+<li>If you move away from the box before QUILL Transcribe is ready – to
+another box or another program – dictation does not start anywhere else.
+You hear “Dictation did not start, because you moved away from the box
+you pressed Dictate Here in; go back to that box and press Dictate Here
+again.” The box is known by its program, its window and the box itself,
+never by what it says.</li>
+</ul>
+<p>Your words, commands and never-type list all work as usual, because
+it is QUILL Transcribe doing the dictating. Stop with your start and
+stop key, or say “stop dictation”.</p>
+<p>Dictate Here is on the Edit menu of every copy of Quill Cast and
+Quill Radio from QUILL Transcribe’s release on 1 November 2026. For
+example, in Quill Radio press Ctrl+F to search for stations, press
+Ctrl+F11 in the station name box, say “jazz”, pause, and press
+Enter.</p>
+<h3 id="quill-transcribe-user-guide-dictating">QUILL Transcribe User
+Guide: Dictating</h3>
+<h4 id="with-your-key">With your key</h4>
+<ul>
+<li>Go to the field you want to write in: the body of an email, a box on
+a web page, a document.</li>
+<li>Press your start and stop key. You hear the dictation tone and
+“Dictation on”.</li>
+<li>Speak. When you pause, what you said is typed where the cursor
+is.</li>
+<li>Press the key again, or say “stop dictation”, to stop. Anything you
+were still saying is written first.</li>
+</ul>
+<h4 id="holding-the-key-to-talk">Holding the key to talk</h4>
+<p>If you would rather hold a key while you speak, as with a
+walkie-talkie, open Dictation Settings, choose More Dictation Settings,
+and check Hold the dictation key to talk (Alt+H). It is off until you
+turn it on, and it is the same setting QUILL and QUILL Lite have for
+Ctrl+F11. Then:</p>
+<ul>
+<li>Hold your start and stop key and talk. When you let go, dictation
+stops, keeping your last phrase.</li>
+<li>What you say while the key is down is typed the moment you let go,
+not before. Your start and stop key has Alt or Ctrl in it, and letters
+typed while one of those is held would reach the other program as
+shortcuts.</li>
+<li>A quick press still turns dictation on, and the next press turns it
+off.</li>
+</ul>
+<p>Keys with Ctrl in them make most screen readers stop talking while
+they are held, so a key with Alt, such as the default
+Alt+Shift+Backslash, works best for holding.</p>
+<h4 id="starting-with-your-voice-the-wake-phrase">Starting with your
+voice: the wake phrase</h4>
+<p>You can start dictation by saying the wake phrase, “Quill dictate”
+unless you change it, instead of pressing a key. Open Dictation Settings
+and check Listen for the wake phrase while dictation is off (Alt+H in
+that window); the Wake phrase box (Alt+W) is where you change the words.
+It is off until you turn it on, and when you turn it on you hear
+“Listening for your wake phrase whenever another program is in
+front.”</p>
+<p>While it is on:</p>
+<ul>
+<li>The microphone stays open whenever another program is in front, and
+the State field and the tray say Listening for your wake phrase. Nothing
+it hears is written, kept or sent anywhere until it hears the wake
+phrase at the start of what you say.</li>
+<li>Say “Quill dictate” in the field you want, and dictation starts
+there. Anything you say after the wake phrase in the same breath is
+typed: “Quill dictate dear Sam comma” writes “Dear Sam,”.</li>
+<li>When you stop, it goes back to listening for the wake phrase, and
+says so.</li>
+<li>It does not listen while QUILL Transcribe’s own window, QUILL or
+QUILL Lite is in front (they have their own dictation), or while a
+program on your never-type list is in front, such as a password
+manager.</li>
+</ul>
+<h4 id="from-the-tray-or-the-window">From the tray or the window</h4>
+<p>When you start from the tray or the window, QUILL Transcribe has the
+focus, and it never types into itself. So it waits: QUILL Transcribe
+says “Switch to the field you want”, and dictation starts as soon as you
+are back in another program. Alt+Tab, or Escape out of the tray menu,
+takes you there. If no other program comes forward within 20 seconds, it
+gives up and says so. Choosing the same command again while it waits
+cancels it.</p>
+<h4 id="what-you-hear">What you hear</h4>
+<p>You hear a tone when dictation starts and stops, and after each
+phrase. Your screen reader already reads what is typed, so QUILL
+Transcribe does not read the words back unless you ask it to in
+Dictation Settings.</p>
+<p>With a large model there can be a few seconds between your pause and
+the text. So that the wait is not silent, QUILL Transcribe plays a soft
+tick once a second while a phrase is still being worked on. There is no
+tick for a phrase that arrives within a second. The first time in a
+session that a phrase takes four seconds, you also hear “Still working
+on that phrase.” The ticks stop as soon as the text arrives, or if
+recognition fails. While a tick plays, the microphone is not listened to
+for a moment, as with every QUILL sound, so the tick is never typed as
+speech. To turn the tick off, open Dictation Settings, choose More
+Dictation Settings, and clear Tick while a phrase is being worked on. It
+is on by default here and off in QUILL and QUILL Lite.</p>
+<p>What you hear after each phrase in Dictation Settings decides the
+tick too. Set to nothing, there is no tick and no sentence. Set to words
+only, there is no tick; you hear “Still working on that phrase.” when a
+phrase has taken four seconds, each time that happens. If your sound
+pack has no tick sound, you hear the sentence at four seconds instead of
+the ticks, each time.</p>
+<p>Hear Start, Phrase and Stop, the button after those three choices,
+plays what dictation will do with them as they are in the window now:
+dictation starting, a phrase being written, and dictation stopping, a
+moment apart. Try a choice, listen, and press Cancel if you would rather
+keep what you had: nothing is saved until OK. Press the button again, or
+Escape, to stop it; Escape then does not close the window. If your
+sounds are off, or a choice is silent, it says so.</p>
+<p>It speaks when something happens that your screen reader cannot tell
+you: that dictation paused, that it could not start and why, that a
+phrase may be incomplete.</p>
+<p>On a braille display, while you are working in the other program, you
+see the words heard so far (“Hearing: dear Sam”) with a model that shows
+them while you speak, and the changes dictation shows without saying
+them: Command mode, Waiting for a command, and Listening for your wake
+phrase. These go to the display only and are not spoken. To hear the
+words so far as well, choose Show it, and say new words quietly for
+While you speak, the words heard so far in More Dictation Settings. You
+then hear each word once, when the model has settled on it, never a word
+it is still changing its mind about, and never the same word twice.</p>
+<p>Dictation Status (Alt+F9 in the window, as in QUILL and QUILL Lite)
+says in one sentence what dictation is doing, the program it is writing
+into, the model, and how many phrases are held, for example “Dictation
+is paused in OUTLOOK, using Moonshine, with 2 phrases held.” To ask from
+another program, choose a Dictation Status Key (see Keys).</p>
+<h3 id="quill-transcribe-user-guide-getting-started">QUILL Transcribe
+User Guide: Getting started</h3>
+<h4 id="the-first-time">The first time</h4>
+<p>The first time QUILL Transcribe opens, it shows Set Up QUILL
+Transcribe. It has one page:</p>
+<ul>
+<li>About QUILL Transcribe - a short description to read with the arrow
+keys.</li>
+<li>Microphone - the Windows default, or a microphone you name. Press
+Test Microphone to record four seconds and hear how loud it was and what
+it heard. The test stays on your computer and nothing is kept.</li>
+<li>Speech model (Alt+D) - the models already on this computer, each
+with its tier (see “Choosing a model”). Moonshine is chosen to begin
+with, and is a good place to start: it is built in, quick, works with
+nothing downloaded, and adds punctuation for you. Below it, Recommended
+for this computer (Alt+P) is one line naming the model that suits your
+computer and why. It is only advice: the model in the box above is the
+one you get.</li>
+<li>Start and stop key - the key that starts and stops dictation from
+any program. It is Alt+Shift+Backslash (<code>Alt+Shift+\</code>) unless
+you change it. Type another, for example Ctrl+Alt+PageDown, or press
+Record Key (Alt+C) and then press the combination you want: it is
+written into the box for you. Leave the box empty for no key. A key
+another QuillVille app already uses is refused with the name of the app
+that uses it. If a key does something else when you press it in Record
+Key, another program already uses it: type it, or choose another.</li>
+<li>Command key - optional, and empty unless you choose one. Press it in
+the field you are dictating into and the next thing you say is a
+command, as if you had said QUILL first (see “The command word”). Type a
+key, or press Record Command Key (Alt+N) and press it. It must not be
+the start and stop key.</li>
+<li>Start QUILL Transcribe when I sign in to Windows - off unless you
+check it. When it is on, QUILL Transcribe opens in the tray. It still
+does not listen until you start dictation.</li>
+</ul>
+<p>Press Finish to keep your choices or Skip to change nothing. You can
+open setup again at any time from the Help menu (Ctrl+Alt+S).</p>
+<p>Either way, QUILL Transcribe then names the place to try dictation
+safely: “Practice Dictation (Ctrl+Shift+P) types only into its own box,
+a safe place to begin.” Practice Dictation types only into its own box,
+never into another program, so it is a good first dictation.</p>
+<h4 id="the-tray">The tray</h4>
+<p>QUILL Transcribe lives in the notification area, the system tray. To
+reach it from the keyboard, press Windows+B, find QUILL Transcribe with
+the arrow keys, and press the Applications key or Shift+F10 for its
+menu.</p>
+<p>The menu starts with three lines you can read but not press: what
+dictation is doing, which model it uses, and which dictation profile is
+in use. Then:</p>
+<ul>
+<li>Start Dictation or Stop Dictation</li>
+<li>Resume, Resume in This Field and Discard Held Words, when dictation
+is paused</li>
+<li>Choose Model, Choose Microphone, Dictation Settings, Dictation
+Profile and Model Library</li>
+<li>Transcribe a Recording</li>
+<li>Transcriptions on This Computer</li>
+<li>User Guide and Check for Updates</li>
+<li>Show QUILL Transcribe and Exit QUILL Transcribe</li>
+</ul>
+<p>The tray icon’s name also says what dictation is doing, for example
+“QUILL Transcribe - Listening”. With a profile other than Standard it
+says that too: “QUILL Transcribe - Listening - Email profile”.</p>
+<p>If Windows has no notification area for QUILL Transcribe, its window
+stays open instead, and closing it puts it on the taskbar. QUILL
+Transcribe says so when it starts.</p>
+<h4 id="the-window">The window</h4>
+<p>Press Enter on Show QUILL Transcribe in the tray menu, or your show
+and hide key if you chose one. The window shows:</p>
+<ul>
+<li>State (Alt+E) - Ready, Listening, Hearing you, Paused, or Waiting
+for you to switch to a field. It was Alt+A until the AI (artificial
+intelligence) menu took that letter.</li>
+<li>Start Dictation - the button changes to Stop Dictation while
+dictation is on.</li>
+<li>Resume (Alt+R), Resume in This Field (Alt+T) and Discard Held Words
+(Alt+C) - for when dictation is paused. Discard Held Words was Alt+W
+until 2026-10-17, but Alt+W is the Window menu, and when a button and a
+menu share a letter Windows presses the button: Alt+W threw your held
+words away instead of opening the Window menu. Now Alt+W always opens
+Window, and Alt+C is the button. For example, if dictation paused
+because you left the field and you no longer want those words, press
+Alt+C; Dictation &gt; Discard Held Words (Ctrl+Shift+D) does the same
+from the menu.</li>
+<li>Model and microphone - the model, microphone, dictation profile (and
+whether it is locked) and keys in use.</li>
+<li>What happens next - what starting dictation will do, or why it
+paused or could not start.</li>
+<li>Choose Model, Choose Microphone and Dictation Settings.</li>
+<li>AI - which AI QUILL Transcribe uses, for example “AI: ChatGPT plan”.
+Press Enter on it to open Choose Your AI. It has no Alt letter; Tab gets
+there.</li>
+</ul>
+<p>Closing the window keeps QUILL Transcribe running in the tray. To
+quit, choose Exit in the File menu (Ctrl+Q) or Exit QUILL Transcribe in
+the tray menu.</p>
+<h3 id="quill-transcribe-user-guide-keyboard-shortcuts">QUILL Transcribe
+User Guide: Keyboard shortcuts</h3>
+<p>In the QUILL Transcribe window:</p>
+<p>Command</p>
+<p>Key</p>
+<p>Start or stop dictation</p>
+<p>Ctrl+F11 (or Ctrl+D)</p>
+<p>Resume</p>
+<p>Ctrl+R</p>
+<p>Resume in this field</p>
+<p>Ctrl+Shift+R</p>
+<p>Discard held words</p>
+<p>Ctrl+Shift+D</p>
+<p>Use the built-in model this time</p>
+<p>Ctrl+B</p>
+<p>Dictation status</p>
+<p>Alt+F9</p>
+<p>Next phrase is a dictation command</p>
+<p>Alt+D, then M (the Dictation menu; no key of its own)</p>
+<p>Review dictation</p>
+<p>Shift+F4</p>
+<p>Recent phrases</p>
+<p>Shift+F11</p>
+<p>Switch dictation language</p>
+<p>Ctrl+Shift+F11</p>
+<p>My words and phrases</p>
+<p>Alt+Shift+F10</p>
+<p>Dictation commands</p>
+<p>Ctrl+Shift+C</p>
+<p>Dictation profile</p>
+<p>Ctrl+Shift+F</p>
+<p>Lock profile</p>
+<p>Ctrl+Shift+L</p>
+<p>Practice dictation</p>
+<p>Ctrl+Shift+P</p>
+<p>Choose model</p>
+<p>Ctrl+M</p>
+<p>Choose microphone</p>
+<p>Ctrl+Shift+M</p>
+<p>Model library</p>
+<p>Ctrl+L</p>
+<p>Dictation settings</p>
+<p>Ctrl+, (or Alt+Shift+F6)</p>
+<p>Transcribe a recording</p>
+<p>Shift+F5 (or Ctrl+O)</p>
+<p>Transcriptions on This Computer</p>
+<p>Ctrl+Shift+PageUp</p>
+<p>Notifications</p>
+<p>Ctrl+Shift+N</p>
+<p>Minimize to tray</p>
+<p>Ctrl+W</p>
+<p>Exit</p>
+<p>Ctrl+Q</p>
+<p>User guide</p>
+<p>Ctrl+F1</p>
+<p>Tutorials</p>
+<p>Ctrl+Alt+F1</p>
+<p>Set up QUILL Transcribe</p>
+<p>Ctrl+Alt+S</p>
+<p>What’s new</p>
+<p>Ctrl+Shift+F1</p>
+<p>Activity: this session’s results, with Open Folder (Help menu)</p>
+<p>Shift+F9</p>
+<p>Repeat Last Result (Help menu)</p>
+<p>F9</p>
+<p>Check for updates</p>
+<p>Ctrl+Alt+U</p>
+<p>About QUILL Transcribe</p>
+<p>Ctrl+Alt+I</p>
+<p>Ask</p>
+<p>Ctrl+Shift+8</p>
+<p>Which AI am I using</p>
+<p>Ctrl+F8</p>
+<p>Choose Your AI</p>
+<p>Ctrl+Shift+F8</p>
+<p>Use my ChatGPT subscription</p>
+<p>Alt+F5</p>
+<p>Use my own AI key</p>
+<p>Alt+F2</p>
+<p>AI usage</p>
+<p>Ctrl+Alt+Shift+F2</p>
+<p>AI privacy agreement</p>
+<p>Alt+Shift+F2</p>
+<p>Speakers, sections and summary</p>
+<p>Ctrl+F3</p>
+<p>In the Practice Dictation window, Ctrl+F11 starts or stops dictation
+in the practice field, and Escape closes it.</p>
+<p>From any program, only these: your start and stop key
+(Alt+Shift+Backslash unless you changed it), and your Command Key, show
+and hide key, Dictation Status Key, Resume Key and Discard Held Words
+Key if you chose them.</p>
+<p>F1 anywhere in QUILL Transcribe says what the window is for and what
+the control you are on does.</p>
+<h3 id="quill-transcribe-user-guide-licences-and-notices">QUILL
+Transcribe User Guide: Licences and notices</h3>
+<p>QUILL Transcribe is free and released under the MIT License. It also
+includes software, data and sounds from other projects, each under its
+own licence.</p>
+<p>To read them, open the Help menu, choose About QUILL Transcribe, and
+then choose the Licences and Notices button. The list opens as a plain
+text file, with one heading for each component: what it is, its licence,
+who holds the copyright and what the licence asks of us. The full
+licence texts are at the end.</p>
+<p>The same file, THIRD-PARTY-NOTICES.txt, and QUILL Transcribe’s own
+licence, LICENSE.txt, are also in the folder where QUILL Transcribe is
+installed or unpacked, so you can open them without starting the
+app.</p>
+<h3 id="quill-transcribe-user-guide-models">QUILL Transcribe User Guide:
+Models</h3>
+<p>A speech model is the part that turns what you say into words. QUILL
+Transcribe works the moment it is installed: the built-in Moonshine is
+chosen for you, and it needs nothing downloaded and no internet.
+Everything in this chapter is optional. Read it when you want fewer
+mistakes, faster text, Spanish, or a speech company you already pay
+for.</p>
+<h4 id="what-you-can-choose-from">What you can choose from</h4>
+<p>Choice</p>
+<p>Where your speech goes</p>
+<p>Punctuates by itself</p>
+<p>Download</p>
+<p>Listed in Choose Model</p>
+<p>Moonshine, built in (the default)</p>
+<p>Stays on this computer</p>
+<p>Yes</p>
+<p>None: about 124 MB, already installed</p>
+<p>Yes</p>
+<p>Whisper, built in</p>
+<p>Stays on this computer</p>
+<p>Yes</p>
+<p>None: about 104 MB, already installed</p>
+<p>Yes</p>
+<p>Windows speech recognition</p>
+<p>Stays on this computer</p>
+<p>No: say “comma”, “period”</p>
+<p>None: part of Windows</p>
+<p>Yes</p>
+<p>A model you download</p>
+<p>Stays on this computer</p>
+<p>Yes</p>
+<p>141 MB to 1.8 GB, once</p>
+<p>Yes, marked “not downloaded” until it is</p>
+<p>OpenAI, with your own key</p>
+<p>Sent to OpenAI</p>
+<p>Yes</p>
+<p>None</p>
+<p>Only once an OpenAI key is saved</p>
+<p>A speech provider, with your own account</p>
+<p>Sent to that company</p>
+<p>Yes</p>
+<p>None</p>
+<p>No: choose it in Dictation Settings</p>
+<ul>
+<li>Moonshine is the quickest. In our tests with real recordings it took
+about a twentieth of a second of computing for each second you speak,
+used at most 584 MB of memory, and got 6.5 percent of words wrong on
+audiobooks no model was trained on. Your words arrive about a fifth of a
+second after you pause. It knows only English: with the dictation
+language set to Spanish, QUILL Transcribe uses the built-in multilingual
+Whisper instead, without you changing anything.</li>
+<li>Whisper is a little slower, used at most 521 MB, and got 8.3 percent
+of English words wrong. It knows English and Spanish, but in Spanish it
+got about one word in four wrong (30.5 and 27.0 percent), so on a
+computer with 8 GB a downloaded model does much better in Spanish.</li>
+<li>Windows speech recognition is Windows’ own recogniser. It needs
+nothing extra and works in any speech language installed in Windows, but
+it does not punctuate by itself, and it often mishears a voice it has
+not been trained on. Its row says “the languages Windows has” and has no
+tier.</li>
+<li>Windows voice typing (Windows+H) is in the Speech engine list in
+Dictation Settings, because QUILL and QUILL Lite can hand over to it. It
+is Windows’ own feature, so QUILL Transcribe does not run it: with it
+chosen, dictation does not start, and you are told to press Windows+H
+instead.</li>
+</ul>
+<p>Moonshine and Whisper come in the installer and the portable zip,
+with the part that runs them, so nothing is fetched the first time you
+dictate.</p>
+<h4 id="choosing-a-model">Choosing a model</h4>
+<p>Open Choose Model from the Model menu (Ctrl+M). The focus starts in
+the Models list (Alt+M). Each row says, in this order:</p>
+<ul>
+<li>whether it runs on this computer or sends your speech over the
+internet;</li>
+<li>its tier: Lightweight, Balanced or High accuracy (Windows speech
+recognition and OpenAI have none, because they are not models on this
+computer);</li>
+<li>the languages it knows;</li>
+<li>“not downloaded”, if it is not on this computer yet.</li>
+</ul>
+<p>For example: “Moonshine (on this computer; Lightweight; English and
+Spanish)”, or “Whisper small (on this computer; High accuracy; English
+and Spanish; not downloaded)”. The built-in Moonshine row says English
+and Spanish because, in Spanish, the multilingual Whisper does its
+listening.</p>
+<p>About this model (Alt+A) says more about the row you are on: whether
+your speech leaves the computer, whether it is ready, what its tier
+means, its languages and size, who publishes it, its licence, and one
+line on what it is good for. Press Enter, or Use This Model, to choose
+it. It stays your model until you choose another. A model that is not
+downloaded is listed so you know it exists; choosing it says it is not
+downloaded yet and points you to Model Library… (Alt+L), which is also a
+button in this window.</p>
+<p>You can also choose in the Speech engine list in Dictation Settings
+(Ctrl+,). That list shows the built-in engines, the models you have
+downloaded (not the ones you have not), OpenAI when a key is saved, and
+the speech providers you have set up. Both windows change the same
+setting.</p>
+<h4 id="what-the-tiers-mean">What the tiers mean</h4>
+<p>The tier says how much work a model is for your computer, in the same
+words everywhere in QuillVille:</p>
+<ul>
+<li>Lightweight: keeps up comfortably even on a modest computer. The
+built-in Moonshine and Whisper, Moonshine base, Whisper base.en, and
+both Parakeet models.</li>
+<li>Balanced: more work than the built-in engines; keeps up on a
+computer with four or more cores. Nemotron and Whisper base.</li>
+<li>High accuracy: the most work; needs a capable computer, or patience.
+Whisper small and larger. Despite the name, none of these that we tested
+on real recordings made fewer mistakes than Parakeet Unified.</li>
+</ul>
+<p>The tiers follow how fast each model ran on real speech. Until
+October 2026 they followed tests with a synthetic voice, which put both
+Parakeet models in Balanced and Nemotron in High accuracy.</p>
+<p>“Keeps up” means your words arrive soon after you pause. A model that
+does not keep up still writes everything, only later: you hear the soft
+working sound once a second while you wait (see What you hear).</p>
+<h4 id="the-models-you-can-download">The models you can download</h4>
+<p>All of these run on the processor, so no graphics card is needed, and
+one would not make them faster. All of them keep your speech on this
+computer. “Fits a computer with” is the smallest amount of memory the
+model runs in beside a screen reader.</p>
+<p>“Words wrong” is the percentage of words each model got wrong on
+public-domain audiobooks no model was trained on (see “How we chose:
+tested on real speech”); lower is better, and a dash means it was not
+tested there.</p>
+<p>Model</p>
+<p>Languages</p>
+<p>Download</p>
+<p>Tier</p>
+<p>Fits a computer with</p>
+<p>Words wrong</p>
+<p>NVIDIA Parakeet Unified 0.6B</p>
+<p>English</p>
+<p>663 MB</p>
+<p>Lightweight</p>
+<p>8 GB</p>
+<p>3.2%</p>
+<p>NVIDIA Parakeet TDT 0.6B v3</p>
+<p>English and Spanish</p>
+<p>670 MB</p>
+<p>Lightweight</p>
+<p>8 GB</p>
+<p>3.8%</p>
+<p>Moonshine base</p>
+<p>English</p>
+<p>141 MB</p>
+<p>Lightweight</p>
+<p>4 GB</p>
+<p>5.9%</p>
+<p>Whisper base.en</p>
+<p>English</p>
+<p>161 MB</p>
+<p>Lightweight</p>
+<p>4 GB</p>
+<p>5.9%</p>
+<p>NVIDIA Nemotron 3.5 ASR Streaming 0.6B</p>
+<p>English and Spanish</p>
+<p>682 MB</p>
+<p>Balanced</p>
+<p>8 GB</p>
+<p>5.3%</p>
+<p>Whisper base</p>
+<p>English and Spanish</p>
+<p>161 MB</p>
+<p>Balanced</p>
+<p>8 GB</p>
+<p>7.4%</p>
+<p>Whisper small</p>
+<p>English and Spanish</p>
+<p>375 MB</p>
+<p>High accuracy</p>
+<p>8 GB</p>
+<p>4.7%</p>
+<p>Whisper medium</p>
+<p>English and Spanish</p>
+<p>946 MB</p>
+<p>High accuracy</p>
+<p>16 GB</p>
+<p>-</p>
+<p>Whisper large-v3-turbo</p>
+<p>English and Spanish</p>
+<p>1.0 GB</p>
+<p>High accuracy</p>
+<p>16 GB</p>
+<p>-</p>
+<p>Whisper large-v3</p>
+<p>English and Spanish</p>
+<p>1.8 GB</p>
+<p>High accuracy</p>
+<p>16 GB</p>
+<p>-</p>
+<p>A few differences worth knowing:</p>
+<ul>
+<li>Parakeet Unified made the fewest English mistakes of every model
+that keeps up on one processor thread, and is what QUILL Transcribe
+recommends for English on a computer with 8 GB of memory and four
+cores.</li>
+<li>Parakeet TDT v3 is lighter still, and the most accurate model for
+Spanish: 4.4 and 7.3 percent of words wrong on the two Spanish
+sets.</li>
+<li>Nemotron shows your words while you are still talking: on a braille
+display you see “Hearing:” and the words so far. The others write each
+phrase when you pause.</li>
+<li>Parakeet never invents words out of silence. Whisper models
+sometimes write a phantom “thank you” when you said nothing.</li>
+<li>Moonshine base now hears long phrases. Before October 2026 it wrote
+nothing at all for a phrase longer than about eight and a half seconds;
+it now hears long phrases in pieces and joins them. The pieces overlap
+by half a second, so a word that falls where two pieces meet is not
+lost.</li>
+<li>Whisper medium, large-v3-turbo and large-v3 are very slow on most
+computers, and too slow for us to test on real speech.</li>
+</ul>
+<h4 id="models-removed-in-october-2026">Models removed in October
+2026</h4>
+<p>Five English-only models were removed on 22 October 2026:
+Distil-Whisper small.en, Whisper small.en, Distil-Whisper medium.en,
+Whisper medium.en and Distil-Whisper large-v3. Whisper base.en and every
+Whisper model without “.en” in its name stay. In our tests with real
+recordings, NVIDIA Parakeet Unified 0.6B got 3.2 percent of words wrong
+on the held-out audiobooks, against 3.6 to 6.3 for these five. It also
+ran faster on one processor thread, in the same or a smaller memory
+tier.</p>
+<p>If one of them was your model:</p>
+<ul>
+<li>When you update, your model becomes Parakeet Unified if you have
+already downloaded it, and otherwise the built-in model. Nothing is
+downloaded.</li>
+<li>The next time dictation starts, you hear one sentence saying which
+model was removed and what dictation uses now. You hear it once across
+every QuillVille program, not once in each.</li>
+<li>Its downloaded files are not deleted. They stay in
+<code>%LOCALAPPDATA%\QuillVille\Dictation\models</code> (in a portable
+copy, <code>data\dictation\models</code> inside the portable folder), in
+a folder named <code>whisper-small.en-int8</code>,
+<code>whisper-distil-small.en-int8</code>,
+<code>whisper-medium.en-int8</code>,
+<code>whisper-distil-medium.en-int8</code> or
+<code>whisper-distil-large-v3-int8</code>. Delete that folder to free
+the space.</li>
+<li>To use Parakeet Unified instead, press Ctrl+L for the Model Library,
+move to NVIDIA Parakeet Unified 0.6B, press Download… (Alt+D), and then
+Use for Dictation (Alt+U). If it is already downloaded, choose it in
+Choose Model (Ctrl+M).</li>
+</ul>
+<h4 id="which-one-should-i-choose">Which one should I choose?</h4>
+<p>Start from what matters most to you.</p>
+<ul>
+<li>Privacy, and working offline. Every built-in and downloaded model
+keeps your speech on this computer and works with no internet. Only
+OpenAI and the speech providers send it away.</li>
+<li>Speed. Moonshine. Nothing else answers as quickly, on any
+computer.</li>
+<li>Fewer mistakes. On a computer with 8 GB of memory and four cores,
+NVIDIA Parakeet Unified 0.6B: 3.2 percent of words wrong, against
+Moonshine’s 6.5. With two cores, Parakeet TDT v3 is lighter and nearly
+as good.</li>
+<li>Memory. On a computer with 4 GB, or with little memory free, stay
+with the built-in Moonshine (English) or Whisper (Spanish), or the 4 GB
+rows above, because your screen reader needs its share too.</li>
+<li>Spanish. On a computer with 8 GB, Parakeet TDT v3. On 4 GB, the
+built-in Whisper. Nemotron and the Whisper models without “.en” in their
+names know Spanish too.</li>
+<li>No downloads, in any language Windows has. Windows speech
+recognition, if you do not mind saying the punctuation aloud.</li>
+</ul>
+<p>If you are not sure, keep Moonshine and read the recommendation.</p>
+<h4 id="the-recommendation">The recommendation</h4>
+<p>Recommended for this computer (Alt+C in Choose Model) is a read-only
+box. It names the model that suits your computer and your dictation
+language, and says why: whether it keeps up, about how soon your words
+appear after you pause, its tier, and how big the download is, or that
+it is already installed. Set Up QUILL Transcribe has the same line
+(Alt+P).</p>
+<p>The Model Library has four controls for it:</p>
+<ul>
+<li>What matters most (Alt+W): A balance of speed and accuracy (where it
+starts), The quickest response, or The fewest mistakes.</li>
+<li>Recommendation (Alt+C): the advice for that choice.</li>
+<li>Show Recommended Model (Alt+S): moves to that model in the list, so
+you can read its details and download it.</li>
+<li>Switch to Recommended Model (Alt+H): makes that model your model and
+changes nothing else. The Model Library closes. It never downloads
+anything: if the model is not on this computer yet, you hear “… is not
+on this computer yet. Download it, then switch.”, and you are taken to
+its row so you can press Download… (Alt+D). While a model is
+downloading, it asks you to wait for the download or press Cancel
+Download first. If you opened the Model Library from Dictation Settings,
+press OK there to keep the change; Dictation Settings says “Speech
+engine:” and the model’s name, then “Press OK to keep it.”</li>
+</ul>
+<p>It is only advice. QUILL Transcribe never changes your model by
+itself, and OpenAI and the speech providers are never recommended. The
+figures come from our tests with real recordings, on one computer, and
+the advice says so; yours may differ.</p>
+<p>What it recommends depends on memory as well as speed. A model must
+fit beside your screen reader: up to 600 MB on a computer with 4 GB, and
+up to 1.6 GB on a computer with 8 GB (it used to be 1 GB). It must also
+fit in what is free when you ask, less half a gigabyte kept back, so on
+a busy computer it may name a lighter model than usual. As a guide, this
+is what it usually suggests:</p>
+<p>Computer</p>
+<p>A balance</p>
+<p>The quickest response</p>
+<p>The fewest mistakes</p>
+<p>4 GB of memory, 2 cores</p>
+<p>Moonshine</p>
+<p>Moonshine</p>
+<p>Moonshine base</p>
+<p>8 GB of memory, 2 cores</p>
+<p>Parakeet TDT v3</p>
+<p>Moonshine</p>
+<p>Parakeet Unified</p>
+<p>8 GB of memory, 4 cores</p>
+<p>Parakeet Unified</p>
+<p>Moonshine</p>
+<p>Parakeet Unified</p>
+<p>16 GB of memory, 8 cores</p>
+<p>Parakeet Unified</p>
+<p>Moonshine</p>
+<p>Parakeet Unified</p>
+<p>4 GB, 2 cores, dictating in Spanish</p>
+<p>Whisper</p>
+<p>Whisper</p>
+<p>Whisper</p>
+<p>8 GB, dictating in Spanish</p>
+<p>Parakeet TDT v3</p>
+<p>Whisper</p>
+<p>Parakeet TDT v3</p>
+<p>On a slower computer, or one with little memory free, it names a
+lighter model, down to the built-in Moonshine or Whisper.</p>
+<h4 id="how-we-chose-tested-on-real-speech">How we chose: tested on real
+speech</h4>
+<p>The advice and the tiers come from a test on 22 October 2026 with
+recordings of real people, never a synthetic voice. The fairest set is
+public-domain audiobooks published on LibriVox after every model was
+trained, so no model can have learned them. Each model heard each
+recording one phrase at a time, on one processor thread, as it does when
+you dictate. “Speed per thread” is seconds of computing per second of
+speech; dictation’s budget is 0.25, a quarter of a core, leaving the
+rest for your screen reader.</p>
+<p>English, percent of words wrong (lower is better):</p>
+<p>Model</p>
+<p>Held-out audiobooks</p>
+<p>FLEURS</p>
+<p>Speed per thread</p>
+<p>Peak memory</p>
+<p>Decision</p>
+<p>NVIDIA Parakeet Unified 0.6B</p>
+<p>3.2%</p>
+<p>6.3%</p>
+<p>0.21</p>
+<p>1.2 GB</p>
+<p>Recommended on 8 GB with four cores</p>
+<p>NVIDIA Parakeet TDT 0.6B v3</p>
+<p>3.8%</p>
+<p>9.0%</p>
+<p>0.11</p>
+<p>1.1 GB</p>
+<p>Kept; recommended on 8 GB with two cores</p>
+<p>NVIDIA Nemotron 3.5 Streaming 0.6B</p>
+<p>5.3%</p>
+<p>13.7%</p>
+<p>0.37</p>
+<p>1.5 GB</p>
+<p>Kept; streams words while you speak</p>
+<p>Moonshine base</p>
+<p>5.9%</p>
+<p>15.1%</p>
+<p>0.05</p>
+<p>378 MB</p>
+<p>Kept; fixed for long phrases</p>
+<p>Whisper base.en</p>
+<p>5.9%</p>
+<p>7.4%</p>
+<p>0.13</p>
+<p>820 MB</p>
+<p>Kept; light, good on varied voices</p>
+<p>Moonshine tiny (built in)</p>
+<p>6.5%</p>
+<p>13.2%</p>
+<p>0.06</p>
+<p>584 MB</p>
+<p>Kept; the default, and the pick on 4 GB</p>
+<p>Whisper tiny (built in)</p>
+<p>8.3%</p>
+<p>11.7%</p>
+<p>0.07</p>
+<p>521 MB</p>
+<p>Kept; built in</p>
+<p>The five English-only models removed after this test got 3.6 to 6.3
+percent of words wrong on the held-out audiobooks (see “Models removed
+in October 2026”).</p>
+<p>Spanish, percent of words wrong (lower is better):</p>
+<p>Model</p>
+<p>FLEURS Spanish</p>
+<p>Held-out Spanish audiobooks</p>
+<p>Speed per thread</p>
+<p>Peak memory</p>
+<p>Decision</p>
+<p>NVIDIA Parakeet TDT 0.6B v3</p>
+<p>4.4%</p>
+<p>7.3%</p>
+<p>0.12</p>
+<p>1.1 GB</p>
+<p>Recommended on 8 GB</p>
+<p>Whisper small</p>
+<p>6.0%</p>
+<p>7.8%</p>
+<p>0.57</p>
+<p>1.4 GB</p>
+<p>Kept; needs two threads</p>
+<p>NVIDIA Nemotron 3.5 Streaming 0.6B</p>
+<p>6.4%</p>
+<p>8.0%</p>
+<p>0.50</p>
+<p>1.5 GB</p>
+<p>Kept</p>
+<p>Whisper base</p>
+<p>12.6%</p>
+<p>16.1%</p>
+<p>0.18</p>
+<p>821 MB</p>
+<p>Kept; lighter</p>
+<p>Whisper tiny (built in)</p>
+<p>30.5%</p>
+<p>27.0%</p>
+<p>0.10</p>
+<p>521 MB</p>
+<p>Kept; built in, the pick on 4 GB</p>
+<p>The test ran on one fast laptop, so the apps judge speed against the
+built-in Moonshine’s speed on your own computer, measured by a
+two-second check. What it did not settle: how a real 4 GB computer
+behaves with NVDA or JAWS running, which still needs a person to try.
+The full record, with every model and set, is the benchmark report in
+QUILL’s documentation,
+<code>docs/qa/dictation-real-speech-benchmark-2026-10-22.md</code>.</p>
+<h4 id="a-worked-example">A worked example</h4>
+<p>Sam has a laptop with 8 GB of memory and four cores, and dictates
+emails in English. Moonshine is quick, but Sam would like fewer
+mistakes.</p>
+<ul>
+<li>Sam presses Ctrl+L for the Model Library.</li>
+<li>In What matters most (Alt+W), Sam chooses The fewest mistakes.
+Recommendation (Alt+C) now names NVIDIA Parakeet Unified 0.6B, says it
+keeps up on this computer, and that it is a 663 MB download.</li>
+<li>Sam presses Show Recommended Model (Alt+S), then Download… (Alt+D).
+A question names the size, the licence and where it will be saved. Sam
+answers Yes, and carries on working while it downloads.</li>
+<li>When it has finished, Sam presses Use for Dictation (Alt+U), or
+Switch to Recommended Model (Alt+H). From the next phrase Parakeet
+Unified is the model, and the window’s Model and microphone field says
+so.</li>
+<li>A colleague’s name still comes out wrong, so Sam adds it to My Words
+and Phrases (Alt+Shift+F10).</li>
+</ul>
+<p>If Parakeet Unified turns out to be too slow while other programs are
+busy, Sam presses Ctrl+M, moves to Moonshine, and presses Enter. A
+question offers to delete Parakeet Unified to free its space; Sam
+presses Enter for No, and Parakeet Unified stays downloaded for another
+day.</p>
+<h4 id="the-model-library">The Model Library</h4>
+<p>Model Library (Ctrl+L, in the Model menu) is the same Speech Models
+window QUILL and QUILL Lite open from Dictation Settings with Better
+Accuracy: Speech Models… (Alt+B); that button is in QUILL Transcribe’s
+Dictation Settings too. It lists every model you can download. For the
+one you are on:</p>
+<ul>
+<li>Details (Alt+T) says what it is good for, its tier, its size, the
+accuracy its publisher reports, its licence and where it is saved. The
+publisher’s figure comes from their own tests; the recommendation uses
+ours, on real recordings (see “How we chose: tested on real
+speech”).</li>
+<li>Download… (Alt+D) asks first, naming the size, the licence and where
+it goes. Nothing is fetched until you answer Yes. On a metered
+connection it asks about that too. It checks the free space first, shows
+Progress (Alt+P), and carries on from where it stopped if the connection
+drops.</li>
+<li>Cancel Download (Alt+L) stops it.</li>
+<li>Use for Dictation (Alt+U) makes it your model.</li>
+<li>Switch to Recommended Model (Alt+H) makes the recommended model your
+model, when it is on this computer (see “The recommendation”).</li>
+<li>Remove (Alt+R) deletes it from this computer. Progress then says how
+much space was freed, and focus goes back to the list.</li>
+</ul>
+<p>When you change model, you can free the old one’s space. After you
+choose another model in Choose Model or the Model Library, and the one
+you were using is a downloaded model still on this computer, a question
+titled Delete Old Speech Model asks, for example: “Now using NVIDIA
+Parakeet Unified 0.6B. Delete Whisper medium to free 946 MB?” It adds
+that QUILL, QUILL Lite and QUILL Transcribe share its files, so any of
+them still set to it will need it downloaded again. No is the default,
+so pressing Enter keeps the files. Yes deletes them, and you hear the
+model’s name, “deleted”, and the space freed. If it cannot be deleted,
+you are told that something may still be using it (“Remove it in Speech
+Models later”: Speech Models is the Model Library’s window). The
+question is not asked while dictation is running (remove the old model
+later in the Model Library), or when you move away from a built-in
+engine.</p>
+<p>Every file comes from Hugging Face, is pinned to one exact version,
+and is checked before it is used. A download that did not finish is
+never marked ready. Models are saved in
+<code>%LOCALAPPDATA%\QuillVille\Dictation\models</code> (a portable copy
+keeps them in its own <code>data\dictation\models</code> folder). That
+folder is shared with QUILL, QUILL Lite and Quill Inkwell, so you only
+download a model once. In Safe Mode nothing downloads.</p>
+<h4 id="when-your-model-cannot-run">When your model cannot run</h4>
+<p>If your chosen model is missing or will not load, QUILL Transcribe
+does not quietly use another one. It says which model could not run and
+what to do, for example “Whisper small is not on this computer yet.
+Download it in the Model Library, choose another model, or use the
+built-in model this time.”</p>
+<p>To dictate anyway, choose Use the Built-in Model This Time in the
+Dictation menu (Ctrl+B). It uses Moonshine for one session and says so.
+Your chosen model stays your choice, and the next session tries it
+again.</p>
+<h4 id="openai">OpenAI</h4>
+<p>If you have an OpenAI account, QUILL Transcribe can send your speech
+to OpenAI to be recognised. It is very accurate and punctuates, and it
+needs the internet.</p>
+<ul>
+<li>Save your OpenAI key. Open Dictation Settings (Ctrl+,), press More
+Dictation Settings…, and press Add or Change OpenAI Key… (Alt+K). A key
+you already saved in QUILL’s Use My Own AI Key is used here too. The key
+is kept in Windows Credential Manager.</li>
+<li>OpenAI now appears in Choose Model, as “OpenAI (sends your speech
+over the internet; many languages)”, and in the Speech engine list. It
+is never chosen for you.</li>
+<li>Choose it. The first time, QUILL Transcribe tells you exactly what
+is sent and where. No is the default, and with No nothing is sent.</li>
+</ul>
+<p>Which OpenAI model listens is chosen in More Dictation Settings: one
+writes your words as you speak, the other writes each phrase when you
+pause. OpenAI bills your own account. QUILL’s free AI never carries your
+speech. Safe Mode refuses OpenAI. While OpenAI has your speech, the
+window’s state line ends “Speech goes to OpenAI.”</p>
+<h4 id="speech-providers-your-own-account">Speech providers: your own
+account</h4>
+<p>QUILL Transcribe can also use a speech company you already have an
+account with. There are twelve: Microsoft Azure AI Speech, Google Cloud
+Speech-to-Text (Chirp 3), Amazon Transcribe, Deepgram, AssemblyAI,
+Speechmatics, ElevenLabs Scribe, Gladia, Rev.ai, Groq, Mistral Voxtral
+and IBM Watson Speech to Text.</p>
+<p>To set one up:</p>
+<ul>
+<li>Open Dictation Settings (Ctrl+,) and press Speech Providers…
+(Alt+V). The focus is in the Providers list.</li>
+<li>Choose the company. About this provider says what it is and what it
+needs. Fill in its fields, such as the key, the region or the project:
+press F1 on a field to hear where to find it in your account.</li>
+<li>Press Test Connection (Alt+T). It asks the company whether the
+account works, and never sends speech. Last result says what
+happened.</li>
+<li>Press Save (Alt+S), then Close. Remove (Alt+M) deletes a provider’s
+details.</li>
+<li>Back in Dictation Settings, choose the company in the Speech engine
+list, where it is listed as, for example, “Deepgram (your own account;
+sends your speech to Deepgram)”. You are told exactly what is sent and
+where. No is the default, and with No nothing is sent. Press OK.</li>
+</ul>
+<p>What you should know:</p>
+<ul>
+<li>Choose Model does not list the providers yet. Choose them in
+Dictation Settings.</li>
+<li>Keys go straight to Windows Credential Manager, never into a
+settings file or a log. The region and other plain details are kept with
+your dictation settings when you press OK.</li>
+<li>What is sent: your speech while you dictate, and the words in My
+Words and Phrases as hints, where the company accepts them. Nothing is
+sent while you are silent.</li>
+<li>Words while you speak: Azure, Amazon, Deepgram, AssemblyAI,
+Speechmatics, ElevenLabs, Gladia, Rev.ai and IBM Watson show your words
+as you talk. Google, Groq and Mistral write each phrase when you
+pause.</li>
+<li>When something goes wrong: if the network drops, that phrase is
+lost, you hear one sentence, and dictation keeps listening. A refused
+key or an empty account stops dictation. QUILL Transcribe never moves to
+another model by itself; Use the Built-in Model This Time (Ctrl+B) is
+there if you need to keep going.</li>
+<li>Cost: the company bills you. QUILL Transcribe shows no prices.</li>
+<li>Providers are for dictation. Transcribe a Recording does not use
+them.</li>
+<li>They are new, and have not yet been tried against every company’s
+real accounts. Safe Mode refuses them. While one has your speech, the
+state line ends “Speech goes to” and the company.</li>
+</ul>
+<h4 id="dictating-in-spanish">Dictating in Spanish</h4>
+<p>Dictation understands English, or Spanish (new; commands stay in
+English for now). Change it in Dictation Settings, with Switch Dictation
+Language (Ctrl+Shift+F11), or by saying “switch to Spanish” and “cambiar
+a inglés”.</p>
+<ul>
+<li>The built-in Moonshine and Whisper both use the built-in
+multilingual Whisper for Spanish, which gets about one word in four
+wrong. On a computer with 8 GB, NVIDIA Parakeet TDT 0.6B v3 is
+recommended instead: 4.4 percent of words wrong. Nemotron and the
+Whisper models without “.en” know Spanish too.</li>
+<li>A better Spanish model, said once. If your computer can run Parakeet
+TDT v3 (in practice, 8 GB of memory and four cores) and your Spanish
+would otherwise go to the built-in Whisper, the first time you dictate
+in Spanish you hear one sentence saying so, for example: “For Spanish,
+NVIDIA Parakeet TDT 0.6B v3 gets about 6 percent of words wrong, against
+29 for the built-in model. It is a 670 MB download in the model list.”
+Nothing is downloaded or changed. You hear it once, in whichever
+QuillVille program you dictate in first. A computer with 4 GB hears
+nothing.</li>
+<li>A downloaded model that knows only English does not start in
+Spanish: you are told, and can choose another model or language.</li>
+<li>Windows speech recognition needs Spanish installed in Windows.</li>
+<li>Commands stay in English. Say “QUILL scratch that”, not a Spanish
+command. The wake phrase and stop phrase have Spanish forms: “Quill
+dicta” and “deja de dictar”.</li>
+<li>Spanish punctuation words such as “coma” and “punto” work while
+automatic punctuation is off, or with Windows speech recognition.</li>
+</ul>
+<h4 id="limits">Limits</h4>
+<ul>
+<li>Choose Model does not list the speech providers yet, nor Windows
+voice typing, which QUILL Transcribe does not run.</li>
+<li>The speed and accuracy figures come from tests with real recordings
+on one computer, so yours may differ. Whisper medium, large-v3-turbo and
+large-v3 were too slow to test on real speech, and a real 4 GB computer
+with a screen reader running has not yet been tried.</li>
+<li>A graphics card does not speed up any of these models.</li>
+<li>The recognition test’s sentences are in English.</li>
+</ul>
+<h3
+id="quill-transcribe-user-guide-one-microphone-quill-quill-lite-and-quill-transcribe">QUILL
+Transcribe User Guide: One microphone: QUILL, QUILL Lite and QUILL
+Transcribe</h3>
+<p>Only one program listens at a time, so the same words are never
+written twice. The microphone belongs to whichever of QUILL, QUILL Lite,
+QUILL Transcribe and Quill Inkwell started dictating first, for as long
+as it is dictating. QUILL Transcribe waiting in the tray does not hold
+it, unless the wake phrase is on: then it holds the microphone while it
+listens for the wake phrase, and lets go whenever QUILL or QUILL Lite
+comes to the front.</p>
+<ul>
+<li>If QUILL or QUILL Lite is dictating when you press your start and
+stop key, QUILL Transcribe does not start, and says who is and the key
+that stops it, for example “QUILL Lite is dictating. Press Ctrl+F11 in
+QUILL Lite to stop it, then try again.” QUILL’s Locked Dictation
+(Ctrl+F9) counts too.</li>
+<li>If QUILL Transcribe is listening when you press Ctrl+F11 in QUILL or
+QUILL Lite, the editor does not start a second microphone. It names your
+start and stop key: “QUILL Transcribe is listening. Press
+Alt+Shift+Backslash to stop it, then try again.” With no key chosen, it
+says “Stop it from its tray icon” instead.</li>
+</ul>
+<p>The microphone is let go when dictation stops, when it stops because
+something went wrong, when the window closes, and when the program exits
+for any reason.</p>
+<h3 id="quill-transcribe-user-guide-practice-and-lessons">QUILL
+Transcribe User Guide: Practice and lessons</h3>
+<p>New to dictation, or to a new microphone or model? Practise in QUILL
+Transcribe’s own window first. Nothing you say there goes into another
+program.</p>
+<h4 id="practice-dictation">Practice Dictation</h4>
+<p>Open Practice Dictation from the Dictation menu (Ctrl+Shift+P). The
+window has, in Tab order:</p>
+<ul>
+<li>Sentence to read aloud - a sentence for the recognition test.</li>
+<li>Practice field - QUILL Transcribe’s own field. The focus starts
+here.</li>
+<li>Result - the last recognition test’s score.</li>
+<li>Start Dictation Here (Alt+H) - starts dictation in the practice
+field, or stops it. Ctrl+F11 does the same while you are in this
+window.</li>
+<li>Read This Sentence (Alt+T) - the recognition test, below.</li>
+<li>Score the Field (Alt+S) - scores everything in the practice field
+against the sentence.</li>
+<li>Next Sentence (Alt+N) - shows another of eight sentences.</li>
+<li>Close (Escape) - stops dictation in the field and closes the
+window.</li>
+</ul>
+<p>Everywhere else, starting dictation from QUILL Transcribe’s own
+window waits for you to switch to another program, because the window
+itself is never dictated into. The practice field is the one exception:
+Start Dictation Here writes into it straight away. The same checks as
+any start still apply (Safe Mode, the microphone, your model), and if
+dictation is already on in another program you are asked to stop it
+first.</p>
+<p>Everything works in the practice field as it does elsewhere:
+punctuation by voice, “QUILL scratch that”, “QUILL caps on”, snippets,
+Review Dictation, and your profile. Formatting profiles (Document,
+Email) treat the field as plain text, as they would Notepad. When
+dictation stops, by any route, it goes back to working in other programs
+as usual.</p>
+<p>Example. Press Ctrl+Shift+P, then Alt+H. You hear “Dictation on”. Say
+“this is my first dictation period” and pause. You hear your words read
+back, and the practice field holds “This is my first dictation.”</p>
+<h4 id="the-recognition-test">The recognition test</h4>
+<p>Press Read This Sentence (Alt+T). The practice field is cleared,
+dictation starts in it if it was off, and the status bar shows the
+sentence. Read the sentence aloud at your usual pace, then pause. The
+first thing written is compared with the sentence word for word, and you
+hear the result once; it also stays in the Result field. For
+example:</p>
+<ul>
+<li>“All 9 words right. Recognition is working well.”</li>
+<li>“78 percent right: 2 differences in 9 words. Not heard as said:
+jumps, lazy. Try speaking a little slower, moving closer to the
+microphone, or a larger model in Choose Model.”</li>
+</ul>
+<p>Capitals and punctuation do not count; the test is about the words.
+Below 80 percent you are given the three suggestions above. If you said
+the sentence in two breaths, only the first part is scored; press Score
+the Field (Alt+S) to score everything in the field instead. The score
+uses the same word-error count as QUILL’s dictation benchmark, so it
+means the same thing.</p>
+<p>Limits: the sentences are in English, and the test checks your
+microphone, model and voice together. It cannot tell which of the three
+to change.</p>
+<h4 id="tutorials">Tutorials</h4>
+<p>Tutorials in the Help menu (Ctrl+Alt+F1) opens five short lessons in
+the same Tutorials window as QUILL and QUILL Lite:</p>
+<ul>
+<li>Your first dictation, in the Practice window.</li>
+<li>Pause and resume in another program.</li>
+<li>Commands with the command word.</li>
+<li>Snippets and clips by voice.</li>
+<li>Review before it is typed.</li>
+</ul>
+<p>Each step says what to do, why, and what you should hear. Where a
+step names a command, Try it runs it for you. The same lessons are in
+the tutorial book, <code>tutorials.html</code> beside this guide.</p>
+<h3 id="quill-transcribe-user-guide-privacy">QUILL Transcribe User
+Guide: Privacy</h3>
+<ul>
+<li>Nothing is recorded before you start dictation.</li>
+<li>Recordings of your dictation are never kept. Words that were not
+written (held while paused, or typing that stopped part-way) are kept on
+this computer, sealed for your Windows account, until you write or
+discard them in Recent Phrases.</li>
+<li>The text of what you dictate is kept only if you turn on Keep a
+dictation history, for one, seven or thirty days; Clear History deletes
+it, and turning it off deletes it too. It is off unless you choose
+it.</li>
+<li>Words waiting in Review Dictation are kept in a file in QUILL’s data
+folder while the window is open, so a crash does not lose them, and the
+file is deleted when you insert or discard them. Close keeps them for
+next time.</li>
+<li>QUILL Transcribe never writes what you said, or what is in other
+programs, to its logs.</li>
+<li>There is no usage tracking of any kind.</li>
+<li>Uninstalling QUILL Transcribe leaves your downloaded models, your
+dictation word list and your settings in place, because QUILL and the
+other apps use them too.</li>
+</ul>
+<h3
+id="quill-transcribe-user-guide-profiles-the-kind-of-writing-you-are-doing">QUILL
+Transcribe User Guide: Profiles: the kind of writing you are doing</h3>
+<p>A dictation profile changes dictation for one kind of writing,
+without you changing several settings each time. There are seven:</p>
+<p>Profile</p>
+<p>Fillers</p>
+<p>Punctuation</p>
+<p>Pause</p>
+<p>Headings, bold and italic</p>
+<p>Standard</p>
+<p>As your settings say</p>
+<p>As your settings say</p>
+<p>As your settings say</p>
+<p>Markdown marks</p>
+<p>Email</p>
+<p>Removed</p>
+<p>Added</p>
+<p>As your settings say</p>
+<p>Formatted where the document holds formatting; elsewhere nothing, and
+you are told why</p>
+<p>Document</p>
+<p>As your settings say</p>
+<p>As your settings say</p>
+<p>As your settings say</p>
+<p>Formatted, the same way</p>
+<p>Markdown</p>
+<p>As your settings say</p>
+<p>As your settings say</p>
+<p>As your settings say</p>
+<p>Markdown marks, in any program</p>
+<p>Chat</p>
+<p>Removed</p>
+<p>As your settings say</p>
+<p>As your settings say</p>
+<p>Plain text</p>
+<p>Coding</p>
+<p>Removed</p>
+<p>Not added: you say every mark</p>
+<p>Long</p>
+<p>Markdown marks</p>
+<p>Verbatim</p>
+<p>Kept</p>
+<p>As your settings say</p>
+<p>As your settings say</p>
+<p>Plain text</p>
+<p>Standard is where everybody starts, and is your Dictation Settings
+exactly as they are.</p>
+<h4 id="choosing-a-profile">Choosing a profile</h4>
+<ul>
+<li>Dictation Profile in the Dictation menu (Ctrl+Shift+F), or in the
+tray menu, lists the seven with a sentence about the one you are on, and
+has the Lock the profile check box (Alt+L). OK uses it from your next
+phrase.</li>
+<li>By voice, after the command word: “QUILL email mode”, “QUILL
+markdown mode”, “QUILL standard mode”, and so on (“email profile” works
+too). You hear “Email profile.” and the choice is kept.</li>
+<li>More Dictation Settings in Dictation Settings has the same choice
+(Alt+A) and lock (Alt+B).</li>
+</ul>
+<p>Lock Profile (Dictation menu, Ctrl+Shift+L) stops a spoken profile
+name from switching profiles: you hear “Lock Profile is on, so the
+profile stays Email.” You can still choose one from the menu. QUILL
+Transcribe never switches profiles on its own, for example by which
+program you are in.</p>
+<p>The profile in use shows in the window’s Model and microphone field,
+the tray’s third line, the tray icon’s name and Dictation Status.</p>
+<h4 id="headings-bold-and-italic-in-other-programs">Headings, bold and
+italic in other programs</h4>
+<p>QUILL Transcribe never reads the other program’s text, so:</p>
+<ul>
+<li>In Markdown and Coding, “heading two” at the start of a phrase types
+“## “ before your words, and “QUILL bold that” retypes the phrase you
+just dictated with two asterisks either side, as one step that “QUILL
+scratch that” takes back. “QUILL italic that” uses one asterisk.</li>
+<li>In Document and Email, other programs cannot be formatted by
+keystrokes QUILL Transcribe can trust, so “heading two” starts a new
+line, writes your words and says “Headings work in QUILL documents or
+the Markdown profile.” Bold and italic say the same about
+themselves.</li>
+<li>In Chat and Verbatim, “heading two” starts a new line with your
+words and nothing else, and bold and italic say “This profile writes
+plain text, so nothing was formatted.”</li>
+</ul>
+<p>Example. In an email, choose the Email profile, then say “um thanks
+for the notes” and pause. “Thanks for the notes.” is typed: the filler
+is gone and the full stop added.</p>
+<p>Profiles and the Dictation style. While a profile other than Standard
+is on, its own choice about filler words wins over the Dictation style
+in Dictation Settings: Verbatim keeps fillers even if the style is
+Clean, and Email, Chat and Coding remove them even if the style is
+Verbatim. A profile never changes Fix it when I correct myself or
+polishing. Standard leaves your style exactly as it is.</p>
+<p>The settings are stored as <code>windows_dictation_profile</code> and
+<code>windows_dictation_profile_locked</code>, under the same names as
+QUILL’s and QUILL Lite’s, in QUILL Transcribe’s own copy of the
+dictation settings.</p>
+<h3
+id="quill-transcribe-user-guide-programs-it-has-been-tested-with">QUILL
+Transcribe User Guide: Programs it has been tested with</h3>
+<p>QUILL Transcribe types into almost any program with a text field, but
+we only promise what we have tested. The table below comes from a test
+that types the same short dictation, phrase by phrase, into each program
+and then reads the program’s text back to check every phrase arrived
+exactly. It runs on a real Windows computer, not on our build servers,
+so a program that was not installed there is listed as untested, which
+does not mean it fails.</p>
+<ul>
+<li>Supported: at least 95 out of every 100 phrases arrived
+exactly.</li>
+<li>Best effort: at least half did. Dictation works, but check what was
+typed.</li>
+<li>Unsupported: fewer than half did.</li>
+<li>Untested: not tried yet on that version.</li>
+</ul>
+<p>Programs update often, so each row says when it was checked and when
+it is due to be checked again. If a program you use behaves differently
+from its row, tell us which version you have.</p>
+<p>Program</p>
+<p>Version</p>
+<p>Result</p>
+<p>Phrases exact</p>
+<p>Checked</p>
+<p>Review by</p>
+<p>Notes</p>
+<p>Notepad</p>
+<p>11.2607.14.0</p>
+<p>Untested</p>
+<p>-</p>
+<p>2026-10-15</p>
+<p>2027-01-13</p>
+<p>The test run was interrupted before it finished, so nothing was
+measured yet.</p>
+<p>WordPad</p>
+<p>-</p>
+<p>Untested</p>
+<p>-</p>
+<p>2026-10-15</p>
+<p>2027-01-13</p>
+<p>WordPad was removed from Windows 11 in version 24H2.</p>
+<p>Microsoft Word</p>
+<p>16.0.20430.20146</p>
+<p>Untested</p>
+<p>-</p>
+<p>2026-10-15</p>
+<p>2027-01-13</p>
+<p>Installed on the test computer, not run yet.</p>
+<p>Microsoft Outlook</p>
+<p>16.0.20430.20146</p>
+<p>Untested</p>
+<p>-</p>
+<p>2026-10-15</p>
+<p>2027-01-13</p>
+<p>Installed on the test computer, not run yet.</p>
+<p>Microsoft Edge</p>
+<p>155.0.4283.45</p>
+<p>Untested</p>
+<p>-</p>
+<p>2026-10-15</p>
+<p>2027-01-13</p>
+<p>Installed on the test computer, not run yet.</p>
+<p>Google Chrome</p>
+<p>155.0.8059.84</p>
+<p>Untested</p>
+<p>-</p>
+<p>2026-10-15</p>
+<p>2027-01-13</p>
+<p>Installed on the test computer, not run yet.</p>
+<p>Mozilla Firefox</p>
+<p>157.0.1.583</p>
+<p>Untested</p>
+<p>-</p>
+<p>2026-10-15</p>
+<p>2027-01-13</p>
+<p>Installed on the test computer, not run yet.</p>
+<p>Visual Studio Code</p>
+<p>1.142.0.0</p>
+<p>Untested</p>
+<p>-</p>
+<p>2026-10-15</p>
+<p>2027-01-13</p>
+<p>Installed on the test computer, not run yet.</p>
+<p>Each tested program was sent the same 12 phrases. A phrase counts as
+exact when the program’s text, read back afterwards, grew by exactly
+that phrase. A program’s own formatting, such as Word’s curly quotes,
+and its own line ending are not counted as changes.</p>
+<h3
+id="quill-transcribe-user-guide-quill-inkwell-and-quill-transcribe">QUILL
+Transcribe User Guide: Quill Inkwell and QUILL Transcribe</h3>
+<p>Quill Inkwell also has Dictate Anywhere. Only one of the two dictates
+at a time:</p>
+<ul>
+<li>While QUILL Transcribe is running, it owns dictation. Pressing
+Inkwell’s Dictate Anywhere key passes the press to QUILL Transcribe, so
+you get QUILL Transcribe’s dictation, with its pause when the focus
+moves.</li>
+<li>When QUILL Transcribe is not running, Inkwell dictates as it always
+has.</li>
+<li>If Inkwell is in the middle of dictating when you start QUILL
+Transcribe, QUILL Transcribe waits until Inkwell stops.</li>
+</ul>
+<p>The first time QUILL Transcribe runs, it brings over the Dictate
+Anywhere settings and key you chose in Inkwell. Inkwell’s own settings
+are not changed.</p>
+<h3 id="quill-transcribe-user-guide-review-before-it-is-typed">QUILL
+Transcribe User Guide: Review before it is typed</h3>
+<p>Sometimes you want to hear and check what you said before it goes
+into the email. Say “QUILL review that”: the last phrase is backspaced
+away again (or, if dictation was paused, the words it was holding are
+taken) and opened in the Review Dictation window. Nothing more is typed
+into the other program until you insert it.</p>
+<ul>
+<li>Read the words with the arrow keys. They are in an ordinary text
+box, so your screen reader reads them by line, word and character, and a
+braille display shows them. Type to change them, or keep talking: while
+the window is open, what you say is written into it, and the program you
+were in is left alone. This is an expected pause, so you do not hear
+“Dictation paused”.</li>
+<li>Ask the AI to change them: say “QUILL make it shorter”, “QUILL more
+formal” or “QUILL fix the grammar only”, or type the instruction in Ask
+the AI to change it (Alt+K) and press Enter. You hear “Working”, then
+what changed, in two sentences at most, such as “Changed next Thursday
+to Friday. Removed um, so.” QUILL Transcribe works that out by comparing
+the words itself, never from the AI’s own account. Talk about it (Alt+A)
+makes everything you say an instruction, without the command word.</li>
+<li>Insert (Ctrl+Enter, or say “QUILL insert it”) goes back to the field
+you were dictating into and types the words there once, with the same
+checks as every phrase: the same field, no password field, nothing on
+the list of programs it never types into. If the field cannot be typed
+into, nothing is typed, you are told why, and the words are in Recent
+Phrases (Shift+F11) for Insert Again. “QUILL scratch that” takes the
+inserted words back out.</li>
+</ul>
+<p>The window’s other keys: Ctrl+R reads all the words (“QUILL read it
+back”), Ctrl+D says again what changed (“QUILL what changed”), Ctrl+Z
+undoes the AI’s last change (“QUILL undo that change”), Ctrl+Shift+Z
+goes back to exactly what you said (“QUILL back to what I said”), and
+Escape stops a request on its way or discards the words (“QUILL discard
+it”). From the QUILL Transcribe window, Review Dictation (Shift+F4, in
+the Dictation menu, the key QUILL and QUILL Lite use) opens it too,
+empty if there is nothing to take.</p>
+<p>The AI. The review uses the AI you chose in QUILL Transcribe’s own AI
+menu (see “AI: Choose Your AI and Ask” below): your ChatGPT plan, GitHub
+Copilot or your own key. QUILL’s free AI does not change your words.
+Without one of them, or in Safe Mode, AI is off: “QUILL review that”
+says “AI is off. Your words were written as you said them.” and leaves
+the phrase typed, and the window still opens from Shift+F4 to edit and
+insert by hand. The first time, QUILL Transcribe asks before anything is
+sent and names who receives it; No is the default and sends nothing.
+Only the words in the window and your instruction are sent, with My
+Dictation Instructions if you wrote any; nothing is ever read from the
+other program. Each change you ask for is one request.</p>
+<p>To send everything you say to the review window first, turn on Send
+dictation to review first (Alt+V) in More Dictation Settings.</p>
+<h4 id="polishing-what-you-said-only-when-you-ask">Polishing what you
+said, only when you ask</h4>
+<p>Polish tidies punctuation, capital letters and small slips without
+rewording anything, before the words are typed into the other program.
+It is one request you ask for each time, it is off until you turn it on,
+and it never runs by itself.</p>
+<ul>
+<li>Open Dictation Settings (Ctrl+,), press More Dictation Settings, and
+check Allow polishing my dictation with AI when I ask (Alt+G). Press OK
+in both windows.</li>
+<li>Dictate into your email as usual. When you want the last phrase
+polished, say “QUILL polish that” (or “QUILL polish it”). The phrase is
+backspaced away and opened in Review Dictation, then the polish request
+is made there. If Review Dictation is already open, the words in it are
+polished.</li>
+<li>In the Review Dictation window you can also press Polish (Ctrl+P).
+The button is there only while polishing is allowed.</li>
+<li>You hear “Polishing”, then what changed. Read the words, then Insert
+(Ctrl+Enter, or “QUILL insert it”) types them into the field once, or
+Undo Change (Ctrl+Z) takes the polish back.</li>
+</ul>
+<p>The AI is asked to fix punctuation, capital letters, spelling and
+obvious grammar slips only, and to keep your words, meaning, order and
+tone. It uses the same AI and the same first-time question as the rest
+of the review: nothing is sent until you say yes, and only the words in
+the window go. With AI off the Polish button is greyed out, and with
+polishing not allowed “QUILL polish that” says “Polish my dictation is
+off” and sends nothing.</p>
+<h4 id="correcting-yourself-as-you-talk">Correcting yourself as you
+talk</h4>
+<p>With Fix it when I correct myself, like Thursday, no, Friday (Alt+X)
+checked in Dictation Settings, QUILL Transcribe types only what you
+meant when you correct yourself in the middle of a sentence:</p>
+<p>You say</p>
+<p>QUILL Transcribe types</p>
+<p>meet on Thursday, no, Friday at noon</p>
+<p>meet on Friday at noon</p>
+<p>in June, no I mean July</p>
+<p>in July</p>
+<p>I have two no three cats</p>
+<p>I have three cats</p>
+<p>call me at 5, sorry, 6</p>
+<p>call me at 6</p>
+<p>send it to Ana, sorry, Maria (both names in My Words)</p>
+<p>send it to Maria</p>
+<p>The marking words are “no”, “I mean”, “no I mean”, “sorry” and
+“scratch that word”, and a correction is made only between two days, two
+months, two numbers or two names from the Vocabulary list in My Words
+and Phrases. Everything else is typed as you said it: “no, I don’t think
+so” and “Is it Thursday? No, Friday.” stay as they are. The fix happens
+on this computer before anything is typed, with no AI. It is off until
+you turn it on.</p>
+<p>Dictation style (Alt+Y), in the same window, sets these choices
+together: Verbatim (every word as you say it), Clean (no filler words,
+and your corrections fixed) or, only when AI is set up in QUILL
+Transcribe, Polished (Clean, plus Send dictation to review first and
+Allow polishing my dictation with AI). Choosing Polished sends nothing
+by itself. Change a check box yourself and the style shows Your own mix
+of the settings below.</p>
+<p>Remembering a correction. When you fix the same word the same way
+twice with “QUILL correct that” and then “QUILL choose two” (see
+“Correcting in another program”), QUILL Transcribe offers to add it to
+My Words and Phrases, so it comes out right next time. The question is
+spoken, never shown in a window that would take the focus from your
+field: “Add a correction: Ann becomes Anne? Say QUILL yes to add it, or
+QUILL no.” Answer within 30 seconds. Yes adds it to the Corrections
+list, which you can change in My Words and Phrases (Alt+Shift+F10); No,
+silence or anything else adds nothing. Each pair is offered once each
+time QUILL Transcribe runs, and only a word or a short phrase of up to
+four words.</p>
+<h3 id="quill-transcribe-user-guide-safe-mode">QUILL Transcribe User
+Guide: Safe Mode</h3>
+<p>In Safe Mode, QUILL Transcribe does not listen, registers no keys,
+downloads no models, uses no AI and sends nothing over the internet. The
+window and tray menu still open so you can look at your settings.</p>
+<h3 id="quill-transcribe-user-guide-settings">QUILL Transcribe User
+Guide: Settings</h3>
+<h4 id="microphone">Microphone</h4>
+<p>Choose Microphone (Ctrl+Shift+M) lists your microphones. The Windows
+default follows whatever Windows is set to. A named microphone stays
+chosen even if the default changes.</p>
+<p>Too quiet, and it may not hear you at all. If the microphone’s level
+is set very low, or you speak very softly or far from it, dictation can
+miss a whole sentence, especially just after something louder. In our
+tests with very quiet recordings it missed some entirely. Move closer,
+or raise the level in Windows’ sound settings.</p>
+<h4 id="dictation-settings">Dictation Settings</h4>
+<p>Dictation Settings (Ctrl+, opens it, as it opens settings in every
+QuillVille app; Alt+Shift+F6, the key QUILL and QUILL Lite use, also
+works) is the same window QUILL and QUILL Lite use: language,
+punctuation, filler words, the dictation style and fixing it when you
+correct yourself (see Correcting yourself as you talk), how long a pause
+ends a phrase, what you hear after each phrase, and your dictation word
+list. Share dictation settings with every QuillVille program (Alt+Q, in
+More Dictation Settings) decides whether they are shared: when it is
+checked, what you save here is used by QUILL, QUILL Lite and Quill
+Inkwell too, and what you save in any of them is used here within a
+second. See Sharing dictation settings with the family, below. The wake
+phrase and holding the key to talk work here too, both off until you
+turn them on (see Holding the key to talk, and Starting with your
+voice).</p>
+<p>More Dictation Settings in that window has Tick while a phrase is
+being worked on, on by default in QUILL Transcribe (see What you hear).
+Its Commands group has the Command word (Alt+C; QUILL unless you change
+it, and empty for none, so only the Command Key gives commands),
+Commands only after the command word (strict mode) (Alt+E; on in QUILL
+Transcribe), and Seconds command mode waits for a command (Alt+D; 8,
+from 5 to 30). A common word, or one of your own words in My Words and
+Phrases, cannot be the command word, and you are told why.</p>
+<h4 id="sharing-dictation-settings-with-the-family">Sharing dictation
+settings with the family</h4>
+<p>When Share dictation settings with every QuillVille program is
+checked, QUILL, QUILL Lite, QUILL Transcribe and Quill Inkwell use one
+set of dictation settings.</p>
+<ul>
+<li>What is shared: the model and engine, the language, the microphone,
+automatic punctuation, the pause, filler words, the wake phrase, the
+command word, review first, the never-type list and the other dictation
+choices.</li>
+<li>What stays QUILL Transcribe’s own: its keys and tray, the working
+tick and strict mode (both on here), what you hear after each phrase,
+and every permission to send your speech to a company.</li>
+<li>When: saving Dictation Settings with OK, or changing the language,
+shares at once. A change saved in QUILL or QUILL Lite is used here
+within a second, without a word from QUILL Transcribe: it is your own
+change.</li>
+<li>To begin with: checked for a new install; unchecked if you had
+already changed your dictation settings, so nothing you chose is
+replaced. Check it when you want to join in.</li>
+<li>Nothing is lost: the first time QUILL Transcribe takes settings from
+the family, its own are saved as
+<code>before-sharing-transcribe.json</code> in
+<code>%LOCALAPPDATA%\QuillVille\Dictation</code>. If two programs save
+at once, the last one saved wins. If the shared copy cannot be saved,
+you hear “Saved here, but the other QuillVille programs will not see
+this change”, and why.</li>
+</ul>
+<p>For example: in QUILL, choose a different model in Dictation Settings
+and press OK. The next phrase you dictate into Outlook with QUILL
+Transcribe uses that model.</p>
+<h4 id="your-words-the-language-and-your-last-phrases">Your words, the
+language, and your last phrases</h4>
+<ul>
+<li>Recent Phrases (Shift+F11, in the Dictation menu) lists the last 20
+phrases you dictated, newest first, in the same window as QUILL and
+QUILL Lite. Insert Again types the phrase into the program you go back
+to: QUILL Transcribe says “Switch to the field you want. The phrase is
+typed there.”, and types it, with the same checks as dictation, as soon
+as you are back in another program. Copy puts it on the clipboard and
+says “Copied” and the phrase. This run’s phrases are kept in memory
+only. After them come the words kept from before: “Not written” (held
+while paused, or typing that stopped), “Review not finished”, and, with
+Keep a dictation history on, “Earlier” phrases. Insert Again types one
+and then deletes it from the computer; Discard (Alt+D) deletes it
+unwritten; Clear History (Alt+H) deletes the history after asking, with
+No as the answer unless you choose Yes. When a correction changed a
+phrase, the words it replaced are in the list too, marked “(before
+correction)”; Insert Again and Copy leave the label out.</li>
+<li>Keep a dictation history (Alt+Y in More Dictation Settings) is Off
+unless you choose One day, Seven days or Thirty days. Only the text is
+kept, never the sound, sealed for your Windows account. Turning it off
+deletes it.</li>
+<li>My Words and Phrases (Alt+Shift+F10, in the Dictation menu) is the
+same window as in QUILL and QUILL Lite, over the same word list as
+QUILL, so a word you teach one is known to the other. The list lives in
+<code>%LOCALAPPDATA%\QuillVille\Dictation</code>; the first time it is
+needed after the update it is copied there from QUILL’s data folder, and
+the old file is left as it was, as a backup. QUILL Lite shares it once
+you check Use the shared word list in its own My Words and Phrases
+window. Export… saves the list to a Markdown or CSV (comma-separated
+values) file, and Import… adds the new entries from one after showing
+you what it will add; nothing you have is replaced. You hear the counts,
+such as “Imported 12 words, 3 already there.”</li>
+<li>Switch Dictation Language (Ctrl+Shift+F11, in the Dictation menu)
+changes between English and Spanish and keeps the choice for next time.
+You hear “Español.” or “English.” If dictation is on, the next phrase is
+heard in the new language. Saying “switch to Spanish” or “switch to
+English” does the same.</li>
+</ul>
+<h4 id="the-same-keys-as-quill-and-quill-lite">The same keys as QUILL
+and QUILL Lite</h4>
+<p>Where QUILL Transcribe has the same dictation command as the editors,
+it has the same key: Ctrl+F11 starts and stops, Alt+Shift+F6 also opens
+Dictation Settings (whose menu row shows Ctrl+,, the family’s settings
+key), Alt+Shift+F10 opens My Words and Phrases, Ctrl+Shift+F11 switches
+the language, Shift+F11 opens Recent Phrases, Shift+F4 is Review
+Dictation, Alt+F9 is Dictation Status, Shift+F5 transcribes a recording,
+and Ctrl+Shift+PageUp opens Transcriptions on This Computer. The keys
+from version 1.0 (Ctrl+D, Ctrl+, and Ctrl+O) still work. These work in
+the QUILL Transcribe window; from other programs, use your start and
+stop key.</p>
+<p>Three of the editors’ dictation commands are not in QUILL Transcribe,
+because they work on a document and QUILL Transcribe has none: Live
+Transcript, Dictation Context and Tidy Dictated Text.</p>
+<p>If you choose Dictate in Other Programs in QUILL or QUILL Lite while
+QUILL Transcribe is running, your editor’s dictation settings are handed
+to QUILL Transcribe.</p>
+<h4 id="keys">Keys</h4>
+<p>There are six keys you can choose, all in the File menu. Only the
+start and stop key has one to begin with; the others are not set, and
+nothing is taken from other programs, until you choose them:</p>
+<ul>
+<li>Start and Stop Key (Ctrl+Alt+Shift+D) - chooses the key that starts
+and stops dictation from any program: Alt+Shift+Backslash unless you
+change it. Type the key, or press Record Key and press it.</li>
+<li>Command Key (Ctrl+Alt+Shift+K) - chooses the key that makes the next
+thing you say a command, from any program (see “The command word”).</li>
+<li>Show and Hide Key (Ctrl+Alt+Shift+H) - shows and hides the QUILL
+Transcribe window from any program.</li>
+<li>Dictation Status Key (Ctrl+Alt+Shift+A) - says Dictation Status’s
+one sentence from any program.</li>
+<li>Resume Key (Ctrl+Alt+Shift+U) - when dictation is paused, types the
+held words into the field you started in and carries on.</li>
+<li>Discard Held Words Key (Ctrl+Alt+Shift+Y) - when dictation is
+paused, throws the held words away.</li>
+</ul>
+<p>Type the key, or leave the box empty for none. If the family already
+uses the key, you are told which app uses it. If another program has
+already taken it, Windows says so, but Windows does not say which
+program, so neither can QUILL Transcribe.</p>
+<h4 id="options">Options</h4>
+<ul>
+<li>Start QUILL Transcribe with Windows (Ctrl+Alt+W) - opens it in the
+tray when you sign in.</li>
+<li>Start minimized to the tray (Ctrl+Alt+M).</li>
+<li>Close button keeps QUILL Transcribe running (Ctrl+Alt+C) - on by
+default.</li>
+</ul>
+<h3 id="quill-transcribe-user-guide-the-other-quillville-apps">QUILL
+Transcribe User Guide: The other QuillVille apps</h3>
+<p>QUILL Transcribe is one of the QuillVille family of free apps. Each
+app is opened on its own, from the Start menu or its desktop shortcut;
+QUILL Transcribe has no menu that opens the others, and they have none
+that opens it. What the apps still do together is hand a job across:
+Dictate Here in Quill Cast and Quill Radio, and Dictate Anywhere in
+Quill Inkwell, pass the dictating to QUILL Transcribe when it is the one
+to do it.</p>
+<h3 id="quill-transcribe-user-guide-transcribing-a-recording">QUILL
+Transcribe User Guide: Transcribing a recording</h3>
+<p>Transcribe a Recording (Shift+F5 in the window, as in QUILL and QUILL
+Lite; Ctrl+O still works) turns an audio or video file into text with
+the same models, using the same window as QUILL. Choose the file and the
+model; it is transcribed in the background while you carry on.</p>
+<p>Before a long recording, Try the First Minute (Alt+I) transcribes
+only its first minute with the model, language and options you chose,
+and shows the words and a measured estimate for the whole recording in
+About this model and this recording. Nothing is queued or saved. It is
+unavailable for OpenAI’s models, which charge for every minute.</p>
+<p>For a recording in Spanish, check Translate into English (Alt+E) and
+the transcript is written in English instead. It needs a model that
+translates: the built-in Whisper, or a multilingual Whisper you
+downloaded (not the ones marked English). With any other model, or for
+an English recording, the box is unavailable.</p>
+<p>When it finishes, you hear how long the recording was and how many
+words came out. Open Notifications (Ctrl+Shift+N) and press Enter on the
+transcript to review it. If you stop it, you hear “Stopped transcribing
+meeting.mp3. No transcript was kept; transcribe it again to start over.”
+The Review Transcript window shows it read-only, with:</p>
+<ul>
+<li>Type into a Field - types the transcript, or only the part you
+selected, into another program. QUILL Transcribe says “Switch to the
+field you want. The phrase is typed there.”, and types it once you are
+there, with the same checks as dictation;</li>
+<li>Copy All - puts the whole transcript on the clipboard;</li>
+<li>Save As - saves it as a text file where you choose. You hear the
+file and its folder, for example “Saved meeting.txt in Documents.”, and
+the same sentence stays in Activity (Shift+F9), where Open Folder shows
+you the file. Repeat Last Result (F9) says it again;</li>
+<li>Open in QUILL - opens it in QUILL to edit, or in QUILL Lite when
+QUILL is not installed. You hear “Opening the transcript in QUILL.” With
+neither editor installed, Transcribe says so, and Save As keeps a
+copy.</li>
+</ul>
+<p>Press Ctrl+Shift+PageUp, or choose File &gt; Transcriptions on This
+Computer…, to see durable queued, running, failed, stopped and finished
+recordings. Open a finished transcript, stop the selected active job,
+retry a failed or stopped job, or forget a finished row without deleting
+its saved transcript. Recordings chosen together keep one persistent set
+name. Closing QUILL Transcribe requeues the current local job for the
+next app start; QUILL can take it over from the same shared QUILL data
+folder. Only one app runs a recording at a time. The queue stores
+recording paths and choices, never transcript text, document content or
+an API key, and Safe Mode leaves cloud work queued.</p>
+<p>Nothing is typed, copied or saved unless you choose it.</p>
+<h3 id="quill-transcribe-user-guide-updates-and-release-channels">QUILL
+Transcribe User Guide: Updates and release channels</h3>
+<p>Check for Updates (Ctrl+Alt+U, on the Help menu and the tray menu)
+looks for a newer QUILL Transcribe and offers to download and install
+it. Nothing is installed unless you say so.</p>
+<p>QUILL Transcribe comes in three flavours, and you choose which one
+your copy follows. They are called release channels.</p>
+<ul>
+<li><p>Stable is the version we recommend. It has been checked with JAWS
+and NVDA, and it is what most people use. Every copy starts
+here.</p></li>
+<li><p>Beta gets new features a few weeks early. It is mostly finished,
+but some things may not work right yet.</p></li>
+<li><p>Dev is the work in progress. Things will break. Only choose it if
+a developer asked you to, or you enjoy testing.</p></li>
+<li><p>Open the Help menu, then choose Release Channel… (press Alt+H,
+then L).</p></li>
+<li><p>Arrow through Stable, Beta and Dev. The box below tells you what
+each one means and what choosing it would do. Nothing changes
+yet.</p></li>
+<li><p>Press Switch to move, or Close (Escape) to leave things as they
+are.</p></li>
+<li><p>For Beta or Dev, a short warning comes first: what could go
+wrong, how your settings are protected, and how to come back. Read it,
+check the I understand box, and choose Move to Beta (or Move to Dev).
+Stay on Stable, or Escape, changes nothing.</p></li>
+</ul>
+<p>Before it moves, QUILL Transcribe saves a copy of your settings and
+dictation choices. If it cannot, it stays where it is and tells you why.
+Your recordings and transcripts are not copied, and updates do not
+change them. Then it checks for updates on the new channel straight
+away. After that, Check for Updates offers the newest version on your
+channel.</p>
+<p>A final-numbered Beta candidate is Authenticode-signed. Dev builds
+and explicitly prerelease versions are not signed, so Windows
+SmartScreen can warn. Use that bypass only when Transcribe offered the
+file through its signed feed.</p>
+<p>When other QuillVille apps are installed too. They run on one shared
+engine on your computer. When an app moves to Beta or Dev, it gets its
+own copy of that engine, about 335 MB, so the apps you leave on Stable
+are never touched. It goes away by itself when your last app comes back
+to Stable.</p>
+<p>Different products can use different channels together. Transcribe
+itself has one active channel at a time; moving it to Beta changes its
+launcher and runtime slot rather than creating a second official
+Transcribe Beta install.</p>
+<p>If an update doesn’t start. After an update, QUILL Transcribe checks
+that the new version really opens. If it doesn’t open within two
+minutes, the update undoes itself and puts back the version you had, and
+the next time QUILL Transcribe starts it tells you so.</p>
+<p>Coming back to Stable. Open Release Channel again and choose Stable.
+If you have a newer Beta or Dev version, QUILL Transcribe first checks
+that Stable can read your settings; if it can’t yet, it offers to wait
+for Stable or to put back the copy saved when you joined, and saves a
+copy of how things are now first, so nothing is thrown away.</p>
+<h3 id="quill-transcribe-user-guide-what-it-promises">QUILL Transcribe
+User Guide: What it promises</h3>
+<ul>
+<li>Your words go where you started. Dictation writes into the field
+that had the focus when you started it, and only that field. If you move
+somewhere else, dictation pauses and keeps your words until you say
+where they go.</li>
+<li>It never reads the other program. QUILL Transcribe types into the
+field. It does not read what is already there, what the page says, or
+what is in your email.</li>
+<li>Your speech stays on your computer. The built-in models run on this
+computer. Your speech only goes over the internet if you choose an
+internet model yourself, and you are asked first.</li>
+<li>The model you choose is the model it uses. It never switches models
+on its own.</li>
+<li>Nothing listens until you start. The microphone opens when you start
+dictation and closes when you stop.</li>
+</ul>
+<h3 id="quill-transcribe-user-guide-whats-new">QUILL Transcribe User
+Guide: What’s New</h3>
+<p>What’s New (Ctrl+Shift+F1, on the Help menu) opens QUILL Transcribe’s
+changelog in your browser: everything that changed, grouped by area. It
+is on the same key in every standalone QuillVille app. If a build has no
+changelog, QUILL Transcribe says so instead of doing nothing.</p>
+<h3
+id="quill-transcribe-user-guide-when-the-focus-moves-paused-not-lost">QUILL
+Transcribe User Guide: When the focus moves: paused, not lost</h3>
+<p>If you move to another field, another program or another window while
+dictating, QUILL Transcribe stops typing. It does not follow you. You
+hear “Dictation paused” and the reason.</p>
+<p>The field you started in is known by its program, its window and the
+field itself, never by what it says. The same program closed and opened
+again counts as a different place, and so does a moment when Windows
+cannot say which field has the focus: in both cases the words are held,
+not typed.</p>
+<p>While it is paused, it keeps listening and holds what you say.
+Nothing is typed anywhere. Then you choose:</p>
+<ul>
+<li>Resume (Ctrl+R in the window) - go back to the field you started in
+first. The held words are typed there and dictation carries on.</li>
+<li>Resume in This Field (Ctrl+Shift+R) - make the field you are in now
+the one dictation writes into. It gets the same safety checks as a fresh
+start. If you choose it from the tray or the window, it waits for you to
+switch to the field, as starting does. Choose it again to cancel the
+wait; your words stay held.</li>
+<li>Discard Held Words (Ctrl+Shift+D) - throw away what was held.
+Dictation stays paused until you resume or stop.</li>
+</ul>
+<p>While paused, “scratch that” takes back the last held phrase, and
+“stop dictation” stops. If you stop or exit while words are held, you
+are told how many were not written, and exiting asks before throwing
+them away.</p>
+<p>Up to 50 phrases are held. Held words are also kept on this computer,
+sealed for your Windows account, so a crash, a sleep or exiting loses
+nothing. Resume and Discard Held Words delete them. If you stop or exit
+while words are held, they stay for next time: stopping says “They are
+kept in Recent Phrases”, and the next start says how many are waiting. A
+phrase Windows stopped typing part-way through is kept the same way.</p>
+<p>To resume or discard without coming back to QUILL Transcribe’s
+window, choose a Resume Key and a Discard Held Words Key in the File
+menu (see Keys). Pressed in the field you started in, the Resume Key
+types the held words there and carries on; the Discard Held Words Key
+throws them away.</p>
+<h3 id="quill-transcribe-user-guide-where-it-will-not-type">QUILL
+Transcribe User Guide: Where it will not type</h3>
+<p>QUILL Transcribe refuses, with a sentence saying why, when:</p>
+<ul>
+<li>the field is a password field;</li>
+<li>the program is running as administrator and QUILL Transcribe is not,
+because Windows does not allow it;</li>
+<li>the focus is in QUILL Transcribe itself, or in a QUILL or QUILL Lite
+window. You hear “This is a QUILL window: press Ctrl+F11 to dictate
+here.” Both editors dictate into their own documents with Ctrl+F11;</li>
+<li>the program is on your list of programs dictation never types into.
+You hear, for example, “Dictation does not type into KeePass. Move to
+another program.” The list starts with the common password managers and
+the Windows sign-in, lock and administrator prompts. Change it in More
+Dictation Settings, with Programs Dictation Never Types Into… (Alt+N).
+Programs are matched by file name, like keepass.exe, never by a window
+title, and words already held stay held;</li>
+<li>the chosen model or microphone is not available.</li>
+</ul>
+<p>While you use OpenAI or a speech provider, the state line ends
+“Speech goes to” and the company’s name, for example “Speech goes to
+OpenAI.”, because those are the only choices that send your voice off
+this computer (see Models).</p>
+<p>If Windows does not take all of a phrase, QUILL Transcribe stops and
+says part of it may be missing. Check the field before you carry on. It
+never says a phrase went in when it is not sure.</p>
+<h3
+id="quill-transcribe-user-guide-where-quill-transcribes-own-sounds-play">QUILL
+Transcribe User Guide: Where QUILL Transcribe’s own sounds play</h3>
+<p>QUILL Transcribe makes short sounds of its own, such as the ones that
+mark dictation starting and stopping. You choose where they play, and
+you can turn them off.</p>
+<ul>
+<li>Alt+Shift+M turns QUILL Transcribe’s sounds off. Press it again and
+they come back, on the same sound card as before. You hear a short sound
+as they go off, and another where they now play when they come back on,
+and both are spoken too. Options &gt; App Sounds has a check mark that
+shows whether they are on.</li>
+<li>Options &gt; App Sounds Play On… (Ctrl+Shift+S) lets you pick where
+they play:
+<ul>
+<li>System default. This is where it starts. The sounds go where Windows
+sends sound.</li>
+<li>None (no sounds). QUILL Transcribe makes no sounds at all.
+Everything it tells you is still spoken.</li>
+<li>Any sound card or headset in the list. The sounds get a device of
+their own.</li>
+</ul></li>
+</ul>
+<p>After you choose, one sound plays on the new device, so you know
+straight away where it went.</p>
+<p>If the device you chose is unplugged or asleep, you still hear every
+sound, on the system default, and QUILL Transcribe tells you once. When
+the device comes back, the sounds go back to it by themselves.</p>
+<p>This changes QUILL Transcribe only. Your other QUILL apps keep their
+own choice, unless you have checked “Share these choices with my other
+Quill apps”, which copies a change here to the others that share. Your
+screen reader is never moved.</p>
+<p>Which sounds you hear comes from the family’s sound scheme, and two
+come with it: Ink, QUILL’s own and the one every app starts with, and VS
+Code Signals, the accessibility signal sounds from Visual Studio Code,
+used under the MIT licence. Choose one in the Sound Scheme window of
+QUILL or QUILL Lite, and QUILL Transcribe plays it too, from the next
+time it starts. Anything VS Code Signals has no sound for stays quiet,
+or is spoken instead.</p>
+<h2 id="miscellaneous">Miscellaneous</h2>
+<h3 id="quill-transcribe-tutorials">QUILL Transcribe Tutorials</h3>
+<h4 id="quill-transcribe-tutorials-quill-transcribe-tutorials">QUILL
+Transcribe Tutorials</h4>
+<p>Welcome. There are 5 short lessons here, about 24 minutes in all, and
+you can take them in any order. Each one is a few small steps, and each
+step tells you what to press and what you should hear.</p>
+<p>This page is the lessons written out, so you can read them anywhere.
+If you would rather be walked through, open Help &gt; Tutorials…
+(Ctrl+Alt+F1) in QUILL Transcribe. It does a step for you when you ask,
+and moves on by itself once it hears you have done one.</p>
+<p>The keys here are the ones QUILL Transcribe comes with. If you have
+changed a key, the lessons inside the app use your key; this page cannot
+know about the change.</p>
+<h5 id="contents-1">Contents</h5>
+<ul>
+<li>Dictating with QUILL Transcribe: From a first sentence in the
+Practice window to dictating, correcting and reviewing in any program.
+<ul>
+<li>Your first dictation, in the Practice window (5 minutes)</li>
+<li>Pause and resume in another program (5 minutes)</li>
+<li>Commands with the command word (5 minutes)</li>
+<li>Snippets and clips by voice (4 minutes)</li>
+<li>Review before it is typed (5 minutes)</li>
+</ul></li>
+</ul>
+<h5 id="dictating-with-quill-transcribe">Dictating with QUILL
+Transcribe</h5>
+<p>From a first sentence in the Practice window to dictating, correcting
+and reviewing in any program.</p>
+<h6 id="your-first-dictation-in-the-practice-window">Your first
+dictation, in the Practice window</h6>
+<p>Open the Practice window, dictate a sentence into its own field, and
+take the recognition test, without typing into any other program.</p>
+<p>4 steps, about 5 minutes.</p>
+<ul>
+<li>Open the Practice window. Open Practice Dictation from the Dictation
+menu. It has a field of its own, so nothing you say goes anywhere else
+while you learn.
+<ul>
+<li>Keys: Ctrl+Shift+P</li>
+<li>You should hear: “Practice Dictation”, then “Practice field,
+edit”.</li>
+</ul></li>
+<li>Start dictation in the practice field. With the focus in the
+practice field, press Start Dictation Here. Your own start and stop key
+does the same while you are in the field.
+<ul>
+<li>Keys: Ctrl+F11</li>
+<li>You should hear: A rising tone and “Dictation on”.</li>
+</ul></li>
+<li>Say a sentence, then pause. Say: this is my first dictation period.
+Then stop talking for a moment. The pause is what tells dictation the
+phrase is finished.
+<ul>
+<li>You should hear: Your words read back, and they are in the practice
+field.</li>
+</ul></li>
+<li>Take the recognition test. Press Read This Sentence and read the
+sentence shown above it aloud. The field is cleared first, so only the
+sentence is scored.
+<ul>
+<li>Keys: Alt+T</li>
+<li>You should hear: How many words were right, and any that were heard
+differently.</li>
+<li>Worth knowing: Below 80 percent, try speaking a little slower,
+moving closer to the microphone, or a larger model in Choose Model.</li>
+</ul></li>
+</ul>
+<p>You have dictated, and you know how well your microphone and model
+hear you. Next, dictate into a real program.</p>
+<p>Next: Pause and resume in another program.</p>
+<h6 id="pause-and-resume-in-another-program">Pause and resume in another
+program</h6>
+<p>Dictate into Notepad, move away to see dictation pause and keep your
+words, and send them on with Resume.</p>
+<p>3 steps, about 5 minutes.</p>
+<ul>
+<li>Start in a field of your own choosing. Open Notepad, put the focus
+in it, and press your start and stop key. Dictation writes into that
+field and only that field.
+<ul>
+<li>Keys: Ctrl+F11</li>
+<li>You should hear: A rising tone and “Dictation on”.</li>
+</ul></li>
+<li>Move away while you talk. Switch to another window with Alt+Tab and
+say a sentence. Nothing is typed into the window you moved to; your
+words are held.
+<ul>
+<li>Keys: Alt+Tab</li>
+<li>You should hear: “Paused”, and how many phrases are held.</li>
+</ul></li>
+<li>Resume where you started. Go back to Notepad and choose Resume. The
+held words are typed into the field you started in, and dictation
+carries on.
+<ul>
+<li>Keys: Ctrl+R</li>
+<li>You should hear: The held words, typed into Notepad.</li>
+<li>Worth knowing: Resume in This Field sends them to the field you
+switch to next instead; Discard Held Words throws them away.</li>
+</ul></li>
+</ul>
+<p>A focus change never sends your words somewhere you did not
+choose.</p>
+<p>Next: Commands with the command word.</p>
+<h6 id="commands-with-the-command-word">Commands with the command
+word</h6>
+<p>Say QUILL before a command so it is never typed as words, and use
+command mode for several commands in a row.</p>
+<p>3 steps, about 5 minutes.</p>
+<ul>
+<li>Dictate something to correct. In the practice field, start dictation
+and say a short sentence, then pause, so there is a phrase for a command
+to act on.
+<ul>
+<li>Keys: Ctrl+F11</li>
+<li>You should hear: Your sentence read back.</li>
+</ul></li>
+<li>Take it back by voice. Say: QUILL scratch that. The command word
+first is what makes it a command; scratch that on its own is typed as
+words here.
+<ul>
+<li>You should hear: A rising tone, then “Scratched” and your
+words.</li>
+</ul></li>
+<li>Give a command with the key. Choose Next Phrase Is a Dictation
+Command, then say a command without the command word, such as caps on.
+Chosen twice, it starts command mode.
+<ul>
+<li>You should hear: “Caps on.”</li>
+<li>Worth knowing: Say dictation mode, or wait, to go back to
+dictating.</li>
+</ul></li>
+</ul>
+<p>Say QUILL what can I say for a short list of what works here.</p>
+<p>Next: Snippets and clips by voice.</p>
+<h6 id="snippets-and-clips-by-voice">Snippets and clips by voice</h6>
+<p>Insert a saved snippet or a Copy Tray clip by saying its name, as one
+phrase that scratch that takes back.</p>
+<p>3 steps, about 4 minutes.</p>
+<ul>
+<li>Start dictation in the practice field. Open the Practice window and
+start dictation there, so the snippet goes into a field where it does no
+harm.
+<ul>
+<li>Keys: Ctrl+F11</li>
+<li>You should hear: “Dictation on”.</li>
+</ul></li>
+<li>Insert a snippet by name. Say: QUILL insert snippet, then the
+snippet’s name. Snippets are the ones you saved in QUILL; the whole
+snippet is typed at once.
+<ul>
+<li>You should hear: The snippet’s text read back.</li>
+</ul></li>
+<li>Paste a clip. Say: QUILL paste clip one. The first slot of the Copy
+Tray is typed, and QUILL scratch that takes all of it back out.
+<ul>
+<li>You should hear: The clip’s text read back.</li>
+</ul></li>
+</ul>
+<p>Snippets and clips only insert; they never read the other program’s
+text.</p>
+<p>Next: Review before it is typed.</p>
+<h6 id="review-before-it-is-typed">Review before it is typed</h6>
+<p>Send what you dictate to Review Dictation first, change it there, and
+insert it when it reads right.</p>
+<p>3 steps, about 5 minutes.</p>
+<ul>
+<li>Dictate into the practice field. Start dictation in the practice
+field and say two sentences, pausing after each, so there is something
+worth reviewing.
+<ul>
+<li>Keys: Ctrl+F11</li>
+<li>You should hear: Each sentence read back.</li>
+</ul></li>
+<li>Open the review. Press Review Dictation. The words wait there, in a
+field you can read and edit, until you choose Insert or Discard.
+<ul>
+<li>Keys: Shift+F4</li>
+<li>You should hear: “Review Dictation”, then the review field.</li>
+</ul></li>
+<li>Insert when it reads right. Change anything you like with the
+keyboard, then choose Insert. The words are typed into the field the
+session is locked to.
+<ul>
+<li>You should hear: The words, typed into the practice field.</li>
+</ul></li>
+</ul>
+<p>Send dictation to review first, in More Dictation Settings, makes
+every phrase wait for you this way.</p>
+</main>
+</body>
+</html>
