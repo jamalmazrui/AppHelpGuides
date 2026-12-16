@@ -383,6 +383,7 @@ Toolkit</a></li>
 <li><a href="#hearthstoneaccess-patcher">HearthstoneAccess
 Patcher</a></li>
 <li><a href="#spotkeys">SpotKeys</a></li>
+<li><a href="#time-zone-teller">Time Zone Teller</a></li>
 <li><a href="#what-was-that">What Was That</a></li>
 </ul></li>
 <li>Other makers
@@ -7968,8 +7969,8 @@ and Shift and a key from a list; BlindFB warns before taking a shortcut
 another command uses. Changes apply right away and are saved in
 <code>shortcuts.txt</code> in BlindFB’s data folder.</li>
 <li>The video volume is remembered between videos and launches, and Help
-&gt; Language offers French, Russian, Estonian and Dutch, all fully
-translated.</li>
+&gt; Language offers French, Russian, Estonian, Dutch and Turkish, all
+fully translated.</li>
 <li>BlindFB checks for updates on its own once a day and offers the new
 release when one is available; File, Check for updates does the same on
 demand. Either way it downloads the new release, verifies its minisign
@@ -8288,7 +8289,14 @@ run <code>blindradio.exe</code>) or <code>BlindRadio_setup.exe</code>
 (per-user installer). Windows builds have no Authenticode signature, so
 SmartScreen may warn the first time.</p>
 <p><strong>macOS</strong></p>
-<p>Download <code>BlindRadio.dmg</code>, open it and run BlindRadio.</p>
+<p>Open <code>BlindRadio.dmg</code> and copy BlindRadio to Applications.
+BlindRadio has an ad hoc signature and isn’t notarized by Apple, so
+macOS may block the first launch. If macOS cannot verify the developer,
+you can choose Open Anyway in System Settings &gt; Privacy &amp;
+Security after the first attempt. Only do this for a download you’ve
+checked and trust. If macOS reports damage, stop and check the file. See
+<a href="https://support.apple.com/en-us/102445">Apple’s guide to
+security alerts</a>.</p>
 <p><strong>Linux</strong></p>
 <p>Download <code>BlindRadio.AppImage</code> (run it as-is) or
 <code>BlindRadio.tar.gz</code>.</p>
@@ -17195,6 +17203,69 @@ uv sync</code></pre>
 <p>To build the app, use Pyinstaller:</p>
 <pre class="shell"><code>uv run pyinstaller --noconfirm build.spec</code></pre>
 <p>Add the <code>--clean</code> flag to clear build caches.</p>
+<h3 id="time-zone-teller">Time Zone Teller</h3>
+<p>Made by Luke Leiby. <a
+href="https://github.com/leibylucw/time-zone-teller">Its home page</a>
+has its downloads and the latest version.</p>
+<p>An app to announce the current time in multiple time zones for screen
+reader users</p>
+<h4 id="important-note"><strong>IMPORTANT NOTE</strong></h4>
+<p>This project is intended to help a friend out to hear the current
+time in multiple time zones using a single keyboard shortcut. It was
+developed specifically for them, and is not reflective of best
+practices/conventions I follow.</p>
+<h4 id="setup-and-quickstart-1">Setup and Quickstart</h4>
+<h5 id="install-system-dependencies-2">Install System Dependencies</h5>
+<p>Make sure you have the following dependencies installed and available
+on your system: * <a href="https://git-scm.com/">Git</a>: any recent
+version. * <a href="https://cli.github.com/">GH CLI (the GitHub CLI)</a>
+(optional): any recent version. * <a
+href="https://www.python.org/">CPython</a>: version 3.12 or higher. * <a
+href="https://github.com/pypa/pipx">pipx</a>: any recent version. * Use
+the <code>ensurepath</code> subcommand as described in the installation
+documentation so you can run <code>pipx</code> from anywhere.</p>
+<h5 id="clone-the-repo-2">Clone the Repo</h5>
+<p>With Git:</p>
+<pre class="shell"><code>git clone https://github.com/leibylucw/time-zone-teller.git
+cd time-zone-teller</code></pre>
+<p>Or with gh:</p>
+<pre class="shell"><code>gh repo clone leibylucw/time-zone-teller
+cd time-zone-teller</code></pre>
+<h5 id="install-pre-commit-and-git-hooks-1">Install pre-commit and Git
+Hooks</h5>
+<p>This repository requires <a
+href="https://pre-commit.com/">pre-commit</a> for managing Git hooks.
+Start by installing it with:</p>
+<pre class="shell"><code>pipx install pre-commit</code></pre>
+<p>Then install the hooks from the root directory of the repository:</p>
+<pre class="shell"><code>pre-commit install</code></pre>
+<h4 id="development-1">Development</h4>
+<h5 id="install-uv-1">Install uv</h5>
+<p>The project uses <a href="https://github.com/astral-sh/uv">uv</a>. It
+manages project dependencies and its own virtual environment. To
+install, use pipx:</p>
+<pre class="shell"><code>pipx install uv</code></pre>
+<p>Then, to install dependencies:</p>
+<pre class="shell"><code>uv venv
+uv sync</code></pre>
+<h5 id="run-the-app-1">Run the App</h5>
+<p>Finally, to run the main script:</p>
+<pre class="shell"><code>uv run main</code></pre>
+<h4 id="building-14">Building</h4>
+<p>You may compile a binary of the app using <a
+href="https://www.pyinstaller.org">pyinstaller</a>. It was installed
+using uv to initialize the project. The project contains a
+<code>main.spec</code> file which defines the build process, so you
+should only need to run the following command:</p>
+<pre class="shell"><code>uv run pyinstaller build.spec</code></pre>
+<p>You should see a resulting executable in
+<code>dist/Time Zone Teller.exe</code>.</p>
+<h4 id="using-the-app">Using the App</h4>
+<p>Once launching the app, either via an executable or Python, you have
+two commands available to you: 1. <code>alt+ctrl+t</code>: announce the
+current time in your own time zone, as well as America/New_York,
+Europe/London, and Asia/Tehran. 2. <code>alt+ctrl+q</code>: quit the
+app.</p>
 <h3 id="what-was-that">What Was That</h3>
 <p>Made by Luke Leiby. <a
 href="https://github.com/leibylucw/what_was_that">Its home page</a> has
@@ -17347,11 +17418,11 @@ preventing clipping</li>
 <h5 id="usage-2">Usage</h5>
 <ol type="1">
 <li><p><strong>Build the application</strong>:</p>
-<div class="sourceCode" id="cb104"><pre
-class="sourceCode bash"><code class="sourceCode bash"><span id="cb104-1"><span class="ex">cargo</span> build <span class="at">--release</span></span></code></pre></div></li>
+<div class="sourceCode" id="cb112"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb112-1"><span class="ex">cargo</span> build <span class="at">--release</span></span></code></pre></div></li>
 <li><p><strong>Run the application</strong>:</p>
-<div class="sourceCode" id="cb105"><pre
-class="sourceCode bash"><code class="sourceCode bash"><span id="cb105-1"><span class="ex">cargo</span> run <span class="at">--release</span></span></code></pre></div></li>
+<div class="sourceCode" id="cb113"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb113-1"><span class="ex">cargo</span> run <span class="at">--release</span></span></code></pre></div></li>
 <li><p><strong>Capture audio</strong>:</p>
 <ul>
 <li>The app starts capturing immediately</li>
@@ -17481,8 +17552,8 @@ standard)</li>
 Windows-specific WASAPI APIs for loopback capture.</p>
 <h5 id="configuration-2">Configuration</h5>
 <p>You can modify this constant in <code>main.rs</code> (line 43):</p>
-<div class="sourceCode" id="cb106"><pre
-class="sourceCode rust"><code class="sourceCode rust"><span id="cb106-1"><span class="kw">const</span> BUFFER_DURATION_SECONDS<span class="op">:</span> <span class="dt">usize</span> <span class="op">=</span> <span class="dv">30</span><span class="op">;</span>  <span class="co">// Buffer length in seconds</span></span></code></pre></div>
+<div class="sourceCode" id="cb114"><pre
+class="sourceCode rust"><code class="sourceCode rust"><span id="cb114-1"><span class="kw">const</span> BUFFER_DURATION_SECONDS<span class="op">:</span> <span class="dt">usize</span> <span class="op">=</span> <span class="dv">30</span><span class="op">;</span>  <span class="co">// Buffer length in seconds</span></span></code></pre></div>
 <p>Target sample rate and channel count are now <strong>automatically
 detected</strong> from your hardware and cannot be manually configured.
 The application will always choose the highest quality format
@@ -17824,10 +17895,10 @@ href="https://github.com/Community-Access/accessibility-agents/blob/main/mcp-ser
 MCP server README</a>.</p>
 <p>Directly from a checkout, for Antigravity, or any client without the
 plugin:</p>
-<div class="sourceCode" id="cb108"><pre
-class="sourceCode bash"><code class="sourceCode bash"><span id="cb108-1"><span class="ex">npm</span> install</span>
-<span id="cb108-2"><span class="ex">npm</span> run setup <span class="at">--</span> <span class="at">--dry-run</span></span>
-<span id="cb108-3"><span class="ex">npm</span> run setup</span></code></pre></div>
+<div class="sourceCode" id="cb116"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb116-1"><span class="ex">npm</span> install</span>
+<span id="cb116-2"><span class="ex">npm</span> run setup <span class="at">--</span> <span class="at">--dry-run</span></span>
+<span id="cb116-3"><span class="ex">npm</span> run setup</span></code></pre></div>
 <p><code>npm run setup</code> copies the skills to
 <code>~/.agents/skills</code>, the personal location Codex, the Copilot
 CLI, VS Code and Gemini CLI read, and to
@@ -17923,8 +17994,8 @@ com.github.copilot/      Copilot and VS Code plugin hooks (Agent Plugins 1.0)
 mcp-server/              the scanners
 docs/                    conformance dossier, guides, release notes</code></pre>
 <h4 id="verify">Verify</h4>
-<div class="sourceCode" id="cb110"><pre
-class="sourceCode bash"><code class="sourceCode bash"><span id="cb110-1"><span class="ex">npm</span> run verify</span></code></pre></div>
+<div class="sourceCode" id="cb118"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb118-1"><span class="ex">npm</span> run verify</span></code></pre></div>
 <p>Sixteen gates, each naming the standard it checks and what a failure
 would cost; all sixteen passed on 2026-10-28. Two are optional: the
 dependency advisory check, and live sessions on whichever of Claude
@@ -17933,10 +18004,10 @@ and the one documented deviation from the Agent Skills specification are
 in <a
 href="https://github.com/Community-Access/accessibility-agents/blob/main/docs/standards/conformance.md">the
 conformance dossier</a>.</p>
-<div class="sourceCode" id="cb111"><pre
-class="sourceCode bash"><code class="sourceCode bash"><span id="cb111-1"><span class="ex">npm</span> run measure           <span class="co"># what the package costs, per client</span></span>
-<span id="cb111-2"><span class="ex">npm</span> run measure:dispatch  <span class="co"># what dispatching a specialist costs</span></span>
-<span id="cb111-3"><span class="ex">npm</span> run probe:mcp         <span class="co"># the MCP tool surface</span></span></code></pre></div>
+<div class="sourceCode" id="cb119"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb119-1"><span class="ex">npm</span> run measure           <span class="co"># what the package costs, per client</span></span>
+<span id="cb119-2"><span class="ex">npm</span> run measure:dispatch  <span class="co"># what dispatching a specialist costs</span></span>
+<span id="cb119-3"><span class="ex">npm</span> run probe:mcp         <span class="co"># the MCP tool surface</span></span></code></pre></div>
 <h4 id="standards">Standards</h4>
 <p>Each standard, with what it governs.</p>
 <table>
@@ -18428,15 +18499,15 @@ application.</li>
 <h6 id="setup">Setup</h6>
 <ol type="1">
 <li><p>Clone the repository:</p>
-<div class="sourceCode" id="cb112"><pre
-class="sourceCode bash"><code class="sourceCode bash"><span id="cb112-1"><span class="fu">git</span> clone https://github.com/GianlucaApollaro/Github-Downloader.git</span>
-<span id="cb112-2"><span class="bu">cd</span> Github-Downloader</span></code></pre></div></li>
+<div class="sourceCode" id="cb120"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb120-1"><span class="fu">git</span> clone https://github.com/GianlucaApollaro/Github-Downloader.git</span>
+<span id="cb120-2"><span class="bu">cd</span> Github-Downloader</span></code></pre></div></li>
 <li><p>Install dependencies:</p>
-<div class="sourceCode" id="cb113"><pre
-class="sourceCode bash"><code class="sourceCode bash"><span id="cb113-1"><span class="ex">pip</span> install <span class="at">-r</span> requirements.txt</span></code></pre></div></li>
+<div class="sourceCode" id="cb121"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb121-1"><span class="ex">pip</span> install <span class="at">-r</span> requirements.txt</span></code></pre></div></li>
 <li><p>Run the application:</p>
-<div class="sourceCode" id="cb114"><pre
-class="sourceCode bash"><code class="sourceCode bash"><span id="cb114-1"><span class="ex">python</span> main.py</span></code></pre></div></li>
+<div class="sourceCode" id="cb122"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb122-1"><span class="ex">python</span> main.py</span></code></pre></div></li>
 </ol>
 <hr />
 <h4 id="license-14">License</h4>
@@ -18761,7 +18832,7 @@ apps running on multiple operating systems and generally from doing much
 of the other lower level heavy lifting that may otherwise prevent
 someone from developing a great game.</p>
 <p>Find out more at <a href="https://nvgt.dev">nvgt.dev</a>.</p>
-<h4 id="building-14">Building</h4>
+<h4 id="building-15">Building</h4>
 <p>You will need a C++ build toolchain if you want to build NVGT from
 source. On Windows we recommend the Visual Studio Build command line
 tools or the very latest version of Visual Studio 2026. On Mac-OS you
@@ -19052,9 +19123,9 @@ so nothing clips when two fire at once.</p>
 <p><strong>File → New board</strong> empties all eighty slots.
 <strong>File → Load the demo pack</strong> brings it back.</p>
 <h4 id="running-it">Running it</h4>
-<div class="sourceCode" id="cb115"><pre
-class="sourceCode bash"><code class="sourceCode bash"><span id="cb115-1"><span class="ex">pip</span> install <span class="at">-r</span> requirements.txt</span>
-<span id="cb115-2"><span class="ex">python</span> main.py</span></code></pre></div>
+<div class="sourceCode" id="cb123"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb123-1"><span class="ex">pip</span> install <span class="at">-r</span> requirements.txt</span>
+<span id="cb123-2"><span class="ex">python</span> main.py</span></code></pre></div>
 <p>Python 3.11 or newer. <code>accessible_output2</code> is optional and
 worth having: it adds speech and braille for the things a screen reader
 cannot know on its own, like a bed starting or a fader moving.</p>
@@ -19076,8 +19147,8 @@ those, for one user on one machine, so a copy of the folder taken
 somewhere else asks for the stream key again.</p>
 <h4 id="tests-1">Tests</h4>
 <p>Each file is a script, so run them individually or all at once:</p>
-<div class="sourceCode" id="cb116"><pre
-class="sourceCode bash"><code class="sourceCode bash"><span id="cb116-1"><span class="cf">for</span> f <span class="kw">in</span> tests/test_<span class="pp">*</span>.py<span class="kw">;</span> <span class="cf">do</span> <span class="ex">python</span> <span class="st">&quot;</span><span class="va">$f</span><span class="st">&quot;</span> <span class="kw">||</span> <span class="bu">echo</span> <span class="st">&quot;FAILED </span><span class="va">$f</span><span class="st">&quot;</span><span class="kw">;</span> <span class="cf">done</span></span></code></pre></div>
+<div class="sourceCode" id="cb124"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb124-1"><span class="cf">for</span> f <span class="kw">in</span> tests/test_<span class="pp">*</span>.py<span class="kw">;</span> <span class="cf">do</span> <span class="ex">python</span> <span class="st">&quot;</span><span class="va">$f</span><span class="st">&quot;</span> <span class="kw">||</span> <span class="bu">echo</span> <span class="st">&quot;FAILED </span><span class="va">$f</span><span class="st">&quot;</span><span class="kw">;</span> <span class="cf">done</span></span></code></pre></div>
 <p>On a machine somebody is using, run them through
 <code>python tools/run_private.py</code> instead, all of them or the
 files you name. It starts each one on a private desktop with speech
@@ -19249,35 +19320,35 @@ than the static ones. Use the static binaries on systems without glibc,
 such as Alpine.</p>
 <p>On Linux and macOS, make the binary executable and move it to a
 directory on your <code>PATH</code>:</p>
-<div class="sourceCode" id="cb117"><pre
-class="sourceCode bash"><code class="sourceCode bash"><span id="cb117-1"><span class="fu">chmod</span> +x cs-<span class="pp">*</span></span>
-<span id="cb117-2"><span class="fu">sudo</span> mv cs-<span class="pp">*</span> /usr/local/bin/cs</span></code></pre></div>
+<div class="sourceCode" id="cb125"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb125-1"><span class="fu">chmod</span> +x cs-<span class="pp">*</span></span>
+<span id="cb125-2"><span class="fu">sudo</span> mv cs-<span class="pp">*</span> /usr/local/bin/cs</span></code></pre></div>
 <h5 id="install-with-cargo">Install with Cargo</h5>
-<div class="sourceCode" id="cb118"><pre
-class="sourceCode bash"><code class="sourceCode bash"><span id="cb118-1"><span class="ex">cargo</span> install codestats</span></code></pre></div>
+<div class="sourceCode" id="cb126"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb126-1"><span class="ex">cargo</span> install codestats</span></code></pre></div>
 <p>This requires Rust 1.88 or later. Release binaries are built with
 profile-guided optimization, so they run faster than a build from
 <code>cargo install</code>. The minimum Rust version only increases in
 minor releases, never in patch releases.</p>
 <h5 id="build-from-source-1">Build from source</h5>
-<div class="sourceCode" id="cb119"><pre
-class="sourceCode bash"><code class="sourceCode bash"><span id="cb119-1"><span class="fu">git</span> clone https://github.com/trypsynth/codestats</span>
-<span id="cb119-2"><span class="bu">cd</span> codestats</span>
-<span id="cb119-3"><span class="ex">cargo</span> install <span class="at">--path</span> .</span></code></pre></div>
+<div class="sourceCode" id="cb127"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb127-1"><span class="fu">git</span> clone https://github.com/trypsynth/codestats</span>
+<span id="cb127-2"><span class="bu">cd</span> codestats</span>
+<span id="cb127-3"><span class="ex">cargo</span> install <span class="at">--path</span> .</span></code></pre></div>
 <h4 id="quick-start-8">Quick start</h4>
 <p>Count the current directory:</p>
-<div class="sourceCode" id="cb120"><pre
-class="sourceCode bash"><code class="sourceCode bash"><span id="cb120-1"><span class="ex">cs</span></span></code></pre></div>
+<div class="sourceCode" id="cb128"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb128-1"><span class="ex">cs</span></span></code></pre></div>
 <p>Count several paths together:</p>
-<div class="sourceCode" id="cb121"><pre
-class="sourceCode bash"><code class="sourceCode bash"><span id="cb121-1"><span class="ex">cs</span> src tests build.rs</span></code></pre></div>
+<div class="sourceCode" id="cb129"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb129-1"><span class="ex">cs</span> src tests build.rs</span></code></pre></div>
 <p>Files are listed by the path you gave, such as
 <code>src/main.rs</code>. If you give the same path twice, or a path
 inside another one you gave, its files are counted once.</p>
 <p>Count a list of files from standard input:</p>
-<div class="sourceCode" id="cb122"><pre
-class="sourceCode bash"><code class="sourceCode bash"><span id="cb122-1"><span class="fu">git</span> ls-files <span class="at">-z</span> <span class="kw">|</span> <span class="ex">cs</span> <span class="at">-</span></span>
-<span id="cb122-2"><span class="ex">fd</span> <span class="at">-e</span> rs <span class="kw">|</span> <span class="ex">cs</span> <span class="at">-</span></span></code></pre></div>
+<div class="sourceCode" id="cb130"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb130-1"><span class="fu">git</span> ls-files <span class="at">-z</span> <span class="kw">|</span> <span class="ex">cs</span> <span class="at">-</span></span>
+<span id="cb130-2"><span class="ex">fd</span> <span class="at">-e</span> rs <span class="kw">|</span> <span class="ex">cs</span> <span class="at">-</span></span></code></pre></div>
 <p>The list can have one path per line or NUL-separated paths.
 Directories in the list are walked. The usual filters apply, except
 <code>.gitignore</code>, so hidden files are skipped unless you pass
@@ -19285,27 +19356,27 @@ Directories in the list are walked. The usual filters apply, except
 symbolic link to a directory is followed only with
 <code>--symlinks</code>.</p>
 <p>Show per-file counts for <code>src/</code> as JSON:</p>
-<div class="sourceCode" id="cb123"><pre
-class="sourceCode bash"><code class="sourceCode bash"><span id="cb123-1"><span class="ex">cs</span> <span class="at">-v</span> src <span class="at">-o</span> json</span></code></pre></div>
+<div class="sourceCode" id="cb131"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb131-1"><span class="ex">cs</span> <span class="at">-v</span> src <span class="at">-o</span> json</span></code></pre></div>
 <p>Compare with an earlier release:</p>
-<div class="sourceCode" id="cb124"><pre
-class="sourceCode bash"><code class="sourceCode bash"><span id="cb124-1"><span class="ex">cs</span> diff v1.0.0               <span class="co"># v1.0.0 against the working tree</span></span>
-<span id="cb124-2"><span class="ex">cs</span> diff v1.0.0 <span class="at">--to</span> v2.0.0   <span class="co"># two revisions</span></span></code></pre></div>
+<div class="sourceCode" id="cb132"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb132-1"><span class="ex">cs</span> diff v1.0.0               <span class="co"># v1.0.0 against the working tree</span></span>
+<span id="cb132-2"><span class="ex">cs</span> diff v1.0.0 <span class="at">--to</span> v2.0.0   <span class="co"># two revisions</span></span></code></pre></div>
 <p>For each language, <code>cs diff</code> shows the files, lines, code,
 comments, and blanks in both versions, and the change. Both sides count
 the files git tracks, with the same filters, so only real changes
 appear.</p>
 <p>More examples:</p>
-<div class="sourceCode" id="cb125"><pre
-class="sourceCode bash"><code class="sourceCode bash"><span id="cb125-1"><span class="ex">cs</span> <span class="at">-t</span> 10                                         <span class="co"># only the 10 largest languages</span></span>
-<span id="cb125-2"><span class="ex">cs</span> <span class="at">-L</span> rust                                       <span class="co"># only Rust</span></span>
-<span id="cb125-3"><span class="ex">cs</span> <span class="at">-e</span> <span class="st">&#39;test_*&#39;</span> <span class="at">-e</span> <span class="st">&#39;*.md&#39;</span>                         <span class="co"># exclude glob patterns</span></span>
-<span id="cb125-4"><span class="ex">cs</span> <span class="at">--exclude-lang</span> markdown <span class="at">--exclude-lang</span> toml   <span class="co"># exclude languages</span></span>
-<span id="cb125-5"><span class="ex">cs</span> <span class="at">--symlinks</span> <span class="at">-H</span>                                 <span class="co"># follow symbolic links, include hidden files</span></span>
-<span id="cb125-6"><span class="ex">cs</span> <span class="at">--no-gitignore</span>                                <span class="co"># include files .gitignore excludes</span></span>
-<span id="cb125-7"><span class="ex">cs</span> <span class="at">-D</span>                                            <span class="co"># counts by directory</span></span>
-<span id="cb125-8"><span class="ex">cs</span> langs                                         <span class="co"># list supported languages</span></span>
-<span id="cb125-9"><span class="ex">cs</span> completions bash                              <span class="co"># shell completions</span></span></code></pre></div>
+<div class="sourceCode" id="cb133"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb133-1"><span class="ex">cs</span> <span class="at">-t</span> 10                                         <span class="co"># only the 10 largest languages</span></span>
+<span id="cb133-2"><span class="ex">cs</span> <span class="at">-L</span> rust                                       <span class="co"># only Rust</span></span>
+<span id="cb133-3"><span class="ex">cs</span> <span class="at">-e</span> <span class="st">&#39;test_*&#39;</span> <span class="at">-e</span> <span class="st">&#39;*.md&#39;</span>                         <span class="co"># exclude glob patterns</span></span>
+<span id="cb133-4"><span class="ex">cs</span> <span class="at">--exclude-lang</span> markdown <span class="at">--exclude-lang</span> toml   <span class="co"># exclude languages</span></span>
+<span id="cb133-5"><span class="ex">cs</span> <span class="at">--symlinks</span> <span class="at">-H</span>                                 <span class="co"># follow symbolic links, include hidden files</span></span>
+<span id="cb133-6"><span class="ex">cs</span> <span class="at">--no-gitignore</span>                                <span class="co"># include files .gitignore excludes</span></span>
+<span id="cb133-7"><span class="ex">cs</span> <span class="at">-D</span>                                            <span class="co"># counts by directory</span></span>
+<span id="cb133-8"><span class="ex">cs</span> langs                                         <span class="co"># list supported languages</span></span>
+<span id="cb133-9"><span class="ex">cs</span> completions bash                              <span class="co"># shell completions</span></span></code></pre></div>
 <h4 id="output-formats">Output formats</h4>
 <ul>
 <li><code>human</code> (default) for terminals.</li>
@@ -19324,28 +19395,28 @@ appears with <code>--verbose</code>, and <code>directories</code> with
 Rust in a Markdown file, has an <code>embedded</code> list with each
 embedded language and its lines. Those lines are also included in the
 language’s or file’s own <code>lines</code>.</p>
-<div class="sourceCode" id="cb126"><pre
-class="sourceCode json"><code class="sourceCode json"><span id="cb126-1"><span class="st">&quot;embedded&quot;</span><span class="er">:</span> <span class="ot">[</span><span class="fu">{</span> <span class="dt">&quot;name&quot;</span><span class="fu">:</span> <span class="st">&quot;Rust&quot;</span><span class="fu">,</span> <span class="dt">&quot;lines&quot;</span><span class="fu">:</span> <span class="fu">{</span> <span class="dt">&quot;total&quot;</span><span class="fu">:</span> <span class="dv">120</span><span class="fu">,</span> <span class="dt">&quot;code&quot;</span><span class="fu">:</span> <span class="dv">96</span><span class="fu">,</span> <span class="dt">&quot;comment&quot;</span><span class="fu">:</span> <span class="dv">14</span><span class="fu">,</span> <span class="dt">&quot;blank&quot;</span><span class="fu">:</span> <span class="dv">10</span><span class="fu">,</span> <span class="dt">&quot;shebang&quot;</span><span class="fu">:</span> <span class="dv">0</span> <span class="fu">}</span> <span class="fu">}</span><span class="ot">]</span></span></code></pre></div>
-<div class="sourceCode" id="cb127"><pre
-class="sourceCode json"><code class="sourceCode json"><span id="cb127-1"><span class="fu">{</span></span>
-<span id="cb127-2">    <span class="dt">&quot;schema_version&quot;</span><span class="fu">:</span> <span class="dv">2</span><span class="fu">,</span></span>
-<span id="cb127-3">    <span class="dt">&quot;paths&quot;</span><span class="fu">:</span> <span class="ot">[</span><span class="st">&quot;src&quot;</span><span class="ot">]</span><span class="fu">,</span></span>
-<span id="cb127-4">    <span class="dt">&quot;totals&quot;</span><span class="fu">:</span> <span class="fu">{</span></span>
-<span id="cb127-5">        <span class="dt">&quot;file_count&quot;</span><span class="fu">:</span> <span class="dv">30</span><span class="fu">,</span></span>
-<span id="cb127-6">        <span class="dt">&quot;lines&quot;</span><span class="fu">:</span> <span class="fu">{</span> <span class="dt">&quot;total&quot;</span><span class="fu">:</span> <span class="dv">5956</span><span class="fu">,</span> <span class="dt">&quot;code&quot;</span><span class="fu">:</span> <span class="dv">5083</span><span class="fu">,</span> <span class="dt">&quot;comment&quot;</span><span class="fu">:</span> <span class="dv">331</span><span class="fu">,</span> <span class="dt">&quot;blank&quot;</span><span class="fu">:</span> <span class="dv">542</span><span class="fu">,</span> <span class="dt">&quot;shebang&quot;</span><span class="fu">:</span> <span class="dv">0</span> <span class="fu">},</span></span>
-<span id="cb127-7">        <span class="dt">&quot;bytes&quot;</span><span class="fu">:</span> <span class="dv">195221</span></span>
-<span id="cb127-8">    <span class="fu">},</span></span>
-<span id="cb127-9">    <span class="dt">&quot;languages&quot;</span><span class="fu">:</span> <span class="ot">[</span></span>
-<span id="cb127-10">        <span class="fu">{</span></span>
-<span id="cb127-11">            <span class="dt">&quot;name&quot;</span><span class="fu">:</span> <span class="st">&quot;Rust&quot;</span><span class="fu">,</span></span>
-<span id="cb127-12">            <span class="dt">&quot;file_count&quot;</span><span class="fu">:</span> <span class="dv">30</span><span class="fu">,</span></span>
-<span id="cb127-13">            <span class="dt">&quot;lines&quot;</span><span class="fu">:</span> <span class="fu">{</span> <span class="dt">&quot;total&quot;</span><span class="fu">:</span> <span class="dv">5956</span><span class="fu">,</span> <span class="dt">&quot;code&quot;</span><span class="fu">:</span> <span class="dv">5083</span><span class="fu">,</span> <span class="dt">&quot;comment&quot;</span><span class="fu">:</span> <span class="dv">331</span><span class="fu">,</span> <span class="dt">&quot;blank&quot;</span><span class="fu">:</span> <span class="dv">542</span><span class="fu">,</span> <span class="dt">&quot;shebang&quot;</span><span class="fu">:</span> <span class="dv">0</span> <span class="fu">},</span></span>
-<span id="cb127-14">            <span class="dt">&quot;bytes&quot;</span><span class="fu">:</span> <span class="dv">195221</span><span class="fu">,</span></span>
-<span id="cb127-15">            <span class="dt">&quot;files&quot;</span><span class="fu">:</span> <span class="ot">[</span><span class="fu">{</span> <span class="dt">&quot;path&quot;</span><span class="fu">:</span> <span class="st">&quot;cli.rs&quot;</span><span class="fu">,</span> <span class="dt">&quot;lines&quot;</span><span class="fu">:</span> <span class="fu">{</span> <span class="dt">&quot;total&quot;</span><span class="fu">:</span> <span class="dv">328</span><span class="fu">,</span> <span class="dt">&quot;code&quot;</span><span class="fu">:</span> <span class="dv">264</span><span class="fu">,</span> <span class="dt">&quot;comment&quot;</span><span class="fu">:</span> <span class="dv">39</span><span class="fu">,</span> <span class="dt">&quot;blank&quot;</span><span class="fu">:</span> <span class="dv">25</span><span class="fu">,</span> <span class="dt">&quot;shebang&quot;</span><span class="fu">:</span> <span class="dv">0</span> <span class="fu">},</span> <span class="dt">&quot;bytes&quot;</span><span class="fu">:</span> <span class="dv">12873</span> <span class="fu">}</span><span class="ot">]</span></span>
-<span id="cb127-16">        <span class="fu">}</span></span>
-<span id="cb127-17">    <span class="ot">]</span><span class="fu">,</span></span>
-<span id="cb127-18">    <span class="dt">&quot;hidden_languages&quot;</span><span class="fu">:</span> <span class="dv">0</span></span>
-<span id="cb127-19"><span class="fu">}</span></span></code></pre></div>
+<div class="sourceCode" id="cb134"><pre
+class="sourceCode json"><code class="sourceCode json"><span id="cb134-1"><span class="st">&quot;embedded&quot;</span><span class="er">:</span> <span class="ot">[</span><span class="fu">{</span> <span class="dt">&quot;name&quot;</span><span class="fu">:</span> <span class="st">&quot;Rust&quot;</span><span class="fu">,</span> <span class="dt">&quot;lines&quot;</span><span class="fu">:</span> <span class="fu">{</span> <span class="dt">&quot;total&quot;</span><span class="fu">:</span> <span class="dv">120</span><span class="fu">,</span> <span class="dt">&quot;code&quot;</span><span class="fu">:</span> <span class="dv">96</span><span class="fu">,</span> <span class="dt">&quot;comment&quot;</span><span class="fu">:</span> <span class="dv">14</span><span class="fu">,</span> <span class="dt">&quot;blank&quot;</span><span class="fu">:</span> <span class="dv">10</span><span class="fu">,</span> <span class="dt">&quot;shebang&quot;</span><span class="fu">:</span> <span class="dv">0</span> <span class="fu">}</span> <span class="fu">}</span><span class="ot">]</span></span></code></pre></div>
+<div class="sourceCode" id="cb135"><pre
+class="sourceCode json"><code class="sourceCode json"><span id="cb135-1"><span class="fu">{</span></span>
+<span id="cb135-2">    <span class="dt">&quot;schema_version&quot;</span><span class="fu">:</span> <span class="dv">2</span><span class="fu">,</span></span>
+<span id="cb135-3">    <span class="dt">&quot;paths&quot;</span><span class="fu">:</span> <span class="ot">[</span><span class="st">&quot;src&quot;</span><span class="ot">]</span><span class="fu">,</span></span>
+<span id="cb135-4">    <span class="dt">&quot;totals&quot;</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb135-5">        <span class="dt">&quot;file_count&quot;</span><span class="fu">:</span> <span class="dv">30</span><span class="fu">,</span></span>
+<span id="cb135-6">        <span class="dt">&quot;lines&quot;</span><span class="fu">:</span> <span class="fu">{</span> <span class="dt">&quot;total&quot;</span><span class="fu">:</span> <span class="dv">5956</span><span class="fu">,</span> <span class="dt">&quot;code&quot;</span><span class="fu">:</span> <span class="dv">5083</span><span class="fu">,</span> <span class="dt">&quot;comment&quot;</span><span class="fu">:</span> <span class="dv">331</span><span class="fu">,</span> <span class="dt">&quot;blank&quot;</span><span class="fu">:</span> <span class="dv">542</span><span class="fu">,</span> <span class="dt">&quot;shebang&quot;</span><span class="fu">:</span> <span class="dv">0</span> <span class="fu">},</span></span>
+<span id="cb135-7">        <span class="dt">&quot;bytes&quot;</span><span class="fu">:</span> <span class="dv">195221</span></span>
+<span id="cb135-8">    <span class="fu">},</span></span>
+<span id="cb135-9">    <span class="dt">&quot;languages&quot;</span><span class="fu">:</span> <span class="ot">[</span></span>
+<span id="cb135-10">        <span class="fu">{</span></span>
+<span id="cb135-11">            <span class="dt">&quot;name&quot;</span><span class="fu">:</span> <span class="st">&quot;Rust&quot;</span><span class="fu">,</span></span>
+<span id="cb135-12">            <span class="dt">&quot;file_count&quot;</span><span class="fu">:</span> <span class="dv">30</span><span class="fu">,</span></span>
+<span id="cb135-13">            <span class="dt">&quot;lines&quot;</span><span class="fu">:</span> <span class="fu">{</span> <span class="dt">&quot;total&quot;</span><span class="fu">:</span> <span class="dv">5956</span><span class="fu">,</span> <span class="dt">&quot;code&quot;</span><span class="fu">:</span> <span class="dv">5083</span><span class="fu">,</span> <span class="dt">&quot;comment&quot;</span><span class="fu">:</span> <span class="dv">331</span><span class="fu">,</span> <span class="dt">&quot;blank&quot;</span><span class="fu">:</span> <span class="dv">542</span><span class="fu">,</span> <span class="dt">&quot;shebang&quot;</span><span class="fu">:</span> <span class="dv">0</span> <span class="fu">},</span></span>
+<span id="cb135-14">            <span class="dt">&quot;bytes&quot;</span><span class="fu">:</span> <span class="dv">195221</span><span class="fu">,</span></span>
+<span id="cb135-15">            <span class="dt">&quot;files&quot;</span><span class="fu">:</span> <span class="ot">[</span><span class="fu">{</span> <span class="dt">&quot;path&quot;</span><span class="fu">:</span> <span class="st">&quot;cli.rs&quot;</span><span class="fu">,</span> <span class="dt">&quot;lines&quot;</span><span class="fu">:</span> <span class="fu">{</span> <span class="dt">&quot;total&quot;</span><span class="fu">:</span> <span class="dv">328</span><span class="fu">,</span> <span class="dt">&quot;code&quot;</span><span class="fu">:</span> <span class="dv">264</span><span class="fu">,</span> <span class="dt">&quot;comment&quot;</span><span class="fu">:</span> <span class="dv">39</span><span class="fu">,</span> <span class="dt">&quot;blank&quot;</span><span class="fu">:</span> <span class="dv">25</span><span class="fu">,</span> <span class="dt">&quot;shebang&quot;</span><span class="fu">:</span> <span class="dv">0</span> <span class="fu">},</span> <span class="dt">&quot;bytes&quot;</span><span class="fu">:</span> <span class="dv">12873</span> <span class="fu">}</span><span class="ot">]</span></span>
+<span id="cb135-16">        <span class="fu">}</span></span>
+<span id="cb135-17">    <span class="ot">]</span><span class="fu">,</span></span>
+<span id="cb135-18">    <span class="dt">&quot;hidden_languages&quot;</span><span class="fu">:</span> <span class="dv">0</span></span>
+<span id="cb135-19"><span class="fu">}</span></span></code></pre></div>
 <h5 id="stability">Stability</h5>
 <p>Starting with 1.0, JSON fields, CSV and TSV columns, and
 configuration file keys only change in a new major version.</p>
@@ -19461,36 +19532,36 @@ error if this file doesn’t exist.</li>
 that has to behave the same on every machine, pass
 <code>--no-config</code>.</p>
 <h5 id="example-configuration">Example configuration</h5>
-<div class="sourceCode" id="cb128"><pre
-class="sourceCode toml"><code class="sourceCode toml"><span id="cb128-1"><span class="dt">paths</span> <span class="op">=</span> <span class="op">[</span><span class="st">&quot;src&quot;</span><span class="op">,</span> <span class="st">&quot;tests&quot;</span><span class="op">]</span>  <span class="co"># Relative to this file.</span></span>
-<span id="cb128-2"></span>
-<span id="cb128-3"><span class="kw">[analysis]</span></span>
-<span id="cb128-4"><span class="dt">verbosity</span> <span class="op">=</span> <span class="st">&quot;verbose&quot;</span></span>
-<span id="cb128-5"><span class="dt">respect_gitignore</span> <span class="op">=</span> <span class="cn">true</span></span>
-<span id="cb128-6"><span class="dt">respect_gitattributes</span> <span class="op">=</span> <span class="cn">true</span>  <span class="co"># Use the linguist attributes in .gitattributes files.</span></span>
-<span id="cb128-7"><span class="dt">git_tracked_only</span> <span class="op">=</span> <span class="cn">false</span>  <span class="co"># true counts only the files git tracks.</span></span>
-<span id="cb128-8"><span class="dt">include_hidden</span> <span class="op">=</span> <span class="cn">true</span></span>
-<span id="cb128-9"><span class="dt">follow_symlinks</span> <span class="op">=</span> <span class="cn">false</span></span>
-<span id="cb128-10"><span class="dt">include_generated</span> <span class="op">=</span> <span class="cn">false</span></span>
-<span id="cb128-11"><span class="dt">include_vendored</span> <span class="op">=</span> <span class="cn">false</span></span>
-<span id="cb128-12"><span class="dt">max_depth</span> <span class="op">=</span> <span class="dv">5</span></span>
-<span id="cb128-13"><span class="dt">exclude_patterns</span> <span class="op">=</span> <span class="op">[</span><span class="st">&quot;languages.json5&quot;</span><span class="op">,</span> <span class="st">&quot;*.tmp&quot;</span><span class="op">,</span> <span class="st">&quot;node_modules/*&quot;</span><span class="op">]</span>  <span class="co"># File names or glob patterns.</span></span>
-<span id="cb128-14"><span class="dt">include_languages</span> <span class="op">=</span> <span class="op">[</span><span class="st">&quot;rust&quot;</span><span class="op">,</span> <span class="st">&quot;python&quot;</span><span class="op">]</span>  <span class="co"># Count only these languages.</span></span>
-<span id="cb128-15"><span class="co"># exclude_languages = [&quot;markdown&quot;, &quot;toml&quot;]  # Or skip these. You can&#39;t set both.</span></span>
-<span id="cb128-16"><span class="dt">include_extensions</span> <span class="op">=</span> <span class="op">[</span><span class="st">&quot;rs&quot;</span><span class="op">,</span> <span class="st">&quot;py&quot;</span><span class="op">]</span>  <span class="co"># Count only these extensions.</span></span>
-<span id="cb128-17"><span class="dt">fail_on_error</span> <span class="op">=</span> <span class="cn">false</span></span>
-<span id="cb128-18"></span>
-<span id="cb128-19"><span class="kw">[display]</span></span>
-<span id="cb128-20"><span class="dt">number_style</span> <span class="op">=</span> <span class="st">&quot;comma&quot;</span></span>
-<span id="cb128-21"><span class="dt">size_units</span> <span class="op">=</span> <span class="st">&quot;decimal&quot;</span></span>
-<span id="cb128-22"><span class="dt">precision</span> <span class="op">=</span> <span class="dv">4</span></span>
-<span id="cb128-23"><span class="dt">sort_by</span> <span class="op">=</span> <span class="st">&quot;files&quot;</span></span>
-<span id="cb128-24"><span class="dt">sort_direction</span> <span class="op">=</span> <span class="st">&quot;desc&quot;</span></span>
-<span id="cb128-25"><span class="dt">output</span> <span class="op">=</span> <span class="st">&quot;human&quot;</span></span>
-<span id="cb128-26"><span class="dt">top_languages</span> <span class="op">=</span> <span class="dv">10</span></span>
-<span id="cb128-27"><span class="dt">min_lines</span> <span class="op">=</span> <span class="dv">100</span></span>
-<span id="cb128-28"><span class="dt">by_dir</span> <span class="op">=</span> <span class="cn">false</span></span>
-<span id="cb128-29"><span class="dt">indent</span> <span class="op">=</span> <span class="st">&quot;tab&quot;</span></span></code></pre></div>
+<div class="sourceCode" id="cb136"><pre
+class="sourceCode toml"><code class="sourceCode toml"><span id="cb136-1"><span class="dt">paths</span> <span class="op">=</span> <span class="op">[</span><span class="st">&quot;src&quot;</span><span class="op">,</span> <span class="st">&quot;tests&quot;</span><span class="op">]</span>  <span class="co"># Relative to this file.</span></span>
+<span id="cb136-2"></span>
+<span id="cb136-3"><span class="kw">[analysis]</span></span>
+<span id="cb136-4"><span class="dt">verbosity</span> <span class="op">=</span> <span class="st">&quot;verbose&quot;</span></span>
+<span id="cb136-5"><span class="dt">respect_gitignore</span> <span class="op">=</span> <span class="cn">true</span></span>
+<span id="cb136-6"><span class="dt">respect_gitattributes</span> <span class="op">=</span> <span class="cn">true</span>  <span class="co"># Use the linguist attributes in .gitattributes files.</span></span>
+<span id="cb136-7"><span class="dt">git_tracked_only</span> <span class="op">=</span> <span class="cn">false</span>  <span class="co"># true counts only the files git tracks.</span></span>
+<span id="cb136-8"><span class="dt">include_hidden</span> <span class="op">=</span> <span class="cn">true</span></span>
+<span id="cb136-9"><span class="dt">follow_symlinks</span> <span class="op">=</span> <span class="cn">false</span></span>
+<span id="cb136-10"><span class="dt">include_generated</span> <span class="op">=</span> <span class="cn">false</span></span>
+<span id="cb136-11"><span class="dt">include_vendored</span> <span class="op">=</span> <span class="cn">false</span></span>
+<span id="cb136-12"><span class="dt">max_depth</span> <span class="op">=</span> <span class="dv">5</span></span>
+<span id="cb136-13"><span class="dt">exclude_patterns</span> <span class="op">=</span> <span class="op">[</span><span class="st">&quot;languages.json5&quot;</span><span class="op">,</span> <span class="st">&quot;*.tmp&quot;</span><span class="op">,</span> <span class="st">&quot;node_modules/*&quot;</span><span class="op">]</span>  <span class="co"># File names or glob patterns.</span></span>
+<span id="cb136-14"><span class="dt">include_languages</span> <span class="op">=</span> <span class="op">[</span><span class="st">&quot;rust&quot;</span><span class="op">,</span> <span class="st">&quot;python&quot;</span><span class="op">]</span>  <span class="co"># Count only these languages.</span></span>
+<span id="cb136-15"><span class="co"># exclude_languages = [&quot;markdown&quot;, &quot;toml&quot;]  # Or skip these. You can&#39;t set both.</span></span>
+<span id="cb136-16"><span class="dt">include_extensions</span> <span class="op">=</span> <span class="op">[</span><span class="st">&quot;rs&quot;</span><span class="op">,</span> <span class="st">&quot;py&quot;</span><span class="op">]</span>  <span class="co"># Count only these extensions.</span></span>
+<span id="cb136-17"><span class="dt">fail_on_error</span> <span class="op">=</span> <span class="cn">false</span></span>
+<span id="cb136-18"></span>
+<span id="cb136-19"><span class="kw">[display]</span></span>
+<span id="cb136-20"><span class="dt">number_style</span> <span class="op">=</span> <span class="st">&quot;comma&quot;</span></span>
+<span id="cb136-21"><span class="dt">size_units</span> <span class="op">=</span> <span class="st">&quot;decimal&quot;</span></span>
+<span id="cb136-22"><span class="dt">precision</span> <span class="op">=</span> <span class="dv">4</span></span>
+<span id="cb136-23"><span class="dt">sort_by</span> <span class="op">=</span> <span class="st">&quot;files&quot;</span></span>
+<span id="cb136-24"><span class="dt">sort_direction</span> <span class="op">=</span> <span class="st">&quot;desc&quot;</span></span>
+<span id="cb136-25"><span class="dt">output</span> <span class="op">=</span> <span class="st">&quot;human&quot;</span></span>
+<span id="cb136-26"><span class="dt">top_languages</span> <span class="op">=</span> <span class="dv">10</span></span>
+<span id="cb136-27"><span class="dt">min_lines</span> <span class="op">=</span> <span class="dv">100</span></span>
+<span id="cb136-28"><span class="dt">by_dir</span> <span class="op">=</span> <span class="cn">false</span></span>
+<span id="cb136-29"><span class="dt">indent</span> <span class="op">=</span> <span class="st">&quot;tab&quot;</span></span></code></pre></div>
 <h4 id="generated-files">Generated files</h4>
 <p>By default, codestats skips generated files. To count them, pass
 <code>--include-generated</code>.</p>
@@ -19830,8 +19901,8 @@ each tool’s file and line counts are within 1% of the repository’s.</p>
 <p>To reproduce these tables, run the following command with linebench
 0.4.1, after running
 <code>linebench fetch --counters all --corpus all</code>:</p>
-<div class="sourceCode" id="cb131"><pre
-class="sourceCode sh"><code class="sourceCode bash"><span id="cb131-1"><span class="ex">linebench</span> run cpython,linux,jdk <span class="at">--counters</span> scc,tokei,mezura,codestats@dev <span class="at">--given</span> codestats@dev=path/to/cs <span class="at">--definition</span> codestats@dev=.linebench/codestats.toml <span class="at">--add</span> .linebench</span></code></pre></div>
+<div class="sourceCode" id="cb139"><pre
+class="sourceCode sh"><code class="sourceCode bash"><span id="cb139-1"><span class="ex">linebench</span> run cpython,linux,jdk <span class="at">--counters</span> scc,tokei,mezura,codestats@dev <span class="at">--given</span> codestats@dev=path/to/cs <span class="at">--definition</span> codestats@dev=.linebench/codestats.toml <span class="at">--add</span> .linebench</span></code></pre></div>
 <p>Each tool ran 30 times, half of them in reverse order. These tables
 measure codestats, mezura 3.5.0, scc 4.1.0, and tokei 15.0.0, the
 versions linebench 0.4.1 fetches.</p>
@@ -20148,7 +20219,7 @@ without the bloat.</p>
 hotkeys, please see the <a
 href="https://github.com/trypsynth/fedra/blob/main/doc/readme.md">User
 Manual</a>.</p>
-<h4 id="building-15">Building</h4>
+<h4 id="building-16">Building</h4>
 <p>To build, you’ll need cargo, as well as CMake and Ninja for building
 wxDragon. In addition, you also need LLVM, from LLVM.org.</p>
 <pre class="batch"><code>cargo build --release</code></pre>
@@ -20204,7 +20275,7 @@ Windows headers and import libraries.</p>
 href="https://nsis.sourceforge.io/">NSIS</a> to also build the HTML user
 manual and the Windows installer; both are auto-detected and skipped if
 not found.</p>
-<h4 id="building-16">Building</h4>
+<h4 id="building-17">Building</h4>
 <p>From the repository root:</p>
 <pre class="batch"><code>zig build</code></pre>
 <p>When the build is finished, the executable will be located in

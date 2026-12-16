@@ -1,0 +1,780 @@
+﻿<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US" xml:lang="en-US">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>ARC help</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      color: light-dark(#1a1a1a, #fdfdfd);
+      background-color: #fdfdfd;
+      background-color: light-dark(#fdfdfd, #1a1a1a);
+      color-scheme: light dark;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a, a:visited {
+      color: inherit;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid;
+      border-color: #e6e6e6;
+      border-color: light-dark(#e6e6e6, #4c4c4c);
+      color: #606060;
+      color: light-dark(#606060, #b6b6b6);
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid currentColor;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
+    }
+    th {
+      border-top: 1px solid currentColor;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+</head>
+<body>
+<nav id="TOC" role="doc-toc" aria-label="Contents">
+<ul>
+<li><a href="#arc-help" id="toc-arc-help">ARC help</a>
+<ul>
+<li><a href="#contents" id="toc-contents">Contents</a></li>
+<li><a href="#arc-platform" id="toc-arc-platform">ARC Platform</a></li>
+<li><a href="#arc-toolkit" id="toc-arc-toolkit">ARC Toolkit</a></li>
+<li><a href="#jaws-connect" id="toc-jaws-connect">JAWS Connect</a></li>
+</ul></li>
+</ul>
+</nav>
+<main>
+<h1 id="arc-help">ARC help</h1>
+<p>This guide holds what TPGi, now part of Vispero, publishes openly
+about ARC, its platform for testing and monitoring the accessibility of
+websites, gathered in December 2026: the ARC Platform’s own page and its
+user flows page, with their questions and answers; the page for the free
+ARC Toolkit, a browser extension that tests the page in front of you
+from the browser’s developer tools; the page for JAWS Connect, a free
+way to hear from JAWS users about a site; and a transcript of the ARC
+HelpDesk quick guide. Most of TPGi’s older ARC pages now lead to
+Vispero’s one ARC page, so each is here once.</p>
+<p>The ARC Platform’s own user guide is inside the platform, for people
+with an ARC account, so it is not here. The help for JAWS Inspect,
+TPGi’s other testing tool, is a guide of its own in this collection.</p>
+<p>The help text belongs to its publisher and is gathered here unchanged
+for accessible reading. This guide’s own arrangement and wording are
+available under <a
+href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA
+4.0</a>.</p>
+<h2 id="contents">Contents</h2>
+<ul>
+<li>ARC Platform
+<ul>
+<li><a href="#arc-platform-user-flows-core-capabilities">ARC Platform
+User Flows Core Capabilities</a></li>
+<li><a href="#the-arc-user-flow-cycle">The ARC User Flow Cycle</a></li>
+<li><a
+href="#arc-user-flows-are-unique-in-their-ability-to-add-value-across-teams-systems-and-conformance-reporting.">ARC
+User Flows are unique in their ability to add value across teams,
+systems, and conformance reporting.</a></li>
+<li><a
+href="#arc-user-flows-is-a-critical-tool-for-firms-looking-to-achieve-long-term-accessibility">ARC
+User Flows is a critical tool for firms looking to achieve long-term
+accessibility</a></li>
+<li><a href="#audits-and-monitoring">Audits and Monitoring</a></li>
+<li><a
+href="#catch-accessibility-regressions-before-your-users-do.">Catch
+accessibility regressions before your users do.</a></li>
+<li><a href="#helpdesk-quick-guide">HelpDesk quick guide</a></li>
+<li><a href="#how-it-works">How It Works</a></li>
+<li><a
+href="#move-beyond-static-websites-to-test-interactions-and-page-components">Move
+beyond static websites to test interactions and page components</a></li>
+<li><a href="#questions-arc-platform">Questions (ARC Platform)</a></li>
+<li><a href="#what-arc-does">What ARC Does</a></li>
+<li><a href="#whats-included">What’s Included</a></li>
+<li><a href="#why-it-matters">Why It Matters</a></li>
+</ul></li>
+<li>ARC Toolkit
+<ul>
+<li><a href="#arc-toolkit.-free-testing-in-your-browser.">ARC Toolkit.
+Free testing in your browser.</a></li>
+<li><a href="#features">Features</a></li>
+<li><a href="#how-to-use-it">How to Use It</a></li>
+<li><a href="#next-steps">Next Steps</a></li>
+<li><a href="#questions-arc-toolkit">Questions (ARC Toolkit)</a></li>
+<li><a href="#toolkit-and-monitoring">Toolkit and Monitoring</a></li>
+</ul></li>
+<li>JAWS Connect
+<ul>
+<li><a
+href="#all-organizationsfrom-boutique-to-enterprisewill-benefit">All
+organizations—from boutique to enterprise—will benefit</a></li>
+<li><a href="#arc-platform-companion-products">ARC Platform Companion
+Products</a></li>
+<li><a href="#frequently-asked-questions-faqs">Frequently Asked
+Questions (FAQs)</a></li>
+<li><a
+href="#how-jaws-connect-fits-with-your-accessibility-initiatives">How
+JAWS Connect fits with your accessibility initiatives</a></li>
+<li><a href="#jaws-connect">JAWS Connect</a></li>
+<li><a
+href="#jaws-connect-is-your-key-to-unlocking-screen-reader-user-accessibility-barriers">JAWS
+Connect is your key to unlocking screen reader user accessibility
+barriers</a></li>
+<li><a href="#accessible-does-not-always-mean-usable">“Accessible” does
+not always mean “usable”</a></li>
+</ul></li>
+</ul>
+<h2 id="arc-platform">ARC Platform</h2>
+<h3 id="arc-platform-user-flows-core-capabilities">ARC Platform User
+Flows Core Capabilities</h3>
+<p>Scripted Interaction:</p>
+<p>Support scripted interaction through customized Selenium scripts</p>
+<p>Focused Analysis:</p>
+<p>Analyze what you need in any step – a full page, a dialog box, a
+table, etc.</p>
+<p>Authentication Abilities:</p>
+<p>Manage authentication independently of individual flows, using
+authentication scripts</p>
+<p>Flexible Inputs:</p>
+<p>Manage User Flow components with screenshots and HTML code</p>
+<p>Robust Visualization:</p>
+<p>Full dashboard with historical data, prioritization, and contextual
+best practice guides.</p>
+<p>Secure:</p>
+<p>ARC Platform, including User Flows, includes policies, controls,
+procedures, and technologies to provide secure options for clients with
+strict security and data privacy requirements.</p>
+<h3 id="the-arc-user-flow-cycle">The ARC User Flow Cycle</h3>
+<ul>
+<li>Accessibility stakeholders document the steps users take on your
+website or application to perform a critical task</li>
+<li>Program managers or developers can then configure the User Flows in
+the ARC Platform to align with the user journeys</li>
+<li>ARC account holder kicks off automated scans that will deliver key
+initial WCAG conformance data (paired with the full power of ARC’s
+contextual KnowledgeBase)</li>
+<li>Stakeholders know how to solve accessibility failures, and can track
+the historical progress made towards resolving them</li>
+</ul>
+<p><a href="https://www.tpgi.com/arc-platform-demo-request">Schedule a
+Demo</a></p>
+<h3
+id="arc-user-flows-are-unique-in-their-ability-to-add-value-across-teams-systems-and-conformance-reporting.">ARC
+User Flows are unique in their ability to add value across teams,
+systems, and conformance reporting.</h3>
+<h4 id="no-other-system-delivers-sequential-component-testing">No other
+system delivers sequential component testing</h4>
+<p>ARC User Flows is the only accessibility testing and monitoring tool
+that allows you to identify, segment, and track individual page-level
+components</p>
+<h4
+id="the-only-solution-that-allows-scanning-across-digital-properties">The
+only solution that allows scanning across digital properties</h4>
+<p>User Flows can extend into subdomains and even across separate
+domains for eCommerce, application login, and other content
+consumption</p>
+<h4
+id="partition-user-journeys-to-product-owners-and-their-teams">Partition
+user journeys to product owners and their teams</h4>
+<p>Our particular approach enables product and content owners to
+evaluate website interactions unique to their roles</p>
+<h3
+id="arc-user-flows-is-a-critical-tool-for-firms-looking-to-achieve-long-term-accessibility">ARC
+User Flows is a critical tool for firms looking to achieve long-term
+accessibility</h3>
+<p>ARC User Flows is one element of an entire accessibility ecosystem:
+the ARC Platform. Offering trusted resources, analytics, and
+expert-level support, ARC Platform provides a scalable, efficient method
+for identifying and resolving accessibility issues.</p>
+<h3 id="audits-and-monitoring">Audits and Monitoring</h3>
+<p>You need both. Here’s how they differ.</p>
+<p>How an accessibility audit compares with ARC monitoring</p>
+<p>Point in timeAccessibility audit</p>
+<p>OngoingARC monitoring</p>
+<p>When it happens</p>
+<p>Accessibility auditWith each major release, or at least once a
+year</p>
+<p>ARC monitoringContinuously, after releases and content updates</p>
+<p>How it tests</p>
+<p>Accessibility auditExpert manual review and assistive technology
+testing on key user flows</p>
+<p>ARC monitoringAutomated scanning across your sites, apps and
+workflows</p>
+<p>What it catches</p>
+<p>Accessibility auditComplex barriers in reading order, focus, custom
+controls and real tasks</p>
+<p>ARC monitoringCommon technical issues and regressions as soon as they
+appear</p>
+<p>What you get</p>
+<p>Accessibility auditRanked findings, fix guidance and a VPAT</p>
+<p>ARC monitoringAlerts, dashboards and trend reporting</p>
+<p>Monitoring doesn’t replace manual testing. Most programs use audits
+to confirm conformance and ARC to hold it between audits.</p>
+<h3 id="catch-accessibility-regressions-before-your-users-do.">Catch
+accessibility regressions before your users do.</h3>
+<p>ARC scans your sites and apps as they change, flags new issues after
+each release, and gives your teams and leadership a clear view of
+accessibility between audits.</p>
+<p><a href="https://vispero.com/contact/?form_cta=arc">Book a Demo</a>
+How It Works</p>
+<ul>
+<li>WCAG 2.2</li>
+<li>Section 508</li>
+<li>EN 301 549</li>
+<li>ADA Title II</li>
+<li>EAA</li>
+</ul>
+<p>ARC monitoringExample site</p>
+<p>New issues by week</p>
+<p>W1W2W3W4W5W6W7W8</p>
+<p>Daily scanAll clear. No new issues since the last release.</p>
+<p>Release 4.14 deployedScanning checkout, account and search.</p>
+<p>Regression, WCAG 2.4.7Focus outline removed from 3 checkout buttons.
+Ticket sent to the team.</p>
+<p>ResolvedFix confirmed on the next scan. Trend back on track.</p>
+<ul>
+<li>Scan</li>
+<li>Detect</li>
+<li>Alert</li>
+<li>Resolve</li>
+</ul>
+<p>Trusted by organizations that lead the way in digital
+accessibility.</p>
+<ul>
+<li>01rules engine shared by ARC Monitoring and the free ARC Toolkit, so
+reports match</li>
+<li>05standards supported: WCAG 2.2, Section 508, EN 301 549, ADA Title
+II and the EAA</li>
+<li>030%of WCAG criteria can be checked solely by automation, so ARC
+pairs with expert testing</li>
+<li>030+years building the screen readers your users rely on</li>
+</ul>
+<h3 id="helpdesk-quick-guide">HelpDesk quick guide</h3>
+<p>Speaker 1: Not everyone can afford to have full-time accessibility
+experts embedded in their teams. The ARC HelpDesk puts TPGi consultants
+on your shoulder, providing technical support and guidance as you test
+and remediate. Users can raise tickets, track status, and manage an
+issue through resolution. Accessibility HelpDesk tickets generally
+receive a response within 24 hours. The ARC HelpDesk lives under the
+HelpDesk link in the left navigation bar.</p>
+<p>Speaker 1: On the landing page, you’ll find a list of your
+subscriptions, along with data about HelpDesk activity, such as the
+number of open tickets. An account can have several HelpDesk
+subscriptions for different projects and purposes, such as support with
+the ARC platform, or consulting support with accessibility issues.
+Choose a subscription from the list of active subscriptions.</p>
+<p>Speaker 1: On the subscription page are all of the tickets along with
+the contract details, such as days or available tickets remaining. To
+view a ticket, select it from the My Ticket list. To create a new
+ticket, select the Add New Ticket button of the top right of the panel.
+In the Add New Ticket dialogue, give your ticket a title. The
+description is the body of your ticket. This is a question or issue you
+want to raise. You can format the description using the WYSIWYG tools
+available.</p>
+<p>Speaker 1: You can also add codes such as code examples from your
+site or application. If you want consultants to look at a live example,
+be sure to include any steps to reproduce it. If you do have a case that
+you want a consultant to look at, you can also include a URL in the URL
+field. Set a priority based on the urgency of the issue for your team.
+To add attachments, select the Add Attachments button. The title and
+description field show up in the ticket body. They help consultants
+understand the purpose of the attachments.</p>
+<p>Speaker 1: Once you’ve added an attachment, give it a moment to
+upload. You can then use the Actions menu to remove it. You can keep
+adding attachments until you have all you need. That’s it, submit your
+ticket. It will appear in the My Tickets list. The author of the ticket
+could go in at any stage to view and edit the ticket. Here is a full
+ticket already created.</p>
+<p>Speaker 1: Consultants will respond to your ticket in the Discussion
+area, and you can respond to them in the same place. To respond, select
+the Add A New Discussion button. Along with your responses and
+attachments, you can link to articles in the ARC knowledge base. You can
+also set the ticket status. If the consultant has addressed the issue,
+select Ready To Close or Resolved. You can also close the ticket using
+the Close The Ticket button at the top of the page.</p>
+<p>Speaker 1: If you need to edit your ticket, select the Details tab
+and choose Update Details. There, you can also set the ticket status.
+Please close tickets whenever they are resolved, that way, it’s clear to
+our consultants which tickets are complete. ARC will send you
+notifications of new tickets and any changes to tickets. You can manage
+the notifications and even turn them off entirely on the Communication
+Preferences page.</p>
+<h3 id="how-it-works">How It Works</h3>
+<p>Set up once, then it runs with every release.</p>
+<ul>
+<li>ConnectWe set up ARC on the sites, apps and key flows that matter
+most to your users.</li>
+<li>ScanARC scans on a schedule and after releases, using the same rules
+as ARC Toolkit.</li>
+<li>AlertNew issues and regressions go to the right team, tied to the
+WCAG criterion they affect.</li>
+<li>ReportDashboards and trend reports show progress for your teams and
+leadership.</li>
+</ul>
+<h3
+id="move-beyond-static-websites-to-test-interactions-and-page-components">Move
+beyond static websites to test interactions and page components</h3>
+<p>User Flow monitoring, powered by ARC (Accessibility Resource Center),
+allows you to not only monitor individual pages (which, in the example
+stated above would be a product page, shipping information page, payment
+page, and confirmation page), but also the components on each page. Such
+elements could include a dynamic form, a dialog box, multimedia, images,
+and more.</p>
+<h3 id="questions-arc-platform">Questions (ARC Platform)</h3>
+<p>ARC questions.</p>
+<p>Want to see it on your own site? <a
+href="https://vispero.com/contact/?form_cta=arc">Book a demo</a>.</p>
+<h4 id="whats-the-difference-between-monitoring-and-an-audit">What’s the
+difference between monitoring and an audit?</h4>
+<p>An audit evaluates conformance at a single point in time, with expert
+manual testing. Monitoring scans your sites continuously after the audit
+to catch regressions and keep your progress on track between audits.</p>
+<h4 id="does-automated-monitoring-replace-manual-testing">Does automated
+monitoring replace manual testing?</h4>
+<p>No. Automated monitoring catches many technical issues and tracks
+trends, but expert manual testing is still needed for complex
+interactions and assistive technology compatibility. A complete program
+uses both.</p>
+<h4 id="can-monitoring-help-with-ada-title-ii-or-section-508">Can
+monitoring help with ADA Title II or Section 508?</h4>
+<p>Yes. Continuous monitoring supports ongoing alignment with ADA Title
+II, Section 508, WCAG 2.2 and EN 301 549 by catching regressions between
+formal evaluations. It doesn’t replace audits, but it strengthens your
+position.</p>
+<h4 id="how-does-monitoring-reduce-legal-risk">How does monitoring
+reduce legal risk?</h4>
+<p>It helps you find and fix barriers before they affect users, and it
+documents your ongoing accessibility work, which matters if you receive
+a complaint or face enforcement.</p>
+<h4 id="is-arc-toolkit-really-free">Is ARC Toolkit really free?</h4>
+<p>Yes. ARC Toolkit is a free browser extension for Chrome and Firefox.
+It tests one page at a time with the same rules ARC uses for monitoring,
+so results line up.</p>
+<h4 id="does-arc-work-with-our-development-process">Does ARC work with
+our development process?</h4>
+<p>Yes. ARC fits into development and QA workflows so new issues reach
+the right team as part of their normal release process.</p>
+<h3 id="what-arc-does">What ARC Does</h3>
+<p>Ongoing oversight for every release.</p>
+<p>Continuous scanningAutomated scans across your websites, web apps and
+key workflows, on a schedule and after releases.</p>
+<p>Regression alertsNew issues from releases, content updates or
+integrations are flagged before they turn into complaints.</p>
+<p>Dashboards and trend reportsOne view of accessibility across your
+properties, with reports for product, engineering, compliance and
+leadership.</p>
+<p>Development and QA workflowsMonitoring fits into the way your teams
+already build, test and release.</p>
+<p>ARC Toolkit, freeA free browser extension for Chrome and Firefox.
+Test any page on demand with the same rules ARC uses.</p>
+<p>Backed by expert testingPair ARC with audits, assistive technology
+testing and VPATs from the Vispero team.</p>
+<h3 id="whats-included">What’s Included</h3>
+<p>What ARC covers.</p>
+<p>What ARC accessibility monitoring includes</p>
+<p>What it monitors</p>
+<p>Websites, web applications and digital workflows</p>
+<p>Standards</p>
+<p>WCAG 2.2, Section 508, EN 301 549, ADA Title II and the European
+Accessibility Act</p>
+<p>Alerts</p>
+<p>Regression detection after releases, content updates and new
+integrations</p>
+<p>Reporting</p>
+<p>Central dashboards, trend reporting and executive summaries</p>
+<p>Rules engine</p>
+<p>The same rules as the free ARC Toolkit, so on-page testing and
+monitoring never disagree</p>
+<p>Expert support</p>
+<p>Pairs with Vispero audits, assistive technology testing, VPATs and
+training</p>
+<p>Pricing</p>
+<p>Quoted based on scope</p>
+<h3 id="why-it-matters">Why It Matters</h3>
+<p>An audit is a snapshot. Your site keeps changing.</p>
+<p>An audit confirms where you stand on the day it’s done. After that,
+every release, content update and new integration can bring fixed issues
+back or add new ones. Without monitoring, your compliance position slips
+between audits and leadership has no way to show ongoing effort.</p>
+<p>ARC watches your sites and apps continuously. It catches regressions
+early, sends them to the team that can fix them, and turns results into
+trend reporting your teams, legal and leadership can act on.</p>
+<h2 id="arc-toolkit">ARC Toolkit</h2>
+<h3 id="arc-toolkit.-free-testing-in-your-browser.">ARC Toolkit. Free
+testing in your browser.</h3>
+<p>Test any web page against WCAG A and AA from your browser’s developer
+tools. Find errors and alerts, see the tab order, check color contrast,
+and get code-level advice to fix what you find.</p>
+<p><a
+href="https://chrome.google.com/webstore/detail/arc-toolkit/chdkkkccnlfncngelccgbgfmjebmkmce?visperositedownload">Add
+to Chrome</a> <a
+href="https://addons.mozilla.org/en-US/firefox/addon/arc-toolkit/?visperositedownload">Add
+to Firefox</a></p>
+<ul>
+<li>Free</li>
+<li>Chrome and Firefox</li>
+<li>Same rules as ARC monitoring</li>
+</ul>
+<p>example.comExample page</p>
+<p>1 2 3 4 5 6</p>
+<ul>
+<li>3Errors</li>
+<li>5Alerts</li>
+<li>42Passed</li>
+</ul>
+<p>Error, WCAG 1.1.1Image missing alternative text. Add an alt attribute
+that describes it.</p>
+<h3 id="features">Features</h3>
+<p>Test, fix and retest in minutes.</p>
+<p>No scheduling and no setup. Install it, open your developer tools and
+run a test on the page in front of you.</p>
+<p>On-demand testingTest the page you’re working on whenever you need
+to. Fix, then retest straight away.</p>
+<p>Errors and alertsClear WCAG failures, plus alerts for possible issues
+that need a person to check.</p>
+<p>Code-level adviceEvery result explains the problem and suggests a
+fix, and lists results by element.</p>
+<p>Tab order pathSee the keyboard tab order drawn on the page, so you
+can spot a confusing focus order fast.</p>
+<p>Color contrastFind text and elements that fail contrast without
+picking colors one at a time.</p>
+<p>Copy into your trackerCopy results straight into your bug tracking
+tool, and set preferences to report only what you care about.</p>
+<h3 id="how-to-use-it">How to Use It</h3>
+<p>Get up and running in under five minutes.</p>
+<ul>
+<li>InstallAdd ARC Toolkit to Chrome or Firefox from the buttons
+above.</li>
+<li>Open developer toolsPress F12, or Ctrl plus Shift plus I (Cmd plus
+Option plus I on Mac), then choose the ARC Toolkit tab.</li>
+<li>Run the testTest the page and review errors, alerts and results by
+element.</li>
+<li>Fix and retestUse the advice to fix each issue, then run the test
+again to confirm.</li>
+</ul>
+<h3 id="next-steps">Next Steps</h3>
+<p>Automated tests catch some issues. Here’s how to find the rest.</p>
+<p>Colour Contrast Analyser, freeCheck contrast on designs, apps and
+PDFs with an eyedropper that works anywhere on your screen.</p>
+<p>JAWS InspectSee what JAWS would say on any page, as text, without
+learning the screen reader.</p>
+<p>Accessibility auditsExpert and assistive technology testing against
+every WCAG criterion, with a VPAT if you need one.</p>
+<h3 id="questions-arc-toolkit">Questions (ARC Toolkit)</h3>
+<p>ARC Toolkit questions.</p>
+<h4 id="is-arc-toolkit-free">Is ARC Toolkit free?</h4>
+<p>Yes. ARC Toolkit is a free browser extension for Chrome and Firefox.
+There’s no account or sign-up needed.</p>
+<h4 id="where-do-i-find-it-after-installing">Where do I find it after
+installing?</h4>
+<p>ARC Toolkit lives in your browser’s developer tools. Press F12, or
+Ctrl plus Shift plus I (Cmd plus Option plus I on Mac), and choose the
+ARC Toolkit tab.</p>
+<h4 id="what-does-arc-toolkit-test-for">What does ARC Toolkit test
+for?</h4>
+<p>It checks the page against WCAG Level A and AA success criteria,
+reports clear errors and possible issues as alerts, highlights the tab
+order, and flags color contrast problems.</p>
+<h4 id="does-it-replace-manual-testing">Does it replace manual
+testing?</h4>
+<p>No. Automated tools can check only part of WCAG. Issues like a
+confusing reading order or a control that doesn’t make sense with a
+screen reader need a person testing with assistive technology.</p>
+<h4 id="how-is-it-different-from-arc-monitoring">How is it different
+from ARC monitoring?</h4>
+<p>ARC Toolkit tests one page on demand in your browser. ARC monitoring
+tests your sites continuously, catches regressions after releases and
+reports trends to your teams. Both use the same rules, so their results
+match.</p>
+<h4 id="can-i-share-results-with-my-team">Can I share results with my
+team?</h4>
+<p>Yes. Copy results straight into your bug tracking tool, and set
+preferences so you only report the issues you care about.</p>
+<h3 id="toolkit-and-monitoring">Toolkit and Monitoring</h3>
+<p>One page now, or every page over time.</p>
+<p>ARC Toolkit uses the same rules as ARC monitoring, so your on-page
+tests and your monitoring reports never disagree.</p>
+<p>How ARC Toolkit compares with ARC monitoring</p>
+<p>FreeARC Toolkit</p>
+<p>OngoingARC monitoring</p>
+<p>What it tests</p>
+<p>ARC ToolkitThe page open in your browser</p>
+<p>ARC monitoringYour sites, apps and key workflows</p>
+<p>When</p>
+<p>ARC ToolkitWhenever you run it</p>
+<p>ARC monitoringContinuously, and after each release</p>
+<p>Who it’s for</p>
+<p>ARC ToolkitDevelopers, designers and QA testers</p>
+<p>ARC monitoringProduct, engineering, compliance and leadership
+teams</p>
+<p>What you get</p>
+<p>ARC ToolkitErrors, alerts and fix advice for one page</p>
+<p>ARC monitoringRegression alerts, dashboards and trend reports</p>
+<p>Want to watch every page? <a
+href="https://vispero.com/accessibility-audit-vpat-testing/arc/">See ARC
+monitoring</a>.</p>
+<h2 id="jaws-connect">JAWS Connect</h2>
+<h3 id="all-organizationsfrom-boutique-to-enterprisewill-benefit">All
+organizations—from boutique to enterprise—will benefit</h3>
+<p>Video not playing? <a
+href="https://www.youtube.com/watch?v=F8OAQbMy91U">View it at
+YouTube</a>.</p>
+<p><a
+href="https://www.tpgi.com/wp-content/uploads/JAWS-Connect-Demo-for-Sight-Tech-Global.txt">Download
+the transcript.</a></p>
+<h4 id="with-jaws-connect-your-company-can">With JAWS Connect, your
+company can:</h4>
+<ul>
+<li>Collect authentic feedback in real time from screen reader users who
+encounter accessibility barriers on your digital content</li>
+<li>Access feedback results in ARC via a monitoring dashboard</li>
+<li>Surface errors that may have previously gone unaddressed</li>
+<li>Demonstrate compassion toward screen reader users by offering them
+an avenue for change</li>
+</ul>
+<p>Schedule a demo</p>
+<h4
+id="the-next-generation-of-screen-reader-user-feedback-has-arrived">The
+next generation of screen reader user feedback has arrived</h4>
+<ul>
+<li>Provide a more positive user experience for screen reader users by
+leveraging their direct experiences</li>
+<li>Identify legal risks so you can take immediate corrective
+action</li>
+<li>Enjoy the benefits of usability testing without a heavy investment
+in time or resources</li>
+</ul>
+<p>Contact us to get started</p>
+<h3 id="arc-platform-companion-products">ARC Platform Companion
+Products</h3>
+<h4 id="jaws-inspect">JAWS Inspect</h4>
+<p>Simulate the JAWS user experience across your digital properties for
+screen reader testing</p>
+<p><a href="https://www.tpgi.com/arc-platform/jaws-inspect/">Explore
+JAWS Inspect</a></p>
+<h4 id="arc-toolkit-1">ARC Toolkit</h4>
+<p>Professional-level accessibility testing chrome extension for testing
+individual pages on-demand</p>
+<p><a href="https://www.tpgi.com/arc-platform/arc-toolkit/">Learn More
+About ARC Toolkit</a></p>
+<h4 id="color-contrast-checker">Color Contrast Checker</h4>
+<p>Easily determine the contrast ratio of the two colors. Compliance
+indicators for Web Content Accessibility Guidelines 2.1</p>
+<p><a href="https://www.tpgi.com/color-contrast-checker/">Learn about
+TPGi CCA</a></p>
+<h3 id="frequently-asked-questions-faqs">Frequently Asked Questions
+(FAQs)</h3>
+<p>Contact [email protected] to activate JAWS Connect on your
+account.</p>
+<p>All tiers are eligible as long as you are running scans on a domain
+at least once per month</p>
+<p>FREE for anyone actively monitoring a domain</p>
+<p>No, anyone who has access to your ARC account will be able to see the
+JAWS Connect feedback.</p>
+<p>Find your user feedback under the “Usability Feedback” tab on the
+Domain Monitoring page.</p>
+<p>JAWS screen reader users using JAWS version 2021 will be able to
+submit feedback via JAWS Connect.</p>
+<h3 id="how-jaws-connect-fits-with-your-accessibility-initiatives">How
+JAWS Connect fits with your accessibility initiatives</h3>
+<p>When paired with <a
+href="https://www.tpgi.com/arc-platform/monitoring/">accessibility
+monitoring and testing</a> and dedicated accessibility optimization,
+JAWS Connect helps you achieve a trifecta of a user-centered web
+experience.</p>
+<h4
+id="proactively-providing-a-channel-for-screen-reader-users-to-submit-errors-they-find-on-your-website-and-applications-gives-you-insight-to-issues-you-might-have-been-unaware-of-otherwise.">Proactively
+providing a channel for screen reader users to submit errors they find
+on your website and applications gives you insight to issues you might
+have been unaware of otherwise.</h4>
+<p>Contact us to learn more</p>
+<h3 id="jaws-connect-1">JAWS Connect</h3>
+<p>A first-of-its-kind solution that delivers assistive technology user
+feedback directly to the organizations seeking to deliver accessible
+digital experiences. JAWS Connect provides a practical, fast, and
+effective way to improve the user experience for screen reader
+users.</p>
+<p>Schedule a Demo</p>
+<h3
+id="jaws-connect-is-your-key-to-unlocking-screen-reader-user-accessibility-barriers">JAWS
+Connect is your key to unlocking screen reader user accessibility
+barriers</h3>
+<p>JAWS Connect is a collaboration between Vispero’s TPGi and Freedom
+Scientific brands (the maker of <a
+href="https://www.freedomscientific.com/products/software/jaws/">JAWS
+for Windows</a>) that bridges the gap between the largest community of
+assistive technology users in the world and the organizations that serve
+them, placing usability at the center of digital accessibility.</p>
+<p>Our simple no-code solution for websites and applications gives JAWS
+screen reader users the ability to easily and quickly provide direct
+feedback at the point where they face barriers so organizations can
+quickly identify and react to solve those challenges.</p>
+<h3 id="accessible-does-not-always-mean-usable">“Accessible” does not
+always mean “usable”</h3>
+<p>Just because your digital content conforms to web accessibility
+standards does not always mean it’s fully usable by people with
+disabilities. The only way to test this is through real usability
+studies, which may not be feasible for every organization.</p>
+<p>JAWS Connect fills this gap with an easy, effective way to ensure
+that you are doing your best to deliver an accessible experience for all
+users.</p>
+<p><a
+href="https://www.tpgi.com/webinar-december-8-at-12pm-et-jaws-connect-empower-at-users-to-provide-feedback/">Watch
+our on-demand webinar on JAWS Connect</a> for a more in-depth
+overview.</p>
+</main>
+</body>
+</html>
