@@ -1,0 +1,1202 @@
+﻿<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US" xml:lang="en-US">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.15" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>podHarvest help</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      color: light-dark(#1a1a1a, #fdfdfd);
+      background-color: #fdfdfd;
+      background-color: light-dark(#fdfdfd, #1a1a1a);
+      color-scheme: light dark;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a, a:visited {
+      color: inherit;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid;
+      border-color: #e6e6e6;
+      border-color: light-dark(#e6e6e6, #4c4c4c);
+      color: #606060;
+      color: light-dark(#606060, #b6b6b6);
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid currentColor;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
+    }
+    th {
+      border-top: 1px solid currentColor;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode, :not(pre) > code.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+  </style>
+</head>
+<body>
+<nav id="TOC" role="doc-toc" aria-label="Contents">
+<ul>
+<li><a href="#podharvest-help" id="toc-podharvest-help">podHarvest
+help</a>
+<ul>
+<li><a href="#contents" id="toc-contents">Contents</a></li>
+<li><a href="#podharvest" id="toc-podharvest">podHarvest</a></li>
+</ul></li>
+</ul>
+</nav>
+<main>
+<h1 id="podharvest-help">podHarvest help</h1>
+<p>This guide holds the help for podHarvest, made by Jeff Bishop,
+gathered in December 2026 from its readme in its public repository on
+GitHub. <a href="https://github.com/Community-Access/podharvest">Its
+home page</a> has its downloads and the latest version.</p>
+<p>podHarvest is listed in the Blind Apps directory of programs by blind
+makers. Pictures in its pages, such as badges and screenshots, are left
+out, and so are parts written only for people who build or support the
+program.</p>
+<p>The help text belongs to its publisher and is gathered here unchanged
+for accessible reading. This guide’s own arrangement and wording are
+available under <a
+href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA
+4.0</a>.</p>
+<h2 id="contents">Contents</h2>
+<ul>
+<li>podHarvest
+<ul>
+<li><a href="#about-podharvest">About podHarvest</a></li>
+<li><a href="#choosing-a-model">Choosing a model</a></li>
+<li><a href="#common-things-people-want-to-do">Common things people want
+to do</a></li>
+<li><a href="#do-i-need-to-pay-for-anything">Do I need to pay for
+anything?</a></li>
+<li><a href="#favourite-podcasts">Favourite podcasts</a></li>
+<li><a href="#finding-a-moment">Finding a moment</a></li>
+<li><a href="#finding-a-podcast">Finding a podcast</a></li>
+<li><a href="#fixing-up-an-episode">Fixing up an episode</a></li>
+<li><a href="#for-the-technically-minded">For the technically
+minded</a></li>
+<li><a href="#getting-started">Getting started</a></li>
+<li><a href="#hearing-a-run-without-watching-it">Hearing a run without
+watching it</a></li>
+<li><a href="#help-documentation-and-support">Help, documentation and
+support</a></li>
+<li><a href="#how-long-will-it-take">How long will it take?</a></li>
+<li><a href="#importing-a-list-of-podcasts">Importing a list of
+podcasts</a></li>
+<li><a href="#is-it-going-to-work-ask-before-you-start">Is it going to
+work? Ask before you start</a></li>
+<li><a href="#playing-an-episode">Playing an episode</a></li>
+<li><a href="#reading-and-playing-what-you-harvested">Reading and
+playing what you harvested</a></li>
+<li><a href="#shared-with-quill-audio-studio">Shared with QUILL Audio
+Studio</a></li>
+<li><a href="#the-status-bar">The status bar</a></li>
+<li><a href="#two-ways-in-a-feed-or-files-you-already-have">Two ways in:
+a feed, or files you already have</a></li>
+<li><a href="#using-a-keyboard">Using a keyboard</a></li>
+<li><a href="#what-you-get">What you get</a></li>
+<li><a href="#when-something-goes-wrong">When something goes
+wrong</a></li>
+<li><a href="#where-the-big-files-go">Where the big files go</a></li>
+<li><a href="#working-on-audio-you-already-have">Working on audio you
+already have</a></li>
+</ul></li>
+</ul>
+<h2 id="podharvest">podHarvest</h2>
+<h3 id="about-podharvest">About podHarvest</h3>
+<p>Made by Jeff Bishop. <a
+href="https://github.com/Community-Access/podharvest">Its home page</a>
+has its downloads and the latest version.</p>
+<p><strong>Keep your favourite podcasts. Read them as well as hear
+them.</strong></p>
+<p>podHarvest downloads a podcast and turns every episode into something
+you can read, search and keep: the audio file, a written transcript, a
+summary, and a tidy folder you own. It runs on your own computer. No
+account, no subscription, no sending your listening habits anywhere.</p>
+<p>Point it at a podcast. Go make a cup of tea. Come back to a
+library.</p>
+<p><strong>It works just as well on audio you already have.</strong>
+Switch <strong>Source</strong> to <strong>Local files</strong>, add a
+file or a folder, and podHarvest will transcribe it, summarise it, work
+out chapter markers and write them into the file — and let you play it
+and edit every tag on it. No feed required. If all you want is a
+keyboard-driven, screen-reader-friendly MP3 tag and chapter editor, that
+is a perfectly good reason to install this.</p>
+<h3 id="choosing-a-model">Choosing a model</h3>
+<p><strong>Set up models</strong> beside the model picker lists every
+model podHarvest knows, with a plain word on each: Ready, Not
+downloaded, Needs an API key, or Will not fit. Nothing is hidden — a
+model too large for your machine is listed with the numbers (“needs
+about 6 GB; this machine can give about 4.5”) rather than silently
+missing, and cloud providers you have not configured are listed too, so
+you can find out they exist.</p>
+<p>The main window itself only offers models that can run right now, so
+a picker never hands you something that then refuses. Downloading
+happens in its own window that names both of its steps, because setting
+up the engine’s Python packages takes minutes and reports no percentage
+— it used to look exactly like a dead button.</p>
+<h3 id="common-things-people-want-to-do">Common things people want to
+do</h3>
+<h4 id="just-the-audio-no-transcripts">Just the audio, no
+transcripts</h4>
+<p>Uncheck <strong>Transcribe downloaded audio</strong>. podHarvest
+becomes a straightforward podcast downloader that also saves the show
+notes properly.</p>
+<h4 id="only-the-episodes-about-one-thing">Only the episodes about one
+thing</h4>
+<p>Put a word or two in <strong>Only episodes matching</strong> and
+podHarvest takes only the episodes whose titles contain them — all the
+words, any order, ignoring case. It runs <em>before</em> the episode
+limit, so “5 episodes matching badger” means five about badgers rather
+than however many badgers happen to be in the latest five.</p>
+<p>On the command line:
+<code>podharvest fetch &lt;url&gt; --match badger --limit 5</code>.</p>
+<h4 id="only-the-last-few-episodes">Only the last few episodes</h4>
+<p>Set <strong>Limit episodes</strong> to the number you want. Leave it
+at 0 for the entire series.</p>
+<h4 id="find-out-who-said-what">Find out who said what</h4>
+<p>Check <strong>Identify speakers</strong>. Transcripts then read
+“Deborah: …” rather than running every voice together. If you use a
+Google Gemini model, this happens automatically and it sometimes works
+out people’s actual names from the recording.</p>
+<h4 id="jump-to-the-interesting-part">Jump to the interesting part</h4>
+<p>Check <strong>Write chapter markers with start and end
+times</strong>. Each summary then opens with a contents list:</p>
+<pre class="text"><code>00:00:00 - 00:00:34   Welcome to the show
+00:00:34 - 00:01:09   Introducing this week&#39;s guest
+00:01:09 - 00:15:30   Cooking without sight</code></pre>
+<p>Leave <strong>Also add the chapters to the audio file</strong>
+checked and those chapters go into the episode itself. Your podcast
+player then shows them as a list you can skip through with its own
+next-chapter and previous-chapter controls, so you can move around an
+hour-long episode by topic instead of dragging a progress bar. Apple
+Podcasts, Overcast, Pocket Casts and VLC all read them.</p>
+<p>The audio is copied rather than re-encoded, so nothing is lost and
+the file grows by about eighty bytes.</p>
+<h4 id="change-where-things-are-saved">Change where things are
+saved</h4>
+<p>Type a folder into <strong>Output folder</strong>, or press
+<strong>Browse</strong> and pick one.</p>
+<h4 id="keep-a-record-of-what-happened">Keep a record of what
+happened</h4>
+<p>podHarvest saves a log of every run. Choose where it goes in
+<strong>Settings</strong>, under <strong>Activity log</strong>. Handy if
+something goes wrong and you want to say what.</p>
+<h3 id="do-i-need-to-pay-for-anything">Do I need to pay for
+anything?</h3>
+<p>No. Everything works on your own machine, for free, forever.</p>
+<p>There is an optional extra: if you already have an account with
+OpenAI, Google Gemini, Groq, ElevenLabs, OpenRouter, Ollama Cloud or
+Azure, you can paste in your API key and use their models instead. That
+can be faster on an older computer; Groq and Gemini both have free
+tiers, Groq runs full-size Whisper for about four cents an hour, and
+Google’s and ElevenLabs’ models are rather good at working out who is
+speaking. You pay them directly for what you use, usually a few dollars
+for a whole podcast back catalogue. podHarvest shows a rough cost before
+you start, but treat it as a ballpark: providers change their prices and
+most do not publish them in a form an app can read, so the figure is a
+dated snapshot with a link to check the current rate.</p>
+<p>You do not need this. The free model that runs on your own computer
+was the most accurate of everything tested, cloud services included. The
+cloud option is there if you want it, not because you need it.</p>
+<p>If you never add a key, podHarvest never contacts any of them, and
+your audio never leaves your computer.</p>
+<h4 id="what-about-really-long-episodes">What about really long
+episodes?</h4>
+<p>They just work. You do not have to do anything.</p>
+<p>Transcribing on your own computer has no length limit at all. A
+three-hour episode is fine.</p>
+<p>Cloud providers do have a size limit on what you can send them in one
+go, usually around 25 MB, and a typical hour-long episode is twice that.
+podHarvest handles it for you: before uploading it makes a compact copy
+of the audio tuned for speech, which brings an hour down to about 7 MB,
+so nearly every episode fits in one piece. If something is still too
+big, it is split into parts at natural pauses in the speech, never in
+the middle of a word, and the pieces are joined back into one transcript
+with the times lined up correctly.</p>
+<p>Your original audio file is never touched by any of this. The compact
+copy is made for the upload and thrown away afterwards.</p>
+<h3 id="favourite-podcasts">Favourite podcasts</h3>
+<p>Found something worth keeping? <strong>Add to favourites</strong>.
+<strong>Ctrl+Shift+K</strong> brings the list back up, and Enter on one
+puts its feed address in the box.</p>
+<p><strong>These are bookmarks, not subscriptions.</strong> podHarvest
+never checks them for new episodes on its own, never downloads anything
+on its own, and never notifies you. When <em>you</em> want to know what
+is new, ask: <strong>Check favourites for new episodes</strong>
+(Ctrl+Shift+N) fetches each favourite’s feed once, right then, and
+reports one line per show – how many episodes appeared since you last
+marked the list as seen, or that nothing did. Enter on a show takes its
+feed to the main window. Nothing runs on a timer; the check happens when
+you choose it and not otherwise.</p>
+<p>Your list is also yours to take elsewhere: <strong>Export favourites
+to OPML</strong> writes it as a file any podcast app can import.</p>
+<p>Removing a favourite removes the bookmark only — anything you have
+already harvested from that show stays exactly where it is. The list is
+a plain JSON file in your app space, so it travels with a portable
+install and can be read or edited without podHarvest.</p>
+<h3 id="finding-a-moment">Finding a moment</h3>
+<p><strong>Ctrl+Shift+S</strong> searches every transcript in your
+library at once. Each result says which episode, how many times, and
+<em>when</em> — and choosing one opens the transcript at the match with
+the audio cued to it. In the reader, <strong>Control+Enter</strong>
+plays from wherever the caret is.</p>
+<p>Select a passage and <strong>Save as a clip</strong> writes exactly
+that audio to its own file, named after the words that were said. The
+chapter editor will also take a phrase and move the playhead to where it
+was spoken, which beats hunting for a boundary by ear.</p>
+<p>These work on transcripts you already have: podHarvest writes timings
+into every transcript it makes, so a library harvested a year ago is
+searchable this way today.</p>
+<p><strong>Show episodes</strong> (<strong>Ctrl+Shift+E</strong>) reads
+a feed and lists what is in it — titles, dates, lengths, and whether
+each episode has audio or a published transcript — <em>without
+downloading anything</em>. It is the way to see what a show has before
+deciding to harvest it. A pasted <code>podcasts.apple.com</code> link
+works here too; podHarvest turns it into the feed address for you.</p>
+<h3 id="finding-a-podcast">Finding a podcast</h3>
+<p>You do not need to know a show’s feed address. The
+<strong>Source</strong> group at the top of the window offers four ways
+to say what to work on, and each has its own box below it:</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Source</th>
+<th>What it is for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Find a podcast</strong></td>
+<td>You know the name but not the address. Type it, press Enter, arrow
+the results.</td>
+</tr>
+<tr>
+<td><strong>Podcast feed</strong></td>
+<td>You already have a feed address.</td>
+</tr>
+<tr>
+<td><strong>Podcast list</strong></td>
+<td>An OPML file or address — how podcast apps hand each other a list of
+shows.</td>
+</tr>
+<tr>
+<td><strong>Local files</strong></td>
+<td>Audio already on this machine.</td>
+</tr>
+</tbody>
+</table>
+<p>For the first three, the <strong>Chosen podcast</strong> line below
+says what the rest of the window is about, and everything that acts on a
+podcast — the episode filter, Show episodes, Add to favourites — stays
+greyed until one is chosen. <strong>Ctrl+K</strong> goes straight to the
+search box from anywhere.</p>
+<p>The search asks Apple’s podcast directory — free, no account, the
+same one the podcast apps use. Which country’s store is asked, and how
+many results come back, are set in <strong>Settings ▸ Finding
+podcasts</strong>; stores carry different shows, so a local programme
+may only appear in its own. The default is the United States store,
+which is the largest.</p>
+<h3 id="fixing-up-an-episode">Fixing up an episode</h3>
+<p>Select any downloaded episode and press <strong>Ctrl+T</strong> (or
+just press Enter on it) to open the <strong>Tag and Chapter
+Editor</strong>.</p>
+<p>Six pages, reachable with Control+Tab. Five of them hold every tag
+the file can carry — title, artist, album, track and disc numbers,
+composer, publisher, copyright, language, sort-order fields, embedded
+cover art, and the rest — twenty-six fields in all, each with a sentence
+saying what it is for.</p>
+<p>The sixth page is the chapters. Add one at the playhead or at a time
+you type; delete one (the marker only — the audio is never touched);
+type an exact start and end; or play a single chapter and stop at its
+end. And when a boundary lands mid-sentence, <strong>nudge</strong> it:
+<strong>Alt+Left</strong> and <strong>Alt+Right</strong> move it by one
+step, Shift with them moves ten, and <strong>Hear boundary</strong>
+plays three seconds either side so you can tell. The step is yours to
+pick, from a tenth of a second to ten seconds.</p>
+<p>That page has a player: <strong>Play</strong>, <strong>Stop</strong>,
+<strong>Rewind</strong> and <strong>Forward</strong> ten seconds, a
+<strong>volume</strong> you set once and a <strong>mute</strong> that
+remembers it, and a <strong>speed</strong> control offering the same
+speeds as the main window, set in Settings. Slowing down is the useful
+direction here — at 0.75x it is far easier to hear exactly where a
+sentence starts, which is the whole job when placing a marker.</p>
+<p>Every nudge speaks the new time and nothing else, because a whole
+sentence repeated at key-repeat speed is unusable; the full description
+follows once you stop moving.</p>
+<h3 id="for-the-technically-minded">For the technically minded</h3>
+<p>There is a command-line version, a benchmarking tool for comparing
+transcription models on your own audio, and a great deal of
+configuration. None of it is required — see the <a
+href="https://github.com/Community-Access/podharvest/blob/main/docs/REFERENCE.md">technical
+reference</a>.</p>
+<h3 id="getting-started">Getting started</h3>
+<ol type="1">
+<li>Open podHarvest.</li>
+<li>Paste the podcast’s address into the <strong>Feed URL</strong> box.
+The show’s ordinary web page usually works, and podHarvest will find the
+feed itself.</li>
+<li>Check <strong>Transcribe downloaded audio</strong> if you want
+transcripts as well as audio.</li>
+<li>Press <strong>Start</strong>.</li>
+</ol>
+<p>That is genuinely it. podHarvest works out what your computer can
+handle and picks a suitable transcription model on its own. The first
+run downloads that model, so it takes a few minutes longer than every
+run after it.</p>
+<p>Want more detail, including how to install it? See the <a
+href="https://github.com/Community-Access/podharvest/blob/main/docs/GETTING_STARTED.md">step
+by step guide for your first run</a>.</p>
+<h3 id="hearing-a-run-without-watching-it">Hearing a run without
+watching it</h3>
+<p>podHarvest’s activity log cannot announce itself to a screen reader.
+That is a real limitation of the toolkit, not an oversight, and it is
+written up honestly in the <a
+href="https://github.com/Community-Access/podharvest/blob/main/docs/ACCESSIBILITY.md">accessibility
+statement</a>. It means a long run is otherwise silent: an hour of
+transcription finishes, or fails on the third episode of forty, and
+nothing says so unless you happen to be reading the log.</p>
+<p>Turn on <strong>Play a short sound as each episode finishes</strong>
+in Settings and you get four cues you can tell apart by ear while doing
+something else:</p>
+<table>
+<thead>
+<tr>
+<th>Sound</th>
+<th>What it means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>One short tone</td>
+<td>An episode finished</td>
+</tr>
+<tr>
+<td>A rising pair</td>
+<td>The whole run finished</td>
+</tr>
+<tr>
+<td>A low tone</td>
+<td>Something failed</td>
+</tr>
+<tr>
+<td>A falling pair</td>
+<td>You stopped the run</td>
+</tr>
+</tbody>
+</table>
+<p>Off by default, because a sound nobody asked for is an intrusion.</p>
+<h4 id="or-have-it-speak">Or have it speak</h4>
+<p>Since this version podHarvest can say what happened, instead of only
+chiming. <strong>Settings ▸ Announcements</strong> offers three kinds of
+message, each turned on separately, and braille through the same screen
+reader:</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Setting</th>
+<th>What it says</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Speak errors and warnings</td>
+<td>When something goes wrong, interrupting whatever is being read. The
+one worth turning on first</td>
+</tr>
+<tr>
+<td>Speak when a run finishes</td>
+<td>“12 episodes finished” at the end, so you can be elsewhere</td>
+</tr>
+<tr>
+<td>Speak progress as a run goes along</td>
+<td>Names each episode as it finishes, and how many are done. Useful on
+a long run, chatty on a short one</td>
+</tr>
+<tr>
+<td>Send the same to a braille display</td>
+<td>Alongside speech, never instead of it. Harmless with no display
+connected</td>
+</tr>
+</tbody>
+</table>
+<p>All four are off by default — an app that talks over you is a worse
+companion than one that stays quiet. The installed app already carries
+the component that does the talking, so these are ready to switch on
+rather than ready to install.</p>
+<p>This does not fix the underlying limitation: the activity log still
+cannot announce itself, and this speaks around it.</p>
+<h3 id="help-documentation-and-support">Help, documentation and
+support</h3>
+<h4 id="the-help-is-in-the-app">The help is in the app</h4>
+<p><strong>Press F1.</strong> Anywhere, on anything.</p>
+<p>podHarvest answers with what the window you are in is for, and then
+what the control you are actually on does — its name, a sentence written
+for it, and how to drive a control of that kind. Every focusable control
+in the program has that sentence — including every checkbox and every
+setting, on both sources — and the sentences carry the units and the
+defaults, because those are the things you cannot see by looking at the
+label.</p>
+<p>That help ships inside the program. It needs no internet, no browser
+and no second window, and it is the same whether you are reading the
+screen or hearing it. A control that nobody has written a sentence for
+still answers with its name and its keys, because an F1 that does
+nothing cannot be told from an F1 that is broken — and a build check
+refuses to compile if a new control arrives without one, so the coverage
+cannot quietly rot.</p>
+<p>Two more things the app will tell you itself:</p>
+<ul>
+<li><strong>Ctrl+L</strong> opens the activity log, which says in
+ordinary words what is happening and anything that went wrong.</li>
+<li><strong>Help ▸ Media tools</strong> says whether FFmpeg is installed
+and what it is used for — worth asking, because everything that needs it
+fails quietly.</li>
+<li><strong>Help ▸ Check for updates</strong> asks GitHub what the
+newest release is and tells you how yours compares. Only when you choose
+it: nothing checks automatically, nothing runs at startup, and the
+request carries nothing about you or your library — it is the same
+anonymous request a browser makes opening the releases page.</li>
+</ul>
+<h4 id="the-written-documentation">The written documentation</h4>
+<p>Six documents, each with a job. None of them is a dumping ground.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Document</th>
+<th>What it is for</th>
+<th>Who it is for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a
+href="https://github.com/Community-Access/podharvest/blob/main/docs/GETTING_STARTED.md">Your
+first podcast</a></td>
+<td>A walkthrough of one complete run, from installing to what ends up
+on disk, then how to come back to it later</td>
+<td>Someone who has just installed it</td>
+</tr>
+<tr>
+<td>This README</td>
+<td>Everyday use: what you get, playing and reading, the keyboard, what
+to do when something goes wrong</td>
+<td>Everyone, and the first place to look</td>
+</tr>
+<tr>
+<td><a
+href="https://github.com/Community-Access/podharvest/blob/main/docs/REFERENCE.md">Technical
+reference</a></td>
+<td>Every command, flag, setting and output format; the library, the
+editor, the reuse rules; how to build an installer</td>
+<td>Someone scripting it, tuning it or packaging it</td>
+</tr>
+<tr>
+<td><a
+href="https://github.com/Community-Access/podharvest/blob/main/docs/MODELS.md">Model
+catalogue</a></td>
+<td>Each transcription model, its accuracy, its speed, its size and its
+licence</td>
+<td>Someone choosing a model, or checking one is safe to use
+commercially</td>
+</tr>
+<tr>
+<td><a
+href="https://github.com/Community-Access/podharvest/blob/main/docs/ACCESSIBILITY.md">Accessibility
+statement</a></td>
+<td>What has been verified with which screen reader, and — plainly —
+what has not</td>
+<td>Someone deciding whether this will work for them</td>
+</tr>
+<tr>
+<td><a
+href="https://github.com/Community-Access/podharvest/blob/main/docs/CODE-REVIEW-2026-09.md">Code
+review, September 2026</a></td>
+<td>What a full review of the engines and pipeline found, fixed, added
+and deliberately left alone</td>
+<td>Someone judging the code’s honesty, or proposing a new provider</td>
+</tr>
+</tbody>
+</table>
+<p>And for the project itself: <a
+href="https://github.com/Community-Access/podharvest/blob/main/CONTRIBUTING.md">Contributing</a>,
+the <a
+href="https://github.com/Community-Access/podharvest/blob/main/CHANGELOG.md">Changelog</a>,
+and the <a
+href="https://github.com/Community-Access/podharvest/blob/main/SECURITY.md">Security
+policy</a>, which explains the trust model and where the real risk
+is.</p>
+<p>Every one of these ships with the installed app as well, under the
+program’s folder and in its Start Menu group. Documentation you cannot
+reach offline is documentation you do not have.</p>
+<h4 id="support">Support</h4>
+<p><strong>support@community-access.org.</strong> A real address, read
+by people.</p>
+<p>The most useful thing you can send is the activity log. <strong>Help
+▸ Report a bug</strong> gathers it for you along with the version, the
+platform, whether FFmpeg is found, your hardware, and the settings you
+have changed — then <strong>shows you the whole thing before anything is
+sent</strong>, with API keys, home folder names and email addresses
+already removed. Copy it, save it, or have it open a message ready to
+go. podHarvest never sends anything on its own.</p>
+<p>Bugs and feature requests can also go to <a
+href="https://github.com/community-access/podharvest/issues">GitHub
+issues</a>. Security problems should go through <a
+href="https://github.com/community-access/podharvest/security/advisories/new">GitHub
+Security Advisories</a> rather than a public issue — see the <a
+href="https://github.com/Community-Access/podharvest/blob/main/SECURITY.md">security
+policy</a>.</p>
+<h3 id="how-long-will-it-take">How long will it take?</h3>
+<p>Transcribing is the slow part, and podHarvest tells you before you
+commit. Select any model and the <strong>About this model</strong> box
+gives you a straight answer for the podcast you have loaded: something
+like “About 3 hours 8 minutes (measured on this machine)”.</p>
+<p>Roughly, on an ordinary laptop with no graphics card, an hour-long
+episode takes about three and a half minutes to transcribe. A hundred
+episodes is an afternoon. Start it and walk away.</p>
+<p>While it runs, the <strong>Episodes</strong> list shows every episode
+and how far along each one is. You can arrow through it at any point to
+hear exactly where things stand. When the whole thing finishes, a
+message tells you so, and the Cancel button turns into <strong>Open
+output folder</strong>.</p>
+<p>When nothing is running, that same list is <strong>your
+library</strong>: every episode you have harvested, with the podcast it
+came from, what you have for each (audio, transcript, summary), when it
+was published and how long it is. It is there when you open podHarvest,
+and it is rebuilt when a run finishes. Ctrl+Shift+R lists it again if
+you have moved files about.</p>
+<p><strong>A long run can get out of the way.</strong> Ctrl+Shift+M
+tucks the window into the notification area and the run carries on; the
+tray icon brings it back. Closing the window still quits, because a
+window that vanishes when you press close is one people think they have
+quit.</p>
+<h3 id="importing-a-list-of-podcasts">Importing a list of podcasts</h3>
+<p>If you already have a list — exported from another podcast app, or
+published by a network — <strong>Ctrl+Shift+I</strong> reads it. OPML is
+the format apps use to hand each other a list of shows, and every
+podcast app can export one.</p>
+<p>The window shows what is in the list with a tick box against each
+show. <strong>Tick the new ones</strong> ticks only what is not already
+in your favourites, which is what you want when re-reading a list you
+have imported before. <strong>Add ticked to favourites</strong> saves
+them; <strong>Use this one now</strong> takes a single show straight to
+the main window instead.</p>
+<p>There is a <strong>Try the ACB Media network</strong> button, because
+“find an OPML file” is not a useful instruction when you have never seen
+one. It loads a real, public list of 41 shows.</p>
+<p><strong>Importing is not subscribing.</strong> It adds bookmarks.
+Nothing is checked for new episodes, nothing is downloaded, and nothing
+happens on a schedule — what you harvest from the list is a separate
+decision you make afterwards.</p>
+<h3 id="is-it-going-to-work-ask-before-you-start">Is it going to work?
+Ask before you start</h3>
+<p>The first run of any transcription model has to fetch two things: the
+engine’s Python packages, and the model itself. Together that can be
+several minutes and a few gigabytes, and until now the only way to find
+out whether you had them was to start a run and wait.</p>
+<p>Beside the model description there is now a line that says plainly
+whether the selected model is <strong>Ready</strong>, or what is still
+missing, and a <strong>Download model</strong> button that fetches it
+there and then. Press it whenever you like: anything already downloaded
+is kept.</p>
+<p>From the command line, <code>podharvest doctor</code> answers the
+same question and more:</p>
+<pre><code>podharvest doctor                    # every engine
+podharvest doctor --engine vosk      # just one</code></pre>
+<p>It prints where everything lives, whether FFmpeg is present, whether
+podHarvest can install packages at all, and for each engine whether its
+packages are downloaded <strong>and whether they actually load</strong>
+— which are different questions. It is written to be pasted straight
+into a bug report.</p>
+<h3 id="playing-an-episode">Playing an episode</h3>
+<p>Select an episode — or a local file — and press
+<strong>Ctrl+P</strong>. You do not have to open anything: the player
+sits under the episode list, with <strong>Rewind</strong> and
+<strong>Forward</strong>, a <strong>volume</strong> and
+<strong>mute</strong>, and a <strong>speed</strong> control.</p>
+<p><strong>The speeds are yours to set.</strong> Out of the box: 0.5x,
+0.75x, 1x, 1.25x, 1.5x, 1.75x, 2x, 2.5x and 3x. Change the list in
+Settings — <strong>Playback speeds</strong>, written as numbers
+separated by commas — and anything from 0.25x to 5x is allowed. 3x is a
+normal way through a backlog; 0.5x is how a fast speaker becomes
+followable; 0.75x is the one to use when you are listening for exactly
+where a sentence starts, which is the whole job when placing a chapter
+marker. 1x is always kept on the list, so there is always a way back to
+normal.</p>
+<p>Not every media backend will play at every speed. If yours refuses
+one, podHarvest says so — naming the speed — rather than quietly
+carrying on at the old one.</p>
+<p><strong>Chapters are how you get around a long episode.</strong> If
+the playing episode has chapter markers — the publisher’s, or ones a run
+wrote, or ones you added in the editor — <strong>Ctrl+J</strong> lists
+them: number, title, start time. The row you land on is the chapter
+playing now; arrow to another, press Enter, and playback continues from
+there. Two hours of audio stops being a wall.</p>
+<p>Rewind and forward are set separately in Settings, because going back
+is usually about a sentence you missed and going forward is usually
+about clearing an advert break. Ten seconds each to start with, anything
+from one second to five minutes.</p>
+<p>podHarvest remembers where you stopped in each episode and picks it
+up there next time, saying so when it does. An episode you played to the
+end starts from the beginning again, because finishing is not a place
+you were coming back to. Turn it off in Settings if you would rather
+always start at the top.</p>
+<h3 id="reading-and-playing-what-you-harvested">Reading and playing what
+you harvested</h3>
+<p>Open podHarvest and your library is already listed. Arrow to an
+episode, then:</p>
+<ul>
+<li><strong>Ctrl+P</strong> plays it.</li>
+<li><strong>Ctrl+Shift+T</strong> opens the transcript, with a Find box
+that tells you which occurrence you are on — the useful thing to do with
+an hour of speech is find a passage, not scroll through it.</li>
+<li><strong>Ctrl+T</strong> opens its tags and chapters.</li>
+</ul>
+<p>When you remember the words but not the episode, search everything at
+once: <strong>Ctrl+Shift+S</strong> looks for a word or phrase in every
+transcript in the library and lists one row per episode that contains it
+— the show, how many times, and the first place it appears. Enter on a
+row opens that transcript with the search already run, so the next Enter
+is already walking the matches.</p>
+<h3 id="shared-with-quill-audio-studio">Shared with QUILL Audio
+Studio</h3>
+<p>podHarvest’s tag and chapter editor is the same editor QUILL Audio
+Studio has, running the same code: the same fields, the same operations,
+the same keys. A file edited in one app is a file the other reads back
+exactly as it was left. If you use both, you only have to learn this
+once.</p>
+<h3 id="the-status-bar">The status bar</h3>
+<p>Along the bottom is a row you can actually get to.
+<strong>F6</strong> puts focus in it, <strong>Left</strong> and
+<strong>Right</strong> move between cells, <strong>Home</strong> and
+<strong>End</strong> jump to the ends, <strong>Enter</strong> does the
+useful thing for whichever cell you are on, and <strong>F6</strong> or
+<strong>Escape</strong> hands focus back where it came from. The context
+menu key offers the same action, plus copying the value.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Cell</th>
+<th>Shows</th>
+<th>Enter</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Activity</td>
+<td>What podHarvest is doing</td>
+<td>Jumps to the activity log</td>
+</tr>
+<tr>
+<td>Progress</td>
+<td>How far through a run</td>
+<td>Says the whole sentence</td>
+</tr>
+<tr>
+<td>Source</td>
+<td>Which source, and what it points at</td>
+<td>Jumps to that box</td>
+</tr>
+<tr>
+<td>Model</td>
+<td>The model, and whether it is downloaded</td>
+<td>Downloads it, or jumps to the picker</td>
+</tr>
+<tr>
+<td>Library</td>
+<td>How much is in the Episodes list</td>
+<td>Jumps to the list</td>
+</tr>
+<tr>
+<td>Time</td>
+<td>The time</td>
+<td>Says the full date and time</td>
+</tr>
+</tbody>
+</table>
+<p><strong>View ▸ Show the status bar</strong> hides it if you would
+rather not have it.</p>
+<p>This replaces wx’s own status bar, which could not take focus at all
+— so nothing could read it on demand, and nothing announced when it
+changed. That is why podHarvest used to sit claiming it was detecting
+hardware long after it had finished: nobody could see the message, so
+nobody noticed it was stale.</p>
+<h3 id="two-ways-in-a-feed-or-files-you-already-have">Two ways in: a
+feed, or files you already have</h3>
+<p>At the top of the window is <strong>Source</strong>, a pair of radio
+buttons:</p>
+<ul>
+<li><strong>Podcast feed</strong> — the original job. Paste an address,
+get a library.</li>
+<li><strong>Local files</strong> — audio already on this machine.</li>
+</ul>
+<p>Everything below the radio applies to whichever you pick: the same
+models, the same transcript options, the same summaries and chapter
+markers, the same player, the same editor, the same progress reporting.
+The only thing that differs is that a local file has nothing to
+download.</p>
+<p>Your choice is remembered, so if podHarvest is your tag editor it
+opens as your tag editor.</p>
+<h3 id="using-a-keyboard">Using a keyboard</h3>
+<p>podHarvest is built to be driven entirely from the keyboard, and to
+work properly with a screen reader. Nothing needs a mouse.</p>
+<p><strong>The key to remember is F1.</strong> It explains the window
+you are in and the control you are on, anywhere in the program. You do
+not have to remember the rest of this table — you can ask.</p>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ctrl+R</td>
+<td>Start</td>
+</tr>
+<tr>
+<td>Escape</td>
+<td>Stop the current run</td>
+</tr>
+<tr>
+<td>F6</td>
+<td>Go to the status bar (F6 or Escape comes back)</td>
+</tr>
+<tr>
+<td>Ctrl+K</td>
+<td>Go to the search box</td>
+</tr>
+<tr>
+<td>Ctrl+Shift+K</td>
+<td>Favourite podcasts</td>
+</tr>
+<tr>
+<td>Ctrl+Shift+N</td>
+<td>Check favourites for new episodes</td>
+</tr>
+<tr>
+<td>Ctrl+Shift+I</td>
+<td>Import a list of podcasts (OPML)</td>
+</tr>
+<tr>
+<td>Ctrl+Shift+E</td>
+<td>Show the episodes in this feed</td>
+</tr>
+<tr>
+<td>Ctrl+O</td>
+<td>Add local files</td>
+</tr>
+<tr>
+<td>Ctrl+Shift+F</td>
+<td>Add a local folder</td>
+</tr>
+<tr>
+<td>Ctrl+E</td>
+<td>Jump to the episode list</td>
+</tr>
+<tr>
+<td>Ctrl+P</td>
+<td>Play or pause the selected episode</td>
+</tr>
+<tr>
+<td>Ctrl+B</td>
+<td>Rewind</td>
+</tr>
+<tr>
+<td>Ctrl+F</td>
+<td>Forward</td>
+</tr>
+<tr>
+<td>Ctrl+J</td>
+<td>Jump to a chapter in the playing episode</td>
+</tr>
+<tr>
+<td>Ctrl+Shift+T</td>
+<td>Read the selected episode’s transcript</td>
+</tr>
+<tr>
+<td>Ctrl+Shift+S</td>
+<td>Search all transcripts</td>
+</tr>
+<tr>
+<td>Ctrl+Shift+R</td>
+<td>List your library again</td>
+</tr>
+<tr>
+<td>Ctrl+T</td>
+<td>Edit the selected episode’s tags and chapters</td>
+</tr>
+<tr>
+<td>Ctrl+L</td>
+<td>Jump to the activity log</td>
+</tr>
+<tr>
+<td>Ctrl+Shift+M</td>
+<td>Minimise to the notification area</td>
+</tr>
+<tr>
+<td>F1</td>
+<td>Explain this window, and the control you are on</td>
+</tr>
+<tr>
+<td>Ctrl+comma</td>
+<td>Settings</td>
+</tr>
+<tr>
+<td>Ctrl+Shift+O</td>
+<td>Open the output folder</td>
+</tr>
+<tr>
+<td>Ctrl+D</td>
+<td>Check your hardware again</td>
+</tr>
+<tr>
+<td>Alt or F10</td>
+<td>Open the menus</td>
+</tr>
+</tbody>
+</table>
+<p>The <a
+href="https://github.com/Community-Access/podharvest/blob/main/docs/ACCESSIBILITY.md">accessibility
+statement</a> says plainly what has been tested and what has not. It is
+honest about the gaps rather than reassuring about them.</p>
+<h3 id="what-you-get">What you get</h3>
+<p>Give podHarvest a podcast address and it builds you a folder like
+this, one entry per episode:</p>
+<ul>
+<li><strong>The audio</strong>, downloaded and named sensibly instead of
+<code>ep_final_FINAL_2.mp3</code></li>
+<li><strong>A transcript</strong> you can read, search, or paste into
+anything</li>
+<li><strong>A summary</strong> of what the episode was actually
+about</li>
+<li><strong>Chapter markers</strong> with times, so you can jump to the
+bit you wanted</li>
+<li><strong>Subtitle files</strong> if you want to follow along while
+listening</li>
+<li><strong>The show notes</strong>, saved as a web page, plain text and
+Markdown</li>
+<li><strong>Editable tags and chapters</strong> — select any downloaded
+episode and press Ctrl+T (see below)</li>
+</ul>
+<p>Everything is a normal file in a normal folder. Nothing is locked in
+an app. If you delete podHarvest tomorrow, your library stays exactly
+where it is.</p>
+<h3 id="when-something-goes-wrong">When something goes wrong</h3>
+<p><strong>It says it cannot set up an engine.</strong> Run
+<code>podharvest doctor</code>. It will say whether the problem is a
+missing download (fixable with <strong>Download model</strong>) or
+something that will not load (a bug — please send the output in).</p>
+<p><strong>It looks frozen.</strong> It probably is not. Transcribing an
+hour of audio takes minutes. Check the <strong>Episodes</strong> list,
+which updates as it goes, and the percentage beside the progress
+bar.</p>
+<p><strong>The transcript has times in it and I turned timestamps
+off.</strong> Check which file you opened. The <code>.srt</code> and
+<code>.vtt</code> files are subtitle files, and subtitles are made of
+timestamps. The transcript itself is the <code>.md</code> or
+<code>.txt</code> file. You can turn subtitle files off in Settings.</p>
+<p><strong>It says it cannot find the podcast.</strong> Try the show’s
+normal web page address instead of the feed address. podHarvest will
+hunt for the feed.</p>
+<p><strong>Summaries only cover the first half.</strong> Turn on
+<strong>Summarise the whole episode</strong> in Settings. It takes
+longer but covers everything.</p>
+<p><strong>Something else.</strong> Two things answer most of it without
+leaving the app: <strong>F1</strong> on whatever you were doing explains
+what that control is for, and <strong>Ctrl+L</strong> opens the activity
+log, which says what happened in plain words. If that is not enough, <a
+href="mailto:support@community-access.org">support@community-access.org</a>
+— and <strong>Help ▸ Report a bug</strong> will put together everything
+worth sending.</p>
+<h3 id="where-the-big-files-go">Where the big files go</h3>
+<p>Models, downloaded engines and caches can run to several gigabytes,
+and the drive your user profile is on is often the one with least room.
+<strong>Settings ▸ Where models and downloads are kept</strong> shows
+what each folder costs, the total, and how much is free — then lets you
+point them at another drive and move what is already there.</p>
+<p>Your settings and logs never move. A settings file you can lose is
+worse than a full drive, and the log needs to be readable when the thing
+you are reporting is that the other folder broke.</p>
+<p>Moving copies everything and checks it arrived before deleting
+anything, so an interruption leaves your existing copy working. Restart
+podHarvest afterwards to start using the new folder.</p>
+<h3 id="working-on-audio-you-already-have">Working on audio you already
+have</h3>
+<p>Say you have a folder of recorded lectures, an audiobook that came
+without chapter marks, or a decade of podcasts downloaded before
+podHarvest existed.</p>
+<ol type="1">
+<li>Set <strong>Source</strong> to <strong>Local files</strong> (or
+press <strong>Ctrl+O</strong>, which switches for you).</li>
+<li><strong>Add files…</strong> for a few, or <strong>Add a
+folder…</strong> for everything in one — subfolders included, unless you
+turn that off in Settings.</li>
+<li>They appear in the <strong>Episodes</strong> list with what each
+already has: a transcript, a summary, how many chapter markers, how long
+it runs.</li>
+<li>You can stop right there. <strong>Ctrl+P</strong> plays a file and
+<strong>Ctrl+T</strong> edits its tags and chapters — you do not have to
+press Start first, and nothing is written until you ask for it.</li>
+<li>Or press <strong>Start on these files</strong> to transcribe them,
+summarise them and give them chapter markers.</li>
+</ol>
+<p><strong>Where the transcripts go.</strong> Beside the audio:
+<code>lecture.mp3</code> gets <code>lecture.md</code> next to it, so the
+two stay together if you move the folder later. If you would rather
+podHarvest never wrote into your own folders, untick <strong>Write
+transcripts beside the audio file</strong> in Settings and they go into
+a <code>Local files</code> folder inside your output folder instead.</p>
+<p><strong>Nothing is copied, moved, renamed or converted.</strong>
+<strong>Remove</strong> takes a file out of the list; it does not touch
+the file. The only writes to your audio are the tag and chapter edits
+you ask for, and those rewrite the tag block rather than the sound.</p>
+<p><strong>Work already done is not done again.</strong> A file that
+already has a transcript beside it is left alone, and chapter markers
+already in the file are kept rather than replaced by inferred ones. Both
+are the same rules a re-run of a feed follows.</p>
+<p><strong>From the command line</strong>, the same thing:</p>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb3-1"><span class="ex">podharvest</span> local <span class="st">&quot;D:\Lectures&quot;</span>                 <span class="co"># a folder, subfolders included</span></span>
+<span id="cb3-2"><span class="ex">podharvest</span> local one.mp3 two.m4b <span class="at">--model</span> small.en</span>
+<span id="cb3-3"><span class="ex">podharvest</span> local <span class="st">&quot;D:\Audio&quot;</span> <span class="at">--no-beside</span>       <span class="co"># transcripts into the library folder</span></span></code></pre></div>
+</main>
+</body>
+</html>

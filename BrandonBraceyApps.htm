@@ -1,0 +1,809 @@
+﻿<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US" xml:lang="en-US">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.15" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Apps by Brandon Bracey</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      color: light-dark(#1a1a1a, #fdfdfd);
+      background-color: #fdfdfd;
+      background-color: light-dark(#fdfdfd, #1a1a1a);
+      color-scheme: light dark;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a, a:visited {
+      color: inherit;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid;
+      border-color: #e6e6e6;
+      border-color: light-dark(#e6e6e6, #4c4c4c);
+      color: #606060;
+      color: light-dark(#606060, #b6b6b6);
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid currentColor;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
+    }
+    th {
+      border-top: 1px solid currentColor;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode, :not(pre) > code.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+  </style>
+</head>
+<body>
+<nav id="TOC" role="doc-toc" aria-label="Contents">
+<ul>
+<li><a href="#apps-by-brandon-bracey"
+id="toc-apps-by-brandon-bracey">Apps by Brandon Bracey</a>
+<ul>
+<li><a href="#contents" id="toc-contents">Contents</a></li>
+<li><a href="#blindradio" id="toc-blindradio">BlindRadio</a></li>
+<li><a href="#blindrss" id="toc-blindrss">BlindRSS</a></li>
+<li><a href="#blindrss-for-ios" id="toc-blindrss-for-ios">BlindRSS for
+iOS</a></li>
+</ul></li>
+</ul>
+</nav>
+<main>
+<h1 id="apps-by-brandon-bracey">Apps by Brandon Bracey</h1>
+<p>This guide holds the help for the smaller programs made by Brandon
+Bracey, gathered in December 2026 from each program’s readme in its
+public repository on GitHub, or its maker’s own pages about it. Each
+program is a category of its own, and its first article, About it, links
+to its home page, where its downloads and latest version are.</p>
+<p>These programs are listed in the Blind Apps directory of programs by
+blind makers. A larger program by the same maker has a guide of its own
+in this collection. Pictures in the pages, such as badges and
+screenshots, are left out, and so are parts written only for people who
+build or support the programs.</p>
+<p>The help text belongs to its publisher and is gathered here unchanged
+for accessible reading. This guide’s own arrangement and wording are
+available under <a
+href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA
+4.0</a>.</p>
+<h2 id="contents">Contents</h2>
+<ul>
+<li>BlindRadio
+<ul>
+<li><a href="#about-blindradio">About BlindRadio</a></li>
+<li><a href="#blindradio-building">BlindRadio: Building</a></li>
+<li><a href="#blindradio-download-and-install">BlindRadio: Download and
+install</a></li>
+<li><a href="#blindradio-features">BlindRadio: Features</a></li>
+<li><a href="#blindradio-help">BlindRadio: Help</a></li>
+<li><a href="#blindradio-privacy-policy">BlindRadio: Privacy
+policy</a></li>
+</ul></li>
+<li>BlindRSS
+<ul>
+<li><a href="#about-blindrss">About BlindRSS</a></li>
+<li><a href="#blindrss-code-signing-policy">BlindRSS: Code signing
+policy</a></li>
+<li><a href="#blindrss-debug-logging">BlindRSS: Debug logging</a></li>
+<li><a href="#blindrss-download-and-install">BlindRSS: Download and
+install</a></li>
+<li><a href="#blindrss-features">BlindRSS: Features</a></li>
+<li><a href="#blindrss-help">BlindRSS: Help</a></li>
+<li><a href="#blindrss-privacy-policy">BlindRSS: Privacy policy</a></li>
+<li><a href="#blindrss-translations">BlindRSS: Translations</a></li>
+</ul></li>
+<li>BlindRSS for iOS
+<ul>
+<li><a href="#about-blindrss-for-ios">About BlindRSS for iOS</a></li>
+<li><a href="#blindrss-for-ios-build-mac-required">BlindRSS for iOS:
+Build (Mac required)</a></li>
+<li><a href="#blindrss-for-ios-documentation">BlindRSS for iOS:
+Documentation</a></li>
+<li><a href="#blindrss-for-ios-install-with-altstore">BlindRSS for iOS:
+Install with AltStore</a></li>
+<li><a href="#blindrss-for-ios-layout">BlindRSS for iOS: Layout</a></li>
+<li><a href="#blindrss-for-ios-voiceover">BlindRSS for iOS:
+VoiceOver</a></li>
+<li><a href="#blindrss-for-ios-what-works">BlindRSS for iOS: What
+works</a></li>
+</ul></li>
+</ul>
+<h2 id="blindradio">BlindRadio</h2>
+<h3 id="about-blindradio">About BlindRadio</h3>
+<p>Made by Brandon Bracey. <a
+href="https://github.com/serrebidev/blindradio">Its home page</a> has
+its downloads and the latest version.</p>
+<p>A vibe-coded, screen-reader-first internet radio player for Windows,
+macOS, and Linux, built in Rust. Moving through a station list tunes
+like an analogue dial: the station under focus plays at once, its
+neighbours stay connected so a swap is near instant, and soft hiss fills
+the moment between stations.</p>
+<p><strong>Questions, bugs, or release news?</strong> Join the <a
+href="https://t.me/SerrebiProjects">SerrebiProjects Telegram group</a>,
+the fastest place to get help.</p>
+<p>More serrebi projects: <a
+href="https://projects.serrebiradio.com">projects.serrebiradio.com</a></p>
+<h3 id="blindradio-building">BlindRadio: Building</h3>
+<p>See <code>AGENTS.md</code> for the Windows prerequisites (MSVC Build
+Tools 2022, CMake, Ninja, LLVM for libclang). Then:</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb1-1"><span class="ex">cargo</span> build <span class="at">--release</span></span>
+<span id="cb1-2"><span class="ex">cargo</span> test <span class="at">--workspace</span></span></code></pre></div>
+<p><code>cargo run -p blindradio-core --example tune --release</code>
+measures warm and cold tuning latency; <code>doc/latency.md</code> has
+the latest numbers.</p>
+<p>Releases run on GitHub Actions:
+<code>gh workflow run release.yml -f version=&lt;version&gt;</code>. It
+runs the tests and clippy, bumps the version, builds Windows, macOS and
+Linux, and takes the release notes from that version’s section of
+<code>CHANGELOG.md</code>, which must already be on
+<code>main</code>.</p>
+<h4 id="contributing">Contributing</h4>
+<p>Pull requests are welcome. If BlindRadio has been useful to you, open
+a PR with a fix or feature and I’ll review it.</p>
+<h4 id="community-and-support">Community and support</h4>
+<p>Report bugs and request features in <a
+href="https://github.com/serrebidev/BlindRadio/issues">Issues</a>. For
+questions, feedback, and release news, join the <a
+href="https://t.me/SerrebiProjects">SerrebiProjects Telegram
+group</a>.</p>
+<h3 id="blindradio-download-and-install">BlindRadio: Download and
+install</h3>
+<p>Grab the latest build from the <a
+href="https://github.com/serrebidev/BlindRadio/releases">Releases
+page</a>. For a version-by-version history, see the <a
+href="https://github.com/serrebidev/blindradio/blob/main/CHANGELOG.md">changelog</a>.</p>
+<p><strong>Windows</strong></p>
+<p>Download <code>BlindRadio.zip</code> (portable: extract anywhere and
+run <code>blindradio.exe</code>) or <code>BlindRadio_setup.exe</code>
+(per-user installer). Windows builds have no Authenticode signature, so
+SmartScreen may warn the first time.</p>
+<p><strong>macOS</strong></p>
+<p>Open <code>BlindRadio.dmg</code> and copy BlindRadio to Applications.
+BlindRadio has an ad hoc signature and isn’t notarized by Apple, so
+macOS may block the first launch. If macOS cannot verify the developer,
+you can choose Open Anyway in System Settings &gt; Privacy &amp;
+Security after the first attempt. Only do this for a download you’ve
+checked and trust. If macOS reports damage, stop and check the file. See
+<a href="https://support.apple.com/en-us/102445">Apple’s guide to
+security alerts</a>.</p>
+<p><strong>Linux</strong></p>
+<p>Download <code>BlindRadio.AppImage</code> (run it as-is) or
+<code>BlindRadio.tar.gz</code>.</p>
+<p>Every asset has a <code>.minisig</code> beside it, and the in-app
+updater verifies that signature before installing an update; portable
+and installed copies each update the right way.</p>
+<h3 id="blindradio-features">BlindRadio: Features</h3>
+<ul>
+<li>Every station list tunes as you move through it: the main dial,
+Search, Browse, Favorites, Recently Played and Collections all play the
+station under focus.</li>
+<li>Browse is grouped into Directories and Networks: Radio Browser,
+TuneIn, iHeartRadio, Icecast, SHOUTcast, Internet-Radio, IPRD and
+Recommended Radio Streams, plus English-language networks of public
+broadcasters and channel groups (BBC, NPR, Radio Paradise, NTS, 181.fm
+and many more).</li>
+<li>A Sort choice on every directory list, in any order the directory
+offers (name, votes, clicks, bitrate, codec, country and more), with
+Reverse, and search carries the same order.</li>
+<li>Letter jump, Enter, Delete and the Applications key work in every
+list; folders load lazily and Load More pages in more stations.</li>
+<li>Favorites, Recently Played, custom stations, and Collections you can
+create, rename, reorder and fill one station or a whole list at a
+time.</li>
+<li>Playlist import and M3U export, Copy Stream URL, and a SerrebiRadio
+starter list that downloads on first run.</li>
+<li>Time-shift: pause holds the stream instead of disconnecting, skip
+back or forward in steps (15 seconds by default) or jump back to live,
+with a 30 minute buffer settable globally and per station.</li>
+<li>Segment bookmarks: each title a station sends marks the buffer, so
+you can jump between songs and program segments and write the current,
+previous, next or all of them to their own files.</li>
+<li>Recording on Ctrl+R: the stream’s own format untouched, or WAV, MP3
+(constant or variable bitrate) or FLAC decoded.</li>
+<li>Song recognition for stations that send no titles, through AudD (not
+Shazam; needs a free token from audd.io, set in Settings); the
+recognized song shows in the status line and can be announced as it
+changes.</li>
+<li>Scrobbling to ListenBrainz (hosted or your own server) and Libre.fm
+for songs that play a minute or more. Libre.fm signs in with your user
+name and password.</li>
+<li>Song History, published and for the session, and titles from ICY
+metadata and HLS ID3 or EXTINF tags.</li>
+<li>Streams that deliver slower than their bitrate refill a deeper
+cushion after running dry (three seconds, then nine, up to fifteen)
+instead of stuttering every few seconds; a clean minute earns the normal
+cushion back.</li>
+<li>Sleep Timer, an equalizer, and an Audio Device menu that follows
+devices as they are lost and return.</li>
+<li>Speech through a live region, so every message is heard; connection
+status and song titles each have their own setting.</li>
+<li>Thirteen global hotkeys with a shared shortcuts editor.</li>
+<li>A status line that shows the station, how long it has played, how
+far behind live you are while time-shifted, and when a recording is
+running.</li>
+<li>Tray icon with Play/Pause, Stop, favorites, Show and Exit; a second
+launch raises the first copy and exits.</li>
+<li>Plays MP3, MP2, AAC and HE-AAC (LATM too), AC-3 and E-AC-3, Ogg
+Vorbis, Opus and FLAC, MPEG-TS channels, PLS and M3U playlists, and HLS
+live streams, including fragmented MP4 and AES-128.</li>
+<li>Plays the audio of YouTube and Twitch live streams from their links,
+using yt-dlp and Deno, downloaded the first time and kept up to
+date.</li>
+<li>Daily update check and Help, Check for Updates; every download is
+verified with minisign before it installs.</li>
+</ul>
+<h3 id="blindradio-help">BlindRadio: Help</h3>
+<p>The end-user guide lives inside the application: press
+<strong>F1</strong> anywhere and it opens at the front. It works offline
+and is fully keyboard-accessible. Its source is <a
+href="https://github.com/serrebidev/blindradio/blob/main/doc/readme.md"><code>doc/readme.md</code></a>.</p>
+<h3 id="blindradio-privacy-policy">BlindRadio: Privacy policy</h3>
+<p>This program will not transfer any information to other networked
+systems unless specifically requested by the user or the person
+installing or operating it.</p>
+<p>BlindRadio has no telemetry, analytics or accounts of its own. It
+connects to the stations you play and the directories you browse, each
+under its own policy, and checks this repository’s GitHub releases for
+app updates. Scrobbling sends the songs you play to ListenBrainz or
+Libre.fm only when you turn it on and sign in; song recognition sends a
+short sample to AudD only when you turn it on for a station or
+globally.</p>
+<h2 id="blindrss">BlindRSS</h2>
+<h3 id="about-blindrss">About BlindRSS</h3>
+<p>Made by Brandon Bracey. <a
+href="https://github.com/serrebidev/BlindRSS">Its home page</a> has its
+downloads and the latest version.</p>
+<p>A vibe-coded, screen-reader-friendly desktop RSS and podcast client
+for Windows, macOS, and Linux, built for fast feed reading and
+dependable audio playback.</p>
+<p><strong>Questions, bugs, or release news?</strong> Join the <a
+href="https://t.me/SerrebiProjects">SerrebiProjects Telegram group</a>,
+the fastest place to get help.</p>
+<p>More serrebi projects: <a
+href="https://projects.serrebiradio.com">projects.serrebiradio.com</a></p>
+<h3 id="blindrss-code-signing-policy">BlindRSS: Code signing policy</h3>
+<p>Free code signing provided by <a
+href="https://about.signpath.io">SignPath.io</a>, certificate by <a
+href="https://signpath.org">SignPath Foundation</a>.</p>
+<p>Windows releases are built from this repository on GitHub-hosted
+runners by <a
+href="https://github.com/serrebidev/BlindRSS/blob/main/.github/workflows/cross-platform-release.yml"><code>cross-platform-release.yml</code></a>
+and signed by SignPath. Only <code>BlindRSS.exe</code> and the BlindRSS
+installer are signed; bundled third-party components such as VLC,
+ffmpeg, yt-dlp and Deno are shipped as their own projects release
+them.</p>
+<p>Team roles:</p>
+<ul>
+<li>Committers and reviewers: <a
+href="https://github.com/serrebidev">serrebidev</a>, the repository
+owner. Pull requests from anyone else are reviewed by the owner before
+they are merged.</li>
+<li>Approvers: <a href="https://github.com/serrebidev">serrebidev</a>.
+Every release signing request is approved by hand.</li>
+</ul>
+<h3 id="blindrss-debug-logging">BlindRSS: Debug logging</h3>
+<p>Enable debug mode in Settings to write a rotating
+<code>blindrss.log</code> (DEBUG and above) next to your config and
+data. With debug mode off, no log file is created.</p>
+<h4 id="contributing-1">Contributing</h4>
+<p>Pull requests are welcome. If BlindRSS has been useful to you, open a
+PR with a fix or feature and I’ll review it.</p>
+<h3 id="blindrss-download-and-install">BlindRSS: Download and
+install</h3>
+<p>Grab the latest build from the <a
+href="https://git.serrebiradio.com/serrebi/BlindRSS/releases">Releases
+page</a>. For a version-by-version history, see the <a
+href="https://github.com/serrebidev/BlindRSS/blob/main/CHANGELOG.md">changelog</a>.</p>
+<p><strong>Windows installer (recommended)</strong></p>
+<ol type="1">
+<li>Download <code>BlindRSS-Setup-vX.Y.Z.exe</code>.</li>
+<li>Run it and approve the elevation prompt. It installs to Program
+Files, adds a Start Menu entry, and updates itself in place.</li>
+</ol>
+<p><strong>Windows portable</strong></p>
+<ol type="1">
+<li>Download <code>BlindRSS-vX.Y.Z.zip</code>.</li>
+<li>Extract it anywhere and run <code>BlindRSS.exe</code> — no
+installation required.</li>
+</ol>
+<p><strong>macOS and Linux</strong></p>
+<p>Download the matching <code>…-macos.zip</code> or
+<code>…-linux.tar.gz</code> asset from the same release.</p>
+<p>Installed builds keep your settings and database in
+<code>%APPDATA%\BlindRSS</code> and default episode downloads to your
+Downloads folder. Uninstalling leaves your data untouched.</p>
+<h3 id="blindrss-features">BlindRSS: Features</h3>
+<ul>
+<li>Reads RSS/Atom feeds and plays podcast and video enclosures.</li>
+<li>Works with local feeds and hosted providers: Miniflux, Inoreader,
+The Old Reader, and BazQux.</li>
+<li>All / Unread / Read / Favorites views, with mark read/unread and
+mark all read.</li>
+<li>Smart Folders, saved searches, and a Feeds with Errors view for
+feeds that quietly stopped updating.</li>
+<li>Filter rules that move, label, or delete articles as they
+arrive.</li>
+<li>Deleted Articles view that restores what you removed, and
+permanently deletes when you mean it.</li>
+<li>Recovers full article text when a feed only ships summaries.</li>
+<li>Reads YouTube videos as articles, with the description, transcript,
+and chapters inline.</li>
+<li>Reads Reddit, Lemmy, Groups.io, and Google Groups discussions as
+whole threads rather than one post.</li>
+<li>Discovers feeds from URLs and search providers: Apple Podcasts,
+gPodder, Feedly, NewsBlur, Feedspot, Reddit, the Fediverse, Feedsearch,
+and local discovery.</li>
+<li>Subscribes to YouTube channels and playlists, Mastodon, Bluesky,
+PieFed, SoundCloud, and Mixcloud.</li>
+<li>Imports subscriptions in bulk from OPML and from a YouTube Takeout
+export.</li>
+<li>Fetches feeds behind bot protection using a configurable browser
+identity and imported clearance cookies.</li>
+<li>Resolves YouTube, Rumble, and Odysee media through yt-dlp and
+built-in resolvers.</li>
+<li>Smooths VLC playback and seeking with a local range-cache
+proxy.</li>
+<li>Playback speed control, an equalizer, silence skipping, chapters,
+and soundcard selection.</li>
+<li>Casts to Chromecast, AirPlay, DLNA/UPnP, Sonos, Roku and Kodi, using
+Caster’s casting engine.</li>
+<li>Tray controls, media-key support, and startup restore of your last
+feed and folder.</li>
+<li>Windows notifications for new articles, with per-feed exclusions and
+per-refresh limits.</li>
+<li>67 remappable keyboard commands, grouped by feeds, articles, view,
+player, and playback speed.</li>
+<li>An offline user guide under Help, with context-sensitive F1:
+pressing it on a control, a dialog, or a highlighted menu item opens the
+guide at that section.</li>
+<li>Translated into 15 languages, with catalog updates delivered between
+app releases.</li>
+<li>Built-in updater that verifies SHA-256 and Authenticode before
+applying an update.</li>
+<li>Signed Windows builds. See the code
+signing policy.</li>
+</ul>
+<h3 id="blindrss-help">BlindRSS: Help</h3>
+<p>This README is a mix of user and contributor material. The end-user
+manual lives inside the application: <strong>Help &gt; User
+Guide</strong>, or press <strong>F1</strong> anywhere. F1 is
+context-sensitive — pressing it on a control, in a dialog, or with a
+menu item highlighted opens the guide at the section that explains it,
+and falls back to the front of the guide when there is nothing more
+specific.</p>
+<p>The guide works offline, is fully keyboard-accessible, has searchable
+and selectable text, and follows the interface language when a
+translation of it exists (English otherwise). Its source is <a
+href="https://github.com/serrebidev/BlindRSS/blob/main/docs/help/en.md"><code>docs/help/en.md</code></a>;
+see <a
+href="https://github.com/serrebidev/BlindRSS/blob/main/docs/help/README.md"><code>docs/help/README.md</code></a>
+to translate it or add a topic.</p>
+<h3 id="blindrss-privacy-policy">BlindRSS: Privacy policy</h3>
+<p>This program will not transfer any information to other networked
+systems unless specifically requested by the user or the person
+installing or operating it.</p>
+<p>BlindRSS has no telemetry, analytics or accounts of its own. It
+connects to the feeds, podcast and video hosts, feed search providers,
+hosted reader services and casting devices you choose to use, each under
+its own privacy policy. It also checks this repository’s GitHub releases
+for app updates, and downloads translation updates and updates to the
+yt-dlp media helper; automatic update checks can be turned off in
+Settings.</p>
+<h4 id="run-from-source-any-os">Run from source (any OS)</h4>
+<ol type="1">
+<li>Install Python 3.14.</li>
+<li>Install dependencies:
+<code>pip install -r requirements.txt</code></li>
+<li>Launch it: <code>python main.py</code></li>
+</ol>
+<h4 id="building">Building</h4>
+<p>See <a
+href="https://github.com/serrebidev/BlindRSS/blob/main/build.md"><code>build.md</code></a>
+for the full release pipeline — PyInstaller packaging, SignPath code
+signing, the Program Files installer, and the Windows/macOS/Linux build
+dispatch.</p>
+<h3 id="blindrss-translations">BlindRSS: Translations</h3>
+<p>I only speak English, so I got several languages started with
+AI-assisted translation rather than leaving them untranslated. Human
+translation is always preferred, and I’d rather have a native speaker’s
+review than a machine’s best guess.</p>
+<p>If you speak one of the supported languages and something reads
+wrong, awkward, or just off, please open a PR to fix it — I can’t judge
+the wording myself, so I’ll almost certainly accept it. See <a
+href="https://github.com/serrebidev/BlindRSS/blob/main/locale/README.md"><code>locale/README.md</code></a>
+for how the translation files are laid out and how to update them.</p>
+<h4 id="community-and-support-1">Community and support</h4>
+<p>Report bugs and request features in <a
+href="https://github.com/serrebidev/BlindRSS/issues">Issues</a>. For
+questions, feedback, and release news, join the <a
+href="https://t.me/SerrebiProjects">SerrebiProjects Telegram
+group</a>.</p>
+<h2 id="blindrss-for-ios">BlindRSS for iOS</h2>
+<h3 id="about-blindrss-for-ios">About BlindRSS for iOS</h3>
+<p>Made by Brandon Bracey. <a
+href="https://github.com/serrebidev/BlindRSS-iOS">Its home page</a> has
+its downloads and the latest version.</p>
+<p>Native SwiftUI port of <a
+href="https://github.com/serrebidev/BlindRSS">BlindRSS</a>, the
+screen-reader-first desktop RSS and podcast client. Built for VoiceOver
+first, following <a
+href="https://github.com/cvs-health/ios-swiftui-accessibility-techniques">ios-swiftui-accessibility-techniques</a>
+by CVS Health.</p>
+<p><strong>Questions, bugs, or release news?</strong> Join the <a
+href="https://t.me/SerrebiProjects">SerrebiProjects Telegram group</a>,
+the fastest place to get help.</p>
+<p>More serrebi projects: <a
+href="https://projects.serrebiradio.com">projects.serrebiradio.com</a></p>
+<p>Current release: 0.1.12. The 0.1.12 release closes the feature gap
+with the desktop app (v2.5.x): everything portable to iOS is now
+here.</p>
+<h3 id="blindrss-for-ios-build-mac-required">BlindRSS for iOS: Build
+(Mac required)</h3>
+<p>CI builds and releases the app. To build locally:</p>
+<ol type="1">
+<li>Open <code>BlindRSS.xcodeproj</code> in Xcode 27 or later.</li>
+<li>Run on a device or simulator (iOS 17 or later). Unsigned CI builds
+are produced with <code>CODE_SIGNING_ALLOWED=NO</code>; AltStore
+re-signs on install.</li>
+</ol>
+<p>Run the accessibility checker from the techniques repo against the
+sources:</p>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><span class="ex">brew</span> tap cvs-health/ios-swiftui-accessibility-techniques https://github.com/cvs-health/ios-swiftui-accessibility-techniques.git</span>
+<span id="cb2-2"><span class="ex">brew</span> install <span class="at">--HEAD</span> cvs-health/ios-swiftui-accessibility-techniques/a11y-check</span>
+<span id="cb2-3"><span class="ex">a11y-check</span> BlindRSS</span></code></pre></div>
+<p>CI runs the same check on every push and attaches the report to the
+build artifacts. Unit tests cover the feed parsers, HTML text, and OPML.
+Run them with Command-U on a Mac, or in CI.</p>
+<h3 id="blindrss-for-ios-documentation">BlindRSS for iOS:
+Documentation</h3>
+<ul>
+<li><a
+href="https://github.com/serrebidev/BlindRSS-iOS/blob/main/AUDIT.md">AUDIT.md</a>
+— desktop audit, data model map, feature inventory, port plan, VoiceOver
+design rules, and open decisions.</li>
+<li><a
+href="https://github.com/serrebidev/BlindRSS-iOS/blob/main/docs/VOICEOVER.md">docs/VOICEOVER.md</a>
+— complete VoiceOver gesture guide.</li>
+<li><a
+href="https://github.com/serrebidev/BlindRSS-iOS/blob/main/CHANGELOG.md">CHANGELOG.md</a>
+— release notes by version.</li>
+<li><a
+href="https://github.com/serrebidev/BlindRSS-iOS/blob/main/docs/CPU-AUDIT.md">docs/CPU-AUDIT.md</a>
+— CPU audit of Miniflux sync, refresh, and adding feeds, with the 0.1.1
+fixes.</li>
+</ul>
+<h3 id="blindrss-for-ios-install-with-altstore">BlindRSS for iOS:
+Install with AltStore</h3>
+<p>BlindRSS is in the serrebiALT source.</p>
+<ol type="1">
+<li><p>In AltStore, open Sources, tap Add, and paste:</p>
+<p><a
+href="https://altstore.serrebiradio.com/apps.json">altstore.serrebiradio.com</a></p></li>
+<li><p>Find BlindRSS in the source and install it. AltStore re-signs the
+app with your account, so no developer certificate is needed.</p></li>
+</ol>
+<p>You can also download the <code>.ipa</code> directly from <a
+href="https://git.serrebiradio.com/serrebi/BlindRSS-iOS/releases">Releases</a>
+and install it with AltStore, SideStore, or another sideloader.</p>
+<h3 id="blindrss-for-ios-layout">BlindRSS for iOS: Layout</h3>
+<ul>
+<li><code>BlindRSS/Models</code> — SwiftData models mirroring the
+desktop <code>rss.db</code> schema.</li>
+<li><code>BlindRSS/Services</code> — feed parsing (RSS, Atom, JSON
+Feed), library store, OPML, AVPlayer playback, VoiceOver
+announcements.</li>
+<li><code>BlindRSS/Views</code> — feed list, article list, reader,
+player, add feed, settings.</li>
+<li><code>BlindRSSTests</code> — parser, HTML text, and OPML unit
+tests.</li>
+<li><code>.github/workflows/build.yml</code> — tests, accessibility
+check, unsigned IPA, and tag releases.</li>
+</ul>
+<h3 id="blindrss-for-ios-voiceover">BlindRSS for iOS: VoiceOver</h3>
+<p>Every touch swipe action is duplicated as a VoiceOver action on the
+same row. Articles offer Open in Browser, Download Media, Copy Link,
+Read, Mark Read or Unread, Favorite, Play, Add to Play Queue, Share, and
+Delete, in an order you can change in Settings, Article Actions. Feeds
+offer Open, Refresh, Mark All Read, and Delete.</p>
+<p>The full gesture guide is in <a
+href="https://github.com/serrebidev/BlindRSS-iOS/blob/main/docs/VOICEOVER.md">docs/VOICEOVER.md</a>.
+The short version:</p>
+<ul>
+<li>Swipe right and left to move. Each article speaks title, feed, date,
+read state, favorite state, and “has audio” once.</li>
+<li>Swipe up or down on an article or feed to cycle its actions, then
+double tap.</li>
+<li>Two-finger rotate for the rotor: Headings, Unread, Favorites, With
+Audio, and Chapters.</li>
+<li>Magic Tap, a two-finger double tap, plays or pauses anywhere.</li>
+<li>In the player, focus Progress or Playback speed and swipe up or down
+to adjust.</li>
+</ul>
+<h3 id="blindrss-for-ios-what-works">BlindRSS for iOS: What works</h3>
+<ul>
+<li>RSS, Atom, and JSON Feed subscriptions, grouped by category, stored
+on device with SwiftData.</li>
+<li>All, Unread, Read, and Favorites views. Mark read and unread, mark
+all read, favorites, search, and delete with restore snapshots.</li>
+<li>Per-feed error tracking with a Feeds with Errors view.</li>
+<li>OPML import and export.</li>
+<li>Podcasting fully supported, matching the desktop player: enclosure
+streaming and downloads, Podcasting 2.0 chapters from feeds, resume
+playback, persistent auto-advancing play queue, lock-screen controls,
+background audio, volume, speed presets, sleep timer, auto-download, one
+combined Search Feeds and Podcasts (Apple Podcasts and gPodder by name,
+feed detection for pasted URLs), and Wayback archive recovery with batch
+download.</li>
+<li>Feed refresh with VoiceOver announcements of new article
+counts.</li>
+</ul>
+<p>Also included: hosted providers (Miniflux, plus Inoreader, The Old
+Reader, and BazQux over the Google Reader API) in Settings, Online
+Account; Smart Folders; Filter Rules with the desktop’s full action set
+(mark read, favorite, delete, do not notify, move to a category, label,
+stop) applied as a pipeline as articles arrive; a Deleted Articles view
+with restore; feed properties editing with per-feed notification mute,
+the feed’s published description, and Reset Title; full-text recovery;
+feed discovery from web page URLs; media downloads; a ten-band equalizer
+with the desktop presets and silence skipping for streamed and
+downloaded episodes; YouTube articles with an embedded player,
+description chapters, and a readable transcript; AirPlay; and
+notifications for new articles.</p>
+<p>New in 0.1.12 (desktop parity): discovery across every keyless
+desktop directory (fyyd, Podverse, Feedly, NewsBlur, Reddit, Lemmy,
+Mastodon, Bluesky, PieFed, Groups.io, Feedspot, Google News, Bing News)
+grouped by source; social page URLs resolve to feeds when subscribing
+(Mastodon, Bluesky, Reddit, Lemmy, Groups.io, GitHub, YouTube channels
+and playlists); YouTube Takeout ZIP import; Persistent Searches in the
+feed list; browsable Categories with rename and delete; article
+retention; delete behaviour (Deleted Articles, permanent, or move to a
+category) with an optional confirmation; reader presentation options
+(bullets, quote markers, link targets, image alt text) and a
+search-scope setting; last-view restoration at launch; a built-in User
+Guide; Open Article by URL and Open Media URL; and Site Cookies
+import.</p>
+<p>New in 0.1.17 (Apple Intelligence, iOS 26 on a supported device;
+private, on device, no account): Summarize, Key Points, and Ask about
+this article in the reader; Brief Me on the newest unread articles in
+any list; a Summarize action on every article row; Siri and Shortcuts
+(“Brief me with BlindRSS”, “Summarize an article in BlindRSS”, “Ask
+BlindRSS about an article”, “How many unread articles in BlindRSS”,
+“Refresh BlindRSS”, “Add a feed to BlindRSS”); Siri onscreen awareness
+of the open article; recent articles in Spotlight; visual intelligence
+search of article titles; Writing Tools on article text; and Apple’s
+on-device translation tried before the public translation services. On
+older systems the app works as before and Settings says why the features
+are missing.</p>
+<p>New in 0.1.18: news video pages get an on-device transcript as their
+full text, and their video becomes playable media; and the iOS 27
+features: Describe Images, Ask Your Library (questions across every
+article), Private Cloud Compute when Apple allows it, Siri search, list
+onscreen awareness, richer Spotlight entries, long-running Siri refresh,
+and Image Playground.</p>
+<p>Not ported: Chromecast and DLNA casting (needs Google’s Cast SDK and
+a Cast application id), direct YouTube stream extraction and
+stream-resolved features (no yt-dlp on iOS; videos play in the embedded
+player), and translations (desktop gettext catalogs need converting to
+String Catalogs). See <a
+href="https://github.com/serrebidev/BlindRSS-iOS/blob/main/AUDIT.md">AUDIT.md</a>.</p>
+</main>
+</body>
+</html>

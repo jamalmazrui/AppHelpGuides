@@ -1,0 +1,539 @@
+﻿<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US" xml:lang="en-US">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.15" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>NVDA Remote help</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      color: light-dark(#1a1a1a, #fdfdfd);
+      background-color: #fdfdfd;
+      background-color: light-dark(#fdfdfd, #1a1a1a);
+      color-scheme: light dark;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a, a:visited {
+      color: inherit;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid;
+      border-color: #e6e6e6;
+      border-color: light-dark(#e6e6e6, #4c4c4c);
+      color: #606060;
+      color: light-dark(#606060, #b6b6b6);
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid currentColor;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
+    }
+    th {
+      border-top: 1px solid currentColor;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body>
+<nav id="TOC" role="doc-toc" aria-label="Contents">
+<ul>
+<li><a href="#nvda-remote-help" id="toc-nvda-remote-help">NVDA Remote
+help</a>
+<ul>
+<li><a href="#contents" id="toc-contents">Contents</a></li>
+<li><a href="#nvda-remote" id="toc-nvda-remote">NVDA Remote</a></li>
+</ul></li>
+</ul>
+</nav>
+<main>
+<h1 id="nvda-remote-help">NVDA Remote help</h1>
+<p>This guide holds the help for NVDA Remote, made by Tyler Spivey,
+Christopher “Q” Toth, gathered in December 2026 from its readme in its
+public repository on GitHub. <a
+href="https://github.com/NVDARemote/NVDARemote">Its home page</a> has
+its downloads and the latest version.</p>
+<p>NVDA Remote is listed in the Blind Apps directory of programs by
+blind makers. Pictures in its pages, such as badges and screenshots, are
+left out, and so are parts written only for people who build or support
+the program.</p>
+<p>The help text belongs to its publisher and is gathered here unchanged
+for accessible reading. This guide’s own arrangement and wording are
+available under <a
+href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA
+4.0</a>.</p>
+<h2 id="contents">Contents</h2>
+<ul>
+<li>NVDA Remote
+<ul>
+<li><a href="#about-nvda-remote">About NVDA Remote</a></li>
+<li><a href="#altering-nvda-remote">Altering NVDA Remote</a></li>
+<li><a href="#before-you-begin">Before You Begin</a></li>
+<li><a href="#change-log">Change Log</a></li>
+<li><a href="#clearing-ssl-certificate-fingerprints">Clearing SSL
+certificate fingerprints</a></li>
+<li><a
+href="#configuring-nvda-remote-to-work-on-a-secure-desktop">Configuring
+NVDA Remote to Work on a Secure Desktop</a></li>
+<li><a href="#contributions">Contributions</a></li>
+<li><a href="#controlling-the-remote-machine">Controlling the remote
+machine</a></li>
+<li><a href="#direct-connections">Direct connections</a></li>
+<li><a href="#ending-a-remote-session">Ending a remote Session</a></li>
+<li><a href="#muting-speech-on-the-remote-computer">Muting Speech on the
+Remote Computer</a></li>
+<li><a href="#push-clipboard">Push clipboard</a></li>
+<li><a href="#remotely-controlling-an-unattended-computer">Remotely
+Controlling an Unattended Computer</a></li>
+<li><a href="#send-ctrlaltdel">Send Ctrl+Alt+Del</a></li>
+<li><a href="#sharing-your-session">Sharing your session</a></li>
+<li><a href="#starting-a-remote-session-through-a-relay-server">Starting
+a remote session through a relay server</a></li>
+<li><a href="#updating">Updating</a></li>
+</ul></li>
+</ul>
+<h2 id="nvda-remote">NVDA Remote</h2>
+<h3 id="about-nvda-remote">About NVDA Remote</h3>
+<p>Made by Tyler Spivey, Christopher “Q” Toth. <a
+href="https://github.com/NVDARemote/NVDARemote">Its home page</a> has
+its downloads and the latest version.</p>
+<p>Version 2.6</p>
+<p>Welcome to the NVDA Remote Access addon, which will allow you to
+connect to another computer running the free NVDA screen reader. It
+makes no difference whether you are across the room or across the world.
+Connecting is simple, and there are very few commands to remember. You
+can connect to another person’s computer, or allow a trusted person to
+connect to your system to perform routine maintenance, diagnose a
+problem, or provide training.</p>
+<h3 id="altering-nvda-remote">Altering NVDA Remote</h3>
+<p>You may clone this repo to make alteration to NVDA Remote.</p>
+<h4 id="rd-party-dependencies">3rd Party dependencies</h4>
+<p>These can be installed with pip:</p>
+<ul>
+<li>Markdown</li>
+<li>scons</li>
+<li>python-gettext</li>
+</ul>
+<h4 id="to-package-the-add-on-for-distribution">To package the add-on
+for distribution:</h4>
+<ol type="1">
+<li>Open a command line, change to the root of this repo</li>
+<li>Run the <strong>scons</strong> command. The created add-on, if there
+were no errors, is placed in the current directory.</li>
+</ol>
+<h3 id="before-you-begin">Before You Begin</h3>
+<p>You will need to have installed NVDA on both computers, and obtain
+the NVDA Remote Access addon. The installation of both NVDA and the
+Remote Access addon are standard. If you need more information, this can
+be found in NVDA’s User Guide.</p>
+<h3 id="change-log">Change Log</h3>
+<h4 id="version-2.6">Version 2.6</h4>
+<ul>
+<li>NVDA 2023.1 support</li>
+<li>Added a gesture to open the connect dialog</li>
+<li>Translation Updates for ukrainian and Italian</li>
+<li>New clipboard cues</li>
+</ul>
+<h4 id="version-2.5">Version 2.5</h4>
+<ul>
+<li>Fix SSL stability</li>
+<li>Fix secure desktop support</li>
+<li>Fix the initial focus in the Connect dialog</li>
+<li>Support pausing of remote speech</li>
+<li>Replace the host edit box with an edit combo allowing for
+history</li>
+<li>Automatically remove corrupted configs</li>
+</ul>
+<h4 id="version-2.4">Version 2.4</h4>
+<ul>
+<li>Added sounds</li>
+<li>Updated for NVDA 2021.1</li>
+<li>Verify the SSL certificates of hosts we connect to</li>
+</ul>
+<h4 id="version-2.3">Version 2.3</h4>
+<ul>
+<li><p>Migrated to Python 3</p></li>
+<li><p>Dropped Python 2 support</p></li>
+<li><p>Update to meet changed API in NVDA 2019.3, including:</p>
+<ul>
+<li>Speech refactor</li>
+<li>Changes to braille displays</li>
+</ul></li>
+</ul>
+<h4 id="version-2.2">Version 2.2</h4>
+<ul>
+<li>IPv6 Support</li>
+<li>Support for new NVDA 2018.3 as well as older versions</li>
+<li>Support for model-specific Braille display gestures</li>
+</ul>
+<h4 id="version-2.1">Version 2.1</h4>
+<ul>
+<li>Fixed connection not saving when allowing this machine to be
+controlled</li>
+<li>Added a script to push the clipboard with ctrl+shift+NVDA+c</li>
+<li>Braille input now works in browse mode</li>
+<li>Support model specific braille display gestures</li>
+<li>The beeps generated by NVDA Remote no longer block NVDA</li>
+</ul>
+<h4 id="version-2.0">Version 2.0</h4>
+<ul>
+<li>Support for remote Braille</li>
+<li>Support for nvdaremote:// links</li>
+<li>Centered Dialogs to conform with the rest of NVDA</li>
+<li>Fixed portcheck to point at a domain we control,
+portcheck.nvdaremote.com</li>
+<li>Support automatically connecting to a control server in master
+mode</li>
+<li>Fixed rendering error in documentation</li>
+<li>Update to protocol version 2, which includes an origin field in
+every remote message</li>
+<li>Significant code cleanup allowing easier modifications in
+future</li>
+</ul>
+<h3 id="clearing-ssl-certificate-fingerprints">Clearing SSL certificate
+fingerprints</h3>
+<p>If you no longer want to trust the server fingerprints you’ve
+trusted, you can clear all of the trusted fingerprints by pressing the
+“Delete all trusted fingerprints” button in the Options dialog.</p>
+<h3 id="configuring-nvda-remote-to-work-on-a-secure-desktop">Configuring
+NVDA Remote to Work on a Secure Desktop</h3>
+<p>In order for NVDA Remote to work on the secure desktop, the addon
+must be installed in the NVDA running on the secure desktop.</p>
+<ol type="1">
+<li>From the NVDA menu, select Preferences, then General Settings.</li>
+<li>Tab to the Use Currently Saved Settings on the Logon and Other
+Secure Screens (requires administrator privileges) button, and press
+Enter.</li>
+<li>Answer Yes to the prompts regarding copying your settings and about
+copying plugins, and respond to the User Account Control prompt that may
+appear.</li>
+<li>When settings are copied, press Enter to dismiss the OK button. Tab
+to OK and Enter once more to exit the dialog.</li>
+</ol>
+<p>Once NVDA Remote is installed on the secure desktop, if you are
+currently being controlled in a remote session, you will have speech and
+braille access to the secure desktop when switched to.</p>
+<h3 id="contributions">Contributions</h3>
+<p>We would like to acknowledge the following contributors, among
+others, who helped make the NVDA Remote project a reality.</p>
+<ul>
+<li>Hai Nguyen Ly</li>
+<li>Chris Westbrook</li>
+<li>Thomas Huebner</li>
+<li>John F Crosotn III</li>
+<li>Darrell Shandrow</li>
+<li>D Williams</li>
+<li>Matthew McCubbin</li>
+<li>Jason Meddaugh</li>
+<li>ABDULAZIZ ALSHMASI.</li>
+<li>Tyler W Kavanaugh</li>
+<li>Casey Mathews</li>
+<li>Babbage B.V.</li>
+<li>Leonard de Ruijter</li>
+<li>NV Access</li>
+<li>Reef Turner</li>
+</ul>
+<h3 id="controlling-the-remote-machine">Controlling the remote
+machine</h3>
+<p>Once the session is connected, the user of the controlling machine
+can press f11 (by default) to start controlling the remote machine
+(e.g. by sending keyboard keys or braille input). This keystroke can be
+customized in NVDA Menu -&gt; Preferences -&gt; Input Gestures under the
+“Remote” category by searching for “Toggles the control between guest
+and host machine”. When NVDA says controlling remote machine, the
+keyboard and braille display keys you press will go to the remote
+machine. Furthermore, when the controlling machine is using a braille
+display, information from the remote machine will be displayed on it.
+Press f11 (or your customized keystroke) again to stop sending keys and
+switch back to the controlling machine. For best compatibility, please
+ensure that the keyboard layouts on both machines match.</p>
+<h3 id="direct-connections">Direct connections</h3>
+<p>The server option in the connect dialog allows you to set up a direct
+connection. Once selecting this, select which mode your end of the
+connection will be in. The other person will connect to you using the
+opposite.</p>
+<p>Once the mode is selected, you can use the Get External IP button to
+get your external IP address and make sure the port which is entered in
+the port field is forwarded correctly. If portcheck detects that your
+port (6837 by default) is not reachable, a warning will appear. Forward
+your port and try again. Note: The process for forwarding ports is
+outside of the scope of this document. Please consult the information
+provided with your router for further instruction.</p>
+<p>Enter a key into the key field, or press generate. The other person
+will need your external IP along with the key to connect. If you entered
+a port other than the default (6837) in the port field, make sure that
+the other person appends the alternative port to the host address in the
+form &lt;external ip&gt;:&lt;port&gt;.</p>
+<p>Once ok is pressed, you will be connected. When the other person
+connects, you can use NVDA Remote normally.</p>
+<h3 id="ending-a-remote-session">Ending a remote Session</h3>
+<p>To end a remote session, do the following:</p>
+<ol type="1">
+<li>On the controlling computer, press F11 (or your customized
+keystroke) to stop controlling the remote machine. You should hear or
+read the message: “Controlling local machine.” If you instead hear or
+read a message that you are controlling the remote machine, press the
+keystroke once more.</li>
+<li>Access the NVDA menu, then Tools, Remote, and press Enter on
+Disconnect. Alternatively, you can press NVDA+alt+page down to directly
+disconnect from a remote session.</li>
+</ol>
+<h3 id="muting-speech-on-the-remote-computer">Muting Speech on the
+Remote Computer</h3>
+<p>If you do not wish to hear the remote computer’s speech or NVDA
+specific sounds, simply access the NVDA menu, Tools, and Remote. Arrow
+down to Mute Remote, and press Enter. Please note that this option will
+not disable remote braille output to the controlling display when the
+controlling machine is sending keys.</p>
+<h3 id="push-clipboard">Push clipboard</h3>
+<p>The Push clipboard option in the remote menu allows you to push text
+from your clipboard. when activated, any text on the clipboard will be
+pushed to the other machines.</p>
+<h3 id="remotely-controlling-an-unattended-computer">Remotely
+Controlling an Unattended Computer</h3>
+<p>Sometimes, you may wish to control one of your own computers
+remotely. This is especially helpful if you are traveling, and you wish
+to control your home PC from your laptop. Or, you may want to control a
+computer in one room of your house while sitting outside with another
+PC. A little advanced preparation makes this convenient and
+possible.</p>
+<ol type="1">
+<li>Enter the NVDA menu, and choose Tools, then Remote. Finally, press
+Enter on Options.</li>
+<li>Check the box that says, “Auto connect to control server on
+startup”.</li>
+<li>Select whether to use a remote relay server or to locally host the
+connection.</li>
+<li>Select Allow this machine to be controlled in the second set of
+radio buttons.</li>
+<li>If you host the connection yourself, you will need to ensure that
+the port entered in the port field (6837 by default) on the controlled
+machine can be accessed from the controlling machines.</li>
+<li>If you wish to use a relay server, Fill in both the Host and Key
+fields, tab to OK, and press Enter. The Generate Key option is not
+available in this situation. It is best to come up with a key you will
+remember so you can easily use it from any remote location.</li>
+</ol>
+<p>For advanced use, you can also configure NVDA Remote to automatically
+connect to a local or remote relay server in controlling mode. If you
+want this, select Control another machine in the second set of radio
+buttons.</p>
+<p>Note: The autoconnect at startup-related options in the options
+dialog do not apply until NVDA is restarted.</p>
+<h3 id="send-ctrlaltdel">Send Ctrl+Alt+Del</h3>
+<p>While sending keys, it is not possible to send the CTRL+Alt+del
+combination normally. If you need to send CTRL+Alt+del, and the remote
+system is on the secure desktop, use this command.</p>
+<h3 id="sharing-your-session">Sharing your session</h3>
+<p>To share a link so someone else can easily join your NVDA REMOTE
+session, select Copy Link from the Remote menu. IF you are connected as
+the controlling computer, this link will allow someone else to connect
+and be controlled. If instead you have set up your computer to be
+controlled, the link will allow people who you share it with to control
+your machine. Many applications will allow users to activate this link
+automatically, but if it does not run from within a specific app, it can
+be coppied to the clipboard and run from the run dialog.</p>
+<h3 id="starting-a-remote-session-through-a-relay-server">Starting a
+remote session through a relay server</h3>
+<h4 id="on-the-computer-to-be-controlled">On the computer to be
+controlled</h4>
+<ol type="1">
+<li>Open the NVDA menu, Tools, Remote, Connect. Alternatively, you can
+press NVDA+alt+page up to open the connection dialog.</li>
+<li>Choose client in the first radio button.</li>
+<li>Select Allow this machine to be controlled in the second set of
+radio buttons.</li>
+<li>In the host field, enter the host of the server you are connecting
+to, for example nvdaremote.com. When the particular server uses an
+alternative port, you can enter the host in the form
+&lt;host&gt;:&lt;port&gt;, for example nvdaremote.com:1234.</li>
+<li>Enter a key into the key field, or press the generate key button.
+The key is what others will use to control your computer. The machine
+being controlled and all its clients need to use the same key.</li>
+<li>Press ok. Once done, you will hear a tone and connected.</li>
+</ol>
+<h4 id="on-the-machine-that-is-to-be-the-controlling-computer">On the
+machine that is to be the controlling computer</h4>
+<ol type="1">
+<li>Open the NVDA menu, Tools, Remote, Connect. Alternatively, you can
+press NVDA+alt+page up to open the connection dialog.</li>
+<li>Choose client in the first radio button.</li>
+<li>Select Control another machine in the second set of radio
+buttons.</li>
+<li>In the host field, enter the host of the server you are connecting
+to, for example nvdaremote.com. When the particular server uses an
+alternative port, you can enter the host in the form
+&lt;host&gt;:&lt;port&gt;, for example nvdaremote.com:1234.</li>
+<li>Enter a key into the key field, or press the generate key button.
+The machine being controlled and all its clients need to use the same
+key.</li>
+<li>Press ok. Once done, you will hear a tone and connected.</li>
+</ol>
+<h4 id="connection-security-warning">Connection security warning</h4>
+<p>If you connect to a server without a valid SSL certificate, you will
+receive a connection security warning. This may mean that your
+connection is insecure. If you trust this server fingerprint, you can
+press “Connect” to connect once, or “Connect and do not ask again for
+this server” to connect and save the fingerprint.</p>
+<h3 id="updating">Updating</h3>
+<p>When updating the addon, if you have installed NVDA Remote on the
+secure desktop, it is recommended that you also update the copy on the
+secure desktop. To do this, first update your existing addon. Then open
+the NVDA menu, preferences, General settings, and press the button
+labeled “Use currently saved settings on the logon and other secure
+screens (requires administrator privileges)”.</p>
+</main>
+</body>
+</html>

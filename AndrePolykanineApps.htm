@@ -1,0 +1,950 @@
+﻿<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US" xml:lang="en-US">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.15" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Apps by André Polykanine</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      color: light-dark(#1a1a1a, #fdfdfd);
+      background-color: #fdfdfd;
+      background-color: light-dark(#fdfdfd, #1a1a1a);
+      color-scheme: light dark;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a, a:visited {
+      color: inherit;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid;
+      border-color: #e6e6e6;
+      border-color: light-dark(#e6e6e6, #4c4c4c);
+      color: #606060;
+      color: light-dark(#606060, #b6b6b6);
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid currentColor;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
+    }
+    th {
+      border-top: 1px solid currentColor;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode, :not(pre) > code.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+  </style>
+</head>
+<body>
+<nav id="TOC" role="doc-toc" aria-label="Contents">
+<ul>
+<li><a href="#apps-by-andré-polykanine"
+id="toc-apps-by-andré-polykanine">Apps by André Polykanine</a>
+<ul>
+<li><a href="#contents" id="toc-contents">Contents</a></li>
+<li><a href="#plancake" id="toc-plancake">PlanCake</a></li>
+<li><a href="#sic-simple-image-converter"
+id="toc-sic-simple-image-converter">SIC! (Simple Image
+Converter)</a></li>
+</ul></li>
+</ul>
+</nav>
+<main>
+<h1 id="apps-by-andré-polykanine">Apps by André Polykanine</h1>
+<p>This guide holds the help for the smaller programs made by André
+Polykanine, gathered in December 2026 from each program’s readme in its
+public repository on GitHub, or its maker’s own pages about it. Each
+program is a category of its own, and its first article, About it, links
+to its home page, where its downloads and latest version are.</p>
+<p>These programs are listed in the Blind Apps directory of programs by
+blind makers. A larger program by the same maker has a guide of its own
+in this collection. Pictures in the pages, such as badges and
+screenshots, are left out, and so are parts written only for people who
+build or support the programs.</p>
+<p>The help text belongs to its publisher and is gathered here unchanged
+for accessible reading. This guide’s own arrangement and wording are
+available under <a
+href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA
+4.0</a>.</p>
+<h2 id="contents">Contents</h2>
+<ul>
+<li>PlanCake
+<ul>
+<li><a href="#about-plancake">About PlanCake</a></li>
+<li><a href="#plancake-installing">PlanCake: Installing</a></li>
+<li><a href="#plancake-privacy">PlanCake: Privacy</a></li>
+<li><a href="#plancake-reading-and-annotating">PlanCake: Reading and
+annotating</a></li>
+<li><a href="#plancake-reviewing-a-plan-with-claude">PlanCake: Reviewing
+a plan with Claude</a></li>
+<li><a href="#plancake-the-command-line">PlanCake: The command
+line</a></li>
+<li><a href="#plancake-why">PlanCake: Why</a></li>
+</ul></li>
+<li>SIC! (Simple Image Converter)
+<ul>
+<li><a href="#about-sic-simple-image-converter">About SIC! (Simple Image
+Converter)</a></li>
+<li><a href="#sic-simple-image-converter-building">SIC! (Simple Image
+Converter): Building</a></li>
+<li><a href="#sic-simple-image-converter-building-the-installer">SIC!
+(Simple Image Converter): Building the Installer</a></li>
+<li><a href="#sic-simple-image-converter-configuration">SIC! (Simple
+Image Converter): Configuration</a></li>
+<li><a href="#sic-simple-image-converter-features">SIC! (Simple Image
+Converter): Features</a></li>
+<li><a href="#sic-simple-image-converter-installation">SIC! (Simple
+Image Converter): Installation</a></li>
+<li><a href="#sic-simple-image-converter-project-structure">SIC! (Simple
+Image Converter): Project Structure</a></li>
+<li><a href="#sic-simple-image-converter-usage">SIC! (Simple Image
+Converter): Usage</a></li>
+</ul></li>
+</ul>
+<h2 id="plancake">PlanCake</h2>
+<h3 id="about-plancake">About PlanCake</h3>
+<p>Made by André Polykanine. <a href="https://plan-cake.oire.dev/">Its
+home page</a> has its downloads and the latest version.</p>
+<p>Read Markdown files comfortably and leave notes right where they
+belong.</p>
+<p>PlanCake is a Windows application that shows a Markdown file the way
+it is meant to be read: real headings, lists, tables and code blocks
+instead of hash signs and asterisks. Click a paragraph, a list item, a
+heading, a table row or a code block, type a note, and PlanCake writes
+it straight into the <code>.md</code> file, right after that block,
+between a pair of markers (<code>[usernote]</code> …
+<code>[/usernote]</code> by default). Whoever reads the file next, a
+colleague or an AI assistant such as Claude, finds your notes exactly
+where they belong.</p>
+<h3 id="plancake-installing">PlanCake: Installing</h3>
+<p>Download PlanCake from <a
+href="https://plan-cake.oire.dev">plan-cake.oire.dev</a>, in one of two
+forms:</p>
+<ul>
+<li><strong>The installer</strong> sets everything up: it installs the
+.NET 10 Desktop Runtime and the Microsoft Edge WebView2 Runtime if they
+are missing, and puts <code>plancake</code> on your <code>PATH</code>.
+It also makes PlanCake one of the programs that can open
+<code>.md</code> and <code>.markdown</code> files without taking them
+over; to have a double-click open them in PlanCake, choose it in Windows
+Settings → Default apps, which the button in PlanCake’s Settings →
+Advanced opens.</li>
+<li><strong>The portable zip</strong> runs from any folder. Keep the
+empty <code>userdata</code> folder next to <code>plancake.exe</code>,
+and PlanCake keeps its settings there instead of in
+<code>%APPDATA%\Oire\PlanCake</code>.</li>
+</ul>
+<p>Starting with version 1.2, PlanCake is signed by Oire Software: the
+installer and <code>plancake.exe</code> carry its digital signature, and
+Windows names Oire Software as the verified publisher when you install.
+For a while after a new release, Windows SmartScreen may still say
+“Windows protected your PC”; choose <strong>More info</strong>, check
+that the publisher is Oire Software, then choose <strong>Run
+anyway</strong>.</p>
+<p>PlanCake can also be installed with <a
+href="https://learn.microsoft.com/windows/package-manager/winget/">winget</a>:</p>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb1-1">winget install Oire<span class="op">.</span><span class="fu">PlanCake</span></span></code></pre></div>
+<p>Requirements:</p>
+<ul>
+<li>Windows 10 or 11, x64</li>
+<li><a href="https://dotnet.microsoft.com/download/dotnet/10.0">.NET 10
+Desktop Runtime</a></li>
+<li><a
+href="https://developer.microsoft.com/microsoft-edge/webview2/">Microsoft
+Edge WebView2 Runtime</a> (preinstalled on Windows 11)</li>
+</ul>
+<p>The installer brings both runtimes along; the portable zip needs them
+already there.</p>
+<p>PlanCake speaks English, Russian, Ukrainian, French, Hebrew (with a
+right-to-left interface) and German. Press F1 in PlanCake for the full
+user manual, in your language; the installer also puts it in the Start
+menu. The English one is <a
+href="https://github.com/Oire/plan-cake/blob/master/src/PlanCake/help/en/manual.html">in
+this repository</a>.</p>
+<h3 id="plancake-privacy">PlanCake: Privacy</h3>
+<p>Your documents, your notes and PlanCake’s logs stay on your computer.
+PlanCake goes online only to check for updates and to download a file
+you open from a link; it has no accounts and no telemetry. The details,
+including what the logs hold and how to delete them, are in the <a
+href="https://github.com/Oire/plan-cake/blob/master/PRIVACY.md">privacy
+policy</a>.</p>
+<h3 id="plancake-reading-and-annotating">PlanCake: Reading and
+annotating</h3>
+<ul>
+<li><strong>Open a file</strong> from the command line
+(<code>plancake plan.md</code>), with Ctrl+O, by dropping it on the
+window, from the clipboard (Ctrl+V after copying it in File Explorer, or
+a copied path), or from a link (Ctrl+L; GitHub file links work as they
+are). A linked file is downloaded to your Downloads folder and opened
+from there, so your notes go into that copy. Each file gets its own
+window, and a file is never open in two windows at once.</li>
+<li><strong>Add a note</strong>: click a block, or move to it with
+Alt+Shift+Down Arrow and Alt+Shift+Up Arrow and press Enter. Type the
+note and press Enter. The note is in the file at once, shown after its
+block and in the notes list beside the document. Markdown in a note is
+shown formatted.</li>
+<li><strong>Edit, delete, move between notes</strong>: click a note or
+press Enter on it to edit it; Delete in the notes list removes one; F9
+and Shift+F9 go to the next and the previous note. Ctrl+Z and Ctrl+Y
+undo and redo everything PlanCake writes.</li>
+<li><strong>Tick off tasks</strong>: task-list checkboxes
+(<code>- [ ]</code>) are real checkboxes; checking one writes
+<code>[x]</code> on that line of the file, after a question you can turn
+off in Settings.</li>
+<li><strong>Keep reading while the file changes</strong>: when something
+else changes the file, PlanCake reloads it and keeps your place. It
+never writes a note over a change you have not seen.</li>
+</ul>
+<p>In the file, a note looks like this:</p>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb2-1">Back up the database before you run the migration.</span>
+<span id="cb2-2"><span class="co">[</span><span class="ot">usernote</span><span class="co">]</span>Also back up the uploads folder.<span class="co">[</span><span class="ot">/usernote</span><span class="co">]</span></span></code></pre></div>
+<p>The markers can be changed in Settings (Ctrl+Comma), including a
+single marker that runs to the end of its line.</p>
+<h3 id="plancake-reviewing-a-plan-with-claude">PlanCake: Reviewing a
+plan with Claude</h3>
+<p>When Claude writes a plan and asks you to review it, open it with
+<code>pk plan.md</code>, read it, and leave notes wherever you want
+changes. Tell Claude you are done: it runs
+<code>plancake list plan.md --json</code> to read your notes with the
+blocks they refer to, reworks the plan, removes the notes it has dealt
+with, and confirms with <code>plancake check plan.md</code> that none is
+left.</p>
+<p>When Claude runs in WSL, it calls PlanCake <code>plancake.exe</code>
+there, or uses the <code>pk</code> function above if its shell has it
+(<code>plancake.exe list plan.md --json</code> with a relative path
+works without it, since WSL starts PlanCake in the matching
+<code>\\wsl.localhost</code> folder).</p>
+<p>The <a href="https://debussy.oire.dev/">Debussy</a> plugins for
+Claude Code have this manual-review step built in. They find notes by
+the markers in their <code>noteMarkers</code> setting, where a pair is
+written <code>open...close</code>, so point it at PlanCake’s markers in
+<code>~/.claude/debussy.json</code> (or the project’s
+<code>.claude/debussy.json</code>):</p>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode json"><code class="sourceCode json"><span id="cb3-1"><span class="fu">{</span></span>
+<span id="cb3-2">  <span class="dt">&quot;noteMarkers&quot;</span><span class="fu">:</span> <span class="ot">[</span><span class="st">&quot;[usernote]...[/usernote]&quot;</span><span class="ot">]</span></span>
+<span id="cb3-3"><span class="fu">}</span></span></code></pre></div>
+<p>If you change the markers in PlanCake’s settings, change them there
+too.</p>
+<h3 id="plancake-the-command-line">PlanCake: The command line</h3>
+<p>Run with a subcommand, PlanCake works without a window, for scripts
+and AI assistants:</p>
+<div class="sourceCode" id="cb4"><pre
+class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb4-1">plancake plan<span class="op">.</span><span class="fu">md</span>                          <span class="co"># open the window with plan.md</span></span>
+<span id="cb4-2">plancake list plan<span class="op">.</span><span class="fu">md</span>                     <span class="co"># print every note with the block it follows</span></span>
+<span id="cb4-3">plancake list plan<span class="op">.</span><span class="fu">md</span> <span class="op">--</span>json <span class="op">-</span>o notes<span class="op">.</span><span class="fu">json</span>   <span class="co"># the same as JSON, to a file</span></span>
+<span id="cb4-4">plancake check plan<span class="op">.</span><span class="fu">md</span>                    <span class="co"># count the notes: exit code 0 with none, 3 with some</span></span>
+<span id="cb4-5">plancake <span class="fu">clear</span> plan<span class="op">.</span><span class="fu">md</span>                    <span class="co"># remove every note from the file</span></span>
+<span id="cb4-6">plancake export plan<span class="op">.</span><span class="fu">md</span> <span class="op">-</span>o plan<span class="op">.</span><span class="fu">html</span>      <span class="co"># a standalone web page with the notes marked</span></span>
+<span id="cb4-7">plancake check plan<span class="op">.</span><span class="fu">md</span> <span class="op">--</span>open-marker <span class="st">&quot;!NOTE!&quot;</span> <span class="op">--</span>single-token   <span class="co"># other markers for one run</span></span></code></pre></div>
+<p>Errors go to the error output with exit code 1. Output is UTF-8
+without a byte order mark. <code>plancake --help</code> and
+<code>plancake &lt;command&gt; --help</code> list every option.</p>
+<p>PlanCake is a Windows application, so an interactive PowerShell or
+Command Prompt does not wait for it: typed at the prompt, the output may
+appear after the prompt returns. Piped or captured output is always
+complete (<code>plancake check plan.md | Out-Host</code>, or
+<code>cmd /c "plancake check plan.md"</code> when you need
+<code>$LASTEXITCODE</code>).</p>
+<h4 id="a-shorter-command-pk">A shorter command: <code>pk</code></h4>
+<p>To open plans with two letters, add an alias to your shell profile.
+In PowerShell (the file <code>$PROFILE</code> names):</p>
+<div class="sourceCode" id="cb5"><pre
+class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb5-1"><span class="fu">Set-Alias</span> pk plancake</span></code></pre></div>
+<p>In bash (<code>~/.bashrc</code>):</p>
+<div class="sourceCode" id="cb6"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb6-1"><span class="bu">alias</span> pk=plancake</span></code></pre></div>
+<p>Then <code>pk plan.md</code> opens a plan, and
+<code>pk list plan.md</code> works like
+<code>plancake list plan.md</code>.</p>
+<h4 id="plans-in-wsl">Plans in WSL</h4>
+<p>PlanCake opens plans that live in a WSL distribution, for example
+ones Claude writes while it runs there. Inside WSL, Windows programs are
+run by their file name, <code>plancake.exe</code>. A plain alias is not
+enough, though: Linux paths have to become Windows ones, and the shell
+would wait for the window to close. To set it up:</p>
+<ol type="1">
+<li><p>Make sure WSL finds <code>plancake.exe</code>. The installer puts
+PlanCake on the Windows <code>PATH</code>, and WSL adds the Windows
+<code>PATH</code> to its own by default, so after installing, open a new
+WSL terminal and check with <code>command -v plancake.exe</code>. With
+the portable version, add its folder to the Windows <code>PATH</code>
+first. If nothing is found, look for
+<code>appendWindowsPath = false</code> in
+<code>/etc/wsl.conf</code>.</p></li>
+<li><p>Add this function to <code>~/.bashrc</code> in WSL (it works in
+zsh too, in <code>~/.zshrc</code>):</p>
+<div class="sourceCode" id="cb7"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb7-1"><span class="fu">pk()</span> <span class="kw">{</span></span>
+<span id="cb7-2">    <span class="bu">local</span> <span class="va">args</span><span class="op">=</span><span class="va">()</span> <span class="va">a</span></span>
+<span id="cb7-3">    <span class="cf">for</span> a <span class="kw">in</span> <span class="st">&quot;</span><span class="va">$@</span><span class="st">&quot;</span><span class="kw">;</span> <span class="cf">do</span></span>
+<span id="cb7-4">        <span class="cf">if</span> <span class="kw">[[</span> <span class="st">&quot;</span><span class="va">$a</span><span class="st">&quot;</span> <span class="ot">==</span> /<span class="pp">*</span> <span class="kw">||</span> <span class="ot">-e</span> <span class="st">&quot;</span><span class="va">$a</span><span class="st">&quot;</span> <span class="kw">]];</span> <span class="cf">then</span> <span class="va">args</span><span class="op">+=</span><span class="va">(</span><span class="st">&quot;</span><span class="va">$(</span><span class="ex">wslpath</span> <span class="at">-w</span> <span class="st">&quot;</span><span class="va">$a</span><span class="st">&quot;</span><span class="va">)</span><span class="st">&quot;</span><span class="va">)</span><span class="kw">;</span> <span class="cf">else</span> <span class="va">args</span><span class="op">+=</span><span class="va">(</span><span class="st">&quot;</span><span class="va">$a</span><span class="st">&quot;</span><span class="va">)</span><span class="kw">;</span> <span class="cf">fi</span></span>
+<span id="cb7-5">    <span class="cf">done</span></span>
+<span id="cb7-6">    <span class="cf">case</span> <span class="st">&quot;</span><span class="va">$1</span><span class="st">&quot;</span> <span class="kw">in</span></span>
+<span id="cb7-7">        <span class="ss">list</span><span class="kw">|</span><span class="ss">check</span><span class="kw">|</span><span class="ss">clear</span><span class="kw">|</span><span class="ss">export</span><span class="kw">|</span><span class="ss">-</span><span class="pp">*</span><span class="kw">)</span> <span class="ex">plancake.exe</span> <span class="st">&quot;</span><span class="va">${args</span><span class="op">[@]</span><span class="va">}</span><span class="st">&quot;</span> <span class="cf">;;</span></span>
+<span id="cb7-8">        <span class="pp">*</span><span class="kw">)</span> <span class="kw">(</span><span class="ex">plancake.exe</span> <span class="st">&quot;</span><span class="va">${args</span><span class="op">[@]</span><span class="va">}</span><span class="st">&quot;</span> <span class="kw">&amp;)</span> <span class="cf">;;</span></span>
+<span id="cb7-9">    <span class="cf">esac</span></span>
+<span id="cb7-10"><span class="kw">}</span></span></code></pre></div></li>
+<li><p>Run <code>source ~/.bashrc</code>, or open a new
+terminal.</p></li>
+</ol>
+<p>Then <code>pk docs/plans/001-plan.md</code> opens the plan in a
+window and returns at once, and <code>pk list plan.md</code> prints its
+output in WSL, with the exit codes above. Windows reports no changes to
+files in WSL, so PlanCake checks such a file (and one on a network share
+or drive) about once a second: a change made in WSL shows up within a
+second or two.</p>
+<h3 id="plancake-why">PlanCake: Why</h3>
+<p>AI coding assistants write long implementation plans, often 800 lines
+of Markdown and more, and ask you to review them. Reading them raw in a
+code editor is tiring, and commenting on them is worse: you either
+describe in a chat where each remark belongs (“in Task 4, the third
+item…”) or edit the file by hand and hope the assistant notices.</p>
+<p>PlanCake makes both halves comfortable. It renders the plan, so you
+read it like a document. And it knows which lines of the file each
+rendered block came from, so leaving a note on a block takes one click,
+or Enter, and no line numbers. The notes are plain text in the file
+itself: there is nothing to save, no side file, and any tool that reads
+the file sees them. When you are done, the assistant reads your notes
+with the exact blocks they refer to, reworks the plan and removes
+them.</p>
+<p>Like every Oire application, PlanCake is built to work for everyone:
+everything works equally well with the mouse, from the keyboard alone,
+and with a screen reader, which reads the rendered plan with its usual
+heading, list and table navigation instead of spelling out Markdown
+punctuation.</p>
+<h2 id="sic-simple-image-converter">SIC! (Simple Image Converter)</h2>
+<h3 id="about-sic-simple-image-converter">About SIC! (Simple Image
+Converter)</h3>
+<p>Made by André Polykanine. <a href="https://github.com/Oire/sic">Its
+home page</a> has its downloads and the latest version.</p>
+<p>An accessible image format converter for Windows. Batch-convert
+images between JPG, PNG, WebP, ICO, BMP, TIFF, GIF, and AVIF (plus
+reading HEIC photos from iPhones) with optional resizing. Works as both
+a GUI app and a command-line tool.</p>
+<p>Built with accessibility in mind — screen-reader friendly with proper
+labels and tab order — but designed to look and feel like a proper app
+for sighted users too.</p>
+<h3 id="sic-simple-image-converter-building">SIC! (Simple Image
+Converter): Building</h3>
+<p>Requires <a
+href="https://dotnet.microsoft.com/download/dotnet/10.0">.NET 10.0
+SDK</a>.</p>
+<div class="sourceCode" id="cb8"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb8-1"><span class="ex">dotnet</span> build                                   <span class="co"># Debug build (x64)</span></span>
+<span id="cb8-2"><span class="ex">dotnet</span> build <span class="at">-c</span> Release                        <span class="co"># Release build</span></span>
+<span id="cb8-3"><span class="ex">dotnet</span> test                                    <span class="co"># Run the tests</span></span>
+<span id="cb8-4"><span class="ex">dotnet</span> publish src/Sic/Sic.csproj <span class="at">-c</span> Release   <span class="co"># Single-file executable</span></span></code></pre></div>
+<h3 id="sic-simple-image-converter-building-the-installer">SIC! (Simple
+Image Converter): Building the Installer</h3>
+<p>The <code>installer/</code> directory contains an <a
+href="https://jrsoftware.org/isdl.php">Inno Setup</a> script that builds
+a Windows installer with automatic .NET 8 Desktop Runtime detection and
+installation.</p>
+<h4 id="quick-start">Quick start</h4>
+<p>Double-click <code>installer/build-installer.bat</code> — it builds
+the app in Release mode and compiles the installer.</p>
+<h4 id="powershell-options">PowerShell options</h4>
+<div class="sourceCode" id="cb9"><pre
+class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb9-1"><span class="op">.</span>\installer\Build-Installer<span class="op">.</span><span class="fu">ps1</span>                        <span class="co"># Build app + installer + portable ZIP</span></span>
+<span id="cb9-2"><span class="op">.</span>\installer\Build-Installer<span class="op">.</span><span class="fu">ps1</span> <span class="op">-</span>Appcast               <span class="co"># Also generate signed appcast</span></span>
+<span id="cb9-3"><span class="op">.</span>\installer\Build-Installer<span class="op">.</span><span class="fu">ps1</span> <span class="op">-</span>Appcast <span class="op">-</span>Deploy       <span class="co"># Build everything and deploy via SCP</span></span>
+<span id="cb9-4"><span class="op">.</span>\installer\Build-Installer<span class="op">.</span><span class="fu">ps1</span> <span class="op">-</span>NoPortable            <span class="co"># Skip portable ZIP (e.g., for beta releases)</span></span>
+<span id="cb9-5"><span class="op">.</span>\installer\Build-Installer<span class="op">.</span><span class="fu">ps1</span> <span class="op">-</span>SkipBuild             <span class="co"># Installer only (use existing binaries)</span></span>
+<span id="cb9-6"><span class="op">.</span>\installer\Build-Installer<span class="op">.</span><span class="fu">ps1</span> <span class="op">-</span>OpenOutput            <span class="co"># Open output folder when done</span></span>
+<span id="cb9-7"><span class="op">.</span>\installer\Build-Installer<span class="op">.</span><span class="fu">ps1</span> <span class="op">-</span>InnoSetupPath <span class="st">&quot;C:\Path\To\ISCC.exe&quot;</span>  <span class="co"># Custom Inno Setup path</span></span></code></pre></div>
+<p>Output files are created in <code>installer/Output/</code>:</p>
+<ul>
+<li><code>sic-v{version}-setup.exe</code> — Windows installer</li>
+<li><code>sic-v{version}-portable.zip</code> — portable archive with
+<code>userdata/</code> folder (unless <code>-NoPortable</code>)</li>
+<li><code>appcast.xml</code> and <code>appcast.xml.signature</code> —
+auto-update manifest (if <code>-Appcast</code>)</li>
+</ul>
+<p>The portable ZIP is compressed with <a
+href="https://www.7-zip.org/">7-Zip</a> if available (auto-detected),
+otherwise falls back to built-in compression with a warning.</p>
+<h4 id="deploying">Deploying</h4>
+<p>The <code>-Deploy</code> switch uploads release files to the hosting
+server via SCP. It reads connection details from
+<code>installer/deploy.json</code> (gitignored). Copy
+<code>installer/deploy.example.json</code> and fill in your SSH host
+alias and remote path to get started.</p>
+<h4 id="what-the-installer-includes">What the installer includes</h4>
+<ul>
+<li><code>Sic.exe</code>, one Native AOT executable that carries
+ImageMagick’s native library, the user manual and the translations</li>
+<li><code>sic.ico</code></li>
+</ul>
+<p>User data (<code>%APPDATA%\Oire\Sic</code>) is not bundled — it is
+created at runtime. On uninstall, the user is offered the option to
+remove it.</p>
+<h3 id="sic-simple-image-converter-configuration">SIC! (Simple Image
+Converter): Configuration</h3>
+<p>Settings are stored as JSON in
+<code>%APPDATA%\Oire\Sic\sic.json</code> (or
+<code>userdata\sic.json</code> in portable mode). A <code>Sic.cfg</code>
+from SIC! 1.1 or earlier is migrated automatically on first start and
+kept as <code>Sic.cfg.bak</code>. The settings are:</p>
+<ul>
+<li><strong>Output folder</strong> — where converted files are saved
+(default: <code>Converted</code> subfolder in the data directory)</li>
+<li><strong>Save converted images in the same folder as the
+original</strong> — write each converted file next to its source file
+instead of into the output folder; clipboard captures and downloaded
+links still go to the output folder (default: off)</li>
+<li><strong>Language</strong> — UI language (default: system
+language)</li>
+<li><strong>Confirm exit</strong> — warn when closing with images still
+in the queue (default: enabled)</li>
+<li><strong>Check for updates on startup</strong> — perform a single
+silent update check shortly after launch (default: enabled)</li>
+<li><strong>Check for updates in the background</strong> — how often to
+check for updates while running: once a day, every 3 days, once a week,
+once a month, or never (default: once a day)</li>
+<li><strong>Detect images in clipboard</strong> — offer to add an image,
+image files, or an image link from the clipboard when the window opens
+or gains focus (default: off)</li>
+<li><strong>Target formats to show in the list</strong> — which formats
+appear in the target-format dropdown (default: all)</li>
+</ul>
+<p>The same file holds your conversion presets, in a
+<code>presets</code> array beside the settings. A preset that can’t be
+used, for instance after a hand edit, is removed on its own; the file is
+backed up as <code>sic.json.bad</code> first and SIC! says how many were
+removed.</p>
+<h4 id="portable-mode">Portable Mode</h4>
+<p>To run SIC! in portable mode, create an empty <code>userdata</code>
+folder next to <code>Sic.exe</code>. When this folder is present, all
+application data — configuration, converted images, and logs — is stored
+there instead of in <code>%APPDATA%</code>. This is useful for running
+from a USB drive or keeping everything self-contained.</p>
+<h4 id="one-window-per-data-folder">One window per data folder</h4>
+<p>Only one SIC! window runs per data folder: starting SIC! again brings
+the open window forward, along with any dialog open in it, instead of
+opening a second one. If Windows doesn’t let it come forward, SIC! says
+it’s already running, so a second launch never ends in silence. Copies
+with their own data folder, such as two portable copies or a portable
+and an installed copy, run side by side, and the command line always
+runs, even while the window is open.</p>
+<h3 id="sic-simple-image-converter-features">SIC! (Simple Image
+Converter): Features</h3>
+<ul>
+<li><strong>Batch conversion</strong> — queue multiple images and
+convert them all at once</li>
+<li><strong>8 output formats</strong> — JPG, PNG, WebP, ICO, BMP, TIFF,
+GIF, AVIF</li>
+<li><strong>HEIC input</strong> — open and convert HEIC/HEIF photos from
+newer iPhones to any supported format (input only; HEIC can’t be
+written)</li>
+<li><strong>Resize and crop</strong> — specify target dimensions with
+two modes: keep proportions or crop to exact size</li>
+<li><strong>Multi-size ICO</strong> — create <code>.ico</code> files
+with multiple embedded sizes using built-in presets or custom
+dimensions</li>
+<li><strong>Conversion presets</strong> — save a target format and
+resize settings under a name, such as “Blog” for WebP images 300 px
+wide, and pick it from <strong>Convert &gt; Presets</strong> or pass it
+to the CLI with <code>--preset</code></li>
+<li><strong>Fit to file size</strong> — give a maximum file size (and
+optionally a maximum width) and SIC! searches every enabled format for a
+combination of format, dimensions, and quality that fits, then converts
+to the result you pick</li>
+<li><strong>Multiple input methods</strong> — file dialog, folder
+import, drag &amp; drop, Ctrl+V paste (files, screenshots, or URLs),
+download by link</li>
+<li><strong>Clipboard detection</strong> — optionally offers to add an
+image, image files, or an image link from the clipboard when the window
+opens or gains focus (opt-in)</li>
+<li><strong>Filename conflict handling</strong> — always asks:
+overwrite, rename (<code>_1</code> suffix), or skip</li>
+<li><strong>Configurable output location</strong> — a custom output
+folder, or save each converted file next to its original</li>
+<li><strong>Selectable target formats</strong> — hide the formats you
+never convert to from the target-format dropdown</li>
+<li><strong>Cloud file detection</strong> — warns about
+OneDrive/SharePoint placeholder files that haven’t been downloaded
+yet</li>
+<li><strong>CLI mode</strong> — headless conversion from the command
+line, no UI needed</li>
+<li><strong>Automatic updates</strong> — checks for new versions in the
+background with Ed25519 signature verification, with adjustable
+frequency (or off) in Settings</li>
+<li><strong>Portable mode</strong> — place an empty
+<code>userdata</code> folder next to <code>Sic.exe</code> to keep all
+data alongside the executable</li>
+<li><strong>Localized</strong> — English, German, Spanish, French,
+Hebrew, Russian, Ukrainian (Hebrew runs the whole UI right-to-left)</li>
+<li><strong>Accessible</strong> — logical tab order, keyboard shortcuts,
+screen-reader friendly</li>
+</ul>
+<h3 id="sic-simple-image-converter-installation">SIC! (Simple Image
+Converter): Installation</h3>
+<p>Download the latest release from <a
+href="https://github.com/Oire/sic/releases">GitHub Releases</a> or the
+official <a href="https://sic.oire.dev/">SIC! website</a>.</p>
+<p>Starting with version 1.2, SIC! is signed by Oire Software: the
+installer and <code>sic.exe</code> carry its digital signature, and
+Windows names Oire Software as the verified publisher when you install.
+For a while after a new release, Windows SmartScreen may still say
+“Windows protected your PC”; choose <strong>More info</strong>, check
+that the publisher is Oire Software, then choose <strong>Run
+anyway</strong>.</p>
+<p>You can also install via <a
+href="https://learn.microsoft.com/windows/package-manager/winget/">winget</a>:</p>
+<div class="sourceCode" id="cb10"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb10-1"><span class="ex">winget</span> install Oire.Sic</span></code></pre></div>
+<p>Alternatively, build from source:</p>
+<div class="sourceCode" id="cb11"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb11-1"><span class="fu">git</span> clone https://github.com/Oire/sic.git</span>
+<span id="cb11-2"><span class="bu">cd</span> sic</span>
+<span id="cb11-3"><span class="ex">dotnet</span> build</span>
+<span id="cb11-4"><span class="ex">dotnet</span> test</span></code></pre></div>
+<p>For one Native AOT executable, with ImageMagick, the manual and the
+translations inside it:</p>
+<div class="sourceCode" id="cb12"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb12-1"><span class="ex">dotnet</span> publish src/Sic/Sic.csproj <span class="at">-c</span> Release</span></code></pre></div>
+<h3 id="sic-simple-image-converter-project-structure">SIC! (Simple Image
+Converter): Project Structure</h3>
+<pre><code>src/Sic/
+  Program.cs                      # Entry point (GUI or CLI dispatch)
+  MainWindow.cs                   # Main application window
+  SettingsDialog.cs               # Settings dialog
+  AboutDialog.cs                  # About dialog
+  AddUrlDialog.cs                 # Add image by link dialog
+  AddFolderDialog.cs              # Add images from folder dialog
+  IcoPresetDialog.cs              # Multi-size ICO preset picker
+  PresetDialog.cs                 # Add or edit a conversion preset
+  ManagePresetsDialog.cs          # List, add, edit and remove conversion presets
+  AddSizeDialog.cs                # Custom ICO size entry dialog
+  FitToSizeDialog.cs              # Fit to file size: budget and max width entry
+  FitToSizeResultsDialog.cs       # Fit to file size: ranked results picker
+  ProgressDialog.cs               # Progress dialog for batch operations
+  UpdateAvailableDialog.cs        # An update&#39;s release notes, with Install, Skip and Later
+  DownloadProgressDialog.cs       # An update&#39;s download progress
+  Models/
+    AppConfig.cs                  # The whole of sic.json
+    ConfigLoadResult.cs           # Loaded settings plus any message for the user
+    ConversionPreset.cs           # A named format and resize setting (Convert &gt; Presets, --preset)
+    GeneralSettings.cs            # The general section of sic.json
+    ImageItem.cs                  # Image queue item data model
+    ResizeMode.cs                 # Resize mode enum (KeepProportions, Crop)
+    SizeFitProposal.cs            # One viable fit-to-file-size result
+  Services/
+    ImageConverter.cs             # Magick.NET conversion engine
+    PresetCapturer.cs             # Turns the main window&#39;s controls into a preset
+    PresetDescriber.cs            # Summaries such as &quot;WEBP, width 300&quot;
+    PresetResolver.cs             # Finds a preset by name, merges it with CLI options
+    PresetValidator.cs            # Preset names and loaded presets
+    ResizeValidator.cs            # Resize sizes, shared by the GUI, the CLI and presets
+    SicUIFactory.cs               # NetSparkle&#39;s windows, as SIC!&#39;s own dialogs
+    UpdateService.cs              # NetSparkle update checks
+    UnsupportedImageException.cs  # Thrown when content loads but isn&#39;t a decodable image
+  Utils/
+    Bundled.cs                    # Unpacks the ImageMagick library and the manual Sic.exe carries
+    Config.cs                     # Settings the app runs with, loaded from sic.json
+    ConfigSerializer.cs           # sic.json reading, migration, recovery and atomic saving
+    FileHelper.cs                 # Cloud placeholder detection, file enumeration
+    LegacyConfigReader.cs         # Reads Sic.cfg files from SIC! 1.1 and earlier
+    Localization.cs               # _() and the language, over WxKit&#39;s translations
+    PresetMenuBuilder.cs          # The Convert &gt; Presets submenu
+    ReleaseNotes.cs               # An update&#39;s release notes as plain text
+    SingleInstanceGuard.cs        # One GUI per data folder
+    UrlHelper.cs                  # http(s) link validation
+    Enums/
+      DimensionBox.cs             # Which size boxes SIC! filled in itself
+      PresetNameResult.cs         # Outcome of checking a preset name
+      ResizeError.cs              # Outcome of checking resize sizes
+      UpdateCheckInterval.cs      # Background update-check frequency
+    Constants/
+      App.cs                      # App metadata and paths
+      ExitCode.cs                 # CLI exit code constants
+      Logging.cs                  # Log file paths and templates
+tests/Sic.Tests/                  # xUnit tests (dotnet test): conversion, fit to file size, CLI, catalogs</code></pre>
+<h3 id="sic-simple-image-converter-usage">SIC! (Simple Image Converter):
+Usage</h3>
+<h4 id="gui">GUI</h4>
+<p>Launch the app without arguments to open the graphical interface:</p>
+<ol type="1">
+<li>Add images using <strong>File &gt; Add Image</strong>, drag &amp;
+drop, or <strong>Ctrl+V</strong></li>
+<li>Select a target format from the dropdown</li>
+<li>Optionally check <strong>Resize</strong> and enter target
+dimensions</li>
+<li>Click <strong>Convert Selected</strong> or <strong>Convert
+All</strong></li>
+</ol>
+<p>To reuse settings, save them as a preset with <strong>Convert &gt;
+Presets &gt; Add Preset</strong>. Choosing a preset from <strong>Convert
+&gt; Presets</strong> fills in the format and resize controls without
+converting, so you can check them before you convert. <strong>Manage
+Presets</strong> edits and removes them.</p>
+<p>Converted files are saved to
+<code>%APPDATA%\Oire\Sic\Converted\</code> by default (or
+<code>userdata\Converted\</code> in portable mode). Change this in
+<strong>Settings</strong>.</p>
+<h4 id="keyboard-shortcuts">Keyboard Shortcuts</h4>
+<table>
+<thead>
+<tr>
+<th>Shortcut</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ctrl+N</td>
+<td>Add image</td>
+</tr>
+<tr>
+<td>Ctrl+Shift+N</td>
+<td>Add folder</td>
+</tr>
+<tr>
+<td>Ctrl+L</td>
+<td>Add image by link</td>
+</tr>
+<tr>
+<td>Ctrl+V</td>
+<td>Paste (files, screenshots, or URLs)</td>
+</tr>
+<tr>
+<td>Delete</td>
+<td>Remove selected image</td>
+</tr>
+<tr>
+<td>Ctrl+Shift+Delete</td>
+<td>Remove all images</td>
+</tr>
+<tr>
+<td>F5</td>
+<td>Convert selected</td>
+</tr>
+<tr>
+<td>Ctrl+Shift+F5</td>
+<td>Convert all</td>
+</tr>
+<tr>
+<td>Ctrl+Alt+F5</td>
+<td>Create multi-size ICO</td>
+</tr>
+<tr>
+<td>Ctrl+Alt+Shift+F5</td>
+<td>Fit to file size</td>
+</tr>
+<tr>
+<td>Ctrl+,</td>
+<td>Settings</td>
+</tr>
+<tr>
+<td>F1</td>
+<td>Open user manual</td>
+</tr>
+<tr>
+<td>Ctrl+Shift+D</td>
+<td>Donate</td>
+</tr>
+<tr>
+<td>Shift+F1</td>
+<td>About</td>
+</tr>
+<tr>
+<td>Escape</td>
+<td>Close the application</td>
+</tr>
+</tbody>
+</table>
+<h4 id="command-line">Command Line</h4>
+<div class="sourceCode" id="cb14"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb14-1"><span class="ex">sic</span> <span class="at">-i</span> input.png <span class="at">-o</span> output.jpg</span>
+<span id="cb14-2"><span class="ex">sic</span> <span class="at">-i</span> photo.bmp <span class="at">-o</span> photo.webp</span>
+<span id="cb14-3"><span class="ex">sic</span> <span class="at">-i</span> avatar.png <span class="at">-o</span> avatar.ico <span class="at">-r</span> 128x128</span>
+<span id="cb14-4"><span class="ex">sic</span> <span class="at">-i</span> photo.png <span class="at">--preset</span> Blog</span>
+<span id="cb14-5"><span class="ex">sic</span> <span class="at">-i</span> photo.png <span class="at">-p</span> <span class="st">&quot;Product banner&quot;</span> <span class="at">-o</span> banner.jpg</span></code></pre></div>
+<table>
+<colgroup>
+<col style="width: 21%" />
+<col style="width: 18%" />
+<col style="width: 26%" />
+<col style="width: 34%" />
+</colgroup>
+<thead>
+<tr>
+<th>Option</th>
+<th>Short</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--input</code></td>
+<td><code>-i</code></td>
+<td>Yes</td>
+<td>Path to the source image</td>
+</tr>
+<tr>
+<td><code>--output</code></td>
+<td><code>-o</code></td>
+<td>No*</td>
+<td>Path for the converted image (format inferred from extension)</td>
+</tr>
+<tr>
+<td><code>--format</code></td>
+<td><code>-f</code></td>
+<td>No*</td>
+<td>Target format (e.g. jpg, png, webp). Used when <code>--output</code>
+is omitted</td>
+</tr>
+<tr>
+<td><code>--resize</code></td>
+<td><code>-r</code></td>
+<td>No</td>
+<td>Target dimensions as WxH, Wx, xH or W (e.g. <code>128x128</code>,
+<code>128x</code>, <code>x128</code>, <code>128</code>), each from 1 to
+65535</td>
+</tr>
+<tr>
+<td><code>--crop</code></td>
+<td><code>-c</code></td>
+<td>No</td>
+<td>Crop mode: scale to cover, then center-crop to exact dimensions</td>
+</tr>
+<tr>
+<td><code>--preset</code></td>
+<td><code>-p</code></td>
+<td>No*</td>
+<td>Name of a saved preset (case doesn’t matter) whose format and resize
+settings to use</td>
+</tr>
+</tbody>
+</table>
+<p>* At least one of <code>--output</code>, <code>--format</code> or
+<code>--preset</code> must be specified. The format comes from the
+<code>--output</code> extension first, then <code>--format</code>, then
+the preset. <code>--resize</code> replaces the preset’s sizes and mode,
+and <code>--crop</code> alone crops to the preset’s sizes. An unknown
+preset name fails with the list of saved presets on stderr. Sizes go
+from 1 to 65535.</p>
+</main>
+</body>
+</html>

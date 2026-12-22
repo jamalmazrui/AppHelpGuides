@@ -1,0 +1,849 @@
+﻿<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US" xml:lang="en-US">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.15" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Apps by Luke Leiby</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      color: light-dark(#1a1a1a, #fdfdfd);
+      background-color: #fdfdfd;
+      background-color: light-dark(#fdfdfd, #1a1a1a);
+      color-scheme: light dark;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a, a:visited {
+      color: inherit;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid;
+      border-color: #e6e6e6;
+      border-color: light-dark(#e6e6e6, #4c4c4c);
+      color: #606060;
+      color: light-dark(#606060, #b6b6b6);
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid currentColor;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
+    }
+    th {
+      border-top: 1px solid currentColor;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode, :not(pre) > code.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+  </style>
+</head>
+<body>
+<nav id="TOC" role="doc-toc" aria-label="Contents">
+<ul>
+<li><a href="#apps-by-luke-leiby" id="toc-apps-by-luke-leiby">Apps by
+Luke Leiby</a>
+<ul>
+<li><a href="#contents" id="toc-contents">Contents</a></li>
+<li><a href="#hearthstoneaccess-patcher"
+id="toc-hearthstoneaccess-patcher">HearthstoneAccess Patcher</a></li>
+<li><a href="#spotkeys" id="toc-spotkeys">SpotKeys</a></li>
+<li><a href="#time-zone-teller" id="toc-time-zone-teller">Time Zone
+Teller</a></li>
+<li><a href="#what-was-that" id="toc-what-was-that">What Was
+That</a></li>
+</ul></li>
+</ul>
+</nav>
+<main>
+<h1 id="apps-by-luke-leiby">Apps by Luke Leiby</h1>
+<p>This guide holds the help for the smaller programs made by Luke
+Leiby, gathered in December 2026 from each program’s readme in its
+public repository on GitHub, or its maker’s own pages about it. Each
+program is a category of its own, and its first article, About it, links
+to its home page, where its downloads and latest version are.</p>
+<p>These programs are listed in the Blind Apps directory of programs by
+blind makers. A larger program by the same maker has a guide of its own
+in this collection. Pictures in the pages, such as badges and
+screenshots, are left out, and so are parts written only for people who
+build or support the programs.</p>
+<p>The help text belongs to its publisher and is gathered here unchanged
+for accessible reading. This guide’s own arrangement and wording are
+available under <a
+href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA
+4.0</a>.</p>
+<h2 id="contents">Contents</h2>
+<ul>
+<li>HearthstoneAccess Patcher
+<ul>
+<li><a href="#about-hearthstoneaccess-patcher">About HearthstoneAccess
+Patcher</a></li>
+<li><a
+href="#hearthstoneaccess-patcher-developing-the-patcher">HearthstoneAccess
+Patcher: Developing the Patcher</a></li>
+<li><a href="#hearthstoneaccess-patcher-overview">HearthstoneAccess
+Patcher: Overview</a></li>
+</ul></li>
+<li>SpotKeys
+<ul>
+<li><a href="#about-spotkeys">About SpotKeys</a></li>
+<li><a href="#spotkeys-building">SpotKeys: Building</a></li>
+<li><a href="#spotkeys-setup-and-quickstart">SpotKeys: Setup and
+Quickstart</a></li>
+</ul></li>
+<li>Time Zone Teller
+<ul>
+<li><a href="#about-time-zone-teller">About Time Zone Teller</a></li>
+<li><a href="#time-zone-teller-important-note">Time Zone Teller:
+<strong>IMPORTANT NOTE</strong></a></li>
+<li><a href="#time-zone-teller-building">Time Zone Teller:
+Building</a></li>
+<li><a href="#time-zone-teller-setup-and-quickstart">Time Zone Teller:
+Setup and Quickstart</a></li>
+<li><a href="#time-zone-teller-using-the-app">Time Zone Teller: Using
+the App</a></li>
+</ul></li>
+<li>What Was That
+<ul>
+<li><a href="#about-what-was-that">About What Was That</a></li>
+<li><a href="#what-was-that-configuration">What Was That:
+Configuration</a></li>
+<li><a href="#what-was-that-dependencies">What Was That:
+Dependencies</a></li>
+<li><a href="#what-was-that-design-philosophy">What Was That: Design
+Philosophy</a></li>
+<li><a href="#what-was-that-features">What Was That: Features</a></li>
+<li><a href="#what-was-that-hardware-compatibility">What Was That:
+Hardware Compatibility</a></li>
+<li><a href="#what-was-that-how-it-works">What Was That: How It
+Works</a></li>
+<li><a href="#what-was-that-important-notes">What Was That: Important
+Notes</a></li>
+<li><a href="#what-was-that-overview">What Was That: Overview</a></li>
+<li><a href="#what-was-that-technical-details">What Was That: Technical
+Details</a></li>
+<li><a href="#what-was-that-troubleshooting">What Was That:
+Troubleshooting</a></li>
+<li><a href="#what-was-that-usage">What Was That: Usage</a></li>
+</ul></li>
+</ul>
+<h2 id="hearthstoneaccess-patcher">HearthstoneAccess Patcher</h2>
+<h3 id="about-hearthstoneaccess-patcher">About HearthstoneAccess
+Patcher</h3>
+<p>Made by Luke Leiby. <a
+href="https://github.com/leibylucw/hearthstone-access-patcher">Its home
+page</a> has its downloads and the latest version.</p>
+<p>An application that automates patching Hearthstone using the <a
+href="https://www.hearthstoneaccess.com/">HearthstoneAccess Community
+Patch</a></p>
+<p>Last Updated: Wednesday, December 3, 2025</p>
+<h3
+id="hearthstoneaccess-patcher-developing-the-patcher">HearthstoneAccess
+Patcher: Developing the Patcher</h3>
+<h4 id="install-system-dependencies">Install System Dependencies</h4>
+<p>Make sure you have the following dependencies installed and available
+on your system: * <a href="https://git-scm.com/">Git</a>: any recent
+version * <a href="https://cli.github.com/">GitHub CLI</a> (optional):
+any recent version * .NET 10 sdk, either from <a
+href="https://dotnet.microsoft.com/en-us/download">dotnet.microsoft.com</a>
+or install using visual studio.</p>
+<h4 id="clone-the-repo">Clone the Repo</h4>
+<p>With Git:</p>
+<pre class="shell"><code>git clone https://github.com/leibylucw/hearthstone-access-patcher.git
+cd hearthstone-access-patcher</code></pre>
+<p>Or with gh:</p>
+<pre class="shell"><code>gh repo clone leibylucw/hearthstone-access-patcher
+cd hearthstone-access-patcher</code></pre>
+<h4 id="common-development-tasks">Common Development Tasks:</h4>
+<ul>
+<li><p><strong>Running the Program:</strong> To quickly run your program
+during development, type <code>dotnet run</code> in the terminal. This
+command compiles and runs the program in <strong>debug mode</strong>,
+meaning it prioritizes fast compilation times without any optimization.
+It’s useful for testing and debugging but not ideal for final
+performance tests or releases.</p></li>
+<li><p><strong>Building the Program:</strong> If you want to compile the
+program without running it, use <code>dotnet build</code>. By default,
+this also builds in <strong>debug mode</strong>, where the focus is on
+fast feedback and ease of debugging. Optimizations are turned off, so
+the build is quick, but not the most efficient. Use this primarily
+during development when you need to verify that the program compiles
+correctly.</p></li>
+<li><p><strong>Publishing the Program:</strong> For a version of the
+program that’s ready to distribute or deploy, use
+<code>dotnet publish</code>. This builds the program in <strong>release
+mode</strong>, enabling optimizations that improve performance and
+reduce the final file size. The output is typically placed in a folder
+like <code>bin\Release\net8.0-windows\win-x86\publish</code>. The exact
+path might vary based on your runtime and platform, but it will always
+follow a similar structure.</p></li>
+</ul>
+<h3 id="hearthstoneaccess-patcher-overview">HearthstoneAccess Patcher:
+Overview</h3>
+<p>This app (referred to as the patcher) performs the following tasks: *
+Downloads the zipped archive of the HearthstoneAccess Community Patch *
+Unzips the archive * Places the contents in your Hearthstone
+installation directory * Prompts if you want the changelog put on your
+desktop</p>
+<p>There are two general target audiences: those who wish to simply use
+the patcher, and those who wish to develop/build the patcher.</p>
+<h4 id="using-the-patcher">Using the Patcher</h4>
+<p>To use the patcher, download the latest executable from the <a
+href="https://github.com/leibylucw/hearthstone-access-patcher/releases/latest">latest
+release page</a> and run like any other program.</p>
+<h2 id="spotkeys">SpotKeys</h2>
+<h3 id="about-spotkeys">About SpotKeys</h3>
+<p>Made by Luke Leiby. <a
+href="https://github.com/leibylucw/spot-keys">Its home page</a> has its
+downloads and the latest version.</p>
+<p>An app to define global Spotify keyboard shortcuts for screen reader
+users</p>
+<h3 id="spotkeys-building">SpotKeys: Building</h3>
+<p>To build the app, use Pyinstaller:</p>
+<pre class="shell"><code>uv run pyinstaller --noconfirm build.spec</code></pre>
+<p>Add the <code>--clean</code> flag to clear build caches.</p>
+<h3 id="spotkeys-setup-and-quickstart">SpotKeys: Setup and
+Quickstart</h3>
+<h4 id="install-system-dependencies-1">Install System Dependencies</h4>
+<p>Make sure you have the following dependencies installed and available
+on your system: * <a href="https://git-scm.com/">Git</a>: any recent
+version. * <a href="https://cli.github.com/">GH CLI (the GitHub CLI)</a>
+(optional): any recent version. * <a
+href="https://www.python.org/">CPython</a>: version 3.12 or higher. * <a
+href="https://github.com/pypa/pipx">pipx</a>: any recent version. * Use
+the <code>ensurepath</code> subcommand as described in the installation
+documentation so you can run <code>pipx</code> from anywhere.</p>
+<h4 id="clone-the-repo-1">Clone the Repo</h4>
+<p>With Git:</p>
+<pre class="shell"><code>git clone https://github.com/leibylucw/spot-keys.git
+cd spot-keys</code></pre>
+<p>Or with gh:</p>
+<pre class="shell"><code>gh repo clone leibylucw/spot-keys
+cd spot-keys</code></pre>
+<h4 id="install-pre-commit-and-git-hooks">Install pre-commit and Git
+Hooks</h4>
+<p>This repository requires <a
+href="https://pre-commit.com/">pre-commit</a> for managing Git hooks.
+Start by installing it with:</p>
+<pre class="shell"><code>pipx install pre-commit</code></pre>
+<p>Then install the hooks from the root directory of the repository:</p>
+<pre class="shell"><code>pre-commit install</code></pre>
+<h2 id="time-zone-teller">Time Zone Teller</h2>
+<h3 id="about-time-zone-teller">About Time Zone Teller</h3>
+<p>Made by Luke Leiby. <a
+href="https://github.com/leibylucw/time-zone-teller">Its home page</a>
+has its downloads and the latest version.</p>
+<p>An app to announce the current time in multiple time zones for screen
+reader users</p>
+<h3 id="time-zone-teller-important-note">Time Zone Teller:
+<strong>IMPORTANT NOTE</strong></h3>
+<p>This project is intended to help a friend out to hear the current
+time in multiple time zones using a single keyboard shortcut. It was
+developed specifically for them, and is not reflective of best
+practices/conventions I follow.</p>
+<h3 id="time-zone-teller-building">Time Zone Teller: Building</h3>
+<p>You may compile a binary of the app using <a
+href="https://www.pyinstaller.org">pyinstaller</a>. It was installed
+using uv to initialize the project. The project contains a
+<code>main.spec</code> file which defines the build process, so you
+should only need to run the following command:</p>
+<pre class="shell"><code>uv run pyinstaller build.spec</code></pre>
+<p>You should see a resulting executable in
+<code>dist/Time Zone Teller.exe</code>.</p>
+<h3 id="time-zone-teller-setup-and-quickstart">Time Zone Teller: Setup
+and Quickstart</h3>
+<h4 id="install-system-dependencies-2">Install System Dependencies</h4>
+<p>Make sure you have the following dependencies installed and available
+on your system: * <a href="https://git-scm.com/">Git</a>: any recent
+version. * <a href="https://cli.github.com/">GH CLI (the GitHub CLI)</a>
+(optional): any recent version. * <a
+href="https://www.python.org/">CPython</a>: version 3.12 or higher. * <a
+href="https://github.com/pypa/pipx">pipx</a>: any recent version. * Use
+the <code>ensurepath</code> subcommand as described in the installation
+documentation so you can run <code>pipx</code> from anywhere.</p>
+<h4 id="clone-the-repo-2">Clone the Repo</h4>
+<p>With Git:</p>
+<pre class="shell"><code>git clone https://github.com/leibylucw/time-zone-teller.git
+cd time-zone-teller</code></pre>
+<p>Or with gh:</p>
+<pre class="shell"><code>gh repo clone leibylucw/time-zone-teller
+cd time-zone-teller</code></pre>
+<h4 id="install-pre-commit-and-git-hooks-1">Install pre-commit and Git
+Hooks</h4>
+<p>This repository requires <a
+href="https://pre-commit.com/">pre-commit</a> for managing Git hooks.
+Start by installing it with:</p>
+<pre class="shell"><code>pipx install pre-commit</code></pre>
+<p>Then install the hooks from the root directory of the repository:</p>
+<pre class="shell"><code>pre-commit install</code></pre>
+<h3 id="time-zone-teller-using-the-app">Time Zone Teller: Using the
+App</h3>
+<p>Once launching the app, either via an executable or Python, you have
+two commands available to you: 1. <code>alt+ctrl+t</code>: announce the
+current time in your own time zone, as well as America/New_York,
+Europe/London, and Asia/Tehran. 2. <code>alt+ctrl+q</code>: quit the
+app.</p>
+<h2 id="what-was-that">What Was That</h2>
+<h3 id="about-what-was-that">About What Was That</h3>
+<p>Made by Luke Leiby. <a
+href="https://github.com/leibylucw/what_was_that">Its home page</a> has
+its downloads and the latest version.</p>
+<h4 id="completely-made-by-claude"><strong>COMPLETELY MADE BY
+CLAUDE</strong></h4>
+<p>A high-performance Windows application that continuously captures
+audio from both your default output device (what you hear) and input
+device (microphone), mixing them together and saving the last 30 seconds
+when triggered by a hotkey.</p>
+<h3 id="what-was-that-configuration">What Was That: Configuration</h3>
+<p>You can modify this constant in <code>main.rs</code> (line 43):</p>
+<div class="sourceCode" id="cb13"><pre
+class="sourceCode rust"><code class="sourceCode rust"><span id="cb13-1"><span class="kw">const</span> BUFFER_DURATION_SECONDS<span class="op">:</span> <span class="dt">usize</span> <span class="op">=</span> <span class="dv">30</span><span class="op">;</span>  <span class="co">// Buffer length in seconds</span></span></code></pre></div>
+<p>Target sample rate and channel count are now <strong>automatically
+detected</strong> from your hardware and cannot be manually configured.
+The application will always choose the highest quality format
+available.</p>
+<h3 id="what-was-that-dependencies">What Was That: Dependencies</h3>
+<ul>
+<li><code>windows</code>: Windows API bindings for WASAPI</li>
+<li><code>hound</code>: WAV file writing</li>
+<li><code>global_hotkey</code>: Cross-platform hotkey registration</li>
+<li><code>anyhow</code>: Error handling</li>
+<li><code>crossbeam-channel</code>: Lock-free MPSC channels</li>
+<li><code>rubato</code>: High-quality audio resampling</li>
+<li><code>ebur128</code>: EBU R128 loudness normalization (industry
+standard)</li>
+<li><code>chrono</code>: Timestamp formatting</li>
+</ul>
+<h4 id="platform-support">Platform Support</h4>
+<p>Currently <strong>Windows only</strong>. The application uses
+Windows-specific WASAPI APIs for loopback capture.</p>
+<h3 id="what-was-that-design-philosophy">What Was That: Design
+Philosophy</h3>
+<p>This application prioritizes: 1. <strong>Zero audio glitches</strong>
+- Lock-free architecture ensures no blocking in audio threads 2.
+<strong>Maximum quality preservation</strong> - Always chooses highest
+quality format available 3. <strong>Memory efficiency</strong> -
+Pre-allocated buffers with zero hot-path allocations 4. <strong>CPU
+efficiency</strong> - Event-based capture, SIMD hints, optimal buffer
+sizing 5. <strong>Broad compatibility</strong> - Works with any Windows
+audio hardware configuration</p>
+<h3 id="what-was-that-features">What Was That: Features</h3>
+<ul>
+<li><strong>Dual Audio Capture</strong>: Records both output (loopback)
+and input (microphone) simultaneously</li>
+<li><strong>Lock-Free Architecture</strong>: Uses crossbeam channels for
+zero-lock audio processing</li>
+<li><strong>Event-Based WASAPI</strong>: No busy polling - minimal CPU
+usage when idle (&lt;0.01%)</li>
+<li><strong>Dynamic Format Selection</strong>: Automatically chooses
+highest quality format from both devices</li>
+<li><strong>Automatic Resampling</strong>: Handles any sample rate (8kHz
+- 384kHz+) with sinc interpolation</li>
+<li><strong>Comprehensive Channel Support</strong>: Handles 1-8+
+channels with intelligent upmixing/downmixing</li>
+<li><strong>Health Monitoring</strong>: Detects and reports audio thread
+failures</li>
+<li><strong>Rolling Buffer</strong>: Maintains the last 30 seconds in
+memory with zero allocations in hot path</li>
+<li><strong>Hotkey Triggered</strong>: Press <code>Ctrl+Shift+C</code>
+to save mixed audio</li>
+<li><strong>WAV Format</strong>: Saves audio as 32-bit float WAV files
+with normalization</li>
+<li><strong>Automatic Naming</strong>: Files are timestamped and saved
+to your Documents folder</li>
+</ul>
+<h3 id="what-was-that-hardware-compatibility">What Was That: Hardware
+Compatibility</h3>
+<p>Tested and optimized for: - <strong>Sample Rates</strong>: 8kHz,
+16kHz, 22.05kHz, 44.1kHz, 48kHz, 88.2kHz, 96kHz, 176.4kHz, 192kHz,
+384kHz - <strong>Channel Configurations</strong>: Mono (1), Stereo (2),
+2.1 (3), Quad (4), 4.1 (5), 5.1 (6), 6.1 (7), 7.1 (8) - <strong>Bit
+Depths</strong>: 16-bit, 24-bit, 32-bit (converted to 32-bit float
+internally)</p>
+<p>The application handles any combination of formats between output and
+input devices gracefully.</p>
+<h3 id="what-was-that-how-it-works">What Was That: How It Works</h3>
+<h4 id="architecture">Architecture</h4>
+<ol type="1">
+<li><strong>Lock-Free Buffers</strong>: Two independent 30-second
+circular buffers (output + input) using crossbeam channels</li>
+<li><strong>Event-Based Capture Threads</strong>: Two WASAPI threads
+wait on Windows events (not polling)</li>
+<li><strong>Dynamic Format Selection</strong>: Chooses maximum sample
+rate and channel count from both devices</li>
+<li><strong>Automatic Resampling</strong>: Rubato library resamples
+audio to unified target format</li>
+<li><strong>Intelligent Channel Mapping</strong>: Handles mono, stereo,
+and multi-channel conversions automatically</li>
+<li><strong>Health Monitoring</strong>: Atomic flags track thread health
+in real-time</li>
+<li><strong>Main Loop</strong>: Processes incoming audio and handles
+hotkey events</li>
+</ol>
+<h4 id="audio-pipeline">Audio Pipeline</h4>
+<pre><code>Output Device (any rate/channels) → WASAPI Event → Resample to Target → Channel Map → Lock-Free Buffer
+Input Device (any rate/channels)  → WASAPI Event → Resample to Target → Channel Map → Lock-Free Buffer
+                                                                                              ↓
+                                                                                     [Ctrl+Shift+C pressed]
+                                                                                              ↓
+                                                                                 Mix + Normalize → WAV File</code></pre>
+<h4 id="dynamic-format-selection-strategy">Dynamic Format Selection
+Strategy</h4>
+<p>The application chooses the <strong>highest quality</strong> format
+from both devices: - <strong>Sample Rate</strong>: Maximum of output and
+input device rates (preserves frequency range) -
+<strong>Channels</strong>: Maximum of output and input channel counts
+(preserves spatial information)</p>
+<p>Examples: - Output: 48kHz stereo + Input: 44.1kHz mono → Target:
+48kHz stereo - Output: 96kHz 5.1 + Input: 48kHz stereo → Target: 96kHz
+5.1 (upmixes input) - Output: 192kHz stereo + Input: 48kHz stereo →
+Target: 192kHz stereo</p>
+<p>This ensures no audio information is lost, though it may increase
+memory usage and processing.</p>
+<h4 id="key-components">Key Components</h4>
+<ul>
+<li><strong>AudioBufferManager</strong> (<code>main.rs:128-164</code>):
+Lock-free buffer manager
+<ul>
+<li>Uses crossbeam channels instead of mutexes</li>
+<li>Audio threads never block on locks</li>
+<li>Main thread processes incoming data on-demand</li>
+<li>Channel capacity: 300 slots (3 seconds of 10ms chunks)</li>
+</ul></li>
+<li><strong>AudioWriter</strong> (<code>main.rs:167-178</code>):
+Lock-free writer for audio threads
+<ul>
+<li>Send-only interface for capture threads</li>
+<li>Uses atomic counters for statistics</li>
+<li>Zero contention with main thread</li>
+</ul></li>
+<li><strong>WASAPI Event-Based Capture</strong>
+(<code>main.rs:437-665</code>, <code>main.rs:671-895</code>): Optimized
+audio capture
+<ul>
+<li>Uses <code>AUDCLNT_STREAMFLAGS_EVENTCALLBACK</code> flag</li>
+<li>Threads sleep until Windows signals new audio data</li>
+<li>Pre-allocated conversion buffers sized for high sample rates (up to
+192kHz+)</li>
+<li>Automatic resampling with Rubato (sinc interpolation)</li>
+<li>Comprehensive channel mapping for all configurations</li>
+</ul></li>
+<li><strong>HealthMonitor</strong> (<code>main.rs:181-233</code>):
+Thread health tracking
+<ul>
+<li>Atomic booleans track thread status</li>
+<li>Detects capture failures immediately</li>
+<li>Displays warnings if threads fail</li>
+</ul></li>
+<li><strong>Resampler</strong> (<code>main.rs:346-379</code>):
+High-quality sample rate conversion
+<ul>
+<li>Uses sinc interpolation with Blackman-Harris window</li>
+<li>Only created if source rate differs from target</li>
+<li>Processes deinterleaved channels for optimal quality</li>
+<li>Chunk size: 10ms at source rate for efficient buffering</li>
+</ul></li>
+<li><strong>Channel Mapping</strong> (<code>main.rs:381-434</code>):
+Intelligent channel conversion
+<ul>
+<li><strong>Mono → Stereo</strong>: Duplicates channel</li>
+<li><strong>Mono → Multi-channel</strong>: Broadcasts to all
+channels</li>
+<li><strong>Stereo → Mono</strong>: Averages both channels</li>
+<li><strong>Downmixing</strong>: Takes first N channels</li>
+<li><strong>Upmixing</strong>: Copies available channels, pads with
+zeros</li>
+<li>Handles all edge cases (1→8, 8→2, 5.1→stereo, etc.)</li>
+</ul></li>
+<li><strong>SIMD-Optimized Mixing &amp; Normalization</strong>
+(<code>main.rs:238-291</code>): Fast peak detection and intelligent
+normalization
+<ul>
+<li>Processes in 8-sample chunks for AVX vectorization</li>
+<li>Single-pass peak detection</li>
+<li>Intelligent normalization: scales to 85% of max amplitude (0.85
+target)</li>
+<li>Maximum boost capped at 4x to prevent excessive noise
+amplification</li>
+<li>Makes quiet recordings audible while preserving dynamics and
+preventing clipping</li>
+</ul></li>
+</ul>
+<h3 id="what-was-that-important-notes">What Was That: Important
+Notes</h3>
+<h4 id="before-buffer-fills-30-seconds">Before Buffer Fills (&lt; 30
+seconds)</h4>
+<p>If you save audio before 30 seconds have elapsed (e.g., 10 seconds
+after launch), the WAV file will contain: - 20 seconds of silence
+(unwritten buffer space) - 10 seconds of captured audio</p>
+<p>This is due to how the circular buffer reads data chronologically
+from the oldest position.</p>
+<h4 id="audio-format">Audio Format</h4>
+<ul>
+<li><strong>Target Sample Rate</strong>: Dynamically chosen (maximum of
+both devices)</li>
+<li><strong>Target Channels</strong>: Dynamically chosen (maximum of
+both devices)</li>
+<li><strong>Bit Depth</strong>: 32-bit float throughout the
+pipeline</li>
+<li><strong>Buffer Duration</strong>: 30 seconds (configurable via
+<code>BUFFER_DURATION_SECONDS</code>)</li>
+</ul>
+<h3 id="what-was-that-overview">What Was That: Overview</h3>
+<p>This application uses WASAPI event-based capture with lock-free
+buffers to record audio with minimal CPU overhead and zero audio
+glitches. It automatically detects your hardware’s native audio format
+and dynamically chooses optimal resampling and channel mapping
+strategies to preserve maximum audio quality across all
+configurations.</p>
+<h3 id="what-was-that-technical-details">What Was That: Technical
+Details</h3>
+<h4 id="performance-characteristics">Performance Characteristics</h4>
+<p><strong>Memory Usage (scales with format):</strong> - 48kHz stereo:
+~11MB total (two 30-second buffers + conversion buffers) - 96kHz 5.1:
+~67MB total - 192kHz 8-channel: ~180MB total - Pre-allocated conversion
+buffers: Sized per format (200KB - 3MB per thread)</p>
+<p><strong>CPU Usage:</strong> - Idle (no audio): &lt;0.01% (event-based
+waiting) - Active capture (48kHz stereo): ~0.5-1% - Active capture
+(192kHz 5.1): ~2-3% (resampling + channel conversion) - During save:
+Brief spike for mixing/normalization</p>
+<p><strong>Latency:</strong> - Zero mutex contention (lock-free design)
+- Event-based capture (no polling overhead) - Immediate response to
+hotkey press</p>
+<h4 id="lock-free-architecture">Lock-Free Architecture</h4>
+<p>The application uses a sophisticated lock-free design:</p>
+<ol type="1">
+<li><strong>Crossbeam Channels</strong>: Audio threads send data via
+bounded channels (300 message capacity)</li>
+<li><strong>Atomic Counters</strong>: Health monitoring uses atomic
+booleans and counters</li>
+<li><strong>No Mutex Blocking</strong>: Audio threads never wait on
+locks</li>
+<li><strong>Main Thread Processing</strong>: Drains channels on-demand
+using <code>try_recv()</code></li>
+<li><strong>Buffer Swap Technique</strong>: Transfers ownership without
+cloning via <code>std::mem::swap</code></li>
+</ol>
+<p>This eliminates mutex contention and ensures glitch-free audio
+capture.</p>
+<h4 id="resampling-quality">Resampling Quality</h4>
+<p>Uses the Rubato library with sinc interpolation: -
+<strong>Window</strong>: Blackman-Harris 2 (excellent stop-band
+attenuation) - <strong>Sinc Length</strong>: 256 samples (high quality)
+- <strong>Interpolation</strong>: Linear (good performance/quality
+balance) - <strong>Oversampling Factor</strong>: 256 -
+<strong>Anti-Aliasing</strong>: Cutoff at 0.95 of Nyquist frequency -
+<strong>Chunk Size</strong>: 10ms at source rate for optimal
+buffering</p>
+<h4 id="thread-safety">Thread Safety</h4>
+<ul>
+<li>Lock-free channels for all inter-thread communication</li>
+<li>Atomic operations for health monitoring</li>
+<li>No shared mutable state between threads</li>
+<li>Each thread has its own pre-allocated buffers</li>
+<li>Buffer sizes calculated dynamically based on actual audio
+format</li>
+</ul>
+<h4 id="loudness-normalization-strategy">Loudness Normalization
+Strategy</h4>
+<p>The application uses <strong>EBU R128 loudness
+normalization</strong>, the industry-standard approach for broadcast and
+streaming content:</p>
+<ul>
+<li><strong>Algorithm</strong>: EBU R128 integrated loudness measurement
+(LUFS)</li>
+<li><strong>Target Level</strong>: -16 LUFS (standard for podcasts,
+YouTube, Spotify)</li>
+<li><strong>True Peak Limiting</strong>: Maximum -1 dBTP (prevents
+clipping during D/A conversion)</li>
+<li><strong>Gain Limiting</strong>: 0.1x to 10x (prevents extreme
+amplification)</li>
+<li><strong>Behavior</strong>:
+<ul>
+<li>Measures <strong>perceived loudness</strong> (not just peak
+levels)</li>
+<li>Accounts for frequency sensitivity of human hearing (K-weighting
+filter)</li>
+<li>Analyzes entire recording for consistent integrated loudness</li>
+<li>Uses true peak detection (4x oversampling) to prevent intersample
+peaks</li>
+<li>Automatically applies optimal gain to reach target loudness</li>
+<li>Limits gain if it would cause clipping</li>
+</ul></li>
+</ul>
+<p><strong>Benefits over peak normalization</strong>: - Consistent
+perceived loudness across all recordings (not just peak levels) - Quiet
+passages and loud passages maintain natural balance - No surprises:
+recordings from different sources sound equally loud - Professional
+quality matching streaming platform standards - True peak limiting
+prevents clipping that simple peak normalization misses</p>
+<p>This ensures recordings are immediately comfortable to listen to
+without manual volume adjustment, while maintaining broadcast-quality
+standards.</p>
+<h3 id="what-was-that-troubleshooting">What Was That:
+Troubleshooting</h3>
+<ul>
+<li><strong>No audio captured</strong>: Ensure audio is playing through
+your default devices</li>
+<li><strong>Hotkey not working</strong>: Check if another application is
+using <code>Ctrl+Shift+C</code></li>
+<li><strong>“Output/Input capture thread is not active”</strong>: Audio
+device failed to initialize
+<ul>
+<li>Check that default audio devices are properly configured</li>
+<li>Restart the application</li>
+<li>Check Windows audio settings</li>
+</ul></li>
+<li><strong>High memory usage</strong>: This is normal with high sample
+rates (192kHz) and many channels (5.1+)
+<ul>
+<li>At 192kHz 8-channel: ~180MB is expected</li>
+<li>At 48kHz stereo: ~11MB is expected</li>
+<li>Memory usage is pre-allocated and fixed (won’t grow during
+runtime)</li>
+</ul></li>
+<li><strong>High CPU usage</strong>: Should be &lt;1% for typical
+formats, &lt;3% for professional formats
+<ul>
+<li>48kHz stereo: ~0.5-1%</li>
+<li>192kHz 5.1: ~2-3%</li>
+<li>Check startup output to see if resampling is active</li>
+</ul></li>
+<li><strong>Permission errors</strong>: Ensure write access to Documents
+folder</li>
+</ul>
+<h3 id="what-was-that-usage">What Was That: Usage</h3>
+<ol type="1">
+<li><p><strong>Build the application</strong>:</p>
+<div class="sourceCode" id="cb15"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb15-1"><span class="ex">cargo</span> build <span class="at">--release</span></span></code></pre></div></li>
+<li><p><strong>Run the application</strong>:</p>
+<div class="sourceCode" id="cb16"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb16-1"><span class="ex">cargo</span> run <span class="at">--release</span></span></code></pre></div></li>
+<li><p><strong>Capture audio</strong>:</p>
+<ul>
+<li>The app starts capturing immediately</li>
+<li>Displays detected audio device formats at startup</li>
+<li>Press <code>Ctrl+Shift+C</code> when you want to save the last 30
+seconds</li>
+<li>Files are saved to:
+<code>%USERPROFILE%\Documents\what_was_that_&lt;timestamp&gt;.wav</code></li>
+</ul></li>
+</ol>
+</main>
+</body>
+</html>

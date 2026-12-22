@@ -1,0 +1,1139 @@
+﻿<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US" xml:lang="en-US">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.15" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>GHManage help</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      color: light-dark(#1a1a1a, #fdfdfd);
+      background-color: #fdfdfd;
+      background-color: light-dark(#fdfdfd, #1a1a1a);
+      color-scheme: light dark;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a, a:visited {
+      color: inherit;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid;
+      border-color: #e6e6e6;
+      border-color: light-dark(#e6e6e6, #4c4c4c);
+      color: #606060;
+      color: light-dark(#606060, #b6b6b6);
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid currentColor;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
+    }
+    th {
+      border-top: 1px solid currentColor;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode, :not(pre) > code.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+  </style>
+</head>
+<body>
+<nav id="TOC" role="doc-toc" aria-label="Contents">
+<ul>
+<li><a href="#ghmanage-help" id="toc-ghmanage-help">GHManage help</a>
+<ul>
+<li><a href="#contents" id="toc-contents">Contents</a></li>
+<li><a href="#ghmanage" id="toc-ghmanage">GHManage</a></li>
+</ul></li>
+</ul>
+</nav>
+<main>
+<h1 id="ghmanage-help">GHManage help</h1>
+<p>This guide holds the help for GHManage, made by Kelly Ford, gathered
+in December 2026 from its readme in its public repository on GitHub. <a
+href="https://github.com/kellylford/GHManage">Its home page</a> has its
+downloads and the latest version.</p>
+<p>GHManage is listed in the Blind Apps directory of programs by blind
+makers. Pictures in its pages, such as badges and screenshots, are left
+out, and so are parts written only for people who build or support the
+program.</p>
+<p>The help text belongs to its publisher and is gathered here unchanged
+for accessible reading. This guide’s own arrangement and wording are
+available under <a
+href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA
+4.0</a>.</p>
+<h2 id="contents">Contents</h2>
+<ul>
+<li>GHManage
+<ul>
+<li><a href="#about-ghmanage">About GHManage</a></li>
+<li><a href="#building">Building</a></li>
+<li><a href="#features">Features</a></li>
+<li><a href="#install">Install</a></li>
+<li><a href="#keybindings">Keybindings</a></li>
+</ul></li>
+</ul>
+<h2 id="ghmanage">GHManage</h2>
+<h3 id="about-ghmanage">About GHManage</h3>
+<p>Made by Kelly Ford. <a
+href="https://github.com/kellylford/GHManage">Its home page</a> has its
+downloads and the latest version.</p>
+<p>A <strong>wxPython GUI</strong> for viewing and managing GitHub
+issues, pull requests, and git metadata.</p>
+<p>Built with <a href="https://www.wxpython.org/">wxPython</a> and the
+<a href="https://cli.github.com/">GitHub CLI (<code>gh</code>)</a>.</p>
+<p>**The full user guide is at <a
+href="https://theideaplace.github.io/GHManage/**">theideaplace.github.io</a>,
+and Help ▸ User Guide (<code>F1</code>) opens it from the app. This
+README is a summary.</p>
+<h3 id="building">Building</h3>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><span class="ex">build.bat</span></span></code></pre></div>
+<p>Builds the app folder into <code>dist\ghmanage\</code>. Add
+<code>clean</code> to wipe artifacts first.</p>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><span class="ex">build.bat</span> installer</span></code></pre></div>
+<p>Also packs the Velopack installer and update feed into
+<code>installer\Releases\</code>. That step needs <code>vpk</code>, a
+.NET global tool: <code>dotnet tool install -g vpk</code>.</p>
+<p>The build is <code>--onedir</code>, not <code>--onefile</code>, and
+that is not optional — see <a
+href="https://github.com/kellylford/GHManage/blob/main/docs/INSTALLER.md">docs/INSTALLER.md</a>
+for why, along with the update flow, how to test an upgrade locally, and
+the code-signing setup.</p>
+<p>Tests run with <code>python -m pytest</code> (install it with
+<code>pip install pytest</code>). They fake the <code>gh</code> CLI, so
+they need no network and no sign-in. A weekly Coverage workflow measures
+how much of the app they run and flags any file whose coverage drops;
+COPILOT.md, “Test coverage”, says how it works.</p>
+<p><code>assets\</code> holds the icon stamped into the app, the Start
+menu shortcut, and Setup.exe, plus the two scripts that generate it and
+the exe’s version resource. <code>make_icon.py</code> only needs
+re-running if the artwork changes.</p>
+<h3 id="features">Features</h3>
+<ul>
+<li><strong>Repo chooser</strong> — list shows your GitHub repositories;
+arrow through and press Enter to load. Above them sit <strong>★
+Favorites</strong>, <strong>Activity</strong>, <strong>Starred
+Repositories</strong>, <strong>Watched Repositories</strong>,
+<strong>Notifications</strong>, <strong>My Work</strong> and your saved
+searches, the counted ones with how many they hold, e.g. “Notifications
+(12 unread)”</li>
+<li><strong>Notifications</strong> — your GitHub inbox: why you were
+told, what it is, mark read, mark done, unsubscribe; Enter opens an
+issue or PR right here, and Backspace comes back</li>
+<li><strong>Remove, archive or delete</strong> — <code>Delete</code>
+(File → Remove from List) only takes a repository off GHManage’s list.
+File → Archive or Unarchive Repository makes it read-only on GitHub, or
+undoes that. File → Delete Repository from GitHub deletes it for good,
+after you type its name to confirm. Both need admin rights, and deleting
+needs one extra gh permission, added once with
+<code>gh auth refresh -h github.com -s delete_repo</code>.</li>
+<li><strong>Search GitHub</strong> — Ctrl+Shift+F searches issues and
+PRs, or repositories, across all of GitHub with GitHub’s own qualifiers
+(<code>is:open label:bug author:@me …</code>); save a search and it sits
+in the repo list, one Enter away</li>
+<li><strong>My Work</strong> — open issues and PRs that need you,
+everywhere: review requests, assigned, your own, mentions</li>
+<li><strong>Open any GitHub address</strong> — paste a link to an issue,
+PR, commit, release, workflow run or branch into Ctrl+Shift+O and it
+opens in its own view with that item selected</li>
+<li><strong>New issue</strong> — Ctrl+N, a title and a Markdown
+description</li>
+<li><strong>Pull requests</strong> — checks (K), review (V), draft/ready
+(D), merge, request reviewers, update branch</li>
+<li><strong>Copy</strong> — the link, a Markdown link, the title, the
+number/SHA/tag, or the details, for anything</li>
+<li><strong>Watch settings and account switching</strong> —
+Participating, All Activity or Ignore for a repository; switch between
+the github.com accounts gh is signed in to</li>
+<li><strong>Activity</strong> — your GitHub feed: what happens in the
+repositories you star or watch and what the people you follow do, newest
+first, across every repository</li>
+<li><strong>People</strong> — People I Follow and My Followers, anyone’s
+profile with View User (Ctrl+U), and from a person their repositories
+(Enter), followers (O), who they follow (W), stars (S) and recent
+activity (A), as deep as you like, with Backspace back each step; follow
+and unfollow with Insert and Delete. A repository’s Stargazers, Watchers
+and Forks are on the Actions menu</li>
+<li><strong>Issues &amp; PRs view</strong> — issues and PRs in one list,
+like an email inbox</li>
+<li><strong>Git views</strong> — browse branches, commits, tags,
+releases, workflows (run them on a branch), and workflow runs (drill
+into a run’s artifacts and download them)</li>
+<li><strong>GitHub Pages</strong> — if a repo publishes a site, see
+every publish and whether it worked, then browse the pages it serves and
+open any of them in your browser</li>
+<li><strong>Release download counts</strong> — the Releases view shows
+how many times each release was downloaded, with a repo total in the
+status bar; press Enter on a release for a per-file breakdown</li>
+<li><strong>Labels view</strong> — browse the repo’s labels, press Enter
+on one to list the issues and PRs carrying it, and create or delete
+labels with Ctrl+I / Ctrl+D (or Insert / Delete)</li>
+<li><strong>Branch-specific commits</strong> — press Enter on a branch
+to see its commits, or press Ctrl+B in Commits view to pick a
+branch</li>
+<li><strong>Details panel</strong> — full body, metadata, comments, file
+changes, and release notes shown below the list</li>
+<li><strong>Comment navigation</strong> — press Alt+N/Alt+P in the
+details box to jump between comments</li>
+<li><strong>View More</strong> — press Ctrl++ to load more items (100 at
+a time)</li>
+<li><strong>View menu</strong> with:
+<ul>
+<li><strong>View Mode</strong> — switch between Issues &amp; PRs,
+Branches, Commits, Tags, Releases, Workflows, Workflow Runs, Labels,
+GitHub Pages, Notifications, Activity, Starred Repositories and Watched
+Repositories</li>
+<li><strong>Quick / Full list mode</strong> — Quick shows compact rows;
+Full includes field names (e.g. “208, PR, OPEN, Title: …”) for screen
+readers</li>
+<li><strong>Sort order</strong> — by number, title, created date,
+updated date, or comments</li>
+<li><strong>Columns…</strong> — choose which columns each list shows,
+the order they’re read in, and whether their names are spoken;
+remembered between sessions</li>
+<li><strong>State filter</strong> — open, closed, or all (issues/PRs
+view)</li>
+<li><strong>Show filter</strong> — issues only, PRs only, or both
+(issues/PRs view)</li>
+</ul></li>
+<li><strong>Actions menu</strong> — one home for everything that acts on
+what the list is showing: close, reopen, comment, new issue, copy, watch
+settings, create and delete labels, delete a workflow run, run a
+workflow, download an artifact, mark notifications read or done, open in
+browser. Each item names what it would act on in the current view and is
+greyed out where it does not apply, so the menu answers “what can I do
+here?” without trial and error</li>
+</ul>
+<h4 id="prerequisites">Prerequisites</h4>
+<ul>
+<li>Python 3.9+</li>
+<li>The <code>gh</code> CLI installed and authenticated
+(<code>gh auth login</code>)</li>
+<li>wxPython</li>
+</ul>
+<h3 id="install">Install</h3>
+<h4 id="windows">Windows</h4>
+<p>Download <strong>GHManage-win-Setup.exe</strong> from the <a
+href="https://github.com/TheIdeaPlace/GHManage/releases">latest
+release</a> and run it. It installs per-user, with no administrator
+prompt, and keeps itself up to date: new versions download in the
+background and install the next time you start GHManage. Help ▸ Check
+for Updates checks on demand.</p>
+<p><strong>GHManage-win-Portable.zip</strong> is also published for
+anyone who would rather not install. It does not update itself.</p>
+<p>Releases are code-signed. See <a
+href="https://github.com/kellylford/GHManage/blob/main/docs/INSTALLER.md">docs/INSTALLER.md</a>
+for how.</p>
+<h4 id="macos">macOS</h4>
+<p>Apple Silicon (M1 or later), macOS 11 Big Sur or newer.</p>
+<p>Download <strong>GHManage-osx.dmg</strong> from the <a
+href="https://github.com/TheIdeaPlace/GHManage/releases">latest
+release</a>, open it, and drag GHManage to Applications.
+<strong>GHManage-osx-Portable.zip</strong> contains the same app if you
+prefer to unzip it yourself.</p>
+<p>Both update themselves — a macOS app bundle carries its own updater,
+so it keeps working wherever you put it. New versions download in the
+background and install the next time you start GHManage; Help ▸ Check
+for Updates checks on demand.</p>
+<p>Install and sign in to the GitHub CLI first:</p>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb3-1"><span class="ex">brew</span> install gh</span></code></pre></div>
+<p>then <code>gh auth login</code>. GHManage looks for <code>gh</code>
+in the usual Homebrew and MacPorts locations, because an app launched
+from Finder does not inherit the PATH from your shell profile. If you
+keep it somewhere else, set <code>GHMANAGE_GH_PATH</code> to its full
+path.</p>
+<p>There is no Intel build. wxPython and Velopack both publish
+per-architecture wheels with no universal2 build, so an Intel release
+would be a separate build rather than a fat binary.</p>
+<h4 id="from-source">From source</h4>
+<div class="sourceCode" id="cb4"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb4-1"><span class="ex">pip</span> install <span class="at">-r</span> requirements.txt</span></code></pre></div>
+<p>Or install as a package:</p>
+<div class="sourceCode" id="cb5"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb5-1"><span class="ex">pip</span> install .</span></code></pre></div>
+<h4 id="run">Run</h4>
+<div class="sourceCode" id="cb6"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb6-1"><span class="ex">python</span> ghviewer.py</span></code></pre></div>
+<p>Or for a specific repository (skips the repo chooser):</p>
+<div class="sourceCode" id="cb7"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb7-1"><span class="ex">python</span> ghviewer.py <span class="at">--repo</span> owner/repo-name</span></code></pre></div>
+<h3 id="keybindings">Keybindings</h3>
+<h4 id="global">Global</h4>
+<table>
+<colgroup>
+<col style="width: 38%" />
+<col style="width: 61%" />
+</colgroup>
+<thead>
+<tr>
+<th>Key</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>R</code> or <code>Ctrl+R</code></td>
+<td>Refresh the list (resets to first page)</td>
+</tr>
+<tr>
+<td><code>Ctrl++</code></td>
+<td>View More — load the next page of items</td>
+</tr>
+<tr>
+<td><code>Ctrl+O</code></td>
+<td>Open the selected item on GitHub in your browser</td>
+</tr>
+<tr>
+<td><code>Ctrl+Shift+O</code></td>
+<td>Open a repository, or an issue, PR, commit, release, run or branch,
+by its address</td>
+</tr>
+<tr>
+<td><code>Ctrl+Shift+C</code> / <code>Ctrl+Shift+L</code></td>
+<td>Copy the selected item’s link / a Markdown link to it</td>
+</tr>
+<tr>
+<td><code>Ctrl+Shift+T</code> / <code>Ctrl+Shift+I</code> /
+<code>Ctrl+Shift+D</code></td>
+<td>Copy its title / number, SHA or name / details</td>
+</tr>
+<tr>
+<td><code>Ctrl+N</code></td>
+<td>New issue — in the open repository, or the one selected in the repo
+list or the current list</td>
+</tr>
+<tr>
+<td><code>Ctrl+Shift+S</code></td>
+<td>Search the repository in front of you</td>
+</tr>
+<tr>
+<td><code>Ctrl+Shift+F</code></td>
+<td>Search GitHub; <code>Ctrl+S</code> in the results saves the
+search</td>
+</tr>
+<tr>
+<td><code>Ctrl+Shift+U</code></td>
+<td>Watch settings for the repository</td>
+</tr>
+<tr>
+<td><code>Ctrl+Shift+K</code></td>
+<td>Switch GitHub account</td>
+</tr>
+<tr>
+<td><code>Ctrl+U</code></td>
+<td>View User — anyone’s profile, starting with the people the selected
+item names</td>
+</tr>
+<tr>
+<td><code>Ctrl+G</code></td>
+<td>Go to a specific issue/PR by number (issues view only)</td>
+</tr>
+<tr>
+<td><code>Ctrl+B</code></td>
+<td>Select a branch for the Commits view (commits view only)</td>
+</tr>
+<tr>
+<td><code>Ctrl+I</code></td>
+<td>Create — a new label (Labels view)</td>
+</tr>
+<tr>
+<td><code>Ctrl+D</code></td>
+<td>Delete — the selected label or workflow run; mark a notification
+done</td>
+</tr>
+<tr>
+<td><code>Ctrl+1</code> … <code>Ctrl+0</code></td>
+<td>Switch view — see below</td>
+</tr>
+<tr>
+<td><code>Alt+N</code></td>
+<td>Jump to the next comment in the details box</td>
+</tr>
+<tr>
+<td><code>Alt+P</code></td>
+<td>Jump to the previous comment in the details box</td>
+</tr>
+<tr>
+<td><code>Tab</code></td>
+<td>Move focus between the repo list, item list, and details panel</td>
+</tr>
+<tr>
+<td><code>F6</code> / <code>Shift+F6</code></td>
+<td>Move focus to the next / previous pane: repo list, item list,
+details panel, status bar</td>
+</tr>
+<tr>
+<td><code>F1</code></td>
+<td>Open the user guide in your browser</td>
+</tr>
+<tr>
+<td><code>Ctrl+Q</code></td>
+<td>Quit</td>
+</tr>
+</tbody>
+</table>
+<h4 id="in-the-status-bar">In the status bar</h4>
+<p><code>F6</code> stops on the status bar as well as the three panes.
+The bar is split into items — the latest message, the keys that work in
+the current view, the filter when one is set, the list mode, and a found
+update — and <code>Left</code> / <code>Right</code> move from one to the
+next, wrapping at either end. Items with nothing to say are not on the
+bar. Press <code>Enter</code> or <code>Space</code> on the update item
+to install the update and restart.</p>
+<h4 id="switching-views">Switching views</h4>
+<p>Once a repository is loaded, <code>Ctrl+&lt;number&gt;</code> jumps
+straight to a view — the numbers follow the order of the View ▸ View
+Mode menu, so you can read them off the menu. They work from anywhere in
+the window (repo list, item list, or details panel).</p>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>View</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Ctrl+1</code></td>
+<td>Issues &amp; PRs</td>
+</tr>
+<tr>
+<td><code>Ctrl+2</code></td>
+<td>Branches</td>
+</tr>
+<tr>
+<td><code>Ctrl+3</code></td>
+<td>Commits</td>
+</tr>
+<tr>
+<td><code>Ctrl+4</code></td>
+<td>Tags</td>
+</tr>
+<tr>
+<td><code>Ctrl+5</code></td>
+<td>Releases</td>
+</tr>
+<tr>
+<td><code>Ctrl+6</code></td>
+<td>Workflows</td>
+</tr>
+<tr>
+<td><code>Ctrl+7</code></td>
+<td>Workflow Runs</td>
+</tr>
+<tr>
+<td><code>Ctrl+8</code></td>
+<td>Labels</td>
+</tr>
+<tr>
+<td><code>Ctrl+9</code></td>
+<td>★ Favorites</td>
+</tr>
+<tr>
+<td><code>Ctrl+0</code></td>
+<td>GitHub Pages</td>
+</tr>
+<tr>
+<td><code>Ctrl+Shift+N</code></td>
+<td>Notifications</td>
+</tr>
+<tr>
+<td><code>Ctrl+Shift+M</code></td>
+<td>My Work</td>
+</tr>
+<tr>
+<td><code>Ctrl+Shift+A</code></td>
+<td>Activity</td>
+</tr>
+</tbody>
+</table>
+<p>Every view except Favorites, Activity, Starred and Watched
+Repositories, Shared With Me, an organization’s repositories,
+Notifications, My Work and search results needs a repository, so with
+none selected the status bar says “Select a repository first” and the
+view is left alone. Those don’t change the repository you are in, so
+<code>Ctrl+1</code> takes you back to it.</p>
+<h4 id="starred-and-watched-repositories">Starred and watched
+repositories</h4>
+<p>The repository list starts with ten entries that aren’t single
+repositories: <strong>★ Favorites</strong>, <strong>Activity</strong>,
+<strong>Starred Repositories</strong>, <strong>Watched
+Repositories</strong>, <strong>Notifications</strong>, <strong>My
+Work</strong>, <strong>My Organizations</strong> (Enter on an
+organization lists its repositories), <strong>Gists</strong> (your
+gists, each file’s text in the details panel), <strong>People I
+Follow</strong> and <strong>My Followers</strong>. After them come
+<strong>Shared With Me</strong> (other people’s repositories you
+collaborate on, when there are any), your saved searches, any
+repositories you opened by address, then your own repositories. Starred
+and Watched are also on View ▸ View Mode.</p>
+<ul>
+<li><strong>Starred Repositories</strong> — the repositories you have
+starred, most recently starred first.</li>
+<li><strong>Watched Repositories</strong> — the repositories you are
+watching. GitHub watches your own repositories for you, so they are in
+this list as well.</li>
+</ul>
+<p>Each row reads repository, description, language, stars and when it
+was last pushed; an archived repository or a fork says so at the start
+of its description. The details panel adds forks and open issues.</p>
+<table>
+<colgroup>
+<col style="width: 38%" />
+<col style="width: 61%" />
+</colgroup>
+<thead>
+<tr>
+<th>Key</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Enter</code></td>
+<td>Open the repository here in GHManage; <code>Backspace</code> from
+its issues comes back to the same row</td>
+</tr>
+<tr>
+<td><code>Ctrl+O</code></td>
+<td>Open the repository on GitHub</td>
+</tr>
+<tr>
+<td><code>F</code></td>
+<td>Favorite the repository</td>
+</tr>
+<tr>
+<td><code>Ctrl++</code></td>
+<td>Load 100 more</td>
+</tr>
+</tbody>
+</table>
+<h4 id="in-the-notifications-view">In the Notifications view</h4>
+<table>
+<colgroup>
+<col style="width: 38%" />
+<col style="width: 61%" />
+</colgroup>
+<thead>
+<tr>
+<th>Key</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Enter</code> (or double-click)</td>
+<td>Open an issue or PR here in GHManage (<code>Backspace</code> comes
+back); anything else on GitHub. Marks it read</td>
+</tr>
+<tr>
+<td><code>M</code></td>
+<td>Mark read</td>
+</tr>
+<tr>
+<td><code>Delete</code> or <code>Ctrl+D</code></td>
+<td>Mark done</td>
+</tr>
+<tr>
+<td><code>U</code></td>
+<td>Unsubscribe from the thread</td>
+</tr>
+<tr>
+<td><code>I</code></td>
+<td>Include read notifications, or not</td>
+</tr>
+<tr>
+<td><code>G</code> or <code>Ctrl+Shift+G</code></td>
+<td>Open its repository here</td>
+</tr>
+<tr>
+<td><code>Ctrl++</code></td>
+<td>Load more</td>
+</tr>
+</tbody>
+</table>
+<p>Choose <strong>Notifications</strong> in the repository list, press
+<code>Ctrl+Shift+N</code>, or use View ▸ View Mode ▸ Notifications. Each
+row reads why GitHub told you, what it is, its title, the repository,
+when it changed, and whether it is read. <strong>Actions ▸ Mark All as
+Read</strong> asks first.</p>
+<h4 id="in-the-activity-view">In the Activity view</h4>
+<table>
+<colgroup>
+<col style="width: 38%" />
+<col style="width: 61%" />
+</colgroup>
+<thead>
+<tr>
+<th>Key</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Enter</code> (or double-click)</td>
+<td>Open what the event is about here in GHManage (an issue, pull
+request, release or commit), with <code>Backspace</code> back to the
+event; anything else on GitHub</td>
+</tr>
+<tr>
+<td><code>G</code> or <code>Ctrl+Shift+G</code></td>
+<td>Open the event’s repository here in GHManage; <code>Backspace</code>
+there brings you back to the same event</td>
+</tr>
+<tr>
+<td><code>F</code></td>
+<td>Favorite what the event is about: its issue, pull request, release
+or discussion</td>
+</tr>
+<tr>
+<td><code>Ctrl++</code></td>
+<td>Load older events</td>
+</tr>
+</tbody>
+</table>
+<p>Choose <strong>Activity</strong> at the top of the repository list,
+press <code>Ctrl+Shift+A</code>, or use View ▸ View Mode ▸ Activity. The
+repository you were in stays selected, so <code>Ctrl+1</code> takes you
+straight back to it. It is the feed github.com shows on your dashboard:
+pushes, pull requests, issues, comments, reviews, releases, stars and
+forks in the repositories you star or watch, and by the people you
+follow. Each row reads who, what, which repository, what it was about,
+and when (in your local time), for example “alice, merged pull request
+#42, nvaccess/nvda, Fix the braille cursor, 2026-10-05 14:32”. The
+details panel gives the whole event as one sentence, then the comment,
+review or description text when there is one.</p>
+<p>GitHub keeps only the latest 300 events from the last 90 days. The
+first 100 are loaded, <code>Ctrl++</code> loads the next 100 and puts
+you on the first of them, and the status bar says when there are no
+more. The quick filter (<code>Ctrl+F</code>) works here like in every
+other view.</p>
+<p><code>F</code> favorites the issue, pull request, release or
+discussion an event is about, the same favorite you would make from that
+item’s own view. Events about a push, a branch or the repository as a
+whole have nothing of their own to keep, and the status bar says so.
+<code>G</code> and Actions ▸ Go to Event’s Repository work from the
+details panel as well as the list.</p>
+<h4 id="in-the-issuepr-list-only">In the issue/PR list only</h4>
+<table>
+<colgroup>
+<col style="width: 38%" />
+<col style="width: 61%" />
+</colgroup>
+<thead>
+<tr>
+<th>Key</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Enter</code> (or double-click)</td>
+<td>Open the selected item on GitHub in your browser</td>
+</tr>
+<tr>
+<td><code>C</code></td>
+<td>Close the selected issue/PR</td>
+</tr>
+<tr>
+<td><code>O</code></td>
+<td>Reopen the selected issue/PR</td>
+</tr>
+<tr>
+<td><code>M</code> or <code>Ctrl+M</code></td>
+<td>Add a comment to the selected item</td>
+</tr>
+<tr>
+<td><code>N</code> or <code>Ctrl+N</code></td>
+<td>New issue</td>
+</tr>
+<tr>
+<td><code>K</code></td>
+<td>Checks on the selected pull request</td>
+</tr>
+<tr>
+<td><code>V</code></td>
+<td>Review it: approve, request changes, comment</td>
+</tr>
+<tr>
+<td><code>D</code></td>
+<td>Draft ⇄ ready for review</td>
+</tr>
+<tr>
+<td><code>Backspace</code></td>
+<td>Return to the labels list (only when the list is restricted to a
+label)</td>
+</tr>
+</tbody>
+</table>
+<h4 id="in-the-branches-view">In the branches view</h4>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Enter</code></td>
+<td>Switch to Commits view for the selected branch</td>
+</tr>
+</tbody>
+</table>
+<h4 id="in-the-commits-view">In the commits view</h4>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Backspace</code></td>
+<td>Return to the branches list</td>
+</tr>
+</tbody>
+</table>
+<h4 id="in-the-releases-view">In the releases view</h4>
+<table>
+<colgroup>
+<col style="width: 38%" />
+<col style="width: 61%" />
+</colgroup>
+<thead>
+<tr>
+<th>Key</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Enter</code></td>
+<td>Drill into the selected release’s assets and their download
+counts</td>
+</tr>
+</tbody>
+</table>
+<p>The <strong>downloads</strong> column totals every file attached to a
+release, and the status bar totals every release currently loaded —
+press <code>Ctrl++</code> to load more and the total grows with them.
+The details panel breaks a release down file by file, most-downloaded
+first.</p>
+<p>From a release’s <strong>Assets</strong> list, <code>Enter</code>
+downloads the selected file in your browser and <code>Backspace</code>
+returns to the releases.</p>
+<p>A download count is a <strong>lifetime running total</strong> kept by
+GitHub. It is not broken down by date, and no API offers that — to see
+downloads over time you have to record the numbers and compare them
+later. Counts include automated traffic, so a sharp spike on one release
+is worth reading with suspicion.</p>
+<h4 id="in-the-workflows-view">In the workflows view</h4>
+<table>
+<colgroup>
+<col style="width: 38%" />
+<col style="width: 61%" />
+</colgroup>
+<thead>
+<tr>
+<th>Key</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Enter</code> (or right-click → Run on branch…)</td>
+<td>Run the selected workflow on a branch you pick</td>
+</tr>
+</tbody>
+</table>
+<p>Manual runs only work when the workflow declares an
+<code>on: workflow_dispatch</code> trigger; if it doesn’t, the app tells
+you so instead of triggering anything. After a run starts, switch to
+<strong>Workflow Runs</strong> and refresh to watch it.</p>
+<h4 id="in-the-workflow-runs-view">In the workflow runs view</h4>
+<table>
+<colgroup>
+<col style="width: 38%" />
+<col style="width: 61%" />
+</colgroup>
+<thead>
+<tr>
+<th>Key</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Enter</code></td>
+<td>Drill into the selected run’s artifacts (shown in the same
+list)</td>
+</tr>
+<tr>
+<td><code>Ctrl+D</code> or <code>Delete</code></td>
+<td>Delete the selected run (asks first)</td>
+</tr>
+<tr>
+<td><code>J</code></td>
+<td>List the run’s jobs and steps; <code>Enter</code> on a job reads its
+log, opening at the first error</td>
+</tr>
+<tr>
+<td><code>L</code></td>
+<td>Show what failed: GitHub’s errors and the end of each failed step’s
+log</td>
+</tr>
+<tr>
+<td><code>E</code></td>
+<td>Rerun: all jobs, or only the failed ones</td>
+</tr>
+<tr>
+<td><code>X</code></td>
+<td>Cancel a queued or running run</td>
+</tr>
+</tbody>
+</table>
+<p>From a run’s <strong>Artifacts</strong> list, press
+<code>Enter</code> (or right-click → Download…) on an artifact to
+download it into a folder you choose, and <code>Backspace</code> to
+return to the runs list. Expired artifacts can’t be downloaded and are
+marked as such.</p>
+<h4 id="in-the-labels-view">In the labels view</h4>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Enter</code></td>
+<td>List the issues and PRs carrying the selected label</td>
+</tr>
+<tr>
+<td><code>Ctrl+I</code> or <code>Insert</code></td>
+<td>Create a label</td>
+</tr>
+<tr>
+<td><code>Ctrl+D</code> or <code>Delete</code></td>
+<td>Delete the selected label (asks first)</td>
+</tr>
+</tbody>
+</table>
+<p>These keys work from the labels list <em>and</em> from the details
+panel below it, so you can read what a label is and act on it without
+moving focus back. Right-click offers the same three actions, and so
+does the <strong>Actions</strong> menu — where the Delete entry names
+the label it would delete.</p>
+<p><code>Enter</code> reloads the <strong>Issues &amp; PRs</strong> view
+restricted to that label, so the state filter, columns, sorting, and
+every issue action still work there — the window title and status bar
+name the label, and <code>Backspace</code> returns to the labels list.
+The restriction is applied by <code>gh</code>, not by the quick filter,
+so it finds items that were never on the current page.
+<code>Ctrl+1</code> clears it and shows everything again.</p>
+<p>A new label needs a name; the description and colour are optional,
+and GitHub picks a colour when the field is left blank. <strong>Deleting
+a label strips it from every issue and pull request that carries it, and
+GitHub offers no undo</strong>, so the app confirms first.</p>
+<p>On a fork, labels come from the same upstream repo the issues do.</p>
+<h4 id="in-the-github-pages-view">In the GitHub Pages view</h4>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Enter</code></td>
+<td>Browse the pages the site serves</td>
+</tr>
+<tr>
+<td><code>S</code></td>
+<td>Open the site itself in your browser</td>
+</tr>
+</tbody>
+</table>
+<p><code>Ctrl+0</code> shows the publish history of a repository’s Pages
+site — one row per publish, with whether it succeeded, the commit it
+came from, who pushed it, and how long it took. The status bar carries
+the site’s address, its state, and the branch and folder it publishes
+from; the details panel adds the rest of the configuration, including
+any custom domain.</p>
+<p>If the repository has no site, the app says so plainly rather than
+showing you an empty list.</p>
+<p>From there, <code>Enter</code> opens the site’s <strong>Published
+Pages</strong> — every file the site serves, each with the address it is
+served at. <code>Enter</code> on one reads it in the details panel,
+<code>Ctrl+O</code> opens it on the web, <code>S</code> opens the site’s
+home page, and <code>Backspace</code> returns to the publish history.
+The <strong>Actions</strong> menu carries Open Published Site too,
+enabled once a site is found. <code>F</code> favorites a page like
+anything else, so a page you check often is one keystroke away from any
+repository.</p>
+<p>Two things are worth knowing about that list, and the details panel
+says so on the pages it applies to:</p>
+<ul>
+<li><strong>Jekyll sites serve Markdown as HTML.</strong> A file stored
+as <code>guide/setup.md</code> is served at
+<code>guide/setup.html</code>. The listed address is the one that works.
+A site with a <code>.nojekyll</code> file skips this and is served
+exactly as committed.</li>
+<li><strong>A site built by Actions is listed from its source, not its
+output.</strong> GitHub publishes those through a workflow, and the
+workflow decides what actually ships — possibly a subset of these files,
+possibly something it generated that is not in the repository at all.
+For sites GitHub builds itself, the list is what is served.</li>
+</ul>
+<p>The publish history has the same split. Sites GitHub builds report a
+full build log with durations and error messages; sites built by Actions
+have no build log at all, so their history is read from their
+deployments instead, which record a state but not a duration.</p>
+<h4 id="actions-menu">Actions menu</h4>
+<p>Everything that acts on what the list is showing lives in one menu,
+whichever view it belongs to: open in browser, close/reopen/comment on
+an issue, create and delete labels, delete a workflow run, run a
+workflow, download an artifact, open a published Pages site, pick or
+compare branches.</p>
+<p>Items are re-labelled and enabled for the current view, so
+<strong>Delete</strong> reads “Delete Label…” in the Labels view and
+“Delete Workflow Run…” in Workflow Runs, and is greyed out where nothing
+can be deleted. <code>Ctrl+D</code> follows the same rule; so does the
+bare <code>Delete</code> key, which additionally works from the details
+panel.</p>
+<h4 id="view-menu-view-mode">View menu → View Mode</h4>
+<p>Switch between <strong>Issues &amp; PRs</strong>,
+<strong>Branches</strong>, <strong>Commits</strong>,
+<strong>Tags</strong>, <strong>Releases</strong> (with download counts),
+<strong>Workflows</strong> (the workflow definitions, which you can run
+on a branch), <strong>Workflow Runs</strong> (recent run history),
+<strong>Labels</strong>, <strong>GitHub Pages</strong> (a published site
+and the pages it serves), <strong>Notifications</strong> (your GitHub
+inbox) and <strong>Activity</strong> (your GitHub feed, across all
+repositories). Each view has its own set of columns and detail
+formatting.</p>
+</main>
+</body>
+</html>

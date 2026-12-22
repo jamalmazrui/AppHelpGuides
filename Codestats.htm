@@ -1,0 +1,1291 @@
+﻿<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US" xml:lang="en-US">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.15" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Codestats help</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      color: light-dark(#1a1a1a, #fdfdfd);
+      background-color: #fdfdfd;
+      background-color: light-dark(#fdfdfd, #1a1a1a);
+      color-scheme: light dark;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a, a:visited {
+      color: inherit;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid;
+      border-color: #e6e6e6;
+      border-color: light-dark(#e6e6e6, #4c4c4c);
+      color: #606060;
+      color: light-dark(#606060, #b6b6b6);
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid currentColor;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
+    }
+    th {
+      border-top: 1px solid currentColor;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode, :not(pre) > code.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+  </style>
+</head>
+<body>
+<nav id="TOC" role="doc-toc" aria-label="Contents">
+<ul>
+<li><a href="#codestats-help" id="toc-codestats-help">Codestats help</a>
+<ul>
+<li><a href="#contents" id="toc-contents">Contents</a></li>
+<li><a href="#codestats" id="toc-codestats">Codestats</a></li>
+</ul></li>
+</ul>
+</nav>
+<main>
+<h1 id="codestats-help">Codestats help</h1>
+<p>This guide holds the help for Codestats, made by Quin Gillespie,
+gathered in December 2026 from its readme in its public repository on
+GitHub. <a href="https://github.com/trypsynth/codestats">Its home
+page</a> has its downloads and the latest version.</p>
+<p>Codestats is listed in the Blind Apps directory of programs by blind
+makers. Pictures in its pages, such as badges and screenshots, are left
+out, and so are parts written only for people who build or support the
+program.</p>
+<p>The help text belongs to its publisher and is gathered here unchanged
+for accessible reading. This guide’s own arrangement and wording are
+available under <a
+href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA
+4.0</a>.</p>
+<h2 id="contents">Contents</h2>
+<ul>
+<li>Codestats
+<ul>
+<li><a href="#about-codestats">About Codestats</a></li>
+<li><a href="#accuracy">Accuracy</a></li>
+<li><a href="#benchmarks">Benchmarks</a></li>
+<li><a href="#command-line-options">Command-line options</a></li>
+<li><a href="#configuration">Configuration</a></li>
+<li><a href="#features">Features</a></li>
+<li><a href="#generated-files">Generated files</a></li>
+<li><a href="#install">Install</a></li>
+<li><a href="#linguist-attributes">Linguist attributes</a></li>
+<li><a href="#output-formats">Output formats</a></li>
+<li><a href="#quick-start">Quick start</a></li>
+<li><a href="#skipped-files">Skipped files</a></li>
+<li><a href="#subcommands">Subcommands</a></li>
+<li><a href="#technical-notes">Technical notes</a></li>
+<li><a href="#vendored-code">Vendored code</a></li>
+</ul></li>
+</ul>
+<h2 id="codestats">Codestats</h2>
+<h3 id="about-codestats">About Codestats</h3>
+<p>Made by Quin Gillespie. <a
+href="https://github.com/trypsynth/codestats">Its home page</a> has its
+downloads and the latest version.</p>
+<p>The fastest and most accurate code counter around. Think that’s
+wrong? Open an issue with <a href="#benchmarks">numbers</a> or <a
+href="#accuracy">a miscounted file</a> and I’ll change this line.</p>
+<p>codestats counts the code, comment, blank, and shebang lines in a
+codebase by language, and reports them as text, JSON, CSV, TSV,
+Markdown, or HTML. Use it for audits, comparisons, scripts, or to see
+how much code is in a directory.</p>
+<h3 id="accuracy">Accuracy</h3>
+<p>Every change is checked in CI against <a
+href="https://github.com/loc-conformance/linejudge">LineJudge</a>, a
+collection of tricky files: comment markers in strings, raw strings,
+heredocs, languages embedded in other languages, and more. LineJudge
+checks codestats against the counting rules declared in <a
+href="https://github.com/trypsynth/codestats/blob/master/.linejudge"><code>.linejudge</code></a>.</p>
+<p>Each tool is judged against its own declared rules, so a failure
+means that the tool breaks its own rules. Results with LineJudge 0.4.0,
+using each tool’s default rules:</p>
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th style="text-align: right;">Cases that agree, out of 107</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>codestats 1.1.2</td>
+<td style="text-align: right;"><strong>107</strong></td>
+</tr>
+<tr>
+<td>mezura 3.5.0</td>
+<td style="text-align: right;"><strong>107</strong></td>
+</tr>
+<tr>
+<td>scc 4.1.0</td>
+<td style="text-align: right;">77</td>
+</tr>
+<tr>
+<td>cloc 2.10</td>
+<td style="text-align: right;">53</td>
+</tr>
+<tr>
+<td>tokei 15.0.0</td>
+<td style="text-align: right;">50</td>
+</tr>
+</tbody>
+</table>
+<p>codestats’ answers are recorded in <a
+href="https://github.com/trypsynth/codestats/blob/master/.linejudge/recorded/codestats.toml"><code>.linejudge/recorded/codestats.toml</code></a>,
+and CI fails if any of them changes.</p>
+<p>To run LineJudge locally:</p>
+<ol type="1">
+<li>Install LineJudge.</li>
+<li>Run <code>cargo build --release</code>.</li>
+<li>Run <code>linejudge check --counter codestats</code>.</li>
+</ol>
+<h3 id="benchmarks">Benchmarks</h3>
+<p>All times are for files already in the file cache, on an AMD Ryzen 7
+PRO 5850U (8 cores, 16 threads) with 32 GB of RAM. They use the x86-64
+Linux glibc binary that CI built at commit <code>d3c937a</code>, which
+is the same build a release ships.</p>
+<h4 id="equal-work">Equal work</h4>
+<p>In these tables, every tool counts the same files. <a
+href="https://github.com/loc-conformance/linebench">linebench</a> pins
+each repository’s commit, turns off each tool’s filters, and checks that
+each tool’s file and line counts are within 1% of the repository’s.</p>
+<p>Median time:</p>
+<table>
+<colgroup>
+<col style="width: 11%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+</colgroup>
+<thead>
+<tr>
+<th>Repository</th>
+<th style="text-align: right;">Files</th>
+<th style="text-align: right;">Lines</th>
+<th style="text-align: right;">codestats</th>
+<th style="text-align: right;">mezura</th>
+<th style="text-align: right;">scc</th>
+<th style="text-align: right;">tokei</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/python/cpython">cpython</a></td>
+<td style="text-align: right;">3,554</td>
+<td style="text-align: right;">2.2M</td>
+<td style="text-align: right;"><strong>15 ms</strong></td>
+<td style="text-align: right;">21 ms</td>
+<td style="text-align: right;">51 ms</td>
+<td style="text-align: right;">106 ms</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openjdk/jdk">jdk</a></td>
+<td style="text-align: right;">61,420</td>
+<td style="text-align: right;">13M</td>
+<td style="text-align: right;"><strong>109 ms</strong></td>
+<td style="text-align: right;">125 ms</td>
+<td style="text-align: right;">305 ms</td>
+<td style="text-align: right;">767 ms</td>
+</tr>
+<tr>
+<td><a href="https://github.com/torvalds/linux">linux</a></td>
+<td style="text-align: right;">63,738</td>
+<td style="text-align: right;">36M</td>
+<td style="text-align: right;"><strong>169 ms</strong></td>
+<td style="text-align: right;">188 ms</td>
+<td style="text-align: right;">574 ms</td>
+<td style="text-align: right;">995 ms</td>
+</tr>
+</tbody>
+</table>
+<p>Median peak memory:</p>
+<table>
+<colgroup>
+<col style="width: 15%" />
+<col style="width: 21%" />
+<col style="width: 21%" />
+<col style="width: 21%" />
+<col style="width: 21%" />
+</colgroup>
+<thead>
+<tr>
+<th>Repository</th>
+<th style="text-align: right;">codestats</th>
+<th style="text-align: right;">mezura</th>
+<th style="text-align: right;">scc</th>
+<th style="text-align: right;">tokei</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/python/cpython">cpython</a></td>
+<td style="text-align: right;"><strong>13 MB</strong></td>
+<td style="text-align: right;">16 MB</td>
+<td style="text-align: right;">47 MB</td>
+<td style="text-align: right;">18 MB</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openjdk/jdk">jdk</a></td>
+<td style="text-align: right;"><strong>19 MB</strong></td>
+<td style="text-align: right;">26 MB</td>
+<td style="text-align: right;">94 MB</td>
+<td style="text-align: right;">56 MB</td>
+</tr>
+<tr>
+<td><a href="https://github.com/torvalds/linux">linux</a></td>
+<td style="text-align: right;"><strong>87 MB</strong></td>
+<td style="text-align: right;">140 MB</td>
+<td style="text-align: right;">347 MB</td>
+<td style="text-align: right;">251 MB</td>
+</tr>
+</tbody>
+</table>
+<p>To reproduce these tables, run the following command with linebench
+0.4.1, after running
+<code>linebench fetch --counters all --corpus all</code>:</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb1-1"><span class="ex">linebench</span> run cpython,linux,jdk <span class="at">--counters</span> scc,tokei,mezura,codestats@dev <span class="at">--given</span> codestats@dev=path/to/cs <span class="at">--definition</span> codestats@dev=.linebench/codestats.toml <span class="at">--add</span> .linebench</span></code></pre></div>
+<p>Each tool ran 30 times, half of them in reverse order. These tables
+measure codestats, mezura 3.5.0, scc 4.1.0, and tokei 15.0.0, the
+versions linebench 0.4.1 fetches.</p>
+<h4 id="default-settings">Default settings</h4>
+<p>In these tables, every tool runs with no flags, which is how most
+people use it. The tools don’t count the same files, so compare these
+times with care. For example, mezura counts 40,234 files in rust, where
+codestats counts 44,338. The file and line counts in the table are from
+codestats.</p>
+<p>Median time:</p>
+<table>
+<colgroup>
+<col style="width: 9%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+</colgroup>
+<thead>
+<tr>
+<th>Repository</th>
+<th style="text-align: right;">Files</th>
+<th style="text-align: right;">Lines</th>
+<th style="text-align: right;">codestats</th>
+<th style="text-align: right;">mezura</th>
+<th style="text-align: right;">tokei</th>
+<th style="text-align: right;">scc</th>
+<th style="text-align: right;">gocloc</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/BurntSushi/ripgrep">ripgrep</a></td>
+<td style="text-align: right;">156</td>
+<td style="text-align: right;">65K</td>
+<td style="text-align: right;"><strong>3.7 ms</strong></td>
+<td style="text-align: right;">6.9 ms</td>
+<td style="text-align: right;">10 ms</td>
+<td style="text-align: right;">13 ms</td>
+<td style="text-align: right;">41 ms</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cli/cli">cli</a></td>
+<td style="text-align: right;">1,102</td>
+<td style="text-align: right;">312K</td>
+<td style="text-align: right;"><strong>7.1 ms</strong></td>
+<td style="text-align: right;">9.1 ms</td>
+<td style="text-align: right;">23 ms</td>
+<td style="text-align: right;">20 ms</td>
+<td style="text-align: right;">113 ms</td>
+</tr>
+<tr>
+<td><a href="https://github.com/nvaccess/nvda">nvda</a></td>
+<td style="text-align: right;">1,088</td>
+<td style="text-align: right;">298K</td>
+<td style="text-align: right;"><strong>7.4 ms</strong></td>
+<td style="text-align: right;">9.1 ms</td>
+<td style="text-align: right;">49 ms</td>
+<td style="text-align: right;">22 ms</td>
+<td style="text-align: right;">136 ms</td>
+</tr>
+<tr>
+<td><a href="https://github.com/wxWidgets/wxWidgets">wxWidgets</a></td>
+<td style="text-align: right;">4,141</td>
+<td style="text-align: right;">1.7M</td>
+<td style="text-align: right;"><strong>24 ms</strong></td>
+<td style="text-align: right;">25 ms</td>
+<td style="text-align: right;">147 ms</td>
+<td style="text-align: right;">105 ms</td>
+<td style="text-align: right;">448 ms</td>
+</tr>
+<tr>
+<td><a href="https://github.com/python/cpython">cpython</a></td>
+<td style="text-align: right;">4,828</td>
+<td style="text-align: right;">2.5M</td>
+<td style="text-align: right;"><strong>22 ms</strong></td>
+<td style="text-align: right;">26 ms</td>
+<td style="text-align: right;">139 ms</td>
+<td style="text-align: right;">81 ms</td>
+<td style="text-align: right;">663 ms</td>
+</tr>
+<tr>
+<td><a
+href="https://github.com/kubernetes/kubernetes">kubernetes</a></td>
+<td style="text-align: right;">22,681</td>
+<td style="text-align: right;">5.2M</td>
+<td style="text-align: right;"><strong>59 ms</strong></td>
+<td style="text-align: right;">61 ms</td>
+<td style="text-align: right;">355 ms</td>
+<td style="text-align: right;">217 ms</td>
+<td style="text-align: right;">2.00 s</td>
+</tr>
+<tr>
+<td><a href="https://github.com/rust-lang/rust">rust</a></td>
+<td style="text-align: right;">44,338</td>
+<td style="text-align: right;">5.1M</td>
+<td style="text-align: right;"><strong>90 ms</strong></td>
+<td style="text-align: right;">110 ms</td>
+<td style="text-align: right;">460 ms</td>
+<td style="text-align: right;">227 ms</td>
+<td style="text-align: right;">2.41 s</td>
+</tr>
+<tr>
+<td><a href="https://github.com/torvalds/linux">linux</a></td>
+<td style="text-align: right;">92,882</td>
+<td style="text-align: right;">44M</td>
+<td style="text-align: right;"><strong>239 ms</strong></td>
+<td style="text-align: right;">257 ms</td>
+<td style="text-align: right;">1.45 s</td>
+<td style="text-align: right;">952 ms</td>
+<td style="text-align: right;">11.0 s</td>
+</tr>
+</tbody>
+</table>
+<p>Median peak memory:</p>
+<table>
+<colgroup>
+<col style="width: 13%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+</colgroup>
+<thead>
+<tr>
+<th>Repository</th>
+<th style="text-align: right;">codestats</th>
+<th style="text-align: right;">mezura</th>
+<th style="text-align: right;">tokei</th>
+<th style="text-align: right;">scc</th>
+<th style="text-align: right;">gocloc</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/BurntSushi/ripgrep">ripgrep</a></td>
+<td style="text-align: right;"><strong>7.0 MB</strong></td>
+<td style="text-align: right;">7.8 MB</td>
+<td style="text-align: right;">7.6 MB</td>
+<td style="text-align: right;">27 MB</td>
+<td style="text-align: right;">29 MB</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cli/cli">cli</a></td>
+<td style="text-align: right;">7.9 MB</td>
+<td style="text-align: right;">8.7 MB</td>
+<td style="text-align: right;"><strong>7.9 MB</strong></td>
+<td style="text-align: right;">32 MB</td>
+<td style="text-align: right;">36 MB</td>
+</tr>
+<tr>
+<td><a href="https://github.com/nvaccess/nvda">nvda</a></td>
+<td style="text-align: right;">9.2 MB</td>
+<td style="text-align: right;"><strong>9.2 MB</strong></td>
+<td style="text-align: right;">33 MB</td>
+<td style="text-align: right;">39 MB</td>
+<td style="text-align: right;">38 MB</td>
+</tr>
+<tr>
+<td><a href="https://github.com/wxWidgets/wxWidgets">wxWidgets</a></td>
+<td style="text-align: right;">19 MB</td>
+<td style="text-align: right;"><strong>19 MB</strong></td>
+<td style="text-align: right;">127 MB</td>
+<td style="text-align: right;">75 MB</td>
+<td style="text-align: right;">40 MB</td>
+</tr>
+<tr>
+<td><a href="https://github.com/python/cpython">cpython</a></td>
+<td style="text-align: right;"><strong>16 MB</strong></td>
+<td style="text-align: right;">20 MB</td>
+<td style="text-align: right;">23 MB</td>
+<td style="text-align: right;">66 MB</td>
+<td style="text-align: right;">46 MB</td>
+</tr>
+<tr>
+<td><a
+href="https://github.com/kubernetes/kubernetes">kubernetes</a></td>
+<td style="text-align: right;"><strong>18 MB</strong></td>
+<td style="text-align: right;">21 MB</td>
+<td style="text-align: right;">67 MB</td>
+<td style="text-align: right;">98 MB</td>
+<td style="text-align: right;">53 MB</td>
+</tr>
+<tr>
+<td><a href="https://github.com/rust-lang/rust">rust</a></td>
+<td style="text-align: right;"><strong>30 MB</strong></td>
+<td style="text-align: right;">45 MB</td>
+<td style="text-align: right;">90 MB</td>
+<td style="text-align: right;">129 MB</td>
+<td style="text-align: right;">67 MB</td>
+</tr>
+<tr>
+<td><a href="https://github.com/torvalds/linux">linux</a></td>
+<td style="text-align: right;"><strong>91 MB</strong></td>
+<td style="text-align: right;">189 MB</td>
+<td style="text-align: right;">268 MB</td>
+<td style="text-align: right;">379 MB</td>
+<td style="text-align: right;">110 MB</td>
+</tr>
+</tbody>
+</table>
+<p>Each tool ran 20 times, or 10 times for rust and linux, in rounds of
+two runs per tool. The tools’ order flips each round, with a pause
+between rounds, so a processor that slows down as it heats up doesn’t
+favor one tool.</p>
+<p>To reproduce these tables, run
+<code>CS=path/to/cs scripts/bench.sh</code>, which pins each
+repository’s commit. It uses hyperfine 2.0.0 and these tools: mezura
+3.5.0, tokei 15.0.0, scc 4.1.0, and gocloc 0.7.0.</p>
+<h4 id="windows">Windows</h4>
+<p>These times are from a different machine than the tables above, so
+don’t compare the two. It has an AMD Ryzen 9 5950X (16 cores, 32
+threads) and 128 GB of RAM, and runs Windows 11 with Microsoft Defender
+real-time protection on. They use the x86-64 Windows binary that CI
+built at commit <code>d3c937a</code>, compared with mezura 3.5.0. Each
+time is a median of 10 to 40 runs for files already in the file cache,
+and includes about 14 ms to start a process.</p>
+<table>
+<colgroup>
+<col style="width: 13%" />
+<col style="width: 18%" />
+<col style="width: 18%" />
+<col style="width: 13%" />
+<col style="width: 18%" />
+<col style="width: 18%" />
+</colgroup>
+<thead>
+<tr>
+<th>Repository</th>
+<th style="text-align: right;">Files</th>
+<th style="text-align: right;">Lines</th>
+<th>Settings</th>
+<th style="text-align: right;">codestats</th>
+<th style="text-align: right;">mezura</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/python/cpython">cpython</a></td>
+<td style="text-align: right;">3,626</td>
+<td style="text-align: right;">2.3M</td>
+<td>Equal work</td>
+<td style="text-align: right;"><strong>48 ms</strong></td>
+<td style="text-align: right;">59 ms</td>
+</tr>
+<tr>
+<td><a
+href="https://github.com/kubernetes/kubernetes">kubernetes</a></td>
+<td style="text-align: right;">18,399</td>
+<td style="text-align: right;">5.6M</td>
+<td>Equal work</td>
+<td style="text-align: right;"><strong>182 ms</strong></td>
+<td style="text-align: right;">191 ms</td>
+</tr>
+<tr>
+<td><a href="https://github.com/BurntSushi/ripgrep">ripgrep</a></td>
+<td style="text-align: right;">156</td>
+<td style="text-align: right;">65K</td>
+<td>Default</td>
+<td style="text-align: right;"><strong>21 ms</strong></td>
+<td style="text-align: right;">35 ms</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cli/cli">cli</a></td>
+<td style="text-align: right;">1,102</td>
+<td style="text-align: right;">312K</td>
+<td>Default</td>
+<td style="text-align: right;"><strong>38 ms</strong></td>
+<td style="text-align: right;">50 ms</td>
+</tr>
+<tr>
+<td><a href="https://github.com/python/cpython">cpython</a></td>
+<td style="text-align: right;">4,828</td>
+<td style="text-align: right;">2.5M</td>
+<td>Default</td>
+<td style="text-align: right;">68 ms</td>
+<td style="text-align: right;"><strong>67 ms</strong></td>
+</tr>
+<tr>
+<td><a
+href="https://github.com/kubernetes/kubernetes">kubernetes</a></td>
+<td style="text-align: right;">22,685</td>
+<td style="text-align: right;">5.2M</td>
+<td>Default</td>
+<td style="text-align: right;">266 ms</td>
+<td style="text-align: right;"><strong>246 ms</strong></td>
+</tr>
+</tbody>
+</table>
+<p>At default settings, the tools don’t count the same files. For
+example, mezura counts 17,108 files in kubernetes, where codestats
+counts 22,685, a third more. The file and line counts in the table are
+from codestats.</p>
+<p>To reproduce this table, run
+<code>powershell -ExecutionPolicy Bypass -File scripts/bench-windows.ps1</code>.</p>
+<h3 id="command-line-options">Command-line options</h3>
+<p>Usage: <code>cs [OPTIONS] [PATH]...</code></p>
+<p>If you don’t give a path, codestats counts the current directory. If
+the path is <code>-</code>, it reads the paths to count from standard
+input.</p>
+<ul>
+<li><code>-q, --quiet</code>: show only the totals.</li>
+<li><code>-v, --verbose</code>: also show the counts for each file.</li>
+<li><code>--no-gitignore</code>: ignore <code>.gitignore</code>
+files.</li>
+<li><code>--no-gitattributes</code>: ignore the linguist attributes in
+<code>.gitattributes</code> files. See <a
+href="#linguist-attributes">Linguist attributes</a>.</li>
+<li><code>--include-generated</code>: count generated files. See <a
+href="#generated-files">Generated files</a>.</li>
+<li><code>--include-vendored</code>: count vendored code. See <a
+href="#vendored-code">Vendored code</a>.</li>
+<li><code>--show-skipped</code>: instead of the counts, report the files
+that codestats leaves out as generated, vendored, or documentation, and
+how many lines each reason leaves out. With <code>-v</code>, it lists
+every file. It writes text or JSON. See <a href="#skipped-files">Skipped
+files</a>.</li>
+<li><code>--git</code>: count only the files that git tracks, including
+in submodules. <code>.gitignore</code> doesn’t apply to tracked
+files.</li>
+<li><code>--max-depth &lt;N&gt;</code>: descend at most N directory
+levels.</li>
+<li><code>--min-lines &lt;N&gt;</code>: hide languages with fewer than N
+lines.</li>
+<li><code>-H, --hidden</code>: include hidden files and directories. The
+<code>.git</code> directory is always skipped.</li>
+<li><code>--symlinks</code>: follow symbolic links. A link to one of its
+own parent directories is skipped and reported as an error.</li>
+<li><code>-e, --exclude &lt;PATTERN&gt;</code>: exclude files and
+directories that match a glob pattern. Repeatable.</li>
+<li><code>-L, --lang &lt;LANGUAGE&gt;</code>: count only this language.
+Repeatable, or comma-separated. Can’t be combined with
+<code>--exclude-lang</code>.</li>
+<li><code>--exclude-lang &lt;LANGUAGE&gt;</code>: don’t count this
+language. Repeatable, or comma-separated. Can’t be combined with
+<code>--lang</code>.</li>
+<li><code>--ext &lt;EXT&gt;</code>: count only files with this
+extension, such as <code>rs</code> or <code>py</code>. Repeatable, or
+comma-separated.</li>
+<li><code>-n, --number-style &lt;plain|comma|underscore|space&gt;</code>:
+how to format numbers. Default: <code>plain</code>.</li>
+<li><code>-u, --size-units &lt;binary|decimal&gt;</code>: the units for
+sizes. Default: <code>binary</code>.</li>
+<li><code>-p, --precision &lt;0-6&gt;</code>: decimal places in
+percentages. Default: <code>1</code>.</li>
+<li><code>-s, --sort-by &lt;lines|code|comments|blanks|files|size|name&gt;</code>:
+how to sort languages and files. Default: <code>lines</code>.</li>
+<li><code>-d, --sort-direction &lt;asc|desc&gt;</code>: the sort
+direction. Default: <code>desc</code>.</li>
+<li><code>-t, --top-languages &lt;N&gt;</code>: show only the N largest
+languages. N must be at least 1; to show only the totals, use
+<code>--quiet</code>.</li>
+<li><code>-D, --by-dir</code>: show counts by directory instead of by
+language.</li>
+<li><code>-o, --output &lt;human|json|json-compact|csv|tsv|markdown|html&gt;</code>:
+the output format. Default: <code>human</code>.</li>
+<li><code>--indent &lt;tab|1-8&gt;</code>: the indentation of
+human-readable output, as a tab or a number of spaces. Default:
+<code>tab</code>.</li>
+<li><code>--fail-on-error</code>: exit with an error if any file
+couldn’t be read.</li>
+<li><code>-c, --config &lt;PATH&gt;</code>: use this configuration
+file.</li>
+<li><code>--no-config</code>: don’t read any configuration file.</li>
+<li><code>-h, --help</code>: show help.</li>
+<li><code>-V, --version</code>: show the version.</li>
+</ul>
+<h4 id="exit-status">Exit status</h4>
+<ul>
+<li><code>0</code>: success.</li>
+<li><code>1</code>: an error, including a file that couldn’t be read
+when you pass <code>--fail-on-error</code>.</li>
+<li><code>2</code>: invalid arguments.</li>
+</ul>
+<h3 id="configuration">Configuration</h3>
+<p>codestats can read settings from a TOML file. Options on the command
+line override the file. An unknown key in the file is an error, so typos
+don’t go unnoticed.</p>
+<p>codestats uses the first of these files that exists:</p>
+<ol type="1">
+<li>The file you pass with <code>--config &lt;path&gt;</code>. It’s an
+error if this file doesn’t exist.</li>
+<li><code>./.codestats.toml</code></li>
+<li><code>./codestats.toml</code></li>
+<li><code>~/.config/codestats/config.toml</code></li>
+<li><code>~/.codestats.toml</code></li>
+</ol>
+<p>To ignore all of these files, for example in a benchmark or a script
+that has to behave the same on every machine, pass
+<code>--no-config</code>.</p>
+<h4 id="example-configuration">Example configuration</h4>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode toml"><code class="sourceCode toml"><span id="cb2-1"><span class="dt">paths</span> <span class="op">=</span> <span class="op">[</span><span class="st">&quot;src&quot;</span><span class="op">,</span> <span class="st">&quot;tests&quot;</span><span class="op">]</span>  <span class="co"># Relative to this file.</span></span>
+<span id="cb2-2"></span>
+<span id="cb2-3"><span class="kw">[analysis]</span></span>
+<span id="cb2-4"><span class="dt">verbosity</span> <span class="op">=</span> <span class="st">&quot;verbose&quot;</span></span>
+<span id="cb2-5"><span class="dt">respect_gitignore</span> <span class="op">=</span> <span class="cn">true</span></span>
+<span id="cb2-6"><span class="dt">respect_gitattributes</span> <span class="op">=</span> <span class="cn">true</span>  <span class="co"># Use the linguist attributes in .gitattributes files.</span></span>
+<span id="cb2-7"><span class="dt">git_tracked_only</span> <span class="op">=</span> <span class="cn">false</span>  <span class="co"># true counts only the files git tracks.</span></span>
+<span id="cb2-8"><span class="dt">include_hidden</span> <span class="op">=</span> <span class="cn">true</span></span>
+<span id="cb2-9"><span class="dt">follow_symlinks</span> <span class="op">=</span> <span class="cn">false</span></span>
+<span id="cb2-10"><span class="dt">include_generated</span> <span class="op">=</span> <span class="cn">false</span></span>
+<span id="cb2-11"><span class="dt">include_vendored</span> <span class="op">=</span> <span class="cn">false</span></span>
+<span id="cb2-12"><span class="dt">max_depth</span> <span class="op">=</span> <span class="dv">5</span></span>
+<span id="cb2-13"><span class="dt">exclude_patterns</span> <span class="op">=</span> <span class="op">[</span><span class="st">&quot;languages.json5&quot;</span><span class="op">,</span> <span class="st">&quot;*.tmp&quot;</span><span class="op">,</span> <span class="st">&quot;node_modules/*&quot;</span><span class="op">]</span>  <span class="co"># File names or glob patterns.</span></span>
+<span id="cb2-14"><span class="dt">include_languages</span> <span class="op">=</span> <span class="op">[</span><span class="st">&quot;rust&quot;</span><span class="op">,</span> <span class="st">&quot;python&quot;</span><span class="op">]</span>  <span class="co"># Count only these languages.</span></span>
+<span id="cb2-15"><span class="co"># exclude_languages = [&quot;markdown&quot;, &quot;toml&quot;]  # Or skip these. You can&#39;t set both.</span></span>
+<span id="cb2-16"><span class="dt">include_extensions</span> <span class="op">=</span> <span class="op">[</span><span class="st">&quot;rs&quot;</span><span class="op">,</span> <span class="st">&quot;py&quot;</span><span class="op">]</span>  <span class="co"># Count only these extensions.</span></span>
+<span id="cb2-17"><span class="dt">fail_on_error</span> <span class="op">=</span> <span class="cn">false</span></span>
+<span id="cb2-18"></span>
+<span id="cb2-19"><span class="kw">[display]</span></span>
+<span id="cb2-20"><span class="dt">number_style</span> <span class="op">=</span> <span class="st">&quot;comma&quot;</span></span>
+<span id="cb2-21"><span class="dt">size_units</span> <span class="op">=</span> <span class="st">&quot;decimal&quot;</span></span>
+<span id="cb2-22"><span class="dt">precision</span> <span class="op">=</span> <span class="dv">4</span></span>
+<span id="cb2-23"><span class="dt">sort_by</span> <span class="op">=</span> <span class="st">&quot;files&quot;</span></span>
+<span id="cb2-24"><span class="dt">sort_direction</span> <span class="op">=</span> <span class="st">&quot;desc&quot;</span></span>
+<span id="cb2-25"><span class="dt">output</span> <span class="op">=</span> <span class="st">&quot;human&quot;</span></span>
+<span id="cb2-26"><span class="dt">top_languages</span> <span class="op">=</span> <span class="dv">10</span></span>
+<span id="cb2-27"><span class="dt">min_lines</span> <span class="op">=</span> <span class="dv">100</span></span>
+<span id="cb2-28"><span class="dt">by_dir</span> <span class="op">=</span> <span class="cn">false</span></span>
+<span id="cb2-29"><span class="dt">indent</span> <span class="op">=</span> <span class="st">&quot;tab&quot;</span></span></code></pre></div>
+<h3 id="features">Features</h3>
+<ul>
+<li>Counts files, lines, and bytes by language.</li>
+<li>Counts code embedded in other files by that code’s own language
+rules, including:
+<ul>
+<li>Scripts and styles in HTML, Vue, Svelte, Astro, and HTML
+templates.</li>
+<li>The HTML around <code>&lt;?php ... ?&gt;</code> blocks in PHP
+files.</li>
+<li>Code blocks in Markdown, AsciiDoc, Org, and reStructuredText.</li>
+<li>The code in literate Haskell, Agda, and Idris programs, whose prose
+counts as comments.</li>
+<li>The code cells in Jupyter notebooks, in the notebook’s kernel
+language or the language a cell magic such as <code>%%bash</code> names.
+Markdown cells count as comments, and outputs aren’t counted.</li>
+</ul></li>
+<li>Respects <code>.gitignore</code> and <code>.ignore</code>
+files.</li>
+<li>Skips generated files, such as lockfiles, minified scripts and
+styles, translations, IDE project files, and files marked
+<code>DO NOT EDIT</code>.</li>
+<li>Skips vendored code, such as Go’s <code>vendor</code> directory and
+<code>third_party</code>, as GitHub does.</li>
+<li>Reads the linguist attributes in <code>.gitattributes</code> files,
+the same way GitHub does.</li>
+<li>Filters by language, glob pattern, and directory depth.</li>
+<li>Shows counts per file or per directory.</li>
+<li>Recognizes more than 770 languages.</li>
+<li>Handles UTF-8, UTF-16, and legacy text encodings.</li>
+</ul>
+<h3 id="generated-files">Generated files</h3>
+<p>By default, codestats skips generated files. To count them, pass
+<code>--include-generated</code>.</p>
+<p>A file counts as generated in any of these cases:</p>
+<ul>
+<li><strong>Its linguist attribute says so.</strong> See <a
+href="#linguist-attributes">Linguist attributes</a>.</li>
+<li><strong>Its name says so.</strong> These files count as generated by
+their names:
+<ul>
+<li>Lockfiles, such as <code>Cargo.lock</code> and
+<code>package-lock.json</code>.</li>
+<li>Minified files, such as <code>*.min.js</code> and
+<code>*.min.css</code>.</li>
+<li>Translations, which tools extract and merge: Gettext
+(<code>*.po</code>, <code>*.pot</code>), XLIFF (<code>*.xliff</code>,
+<code>*.xlf</code>), .NET resources (<code>*.resx</code>), and Group
+Policy language files (<code>*.adml</code>).</li>
+<li>Files that IDEs and interface designers save: Visual Studio
+solutions (<code>*.sln</code>) and filters
+(<code>*.vcxproj.filters</code>), per-user project settings
+(<code>*.csproj.user</code>), Visual C++ 2008 projects
+(<code>*.vcproj</code>), ReSharper settings
+(<code>*.DotSettings</code>), IntelliJ modules (<code>*.iml</code>),
+Eclipse projects (<code>.project</code>, <code>.classpath</code>,
+<code>.cproject</code>), Interface Builder files (<code>*.xib</code>,
+<code>*.storyboard</code>), and Qt Designer and Glade files
+(<code>*.ui</code>, <code>*.glade</code>).</li>
+</ul></li>
+<li><strong>It’s a project file Visual Studio wrote.</strong> A
+<code>.vcxproj</code> file, or a <code>.csproj</code>,
+<code>.vbproj</code>, or <code>.fsproj</code> file from before SDK-style
+projects, has the
+<code>http://schemas.microsoft.com/developer/msbuild/2003</code>
+namespace. An SDK-style project, such as
+<code>&lt;Project Sdk="Microsoft.NET.Sdk"&gt;</code>, is written by hand
+and counts as MSBuild.</li>
+<li><strong>Its header says so.</strong> codestats reads the comments at
+the start of each file, up to the first line of code, and looks for a
+note that a tool wrote the file. For example:
+<ul>
+<li><code>// Code generated by stringer; DO NOT EDIT.</code> (Go)</li>
+<li><code>// Generated by the protocol buffer compiler.  DO NOT EDIT!</code>
+(protobuf)</li>
+<li><code>// &lt;auto-generated /&gt;</code> (C#)</li>
+<li><code>// @generated by pegen</code>, or any other
+<code>@generated</code></li>
+<li><code>/* automatically generated by rust-bindgen */</code></li>
+<li><code># This makefile was generated by bakefile.</code> followed
+closely by <code># Do not modify</code></li>
+</ul></li>
+</ul>
+<p>A comment that only mentions generated code, such as
+<code>// Retrieves the auto-generated key</code>, doesn’t make a file
+generated.</p>
+<h3 id="install">Install</h3>
+<h4 id="download-a-binary">Download a binary</h4>
+<p>Download the binary for your platform from <a
+href="https://github.com/trypsynth/codestats/releases/latest">GitHub
+Releases</a>:</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Platform</th>
+<th>Download</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Linux x86_64</td>
+<td><a
+href="https://github.com/trypsynth/codestats/releases/latest/download/cs-x86_64-unknown-linux-gnu">cs-x86_64-unknown-linux-gnu</a></td>
+</tr>
+<tr>
+<td>Linux ARM64</td>
+<td><a
+href="https://github.com/trypsynth/codestats/releases/latest/download/cs-aarch64-unknown-linux-gnu">cs-aarch64-unknown-linux-gnu</a></td>
+</tr>
+<tr>
+<td>Linux x86_64, static (musl)</td>
+<td><a
+href="https://github.com/trypsynth/codestats/releases/latest/download/cs-x86_64-unknown-linux-musl">cs-x86_64-unknown-linux-musl</a></td>
+</tr>
+<tr>
+<td>Linux ARM64, static (musl)</td>
+<td><a
+href="https://github.com/trypsynth/codestats/releases/latest/download/cs-aarch64-unknown-linux-musl">cs-aarch64-unknown-linux-musl</a></td>
+</tr>
+<tr>
+<td>macOS Intel</td>
+<td><a
+href="https://github.com/trypsynth/codestats/releases/latest/download/cs-x86_64-apple-darwin">cs-x86_64-apple-darwin</a></td>
+</tr>
+<tr>
+<td>macOS Apple Silicon</td>
+<td><a
+href="https://github.com/trypsynth/codestats/releases/latest/download/cs-aarch64-apple-darwin">cs-aarch64-apple-darwin</a></td>
+</tr>
+<tr>
+<td>Windows x86_64</td>
+<td><a
+href="https://github.com/trypsynth/codestats/releases/latest/download/cs-x86_64-pc-windows-gnu.exe">cs-x86_64-pc-windows-gnu.exe</a></td>
+</tr>
+<tr>
+<td>Windows ARM64</td>
+<td><a
+href="https://github.com/trypsynth/codestats/releases/latest/download/cs-aarch64-pc-windows-gnullvm.exe">cs-aarch64-pc-windows-gnullvm.exe</a></td>
+</tr>
+</tbody>
+</table>
+<p>The standard Linux binaries need glibc 2.17 or later and run faster
+than the static ones. Use the static binaries on systems without glibc,
+such as Alpine.</p>
+<p>On Linux and macOS, make the binary executable and move it to a
+directory on your <code>PATH</code>:</p>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb3-1"><span class="fu">chmod</span> +x cs-<span class="pp">*</span></span>
+<span id="cb3-2"><span class="fu">sudo</span> mv cs-<span class="pp">*</span> /usr/local/bin/cs</span></code></pre></div>
+<h4 id="install-with-cargo">Install with Cargo</h4>
+<div class="sourceCode" id="cb4"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb4-1"><span class="ex">cargo</span> install codestats</span></code></pre></div>
+<p>This requires Rust 1.88 or later. Release binaries are built with
+profile-guided optimization, so they run faster than a build from
+<code>cargo install</code>. The minimum Rust version only increases in
+minor releases, never in patch releases.</p>
+<h4 id="build-from-source">Build from source</h4>
+<div class="sourceCode" id="cb5"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb5-1"><span class="fu">git</span> clone https://github.com/trypsynth/codestats</span>
+<span id="cb5-2"><span class="bu">cd</span> codestats</span>
+<span id="cb5-3"><span class="ex">cargo</span> install <span class="at">--path</span> .</span></code></pre></div>
+<h3 id="linguist-attributes">Linguist attributes</h3>
+<p>GitHub uses the linguist attributes in <code>.gitattributes</code>
+files for its language statistics, and codestats uses them the same
+way:</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>linguist-generated</code></td>
+<td>The file is generated, so it’s skipped unless you pass
+<code>--include-generated</code>.</td>
+</tr>
+<tr>
+<td><code>-linguist-generated</code> or
+<code>linguist-generated=false</code></td>
+<td>The file isn’t generated, even if its name or header looks like it
+is.</td>
+</tr>
+<tr>
+<td><code>linguist-vendored</code></td>
+<td>The file is vendored, so it’s skipped unless you pass
+<code>--include-vendored</code>.</td>
+</tr>
+<tr>
+<td><code>-linguist-vendored</code> or
+<code>linguist-vendored=false</code></td>
+<td>The file isn’t vendored, even if its directory looks like it
+is.</td>
+</tr>
+<tr>
+<td><code>linguist-documentation</code></td>
+<td>The file is skipped.</td>
+</tr>
+<tr>
+<td><code>linguist-language=Name</code></td>
+<td>The file is counted as <code>Name</code>, with the exceptions
+below.</td>
+</tr>
+</tbody>
+</table>
+<p>codestats ignores <code>linguist-language</code> when:</p>
+<ul>
+<li>It doesn’t recognize <code>Name</code>.</li>
+<li>The file’s name already identifies exactly one language. For
+example, <code>*.bgt</code> files stay BGT and <code>*.nvgt</code> files
+stay NVGT, even though many projects map them to AngelScript because
+GitHub doesn’t recognize BGT or NVGT.</li>
+</ul>
+<p>When the file’s name matches no language or several, such as
+<code>*.h</code> or <code>*.pp</code>, <code>Name</code> decides.</p>
+<p>For example:</p>
+<pre class="gitattributes"><code>**/zz_generated.*.go linguist-generated
+lib/libc/**          linguist-vendored
+*.fixed              linguist-language=Rust</code></pre>
+<p>codestats reads the <code>.gitattributes</code> files in the
+directories it counts, and in the directories above them up to the
+repository root. A file in a deeper directory overrides one higher up,
+and within a file, later lines override earlier ones. Macros, such as
+<code>[attr]generated linguist-generated</code>, are expanded.</p>
+<p>With <code>--git</code> and <code>cs diff</code>, the working tree’s
+<code>.gitattributes</code> files apply to every revision, so both sides
+of a comparison follow the same rules.</p>
+<p>To ignore linguist attributes, pass
+<code>--no-gitattributes</code>.</p>
+<h3 id="output-formats">Output formats</h3>
+<ul>
+<li><code>human</code> (default) for terminals.</li>
+<li><code>json</code> or <code>json-compact</code> for scripts.</li>
+<li><code>csv</code> or <code>tsv</code> for spreadsheets.</li>
+<li><code>markdown</code> or <code>html</code> for documents and
+dashboards.</li>
+</ul>
+<h4 id="json">JSON</h4>
+<p>Every level of a JSON report counts lines the same way.
+<code>paths</code> lists the paths that were counted. <code>files</code>
+appears with <code>--verbose</code>, and <code>directories</code> with
+<code>--by-dir</code>. <code>cs diff -o json</code> reports its
+<code>from</code> and <code>to</code> counts in the same shape.</p>
+<p>A language or file that contains code in another language, such as
+Rust in a Markdown file, has an <code>embedded</code> list with each
+embedded language and its lines. Those lines are also included in the
+language’s or file’s own <code>lines</code>.</p>
+<div class="sourceCode" id="cb7"><pre
+class="sourceCode json"><code class="sourceCode json"><span id="cb7-1"><span class="st">&quot;embedded&quot;</span><span class="er">:</span> <span class="ot">[</span><span class="fu">{</span> <span class="dt">&quot;name&quot;</span><span class="fu">:</span> <span class="st">&quot;Rust&quot;</span><span class="fu">,</span> <span class="dt">&quot;lines&quot;</span><span class="fu">:</span> <span class="fu">{</span> <span class="dt">&quot;total&quot;</span><span class="fu">:</span> <span class="dv">120</span><span class="fu">,</span> <span class="dt">&quot;code&quot;</span><span class="fu">:</span> <span class="dv">96</span><span class="fu">,</span> <span class="dt">&quot;comment&quot;</span><span class="fu">:</span> <span class="dv">14</span><span class="fu">,</span> <span class="dt">&quot;blank&quot;</span><span class="fu">:</span> <span class="dv">10</span><span class="fu">,</span> <span class="dt">&quot;shebang&quot;</span><span class="fu">:</span> <span class="dv">0</span> <span class="fu">}</span> <span class="fu">}</span><span class="ot">]</span></span></code></pre></div>
+<div class="sourceCode" id="cb8"><pre
+class="sourceCode json"><code class="sourceCode json"><span id="cb8-1"><span class="fu">{</span></span>
+<span id="cb8-2">    <span class="dt">&quot;schema_version&quot;</span><span class="fu">:</span> <span class="dv">2</span><span class="fu">,</span></span>
+<span id="cb8-3">    <span class="dt">&quot;paths&quot;</span><span class="fu">:</span> <span class="ot">[</span><span class="st">&quot;src&quot;</span><span class="ot">]</span><span class="fu">,</span></span>
+<span id="cb8-4">    <span class="dt">&quot;totals&quot;</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb8-5">        <span class="dt">&quot;file_count&quot;</span><span class="fu">:</span> <span class="dv">30</span><span class="fu">,</span></span>
+<span id="cb8-6">        <span class="dt">&quot;lines&quot;</span><span class="fu">:</span> <span class="fu">{</span> <span class="dt">&quot;total&quot;</span><span class="fu">:</span> <span class="dv">5956</span><span class="fu">,</span> <span class="dt">&quot;code&quot;</span><span class="fu">:</span> <span class="dv">5083</span><span class="fu">,</span> <span class="dt">&quot;comment&quot;</span><span class="fu">:</span> <span class="dv">331</span><span class="fu">,</span> <span class="dt">&quot;blank&quot;</span><span class="fu">:</span> <span class="dv">542</span><span class="fu">,</span> <span class="dt">&quot;shebang&quot;</span><span class="fu">:</span> <span class="dv">0</span> <span class="fu">},</span></span>
+<span id="cb8-7">        <span class="dt">&quot;bytes&quot;</span><span class="fu">:</span> <span class="dv">195221</span></span>
+<span id="cb8-8">    <span class="fu">},</span></span>
+<span id="cb8-9">    <span class="dt">&quot;languages&quot;</span><span class="fu">:</span> <span class="ot">[</span></span>
+<span id="cb8-10">        <span class="fu">{</span></span>
+<span id="cb8-11">            <span class="dt">&quot;name&quot;</span><span class="fu">:</span> <span class="st">&quot;Rust&quot;</span><span class="fu">,</span></span>
+<span id="cb8-12">            <span class="dt">&quot;file_count&quot;</span><span class="fu">:</span> <span class="dv">30</span><span class="fu">,</span></span>
+<span id="cb8-13">            <span class="dt">&quot;lines&quot;</span><span class="fu">:</span> <span class="fu">{</span> <span class="dt">&quot;total&quot;</span><span class="fu">:</span> <span class="dv">5956</span><span class="fu">,</span> <span class="dt">&quot;code&quot;</span><span class="fu">:</span> <span class="dv">5083</span><span class="fu">,</span> <span class="dt">&quot;comment&quot;</span><span class="fu">:</span> <span class="dv">331</span><span class="fu">,</span> <span class="dt">&quot;blank&quot;</span><span class="fu">:</span> <span class="dv">542</span><span class="fu">,</span> <span class="dt">&quot;shebang&quot;</span><span class="fu">:</span> <span class="dv">0</span> <span class="fu">},</span></span>
+<span id="cb8-14">            <span class="dt">&quot;bytes&quot;</span><span class="fu">:</span> <span class="dv">195221</span><span class="fu">,</span></span>
+<span id="cb8-15">            <span class="dt">&quot;files&quot;</span><span class="fu">:</span> <span class="ot">[</span><span class="fu">{</span> <span class="dt">&quot;path&quot;</span><span class="fu">:</span> <span class="st">&quot;cli.rs&quot;</span><span class="fu">,</span> <span class="dt">&quot;lines&quot;</span><span class="fu">:</span> <span class="fu">{</span> <span class="dt">&quot;total&quot;</span><span class="fu">:</span> <span class="dv">328</span><span class="fu">,</span> <span class="dt">&quot;code&quot;</span><span class="fu">:</span> <span class="dv">264</span><span class="fu">,</span> <span class="dt">&quot;comment&quot;</span><span class="fu">:</span> <span class="dv">39</span><span class="fu">,</span> <span class="dt">&quot;blank&quot;</span><span class="fu">:</span> <span class="dv">25</span><span class="fu">,</span> <span class="dt">&quot;shebang&quot;</span><span class="fu">:</span> <span class="dv">0</span> <span class="fu">},</span> <span class="dt">&quot;bytes&quot;</span><span class="fu">:</span> <span class="dv">12873</span> <span class="fu">}</span><span class="ot">]</span></span>
+<span id="cb8-16">        <span class="fu">}</span></span>
+<span id="cb8-17">    <span class="ot">]</span><span class="fu">,</span></span>
+<span id="cb8-18">    <span class="dt">&quot;hidden_languages&quot;</span><span class="fu">:</span> <span class="dv">0</span></span>
+<span id="cb8-19"><span class="fu">}</span></span></code></pre></div>
+<h4 id="stability">Stability</h4>
+<p>Starting with 1.0, JSON fields, CSV and TSV columns, and
+configuration file keys only change in a new major version.</p>
+<p><code>schema_version</code> increases whenever a JSON field is
+renamed, removed, or changes meaning. New fields can appear without a
+version change, so your scripts should ignore fields they don’t
+recognize.</p>
+<h3 id="quick-start">Quick start</h3>
+<p>Count the current directory:</p>
+<div class="sourceCode" id="cb9"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb9-1"><span class="ex">cs</span></span></code></pre></div>
+<p>Count several paths together:</p>
+<div class="sourceCode" id="cb10"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb10-1"><span class="ex">cs</span> src tests build.rs</span></code></pre></div>
+<p>Files are listed by the path you gave, such as
+<code>src/main.rs</code>. If you give the same path twice, or a path
+inside another one you gave, its files are counted once.</p>
+<p>Count a list of files from standard input:</p>
+<div class="sourceCode" id="cb11"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb11-1"><span class="fu">git</span> ls-files <span class="at">-z</span> <span class="kw">|</span> <span class="ex">cs</span> <span class="at">-</span></span>
+<span id="cb11-2"><span class="ex">fd</span> <span class="at">-e</span> rs <span class="kw">|</span> <span class="ex">cs</span> <span class="at">-</span></span></code></pre></div>
+<p>The list can have one path per line or NUL-separated paths.
+Directories in the list are walked. The usual filters apply, except
+<code>.gitignore</code>, so hidden files are skipped unless you pass
+<code>-H</code>. A symbolic link to a file counts as that file. A
+symbolic link to a directory is followed only with
+<code>--symlinks</code>.</p>
+<p>Show per-file counts for <code>src/</code> as JSON:</p>
+<div class="sourceCode" id="cb12"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb12-1"><span class="ex">cs</span> <span class="at">-v</span> src <span class="at">-o</span> json</span></code></pre></div>
+<p>Compare with an earlier release:</p>
+<div class="sourceCode" id="cb13"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb13-1"><span class="ex">cs</span> diff v1.0.0               <span class="co"># v1.0.0 against the working tree</span></span>
+<span id="cb13-2"><span class="ex">cs</span> diff v1.0.0 <span class="at">--to</span> v2.0.0   <span class="co"># two revisions</span></span></code></pre></div>
+<p>For each language, <code>cs diff</code> shows the files, lines, code,
+comments, and blanks in both versions, and the change. Both sides count
+the files git tracks, with the same filters, so only real changes
+appear.</p>
+<p>More examples:</p>
+<div class="sourceCode" id="cb14"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb14-1"><span class="ex">cs</span> <span class="at">-t</span> 10                                         <span class="co"># only the 10 largest languages</span></span>
+<span id="cb14-2"><span class="ex">cs</span> <span class="at">-L</span> rust                                       <span class="co"># only Rust</span></span>
+<span id="cb14-3"><span class="ex">cs</span> <span class="at">-e</span> <span class="st">&#39;test_*&#39;</span> <span class="at">-e</span> <span class="st">&#39;*.md&#39;</span>                         <span class="co"># exclude glob patterns</span></span>
+<span id="cb14-4"><span class="ex">cs</span> <span class="at">--exclude-lang</span> markdown <span class="at">--exclude-lang</span> toml   <span class="co"># exclude languages</span></span>
+<span id="cb14-5"><span class="ex">cs</span> <span class="at">--symlinks</span> <span class="at">-H</span>                                 <span class="co"># follow symbolic links, include hidden files</span></span>
+<span id="cb14-6"><span class="ex">cs</span> <span class="at">--no-gitignore</span>                                <span class="co"># include files .gitignore excludes</span></span>
+<span id="cb14-7"><span class="ex">cs</span> <span class="at">-D</span>                                            <span class="co"># counts by directory</span></span>
+<span id="cb14-8"><span class="ex">cs</span> langs                                         <span class="co"># list supported languages</span></span>
+<span id="cb14-9"><span class="ex">cs</span> completions bash                              <span class="co"># shell completions</span></span></code></pre></div>
+<h3 id="skipped-files">Skipped files</h3>
+<p>To see what codestats leaves out, and why, pass
+<code>--show-skipped</code>. It reports the files skipped for each
+reason, with the lines they hold and the flags that would count them.
+For example, in kubernetes:</p>
+<pre><code>$ cs --show-skipped
+Skipped 8931 files with 3020062 lines.
+
+Generated, by name: 13 files, 29760 lines. Pass --include-generated to count them.
+
+Generated, by header: 2598 files, 328015 lines. Pass --include-generated to count them.
+
+Generated, marked linguist-generated: 1449 files, 1104503 lines. Pass --include-generated or --no-gitattributes to count them.
+
+Vendored, in a vendored directory: 4871 files, 1557784 lines. Pass --include-vendored to count them, and --include-generated too for 434 of them, which are also generated.</code></pre>
+<p>Pass <code>-v</code> to list each file, with its language and lines,
+and <code>-o json</code> for JSON. A file left out for several reasons
+is listed once. A vendored file is listed as vendored, and the report
+says how many vendored files are also generated. Files that codestats
+doesn’t count for other reasons, such as images, binaries, files in
+languages it doesn’t know, and ignored files, aren’t listed.</p>
+<h3 id="subcommands">Subcommands</h3>
+<ul>
+<li><code>diff &lt;FROM&gt; [PATH]</code>: compare counts by language
+between a git revision and the working tree, or another revision with
+<code>--to &lt;REV&gt;</code>.</li>
+<li><code>langs</code>: list the supported languages.</li>
+<li><code>completions &lt;shell&gt;</code>: generate shell completions,
+for example for <code>bash</code>, <code>zsh</code>, or
+<code>fish</code>.</li>
+<li><code>init</code>: write a configuration file that lists every
+setting.</li>
+</ul>
+<h3 id="technical-notes">Technical notes</h3>
+<h4 id="memory-mapped-files">Memory-mapped files</h4>
+<p>codestats memory-maps files of 64 KB or larger, which makes reading
+them faster. Don’t modify files while codestats is counting them.</p>
+<h4 id="threads">Threads</h4>
+<p>codestats counts files on several threads, each keeping its own
+totals, and combines them at the end. You can run several codestats
+processes on different directories at once, but don’t run more than one
+on the same directory.</p>
+<h3 id="vendored-code">Vendored code</h3>
+<p>By default, codestats skips vendored code: code that a project copies
+in from other projects. GitHub leaves it out of its language statistics
+too. To count it, pass <code>--include-vendored</code>.</p>
+<p>A file counts as vendored in any of these cases:</p>
+<ul>
+<li><strong>Its linguist attribute says so.</strong> See <a
+href="#linguist-attributes">Linguist attributes</a>.</li>
+<li><strong>It’s in a directory named for vendored code.</strong> These
+are <code>third_party</code> and <code>3rdparty</code>, in any of their
+spellings, such as <code>third-party</code> or <code>ThirdParty</code>,
+and <code>node_modules</code>, <code>bower_components</code>,
+<code>Pods</code>, and <code>Carthage</code>.</li>
+<li><strong>It’s in a <code>vendor</code> directory beside a manifest
+that fills it.</strong> The manifests are <code>go.mod</code>,
+<code>composer.json</code>, <code>Gemfile</code>, and
+<code>Cargo.toml</code>. Other <code>vendor</code> directories, such as
+<code>arch/riscv/include/asm/vendor</code> in Linux, usually hold the
+project’s own code, so they’re counted.</li>
+</ul>
+<p>A directory you name on the command line is counted even if it’s
+vendored, so <code>cs vendor</code> counts what’s in
+<code>vendor</code>. Files listed on standard input are counted wherever
+they are. To count the files in one vendored directory, mark them
+<code>-linguist-vendored</code>.</p>
+</main>
+</body>
+</html>

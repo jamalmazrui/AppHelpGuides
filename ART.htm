@@ -1,0 +1,499 @@
+﻿<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US" xml:lang="en-US">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.15" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>ART (Accessibility Reporting Tool) help</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      color: light-dark(#1a1a1a, #fdfdfd);
+      background-color: #fdfdfd;
+      background-color: light-dark(#fdfdfd, #1a1a1a);
+      color-scheme: light dark;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a, a:visited {
+      color: inherit;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid;
+      border-color: #e6e6e6;
+      border-color: light-dark(#e6e6e6, #4c4c4c);
+      color: #606060;
+      color: light-dark(#606060, #b6b6b6);
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid currentColor;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
+    }
+    th {
+      border-top: 1px solid currentColor;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body>
+<nav id="TOC" role="doc-toc" aria-label="Contents">
+<ul>
+<li><a href="#art-accessibility-reporting-tool-help"
+id="toc-art-accessibility-reporting-tool-help">ART (Accessibility
+Reporting Tool) help</a>
+<ul>
+<li><a href="#contents" id="toc-contents">Contents</a></li>
+<li><a href="#art-accessibility-reporting-tool"
+id="toc-art-accessibility-reporting-tool">ART (Accessibility Reporting
+Tool)</a></li>
+</ul></li>
+</ul>
+</nav>
+<main>
+<h1 id="art-accessibility-reporting-tool-help">ART (Accessibility
+Reporting Tool) help</h1>
+<p>This guide holds the help for ART (Accessibility Reporting Tool),
+made by Tristen Breitenfeldt, gathered in December 2026 from its readme
+in its public repository on GitHub. <a
+href="https://github.com/ripplelearning/ART">Its home page</a> has its
+downloads and the latest version.</p>
+<p>ART (Accessibility Reporting Tool) is listed in the Blind Apps
+directory of programs by blind makers. Pictures in its pages, such as
+badges and screenshots, are left out, and so are parts written only for
+people who build or support the program.</p>
+<p>The help text belongs to its publisher and is gathered here unchanged
+for accessible reading. This guide’s own arrangement and wording are
+available under <a
+href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA
+4.0</a>.</p>
+<h2 id="contents">Contents</h2>
+<ul>
+<li>ART (Accessibility Reporting Tool)
+<ul>
+<li><a href="#about-art-accessibility-reporting-tool">About ART
+(Accessibility Reporting Tool)</a></li>
+<li><a href="#collaboration-server-live-and-asynchronous">Collaboration
+Server (Live and Asynchronous)</a></li>
+<li><a href="#command-framework">Command Framework</a></li>
+<li><a href="#dashboard-widget-framework">Dashboard Widget
+Framework</a></li>
+<li><a href="#getting-started">Getting Started</a></li>
+<li><a href="#plugin-framework">Plugin Framework</a></li>
+<li><a href="#project-workspace-framework">Project Workspace
+Framework</a></li>
+<li><a href="#publishing-presentation-framework">Publishing Presentation
+Framework</a></li>
+<li><a href="#report-attachments">Report Attachments</a></li>
+<li><a href="#repository-documentation">Repository
+Documentation</a></li>
+<li><a href="#universal-search-framework">Universal Search
+Framework</a></li>
+<li><a href="#visual-accessibility">Visual Accessibility</a></li>
+</ul></li>
+</ul>
+<h2 id="art-accessibility-reporting-tool">ART (Accessibility Reporting
+Tool)</h2>
+<h3 id="about-art-accessibility-reporting-tool">About ART (Accessibility
+Reporting Tool)</h3>
+<p>Made by Tristen Breitenfeldt. <a
+href="https://github.com/ripplelearning/ART">Its home page</a> has its
+downloads and the latest version.</p>
+<p>ART is an accessibility-first reporting workspace for documenting
+accessibility findings, managing standards-based criteria, and exporting
+reports.</p>
+<h3 id="collaboration-server-live-and-asynchronous">Collaboration Server
+(Live and Asynchronous)</h3>
+<p>ART Version 2.0 includes an optional collaboration server under <a
+href="https://github.com/ripplelearning/ART/blob/main/collaboration-server">collaboration-server</a>
+for:</p>
+<ul>
+<li>live multi-user collaboration sessions</li>
+<li>asynchronous collaboration using shared snapshot storage (for
+example a shared drive/folder mounted on the server)</li>
+</ul>
+<p>Fastest startup path on Windows:</p>
+<ul>
+<li>Run <a
+href="https://github.com/ripplelearning/ART/blob/main/start-collaboration-server.ps1">start-collaboration-server.ps1</a>
+from the repository root.</li>
+<li>Or run <a
+href="https://github.com/ripplelearning/ART/blob/main/start-collaboration-server-and-open-health.ps1">start-collaboration-server-and-open-health.ps1</a>
+to launch the server and automatically open the health endpoint in your
+browser.</li>
+<li>Stop with <a
+href="https://github.com/ripplelearning/ART/blob/main/stop-collaboration-server.ps1">stop-collaboration-server.ps1</a>
+when finished.</li>
+<li>Open ART Settings -&gt; Collaboration.</li>
+<li>Set Live collaboration server URL (default:
+ws://localhost:8787/art-live).</li>
+<li>Use Quick Start Live Collaboration.</li>
+</ul>
+<p>Asynchronous shared-folder workflow:</p>
+<ol type="1">
+<li>Start the collaboration server with ART_COLLAB_SHARED_FOLDER
+configured (or pass -SharedFolder to the launcher script).</li>
+<li>User A connects and chooses Publish Async Snapshot.</li>
+<li>User B connects and chooses Pull Async Snapshot.</li>
+<li>ART applies pulled collaboration metadata and updates sync
+status.</li>
+</ol>
+<p>See:</p>
+<ul>
+<li><a
+href="https://github.com/ripplelearning/ART/blob/main/COMMANDS.md">Command
+Reference</a></li>
+<li><a
+href="https://github.com/ripplelearning/ART/blob/main/ARCHITECTURE.md">Architecture
+Overview</a></li>
+<li><a
+href="https://github.com/ripplelearning/ART/blob/main/CHANGELOG.md">Change
+Log</a></li>
+<li><a
+href="https://github.com/ripplelearning/ART/blob/main/SECURITY.md">Security
+and Privacy</a></li>
+<li><a
+href="https://github.com/ripplelearning/ART/blob/main/HELP.md">Help:
+Plugin and Package Framework</a></li>
+<li><a
+href="https://github.com/ripplelearning/ART/blob/main/USER-GUIDE.md">User
+Guide: Plugins and Packages</a></li>
+<li><a
+href="https://github.com/ripplelearning/ART/blob/main/PLUGIN-DEVELOPER-GUIDE.md">Plugin
+Developer Guide</a></li>
+<li><a
+href="https://github.com/ripplelearning/ART/blob/main/PACKAGE-AUTHORING-GUIDE.md">Package
+Authoring Guide</a></li>
+<li><a
+href="https://github.com/ripplelearning/ART/blob/main/collaboration-server/README.md">Collaboration
+Server Guide</a></li>
+<li><a
+href="https://github.com/ripplelearning/ART/blob/main/DEFERRED-WORK-GUIDE.md">Deferred
+Work Guide</a></li>
+</ul>
+<h3 id="command-framework">Command Framework</h3>
+<p>ART 2.0 introduces a centralized Application Command Framework that
+routes user actions through reusable commands instead of duplicated UI
+logic. The Command Palette provides keyboard-first access to those
+commands and opens with Ctrl+Shift+P. The Menu Bar provides a familiar
+menu structure, and Menu Bar Command Search opens with Alt+Q. ART 2.0
+also introduces a reusable Global Context Menu Framework that generates
+context-sensitive menus from the same registered commands.</p>
+<p>Shortcut changes made in Application Settings are reflected
+throughout ART, including the Command Palette and other shortcut
+displays.</p>
+<h3 id="dashboard-widget-framework">Dashboard Widget Framework</h3>
+<p>ART 2.0 now includes a dashboard widget framework that turns
+Dashboard into a configurable workspace. Widgets are dynamically
+registered and rendered as independent regions with level 3 heading
+toggles for expand/collapse state.</p>
+<p>Current capabilities include:</p>
+<ul>
+<li>Dashboard Cards, Dashboard Tabs, and Compact Dashboard layouts.</li>
+<li>Configure Dashboard dialog for layout changes, widget visibility,
+widget ordering, and tab assignment.</li>
+<li>Built-in widgets for Quick Actions, Continue Working, Current
+Project, Current Report, Report Metrics, Recent Activity, Notifications,
+and Dashboard Search.</li>
+<li>Custom widget creation with markdown content, optional command
+action, links, and import/export.</li>
+<li>Persisted dashboard configuration and widget expand/collapse state
+between sessions.</li>
+</ul>
+<h3 id="getting-started">Getting Started</h3>
+<ul>
+<li>Open <a
+href="https://github.com/ripplelearning/ART/blob/main/index.html">index.html</a>
+in the browser to run ART locally.</li>
+<li>Use Application Settings to configure shortcuts and standards
+workflows.</li>
+<li>Use F10 or Alt+/ to focus the Menu Bar, and use Alt+Q to jump
+directly to Menu Bar Command Search.</li>
+<li>Use the Command Palette to search and execute commands without
+leaving the keyboard.</li>
+<li>Use the Attach File in Report Editor shortcut (default: Alt+Shift+T)
+when working in Attachment fields.</li>
+<li>Use Help in the app for end-user workflow guidance.</li>
+</ul>
+<h3 id="plugin-framework">Plugin Framework</h3>
+<p>ART Version 2.0 includes a centralized Plugin Framework for
+installable extensions and non-executable packages.</p>
+<p>Current capabilities include:</p>
+<ul>
+<li>Central plugin lifecycle orchestration: discover, validate,
+register, load, initialize, enable, disable, update, unload,
+uninstall.</li>
+<li>Extension-point registration for commands, providers, resource
+types, working views, validation rules, and integrations.</li>
+<li>Package registration that runs after existing workflows (standards
+import, template import, integration configuration) complete.</li>
+<li>Accessible Plugin &amp; Package Manager in Application Settings
+under Administrator Tools.</li>
+<li>Built-in package directory structure under <a
+href="https://github.com/ripplelearning/ART/blob/main/packages">packages</a>
+for standards, templates, keyboard profiles, working view presets, saved
+searches, and future package categories.</li>
+</ul>
+<p>The Plugin Framework does not replace existing import/export or
+integration workflows. It registers metadata and compatibility data
+after those workflows complete.</p>
+<h3 id="project-workspace-framework">Project Workspace Framework</h3>
+<p>ART 2.0 now includes a Project Workspace Framework that organizes
+reports, templates, project assets, and workspace state inside a single
+accessibility project context.</p>
+<p>Current capabilities include:</p>
+<ul>
+<li>One active Project Workspace at a time, with architecture prepared
+for future multi-workspace support.</li>
+<li>Project Workspace lifecycle commands: create, open, open recent,
+close, save, save as, rename, duplicate, import, export, and
+delete.</li>
+<li>Resource Navigator shows a dedicated Close Workspace button whenever
+a Project Workspace is active.</li>
+<li>Default Close Workspace shortcut: Alt+Ctrl+Shift+C (user
+configurable in Keyboard Shortcut Manager).</li>
+<li>Project Workspace persistence using Project.artproj metadata and a
+standard workspace folder structure.</li>
+<li>Resource Navigator (Workspace Explorer) for grouped resource
+navigation using headings, regions, and keyboard-friendly controls.</li>
+<li>Project Asset management with metadata, report linkage, relationship
+tracking, and read-only-in-ART handling.</li>
+<li>Continue Working command support to restore the most recent Project
+Workspace context.</li>
+<li>Project Properties and Project Statistics/Health summaries sourced
+from workspace-level metrics.</li>
+<li>Workspace events for open/save/close/asset/validation activity,
+enabling future integrations and plugin hooks.</li>
+</ul>
+<h3 id="publishing-presentation-framework">Publishing Presentation
+Framework</h3>
+<p>ART Version 2.0 now includes a reusable Publishing Presentation
+Framework for report output.</p>
+<p>Current capabilities include:</p>
+<ul>
+<li>reusable Report Layouts for section order, visibility, cover pages,
+table of contents, headers, footers, and page numbering</li>
+<li>reusable Themes for accessible colors, typography, spacing, links,
+and table styling</li>
+<li>reusable Branding resources for logos, rich header/footer content,
+links, images, and required alternative text</li>
+<li>Publishing Profiles that combine Layout, Theme, Branding, and
+preview/output preferences</li>
+<li>validation for layout compatibility, required image alternative
+text, contrast, focus visibility, and link distinguishability</li>
+<li>preview modes for screen, print, Word, PDF, and HTML publishing
+contexts</li>
+<li>command-driven access through the Presentation menu and command
+search surfaces</li>
+</ul>
+<p>Presentation configuration remains separate from the underlying
+report findings and field data.</p>
+<h3 id="report-attachments">Report Attachments</h3>
+<p>ART supports an Attachment field type in Report Builder. When a
+report includes Attachment fields, Report Editor provides an Attach File
+button that opens the operating system file picker and supports one or
+more files of any type. Attached file names appear in Report Viewer and
+export output, and attachment data is preserved with report and template
+workflows.</p>
+<p>The Attach File workflow is also available as a configurable shortcut
+in Keyboard Shortcut Manager under Attach File in Report Editor.</p>
+<h3 id="repository-documentation">Repository Documentation</h3>
+<p>Use these documents as the primary source of development and
+contribution standards:</p>
+<ul>
+<li><a
+href="https://github.com/ripplelearning/ART/blob/main/docs/ART-Development-Standards.md">ART
+Development Standards</a></li>
+<li><a
+href="https://github.com/ripplelearning/ART/blob/main/docs/ART-Definition-of-Done.md">ART
+Definition of Done</a></li>
+<li><a
+href="https://github.com/ripplelearning/ART/blob/main/CONTRIBUTING.md">Contributing
+Guide</a></li>
+<li><a
+href="https://github.com/ripplelearning/ART/blob/main/.github/copilot-instructions.md">Copilot
+Development Instructions</a></li>
+<li><a
+href="https://github.com/ripplelearning/ART/blob/main/AGENTS.md">Feature
+Completion Requirements</a></li>
+</ul>
+<h3 id="universal-search-framework">Universal Search Framework</h3>
+<p>ART 2.0 now includes a Universal Search Framework that unifies search
+and search-result behavior across major ART surfaces.</p>
+<p>Current capabilities include:</p>
+<ul>
+<li>Provider-based search registration with capability advertising
+(scopes, item types, wildcard/phrase/boolean support, and searchable
+fields).</li>
+<li>Search Everywhere dialog for cross-resource discovery across
+commands, reports, templates, workspaces, project assets, shortcuts,
+help topics, dashboard widgets, and imported accessibility
+standards.</li>
+<li>Shared Search Results Framework used by Search Everywhere, Command
+Palette, Menu Bar Command Search, and Dashboard Search.</li>
+<li>Search history, active-session state, saved searches, and
+collection-ready state storage.</li>
+<li>Search navigation commands for next/previous result, in-resource
+matching, and highlight/history clearing.</li>
+</ul>
+<h3 id="visual-accessibility">Visual Accessibility</h3>
+<p>ART 2.0 also introduces a centralized Theme Engine for visual
+accessibility and personalization. It supports built-in themes, zoom,
+font size, interface density, enhanced focus indicators, reduced motion,
+border visibility, live preview, and future appearance profiles.</p>
+<p>Visual settings are managed from Application Settings and are applied
+consistently throughout ART.</p>
+</main>
+</body>
+</html>

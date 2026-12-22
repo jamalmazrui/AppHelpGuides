@@ -1,0 +1,467 @@
+﻿<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US" xml:lang="en-US">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.15" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>AccDC Technical Style Guide help</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      color: light-dark(#1a1a1a, #fdfdfd);
+      background-color: #fdfdfd;
+      background-color: light-dark(#fdfdfd, #1a1a1a);
+      color-scheme: light dark;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a, a:visited {
+      color: inherit;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid;
+      border-color: #e6e6e6;
+      border-color: light-dark(#e6e6e6, #4c4c4c);
+      color: #606060;
+      color: light-dark(#606060, #b6b6b6);
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid currentColor;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
+    }
+    th {
+      border-top: 1px solid currentColor;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body>
+<nav id="TOC" role="doc-toc" aria-label="Contents">
+<ul>
+<li><a href="#accdc-technical-style-guide-help"
+id="toc-accdc-technical-style-guide-help">AccDC Technical Style Guide
+help</a>
+<ul>
+<li><a href="#contents" id="toc-contents">Contents</a></li>
+<li><a href="#accdc-technical-style-guide"
+id="toc-accdc-technical-style-guide">AccDC Technical Style
+Guide</a></li>
+</ul></li>
+</ul>
+</nav>
+<main>
+<h1 id="accdc-technical-style-guide-help">AccDC Technical Style Guide
+help</h1>
+<p>This guide holds the help for AccDC Technical Style Guide, made by
+Bryan Garaventa, gathered in December 2026 from its readme in its public
+repository on GitHub. <a href="https://github.com/WhatSock/tsg">Its home
+page</a> has its downloads and the latest version.</p>
+<p>AccDC Technical Style Guide is listed in the Blind Apps directory of
+programs by blind makers. Pictures in its pages, such as badges and
+screenshots, are left out, and so are parts written only for people who
+build or support the program.</p>
+<p>The help text belongs to its publisher and is gathered here unchanged
+for accessible reading. This guide’s own arrangement and wording are
+available under <a
+href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA
+4.0</a>.</p>
+<h2 id="contents">Contents</h2>
+<ul>
+<li>AccDC Technical Style Guide
+<ul>
+<li><a href="#about-accdc-technical-style-guide">About AccDC Technical
+Style Guide</a></li>
+<li><a href="#related-projects">Related projects:</a></li>
+<li><a href="#understanding-accdc-a-quick-start-guide">Understanding
+AccDC: A Quick Start Guide</a></li>
+</ul></li>
+</ul>
+<h2 id="accdc-technical-style-guide">AccDC Technical Style Guide</h2>
+<h3 id="about-accdc-technical-style-guide">About AccDC Technical Style
+Guide</h3>
+<p>Made by Bryan Garaventa. <a
+href="https://github.com/WhatSock/tsg">Its home page</a> has its
+downloads and the latest version.</p>
+<p>IMPORTANT: All of the AccDC projects have been deprecated as of May4,
+2021. All future development will instead be done through the Apex 4X
+project, which is much more powerful and feature rich. To learn more,
+read the Apex 4X release article at: <a
+href="https://www.linkedin.com/pulse/released-apex-4x-comprehensive-aria-development-suite-bryan-garaventa">linkedin.com</a></p>
+<p>The AccDC Technical Style Guide is designed to provide reliable and
+consistent interaction designs that are accessible to the highest
+percentage of people possible, and to establish a baseline for
+Functional Accessibility that can be utilized, built upon, studied, and
+tested against.</p>
+<p>Functional Accessibility means that each component is fully
+accessible from the keyboard, with or without a screen reader
+running.</p>
+<p>Supported by the Royal Society of Arts, AccDC was awarded the “Above
+and Beyond Accessibility Award” from the United States Department of
+Labor, and was presented at the Developing with Accessibility Event,
+hosted by the Federal Communications Commission in Washington DC in
+2012.</p>
+<p>Included with the AccDC Technical Style Guide, is the fully
+interactive Coding Arena, where developers and engineering students can
+gladiatorially hack it out with the cut and thrust of accessible
+development!</p>
+<p>All of the AccDC Technical Style Guide design patterns have been
+fully tested for maximum accessibility using all of the following
+combinations:</p>
+<ul>
+<li>Strictly from the keyboard with no mouse and no screen reader
+running.</li>
+<li>Using NVDA and JAWS 11+&gt; in IE8 with Win XP.</li>
+<li>Using NVDA and JAWS 12+&gt; in IE 11 with Win7.</li>
+<li>Using NVDA and JAWS 14+&gt; in IE 11 with Win8+&gt;.</li>
+<li>Using NVDA and JAWS 12+&gt; in FF with Win XP, Win7, Win8, and
+Win10.</li>
+<li>Using Voiceover in Safari with iOS on the iPhone/iPad.</li>
+<li>Using Dragon Naturally Speaking in IE11 and FF with Win7, Win8, and
+Win10 via standard keyboard interaction commands.</li>
+</ul>
+<p>The Coding Arena includes all of the following top level categories
+and implementation types:</p>
+<p>Accordions Including: Internally and externally referenced content
+with markup and image preloading, programmatic control of accordion
+panels, flow control, callbacks, and HTML5 Bootstrapping.</p>
+<p>ARIA and Non-ARIA Tabs Including: Internally and externally
+referenced content with markup and image preloading, programmatic
+control of tab panels, flow control, callbacks, and HTML5
+Bootstrapping.</p>
+<p>ARIA Comboboxes Including editable auto-suggest filter fields,
+readonly input dropdowns, simulated active element support, dynamic
+population, startstring matches, substring matches, word matches, and
+full programmatic control.</p>
+<p>ARIA Data Grids Including: Readonly grids, single or multi-row
+select, editable strings and toggle values, automatic pagination,
+infinite scrolling, full programmatic control, and callbacks.</p>
+<p>ARIA Date Pickers Including: Optional content and functionality
+overrides, disabled date ranges, dynamic comments, programmatic control
+of calendar objects, form field binding, callbacks, and HTML5
+Bootstrapping.</p>
+<p>ARIA Listboxes Including: standard listboxes, multiselect listboxes,
+sortable listboxes, popup listboxes, dynamic addition or removal of
+Listbox Option Nodes, external querying for current value selections,
+programmatic control of listbox objects, form field binding, and
+callbacks.</p>
+<p>ARIA Menus Including: Horizontal flyout menus, vertical drop down
+menus, internally and externally referenced content, optional markup
+preloading, programmatic control of menu objects, callbacks, and HTML5
+Bootstrapping.</p>
+<p>ARIA Radio Buttons Including: With inner labels, outer labels, form
+field binding, embedded form fields, programmatic control of radio
+buttons, and callbacks.</p>
+<p>ARIA Sliders Including: Horizontal sliders, vertical sliders,
+programmatic control of slider controls, callbacks, and Voiceover
+support on iOS touch screen devices.</p>
+<p>ARIA Toggles, Checkboxes, Switches, Links, and Buttons Including:
+ARIA Buttons and Toggle Buttons, ARIA Checkboxes and Switches, ARIA
+Links, Non-ARIA simulated buttons and checkboxes, programmatic control
+of Toggles and Checkboxes, and callbacks.</p>
+<p>ARIA Trees Including: XML tree parsing, auto rendering, programmatic
+control of tree objects, and callbacks.</p>
+<p>Banners Including: Internally and externally referenced content with
+markup preloading, programmatic control of banner objects, flow control,
+callbacks, and HTML5 Bootstrapping.</p>
+<p>Carousels, Slideshows, and Wizards Including: XML content parsing,
+auto rendering, programmatic control of carousel objects, internal data
+storage, flow control, nav button event binding, and callbacks.</p>
+<p>Drag and Drop Including: DOM element morphing, programmatic control
+of draggable objects, drag and drop event callbacks, automatic keyboard
+accessibility, and Voiceover support on iOS touch screen devices.</p>
+<p>Footnotes Including: Automatic rendering and binding, multiple
+footnote reference support, triggering element tracking, and HTML5
+Bootstrapping.</p>
+<p>Inline Form Field Validation and Dynamic Help Tooltips Including:
+Automatic binding and rendering, validation callbacks, programmatic
+control of tooltip objects, custom class assignments, and optional
+overrides.</p>
+<p>Modals Including: Internally and externally referenced content with
+markup preloading, programmatic control of modal objects, flow control,
+callbacks, automatic background hiding for screen reader users, and
+HTML5 Bootstrapping.</p>
+<p>Popups Including: Internally and externally referenced content with
+markup preloading, programmatic control of popup objects, flow control,
+callbacks, and HTML5 Bootstrapping.</p>
+<p>Progress Bars Including: Explicit rendering using a target zone,
+unobtrusive rendering with no target zone, and programmatic control of
+progress bar objects.</p>
+<p>Scrollable Divs Including: Automatic region announcement for screen
+reader users, keyboard accessibility, and Voiceover support for iOS
+touch screen devices.</p>
+<p>Tooltips Including: Internally and externally referenced content with
+markup preloading, programmatic control of tooltip objects, flow
+control, callbacks, and HTML5 Bootstrapping.</p>
+<p>Web Chat and Dynamic Message Announcement Including: Unobtrusive
+announcement for screen reader users viewing the same page, aggressive
+announcement for screen reader users viewing any page or window, DOM
+node text announcement, string announcement, prototyped string
+announcement, optionally suppress repeat string announcement, automatic
+message queuing for rapid message stacking, and programmatic control of
+the message stack to cancel further announcement.</p>
+<p>The AccDC Technical Style Guide also includes important information,
+including ARIA pitfalls to be aware of, event triggering model
+differences between screen readers, widget type variations and
+conceptual differences, current screen reader incompatibilities, and key
+structural markup instructions.</p>
+<p>Distributed under the terms of the Open Source Initiative OSI - MIT
+License.</p>
+<p>Developed and maintained by: Bryan Garaventa <a
+href="https://www.linkedin.com/in/bgaraventa">linkedin.com</a> Or on
+Twitter at <a
+href="https://twitter.com/bryanegaraventa">twitter.com</a></p>
+<p>Includes contributions by: Danny Allen (dannya.com) / Wonderscore Ltd
+(wonderscore.co.uk) <a
+href="https://www.linkedin.com/in/danny-allen-49690451/">linkedin.com</a></p>
+<p>Note: All visual design by Angela Ricci (web designer and web
+front-end developer). You can check her work at her personal site <a
+href="http://gericci.me/">gericci.me</a> Or you can follow her on
+Twitter at <a href="https://twitter.com/gericci">twitter.com</a></p>
+<h3 id="related-projects">Related projects:</h3>
+<ul>
+<li>WhatSock Organization: <a
+href="https://github.com/whatsock">github.com</a></li>
+<li>Visual ARIA: <a
+href="https://github.com/accdc/visual-aria">github.com</a></li>
+</ul>
+<h3 id="understanding-accdc-a-quick-start-guide">Understanding AccDC: A
+Quick Start Guide</h3>
+<p>It helps to understand precisely what AccDC is and how it works at
+the most basic level.</p>
+<p>The AccDC API is designed to process and normalize code across the
+three most widely used JavaScript libraries and frameworks, jQuery,
+Dojo, and MooTools.</p>
+<p>To be specific, the AccDC API is an extension for jQuery, Dojo, and
+MooTools.</p>
+<p>The AccDC API module interfaces with each of these libraries and
+frameworks in order to utilize all of the available rendering, AJAX,
+event handling, and associated processes, and extends them, so that any
+relevant command that is processed using the $A namespace, is
+automatically powered by the core processes within jQuery, Dojo, or
+MooTools.</p>
+<p>An example showing the value of this, is described in the LinkedIn
+article at <a href="http://lnkd.in/b9VGQxf">lnkd.in</a></p>
+<p>This means that, any widget that uses the following AccDC API
+methods, will automatically normalize equally across jQuery, Dojo, and
+MooTools, without requiring any coding changes to work correctly.</p>
+<ul>
+<li><p>$A.getEl // Get the element with the specified ID</p></li>
+<li><p>$A.createEl // Create a new element node, plus optional
+attributes, styling, and content</p></li>
+<li><p>$A.getAttr // Get the value of a specified attribute</p></li>
+<li><p>$A.setAttr // Set the value of one or more attributes</p></li>
+<li><p>$A.remAttr // Remove one or more attributes</p></li>
+<li><p>$A.getText // Get the textual content of a container element
+(Coding documentation: WhatSock.com &gt; Core API &gt; Misc)</p></li>
+<li><p>$A.css // Get or Set the styling properties of one or more
+elements</p></li>
+<li><p>$A.hasClass // Check if an element includes one or more class
+names</p></li>
+<li><p>$A.addClass // Add one or more class names to an element</p></li>
+<li><p>$A.remClass // Remove one or more class names from an element
+(Coding documentation: WhatSock.com &gt; Core API &gt; CSS)</p></li>
+<li><p>$A.bind // Add event handlers for one or more elements</p></li>
+<li><p>$A.unbind // Remove event handlers for one or more
+elements</p></li>
+<li><p>$A.trigger // Fire the specified event on an element (Coding
+documentation: WhatSock.com &gt; Core API &gt; Events)</p></li>
+<li><p>$A.load // Pull markup code from an external resource and load
+into a container element</p></li>
+<li><p>$A.get // Pull code from an external resource and process
+it</p></li>
+<li><p>$A.getJSON // Pull JSON code from an external resource and
+process it</p></li>
+<li><p>$A.getScript // Execute an external JavaScript file</p></li>
+<li><p>$A.post // Submit data to a server side script using a POST
+request</p></li>
+<li><p>$A.ajax // Manually configure custom AJAX GET or POST requests
+(Coding documentation: WhatSock.com &gt; Core API &gt; AJAX)</p></li>
+<li><p>$A.announce // Announce a string or the content of a container
+element to screen reader users (Coding documentation: WhatSock.com &gt;
+Core API &gt; Accessibility)</p></li>
+</ul>
+<p>There are many more AccDC API commands and customizable rendering
+functionalities documented on the Core API tab at WhatSock.com, but
+these cover all of the most commonly used public methods.</p>
+<p>In order to test and verify this functionality, there are three
+dedicated TSG GitHub projects, all of which use the same component code
+for each widget type shared between them, which tie into the AccDC API
+for automatic normalization.</p>
+<ul>
+<li>Powered by jQuery: <a
+href="https://github.com/whatsock/tsg">github.com</a></li>
+<li>Powered by Dojo: <a
+href="https://github.com/whatsock/tsg-dojo">github.com</a></li>
+<li>Powered by MooTools: <a
+href="https://github.com/whatsock/tsg-mootools">github.com</a></li>
+</ul>
+<p>In order to ensure the highest level of accessibility possible for
+all user types, including non-sighted screen reader users, mobility
+impaired keyboard only users, voice navigation software users, and low
+vision screen magnification software users, all of the scalable widgets
+provided within the TSG archives are programmed specifically to be as
+accessible as possible using all current standards, with specific
+adherence to the principles and guidelines documented at:</p>
+<p><a href="http://whatsock.com/training">whatsock.com</a></p>
+<p>Also available for download at: <a
+href="https://github.com/whatsock/training">github.com</a></p>
+<p>For community support, please address any questions to the
+Accessibility Innovators LinkedIn group, at: <a
+href="https://www.linkedin.com/groups/Accessibility-Innovators-4512178">linkedin.com</a></p>
+<p>Future updates and announcements will be posted on Twitter, at <a
+href="https://twitter.com/bryanegaraventa">twitter.com</a></p>
+</main>
+</body>
+</html>

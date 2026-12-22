@@ -1,0 +1,1163 @@
+﻿<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US" xml:lang="en-US">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.15" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>vmtest help</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      color: light-dark(#1a1a1a, #fdfdfd);
+      background-color: #fdfdfd;
+      background-color: light-dark(#fdfdfd, #1a1a1a);
+      color-scheme: light dark;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a, a:visited {
+      color: inherit;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid;
+      border-color: #e6e6e6;
+      border-color: light-dark(#e6e6e6, #4c4c4c);
+      color: #606060;
+      color: light-dark(#606060, #b6b6b6);
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid currentColor;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
+    }
+    th {
+      border-top: 1px solid currentColor;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body>
+<nav id="TOC" role="doc-toc" aria-label="Contents">
+<ul>
+<li><a href="#vmtest-help" id="toc-vmtest-help">vmtest help</a>
+<ul>
+<li><a href="#contents" id="toc-contents">Contents</a></li>
+<li><a href="#vmtest" id="toc-vmtest">vmtest</a></li>
+</ul></li>
+</ul>
+</nav>
+<main>
+<h1 id="vmtest-help">vmtest help</h1>
+<p>This guide holds the help for vmtest, made by Kelly Ford, gathered in
+December 2026 from its readme in its public repository on GitHub. <a
+href="https://github.com/kellylford/TheWorkBench/tree/main/vmtest">Its
+home page</a> has its downloads and the latest version.</p>
+<p>vmtest is listed in the Blind Apps directory of programs by blind
+makers. Pictures in its pages, such as badges and screenshots, are left
+out, and so are parts written only for people who build or support the
+program.</p>
+<p>The help text belongs to its publisher and is gathered here unchanged
+for accessible reading. This guide’s own arrangement and wording are
+available under <a
+href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA
+4.0</a>.</p>
+<h2 id="contents">Contents</h2>
+<ul>
+<li>vmtest
+<ul>
+<li><a href="#about-vmtest">About vmtest</a></li>
+<li><a href="#getting-claude-sessions-to-use-it">Getting Claude sessions
+to use it</a></li>
+<li><a href="#known-limits">Known limits</a></li>
+<li><a href="#one-time-setup">One-time setup</a></li>
+<li><a href="#tests">Tests</a></li>
+<li><a href="#using-it">Using it</a></li>
+<li><a href="#using-vms-on-another-pc">Using VMs on another PC</a></li>
+<li><a href="#what-it-can-and-cant-tell-you-about-accessibility">What it
+can and can’t tell you about accessibility</a></li>
+</ul></li>
+</ul>
+<h2 id="vmtest">vmtest</h2>
+<h3 id="about-vmtest">About vmtest</h3>
+<p>Made by Kelly Ford. <a
+href="https://github.com/kellylford/TheWorkBench/tree/main/vmtest">Its
+home page</a> has its downloads and the latest version.</p>
+<p>Claude tests Windows apps inside a Hyper-V VM instead of on your PC.
+Nothing opens on your desktop, focus never moves, no keys go to your
+apps, and JAWS stays quiet.</p>
+<p>It’s made of two parts:</p>
+<ul>
+<li><strong>On your PC:</strong> <code>vmtest.ps1</code> and
+<code>VmTest.psm1</code>. They talk to the VM over PowerShell Direct,
+which needs no network and opens no window.</li>
+<li><strong>Inside the VM:</strong> <code>guest\agent.ps1</code>. It
+runs in the signed-in user’s session, started by a scheduled task. It
+drives apps through UI Automation (and MSAA where that falls short),
+types, takes screenshots and runs command lines, and sends the answers
+back as files.
+<ul>
+<li>It only ever runs inside a virtual machine. On a real PC it refuses
+to start.</li>
+</ul></li>
+</ul>
+<h3 id="getting-claude-sessions-to-use-it">Getting Claude sessions to
+use it</h3>
+<p>Four pieces make every Claude session test Windows apps here without
+being told each time:</p>
+<ol type="1">
+<li><strong>Tell Claude where vmtest is.</strong> Set
+<code>VMTEST_HOME</code> to this folder once, then restart Claude Code:
+<code>setx VMTEST_HOME "C:\path\to\TheWorkBench\vmtest"</code></li>
+<li><strong>The skill.</strong> <code>skill\SKILL.md</code> teaches a
+session when and how to use vmtest. Install it for all projects:
+<code>Copy-Item "$env:VMTEST_HOME\skill" -Destination "$HOME\.claude\skills\vmtest" -Recurse</code>
+Or, for one project only, copy it to that repo’s
+<code>.claude\skills\vmtest</code> folder instead. Claude loads it
+whenever a task involves opening, driving or installing a Windows app.
+It has nothing specific to one person in it. If you want your own rules
+in it (your screen reader, your apps, who to report to), keep your own
+copy and add them there.</li>
+<li><strong>A rule in <code>~/.claude/CLAUDE.md</code>,</strong> with
+your other testing instructions, so it isn’t optional: “Test Windows
+desktop apps (anything that opens a window, sends keys, or installs) in
+the test VM with the vmtest skill, never on this PC.”</li>
+<li><strong>A permission rule,</strong> so vmtest runs without a prompt
+each time. In <code>~/.claude/settings.json</code>, under
+<code>permissions.allow</code>, allow the vmtest command the skill runs.
+For example:
+<code>"PowerShell(powershell -NoProfile -NonInteractive -ExecutionPolicy Bypass -File \"$env:VMTEST_HOME\\vmtest.ps1\":*)"</code></li>
+</ol>
+<h3 id="known-limits">Known limits</h3>
+<ul>
+<li><strong>Speed:</strong> each request starts a new PowerShell in the
+VM and compiles a little C#, so a command takes a few seconds.</li>
+<li><strong>winget local manifests:</strong>
+<code>winget install --manifest</code> stops at the mark-of-the-web step
+in this VM, for any package. Catalog installs work. See issue #142. For
+now, install an MSI directly with <code>msiexec</code> through
+<code>run</code>.</li>
+<li><strong>Host screenshots:</strong> <code>-FromHost</code> pictures
+are 1024x768 at most.</li>
+<li><strong>WPF menus:</strong> a WPF window whose menu was opened and
+then closed with Escape can ignore <code>close</code>. vmtest says so;
+use <code>keys '%{F4}'</code>.</li>
+</ul>
+<h3 id="one-time-setup">One-time setup</h3>
+<ol type="1">
+<li>Turn on Hyper-V (Windows 11 Pro, Enterprise or Education), then
+restart. Either use Turn Windows features on or off
+(<code>appwiz.cpl</code>, then check Hyper-V), or run this from an
+administrator PowerShell:
+<code>Enable-WindowsOptionalFeature -Online -FeatureName Microsoft-Hyper-V-All</code>.</li>
+<li>Add your account to the <strong>Hyper-V Administrators</strong>
+group from an administrator PowerShell, then sign out of Windows and
+back in:
+<code>Add-LocalGroupMember -Group "Hyper-V Administrators" -Member "$env:USERDOMAIN\$env:USERNAME"</code>.
+After that, none of this needs elevation.</li>
+<li>Build a VM named <strong>ClaudeTesting</strong> with Hyper-V Manage,
+using the defaults (account <code>vmuser</code>).
+<ul>
+<li>Put it on a switch that has a working connection. <strong>External
+Wi-Fi</strong> is the usual choice.</li>
+<li>A checkpoint remembers which switch the VM was on, so re-take Clean
+if you change it.</li>
+</ul></li>
+<li>Run <code>vmtest prepare</code> once. It:
+<ul>
+<li>turns on automatic sign-in and turns off Windows’ passwordless-only
+setting, which blocks automatic sign-in;</li>
+<li>keeps the screen on;</li>
+<li>switches the VM to Standard checkpoints, so a task comes back with
+its programs still open;</li>
+<li>turns off the VM’s automatic start, since Hyper-V counts a saved
+(free) VM as running and would wake the whole pool whenever the PC
+restarts. <code>begin</code> turns it off on every VM in the pool, and
+every checkpoint restore turns it off again, since a checkpoint brings
+back the setting it was taken with;</li>
+<li>installs the agent;</li>
+<li>saves the VM as the <strong>Clean</strong> checkpoint.</li>
+</ul></li>
+<li>Run <code>vmtest prepare -Pool</code> to make the rest of the pool
+(see “Several VMs” below). It’s optional; without it, vmtest uses
+ClaudeTesting alone.</li>
+</ol>
+<p>Settings can be changed with environment variables:</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Variable</th>
+<th>What it sets</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>VMTEST_VM</code></td>
+<td>The first VM, the one the others are copied from</td>
+<td><code>ClaudeTesting</code></td>
+</tr>
+<tr>
+<td><code>VMTEST_POOL</code></td>
+<td>How many VMs (<code>3</code>), or their names
+(<code>ClaudeTesting,TestB</code>), the first one first</td>
+<td>From this PC’s memory and processors, 1 to 3</td>
+</tr>
+<tr>
+<td><code>VMTEST_STALE_MINUTES</code></td>
+<td>How long a task can leave its VM unused before another task’s
+<code>begin</code> may save it and take it; <code>0</code> for
+never</td>
+<td><code>120</code></td>
+</tr>
+<tr>
+<td><code>VMTEST_OPEN_STALE_MINUTES</code></td>
+<td>The same, while the Claude session holding the VM is still open;
+<code>0</code> for never</td>
+<td><code>480</code></td>
+</tr>
+<tr>
+<td><code>VMTEST_RESERVE_GB</code></td>
+<td>Memory kept for this PC: a VM isn’t started unless this much would
+still be free</td>
+<td><code>4</code></td>
+</tr>
+<tr>
+<td><code>VMTEST_USER</code>, <code>VMTEST_PASSWORD</code></td>
+<td>The VM’s test account</td>
+<td><code>vmuser</code>, <code>vmadmin</code></td>
+</tr>
+<tr>
+<td><code>VMTEST_STATE</code></td>
+<td>The folder for the locks</td>
+<td><code>%LOCALAPPDATA%\vmtest</code></td>
+</tr>
+<tr>
+<td><code>VMTEST_HOSTS</code></td>
+<td>The PCs whose test VMs to use, in order: <code>local</code> for this
+PC, and computer names (<code>local,HOSTNAME</code>)</td>
+<td>This PC’s own, plus each PC set up with <code>vmtest host</code>
+while on its network</td>
+</tr>
+<tr>
+<td><code>VMTEST_HOST</code></td>
+<td>One other PC whose test VMs to use instead of this PC’s (see “Using
+VMs on another PC”)</td>
+<td>Unset</td>
+</tr>
+<tr>
+<td><code>VMTEST_HOST_PATH</code></td>
+<td>Where vmtest keeps its copy of itself on that PC</td>
+<td><code>C:\vmtest-tool</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="tests">Tests</h3>
+<p><code>Invoke-Pester vmtest\tests</code> runs these with Pester 3.4,
+which comes with Windows. Hyper-V is replaced by a fake that keeps
+checkpoints in memory, and the VM name points at one that doesn’t exist.
+They cover:</p>
+<ul>
+<li>every script parses and is plain ASCII;</li>
+<li>checkpoint names, including their hash, and recovering from a save
+that was cut short;</li>
+<li><code>begin</code>’s resume-or-restore decision, for every VM
+state;</li>
+<li>the lock, <code>save</code>, <code>end</code>, <code>prepare</code>
+and <code>run</code>’s argument checks;</li>
+<li>the one rule for destroying a VM’s state, as a table of every kind
+of holder (free, this task, this session’s sibling task, another open
+session, a closed one, one that can’t be checked) with and without
+<code>-Force</code>, and <code>begin -Force</code>,
+<code>end -Force</code>, <code>prepare -Force</code> and
+<code>prepare -Pool</code> each held to it;</li>
+<li><code>cleanup</code>: its verdicts against a real git repo, a
+checkpoint saved again after the decision, a fork’s pull request, gh
+missing or failing, and a delete list typed by hand or forwarded;</li>
+<li>the pool: which VM <code>begin</code> picks, saving an idle task,
+the memory check, <code>-Wait</code>, per-VM locks, the pool’s size and
+names, and that <code>prepare -Pool</code> never touches a VM it didn’t
+make;</li>
+<li>Claude sessions: which session holds a lock, longer idle time for
+open sessions, keeping a second session off the same task, taking over
+from a closed one, and the notes a task gets when its VM was taken;</li>
+<li>reading who is signed in;</li>
+<li>VMs on another PC, with the remote session faked: which commands
+copy files there and back, the staging folder being deleted, keeping
+vmtest the same on both PCs, output and exit codes coming back, and
+sessions on other PCs (open, closed, or counted as open because they
+can’t be checked).</li>
+</ul>
+<p>What was checked by hand on the Arm64 Surface host (Windows 11 build
+26340, VM build 26300):</p>
+<ul>
+<li><strong>Checkpoints:</strong> begin, save, resume and end, including
+<code>begin</code> after the VM was saved outside vmtest. A resumed task
+came back with its programs open.</li>
+<li><strong>Driving programs:</strong>
+<ul>
+<li>Hyper-V Manage <code>--demo</code>, Notepad and Calculator (a
+packaged app).</li>
+<li>A WinForms MessageBox, read through MSAA and pressed through
+MSAA.</li>
+<li>An administrator-owned window: refused without
+<code>-Elevated</code>, and driven with it.</li>
+</ul></li>
+<li><strong>Commands:</strong> winget, exit codes, <code>%%</code>,
+UTF-8 output, scripts that throw, and timeouts.</li>
+<li><strong>Errors:</strong> a missing program, control or window each
+gave a clear message, as did a command from a task that doesn’t hold the
+VM.</li>
+<li><strong>Screenshots:</strong> both from the agent and from the
+host.</li>
+<li><strong>A real-world test:</strong> a second Claude session used
+vmtest to test QuickMail’s MSI install, first run and uninstall
+prompts.</li>
+<li><strong>VMs on another PC:</strong> from the Arm64 PC to an x64 host
+on the home network, with a Microsoft account: <code>host</code>,
+<code>status</code>, <code>begin</code>, <code>windows</code>,
+<code>focused</code>, <code>push</code>, <code>run</code> (exit codes
+too), <code>run -ScriptFile</code>, <code>deploy</code> of a folder,
+<code>launch</code>, <code>keys</code>, <code>type</code>,
+<code>tree</code>, <code>close</code>, both kinds of <code>shot</code>,
+<code>save</code>, <code>begin</code> again, and <code>end</code>. After
+the Claude session that held a VM there closed, the host saw that from
+the next session’s list, and that session took the VM over without
+<code>-Force</code>.</li>
+</ul>
+<h3 id="using-it">Using it</h3>
+<p>Run it from the repo you’re working in, so the task is named after
+that repo and branch:</p>
+<pre><code>powershell -NoProfile -NonInteractive -ExecutionPolicy Bypass -File &quot;$env:VMTEST_HOME\vmtest.ps1&quot; &lt;command&gt;</code></pre>
+<p>Every command takes <code>-Task &lt;name&gt;</code> too (or reads
+<code>VMTEST_TASK</code>). It names a task within the repo and branch,
+for jobs that run side by side: each named task holds its own VM. See
+“Rules worth knowing”.</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>begin [-VM name] [-Wait]</code></td>
+<td>Takes a VM for this repo and branch. If this task already has one,
+carries on from wherever it is, even if the VM was saved or turned off
+in the meantime. Otherwise it takes a free VM and restores the task’s
+checkpoint, or Clean the first time. <code>-Wait</code> keeps trying for
+up to <code>-Timeout</code> seconds (default 600) when every VM is
+busy.</td>
+</tr>
+<tr>
+<td><code>deploy &lt;path&gt; [-Name n]</code></td>
+<td>Copies a build folder or file to
+<code>C:\vmtest\apps\&lt;name&gt;</code> in the VM.</td>
+</tr>
+<tr>
+<td><code>push &lt;file&gt; [-Destination dir]</code></td>
+<td>Copies one file into the VM. The default destination is
+<code>C:\vmtest\files</code>.</td>
+</tr>
+<tr>
+<td><code>run "&lt;cmd&gt;" [-Timeout s]</code></td>
+<td>Runs a command line as the signed-in user, and returns the output
+and exit code. The default timeout is 600 seconds, and the most is 3600.
+See the rules below.</td>
+</tr>
+<tr>
+<td><code>run -ScriptFile &lt;file&gt;</code></td>
+<td>Copies a <code>.cmd</code>, <code>.bat</code> or <code>.ps1</code>
+from this PC into the VM and runs it the same way.</td>
+</tr>
+<tr>
+<td><code>launch &lt;exe&gt; [-Arguments "..."]</code></td>
+<td>Starts a program. Reports its window and where focus is.</td>
+</tr>
+<tr>
+<td><code>windows</code>, <code>focused</code></td>
+<td>Lists the open windows, with dialogs indented under their owner and
+any open menu’s items, or shows what has keyboard focus.</td>
+</tr>
+<tr>
+<td><code>tree [-Window w] [-Depth n]</code></td>
+<td>Shows the accessibility tree: names, AutomationIds, values, states,
+help text.</td>
+</tr>
+<tr>
+<td><code>invoke</code>, <code>setvalue</code>,
+<code>focus &lt;control&gt;</code></td>
+<td>Act on a control, found by AutomationId or name.
+<code>id:&lt;id&gt;</code> matches only an AutomationId, which is also
+how to pass a negative one (<code>id:-31984</code>);
+<code>name:&lt;name&gt;</code> matches only a name.</td>
+</tr>
+<tr>
+<td><code>keys "{TAB}"</code>, <code>type "text"</code></td>
+<td>Send keys (SendKeys syntax, so <code>+</code> means Shift) or plain
+text. Each one reports where focus ended up.</td>
+</tr>
+<tr>
+<td><code>close [-Window w]</code></td>
+<td>Closes a window, then reports whether it really went.</td>
+</tr>
+<tr>
+<td><code>shot &lt;file.png&gt; [-FromHost]</code></td>
+<td>Takes a picture of the VM’s screen.</td>
+</tr>
+<tr>
+<td><code>save</code></td>
+<td>Checkpoints this task, parks the VM and frees it for other
+tasks.</td>
+</tr>
+<tr>
+<td><code>end [-Force -VM name]</code></td>
+<td>Use after the work is merged. Deletes the task’s checkpoints from
+every VM, and puts the VM it holds back to Clean.
+<code>-Force -VM name</code> resets that VM when another task holds it,
+but only once that task’s session has closed (see “Who may destroy a
+VM’s state”).</td>
+</tr>
+<tr>
+<td><code>cleanup [-Apply] [-NoFetch]</code></td>
+<td>Lists every task checkpoint on the pool’s VMs, on every PC vmtest
+uses, and whether its task is finished. Finished means <code>gh</code>
+reports a pull request from the task’s own branch (not a fork’s) merged
+after the checkpoint was saved, none still open, and nothing on the
+branch since. A branch that’s merely deleted or merged by git doesn’t
+count. It asks the repos under <code>VMTEST_REPOS</code>, or beside the
+one it runs from, after a <code>git fetch --prune</code>
+(<code>-NoFetch</code> skips that). <code>-Apply</code> deletes the
+finished ones. See “Cleaning up checkpoints”.</td>
+</tr>
+<tr>
+<td><code>status</code></td>
+<td>Lists each VM, on every PC vmtest uses: its state, who has it and
+since when, when they last used it, and its checkpoints.</td>
+</tr>
+<tr>
+<td><code>where [-Json]</code></td>
+<td>Says which PC and VM this task holds, where its saved checkpoints
+are, and how many VMs each PC has free.</td>
+</tr>
+<tr>
+<td><code>prepare -Pool [-Force]</code></td>
+<td>Makes the pool’s other VMs from the first VM’s Clean.
+<code>-Force</code> remakes the ones made from an older Clean, except
+any a task is using or has saved state on.</td>
+</tr>
+<tr>
+<td><code>host &lt;computer&gt;</code></td>
+<td>Sets up the test VMs on another PC for this one: checks it, saves
+your sign-in for it, and copies vmtest there. See “Using VMs on another
+PC”.</td>
+</tr>
+<tr>
+<td><code>host &lt;computer&gt; -AddNetwork</code></td>
+<td>Uses that PC’s VMs on the network this PC is on now, too.</td>
+</tr>
+</tbody>
+</table>
+<h4 id="rules-worth-knowing">Rules worth knowing</h4>
+<ul>
+<li><strong>Test suites count.</strong> A suite in which any test builds
+a GUI window (wx, WinForms, WPF, Qt…), even briefly, even if it’s called
+a unit test, runs in the VM. Only builds and tests that never create a
+window stay on your PC. The skill has a recipe for running a repo’s
+tests in the VM: install the runtime with winget, copy the repo in with
+<code>git archive</code>, install dependencies the way CI does, run the
+tests.</li>
+<li><strong>One task per VM.</strong> Each VM has its own lock, and a
+task holds at most one VM. Every command that works inside a VM uses the
+one its task holds.
+<ul>
+<li>A task is a repo and branch, and a name if it’s given one with
+<code>-Task</code> (or <code>VMTEST_TASK</code>). Named tasks are for
+jobs that run side by side, such as one session’s subagents: each has
+its own VM and checkpoint, and is saved and ended on its own. An unnamed
+task’s checkpoint keeps the name it always had. A name is up to 30
+letters, digits, <code>.</code>, <code>_</code> and <code>-</code>.</li>
+<li><code>begin</code> takes a free VM. If every VM is busy, it says who
+holds each one and when they last used it.</li>
+<li>A task that has left its VM unused for
+<code>VMTEST_STALE_MINUTES</code> (two hours) is saved for it, not
+thrown away, and its VM goes to the waiting task. Its next
+<code>begin</code> carries on from that save.</li>
+<li>While the Claude session holding the VM is still open, that wait is
+<code>VMTEST_OPEN_STALE_MINUTES</code> (eight hours) instead, since the
+session may just be busy with other work.</li>
+<li><code>-Force</code> takes a VM another task holds only once that
+task’s session has closed, and anything it hadn’t saved is lost. It
+never takes a VM from a session that may still be open.</li>
+<li>Commands that change a VM wait for each other, so two sessions can’t
+take the same one.</li>
+</ul></li>
+<li><strong>One session per task.</strong> A lock records the Claude
+session that took it (from <code>CLAUDE_PID</code> and
+<code>CLAUDE_CODE_SESSION_ID</code>, which Claude Code sets). A task is
+a repo and branch, so two sessions on the same branch would otherwise
+share one VM and undo each other’s work.
+<ul>
+<li>While that session is open, another session on the same task can’t
+use, save or end the VM. Its <code>begin</code> says so, as an error
+<code>-Wait</code> waits out.</li>
+<li>Once the session has closed, or left the VM idle as long as above,
+the next session’s <code>begin</code> takes the VM over where it
+is.</li>
+<li>A lock taken by an older vmtest belongs to anyone running its task,
+until a session’s <code>begin</code> claims it.</li>
+<li>Commands run outside Claude Code (you, at your own terminal) aren’t
+kept out.</li>
+<li>A session that already holds a VM can’t <code>begin</code> a second
+unnamed task: that’s nearly always vmtest run from the wrong folder.
+<code>save</code> the first task to move on to another. A named task
+can: that’s how one session holds several VMs at once. A session’s
+subagents share its session, so each takes its VM under its own
+<code>-Task</code> name. Another session still can’t take any of
+them.</li>
+</ul></li>
+<li><strong>Who may destroy a VM’s state.</strong> Every command that
+reverts, remakes, resets or deletes what a VM holds
+(<code>begin -Force</code> taking a held VM, <code>end</code>,
+<code>prepare</code>, <code>prepare -Pool</code> remaking a copy)
+follows one rule:
+<ol type="1">
+<li>A free VM: yes.</li>
+<li>The VM this task holds, from this session, from your own terminal,
+or under a lock that doesn’t say which session took it (an older
+vmtest’s): yes.</li>
+<li>A VM whose holding session is open, or may be (one on another PC
+that can’t be checked, or a lock that doesn’t say who): never, with
+<code>-Force</code> or without. That includes the same session’s other
+named tasks: a session’s subagents each do their own work.</li>
+<li>This task’s own VM, from a session that has closed: yes.</li>
+<li>Another task’s VM, from a session that has closed: only with
+<code>-Force</code>, and that task is told its unsaved state was
+lost.</li>
+</ol>
+An idle VM that <code>begin</code> saves for its task before taking it
+loses nothing, so that’s not this rule; the idle limits above decide
+it.</li>
+<li><strong>A VM never just vanishes.</strong> When a task’s VM went to
+another task, its next command says which, when, and whether anything
+was lost. When a session runs vmtest from the wrong folder (so it asks
+about the wrong task), the message names the VM and task the session
+does hold.</li>
+<li><strong>Admin rights.</strong> Programs run without admin rights by
+default, the way a normal user would run them.
+<ul>
+<li>Add <code>-Elevated</code> to <code>run</code>, <code>launch</code>
+or the UI commands for per-machine installs, or to drive the window of a
+program running as administrator.</li>
+<li>Windows silently ignores input sent from a normal program to an
+elevated one. When that would happen, vmtest refuses and says to use
+<code>-Elevated</code>, rather than reporting success that didn’t
+happen.</li>
+</ul></li>
+<li><strong>Keys are never sent blind.</strong> <code>keys</code> and
+<code>type</code> only send when the target window really is in front
+and focus is inside it.</li>
+<li><strong>Long commands.</strong> A command that doesn’t answer is
+stopped, with a message saying so. The next request then starts
+cleanly.</li>
+<li><strong>What <code>run</code> needs to know:</strong>
+<ul>
+<li>A command line follows batch-file rules: write a literal
+<code>%</code> as <code>%%</code>.</li>
+<li>One cmd line is limited to 8,191 characters. Use
+<code>-ScriptFile</code> for anything longer.</li>
+<li>Anything a <code>run</code> starts may end along with it, so use
+<code>launch</code> for programs that should keep running.</li>
+<li>Each run writes its output to a file of its own. A program a run’s
+script starts with <code>Start-Process</code> and leaves running
+inherits that file’s handle; with one shared output file, as before,
+every later run failed until it stopped. Such a program now does no
+harm, but its output goes nowhere. For a windowless helper, start it
+through WMI (<code>Invoke-CimMethod Win32_Process Create</code> with
+<code>conhost.exe --headless ...</code>), which gives it no handles of
+the run’s.</li>
+<li>A command stops anything the VM’s agent is still doing, so don’t
+send a VM a second command while a long <code>run</code> is going
+there.</li>
+<li>A <code>.ps1</code> runs with progress records turned off. Its exit
+code is its own <code>exit N</code>, otherwise that of the last program
+it ran, and 1 if it throws.</li>
+<li><code>vmtest run</code> itself exits with that code.</li>
+</ul></li>
+<li><strong>Text that starts with <code>-</code>.</strong> Pass it as
+<code>-Target "-5"</code>; otherwise PowerShell takes it as a parameter
+name. For a control id that starts with <code>-</code>, write
+<code>id:-31984</code>.</li>
+<li><strong>The VM is disposable.</strong> Install, break or reconfigure
+anything in it; <code>end</code> throws it all away. It is on your
+network, though.</li>
+<li><strong>Menus and dialogs.</strong> A classic menu opened with
+<code>keys</code> stays open for more <code>keys</code>.
+<code>tree</code>, <code>windows</code> and focus reports show its items
+through MSAA, with the highlighted one marked. Owned dialogs appear
+under their owner in <code>windows</code>, and
+<code>-Window "&lt;title&gt;"</code> finds them.</li>
+<li><strong>Programs that relaunch themselves</strong> (PyInstaller
+one-file builds, for example) are followed: <code>launch</code> reports
+the window of the child process the launcher starts.</li>
+<li><strong>Modal and modeless windows.</strong> While a modal dialog
+has disabled its owner, keys aimed at the owner go to the dialog, as a
+person’s would. A modeless window in front doesn’t count; vmtest brings
+the target forward.</li>
+<li><strong>Something else in front.</strong> When vmtest can’t bring
+the target forward (Windows protects notification toasts, for example),
+it refuses and names the window that’s in front, so you can deal with it
+first.</li>
+<li><strong>Typing.</strong> <code>type</code> sends each character as
+its real key (with Shift as needed), and falls back to Unicode only for
+characters the keyboard layout lacks. Windows 11 Notepad can still
+mangle fast input, so check typing in the app under test.</li>
+<li><strong>Looking at the VM yourself.</strong>
+<ul>
+<li>Hyper-V Manager’s basic (not enhanced) session window leaves the
+session where it is.</li>
+<li>A Remote Desktop session takes the VM’s screen away from vmtest.
+Disconnect when you’re done. The next vmtest command moves the session
+back to the screen. While you’re still connected, vmtest says so and
+waits for you.</li>
+</ul></li>
+</ul>
+<h4 id="several-vms">Several VMs</h4>
+<p>Several Claude sessions can test at once, each in its own VM. The
+pool is the first VM (ClaudeTesting) and copies of it named
+<code>ClaudeTesting-2</code>, <code>ClaudeTesting-3</code> and so
+on.</p>
+<ul>
+<li><strong>How many.</strong> <code>VMTEST_POOL</code> sets it. Unset,
+it’s one VM per 5 GB of memory beyond 12 GB, or one per 4 logical
+processors, whichever is fewer, from 1 to 3. A 16 GB PC keeps one VM; a
+32 GB PC with 12 processors gets three.</li>
+<li><strong>Making them.</strong> <code>vmtest prepare -Pool</code>
+copies the first VM’s Clean checkpoint once into a read-only base disk,
+then makes each copy with a differencing disk on top of it, so each copy
+costs only what it changes. Each copy gets its own Windows computer name
+and network address, signs in by itself, and gets its own Clean. It
+takes a few minutes per VM, and the other VMs keep working
+meanwhile.</li>
+<li><strong>Memory.</strong> Each VM starts with 4 GB and can grow to 6
+GB, and a saved VM uses none. Measured, a VM asks for 2 to 3 GB for
+light work and up to about 4.5 GB for heavy work; see <a
+href="https://github.com/kellylford/TheWorkBench/blob/main/vmtest/docs/memory-evaluation.md"><code>docs/memory-evaluation.md</code></a>.
+<code>begin</code> won’t start a VM unless this PC would still have
+<code>VMTEST_RESERVE_GB</code> free; it says so instead.</li>
+<li><strong>Checkpoints stay on their VM.</strong> A task’s checkpoint
+lives on the VM it last saved on, and <code>begin</code> prefers that
+VM. If it’s busy, the task starts from Clean on another VM and
+<code>begin</code> says so; saving there replaces the older
+checkpoint.</li>
+<li><strong>Copies vmtest didn’t make are left alone.</strong> vmtest
+only ever deletes or remakes a VM whose notes say
+<code>prepare -Pool</code> made it.</li>
+</ul>
+<h4 id="whats-in-clean">What’s in Clean</h4>
+<p>The VMs’ own Windows setup is up to you, but every VM should start
+ready for a test, with nothing to install first and nothing that
+interrupts a run. <a
+href="https://github.com/kellylford/TheWorkBench/blob/main/vmtest/image/Install-PoolImage.ps1"><code>image/Install-PoolImage.ps1</code></a>
+makes that image, inside a VM, run elevated. It’s safe to run again. It
+puts in:</p>
+<ul>
+<li>long paths on, for deep repo folders;</li>
+<li>Windows Update unable to download or restart on its own (policy and
+a 5-year pause; its service is left alone, since Windows sets it back),
+and the Store’s automatic app updates off: a restart mid-run lost a test
+pass;</li>
+<li>Git for every user, with <code>core.longpaths</code>;</li>
+<li>the Visual C++ runtime (x64), which wxPython, PyQt and other native
+packages need;</li>
+<li>the WebView2 runtime (JAWS’s Speech History and apps’ formatted
+views use it) and the .NET 10 desktop runtime;</li>
+<li>Python 3.12, 3.13 and 3.14 for every user (<code>-Python</code>
+changes the list), the first on PATH and the rest through
+<code>py -3.x</code>, with the Store’s <code>python</code> stand-ins
+removed;</li>
+<li>NVDA, given its installer (<code>-NvdaInstaller</code>, checked
+against its pinned hash and signature), installed but not started;</li>
+<li>JAWS, given its installer (<code>-JawsInstaller</code>, checked
+against its signature), with no licence: it runs 40 minutes at a time,
+then needs a restart. Its first-run dialogs are off for the test
+user;</li>
+<li>notification toasts off and OneDrive not started, since both took
+the foreground by themselves.</li>
+</ul>
+<p>It writes <code>C:\vmtest\image.txt</code> in the VM, the record of
+what that image holds.</p>
+<p>What that costs:</p>
+<ul>
+<li><strong>Patches arrive only when Clean is refreshed.</strong> With
+Windows Update held off, a VM is as up to date as its Clean. Refresh it
+monthly, after Patch Tuesday (see “Keeping Clean up to date”), and
+whenever a test needs a newer Windows.</li>
+<li><strong>Versions aren’t pinned.</strong> winget installs whatever
+version of Git, the runtimes and Python is current that day, so two
+images made a month apart differ. <code>image.txt</code> records what
+each got.</li>
+<li><strong>JAWS is checked by signature only.</strong> Its installer
+must be signed by Freedom Scientific, but no hash is pinned, so any
+signed JAWS installer passes. NVDA’s is pinned to one hash.</li>
+</ul>
+<p>To give a pool VM this image (it works on one VM at a time, so a busy
+VM can wait):</p>
+<ol type="1">
+<li><code>vmtest begin -Repo vmtest-image -Branch refresh -Task &lt;vm&gt; -VM &lt;vm&gt;</code>,
+which starts from Clean.</li>
+<li><code>push</code> the script and the installers, then
+<code>run "powershell -NoProfile -ExecutionPolicy Bypass -File C:\vmtest\files\Install-PoolImage.ps1 -NvdaInstaller ... -JawsInstaller ..." -Elevated -Timeout 3600</code>.</li>
+<li><code>run "shutdown /r /t 3" -Elevated</code>, then
+<code>begin</code> again (same task) once it’s back, and check with
+<code>run</code> that no screen reader started by itself.</li>
+<li><code>vmtest prepare -Force -Repo vmtest-image -Branch refresh -Task &lt;vm&gt;</code>
+saves the result as that VM’s new Clean and frees it. A task’s
+checkpoint made from the old Clean is kept, and still restores to what
+it was.</li>
+</ol>
+<p><code>prepare</code> works on the VM its task holds, on whichever PC
+that is: the task named with <code>-Repo</code>, <code>-Branch</code>
+and <code>-Task</code>, or the one the folder is on. With
+<code>-Force</code> it stops if that task holds no VM, and with no task
+at all it wants <code>-VM</code> (and <code>-HostName</code> with
+several PCs); it never falls back to a PC’s first VM. <code>-VM</code>
+must be one of the pool’s VMs. And it follows the rule in “Who may
+destroy a VM’s state” like every other command.</p>
+<p>Keep an export of a finished Clean off the PC as well
+(<code>Export-VMSnapshot</code>), so a pool can be rebuilt without
+redoing all of this.</p>
+<h4 id="cleaning-up-checkpoints">Cleaning up checkpoints</h4>
+<p>A task that never ran <code>end</code> leaves its checkpoint behind,
+and each holds everything that task changed: tens of GB.
+<code>vmtest cleanup</code> lists them all, with what it would do and
+why, and <code>vmtest cleanup -Apply</code> deletes the ones whose work
+is finished.</p>
+<ul>
+<li><strong>Finished</strong> needs plain evidence: a pull request from
+the task’s own branch (a fork’s branch of the same name doesn’t count)
+merged after the checkpoint was last saved (asked of <code>gh</code>,
+which sees squash merges too), no pull request from it still open, and
+nothing on the branch, here or on origin, beyond what merged. A branch
+that’s merely deleted, or has no commits of its own, proves nothing: it
+may live on another PC, or its work may not be committed yet. Without
+<code>gh</code>, nothing counts as finished. Anything it can’t decide is
+kept, and it says why.</li>
+<li>It finds each task’s repo and branch from a record every task leaves
+when it takes a VM, or, for an unnamed task’s checkpoint made before
+vmtest kept them, by working out which branch (here, on origin, or in
+the repo’s recent merged pull requests) makes the checkpoint’s name. A
+named task’s checkpoint with no record is kept.</li>
+<li>Deleting a checkpoint can’t be undone. Run <code>cleanup</code>
+first, read its list, then <code>cleanup -Apply</code>.</li>
+<li>It never deletes Clean, a checkpoint whose name vmtest didn’t make,
+one on a VM outside the pool, one whose task holds a VM, one saved again
+after <code>cleanup</code> looked at it, or any on a VM that is running
+(deleting one merges its disk, which would slow a test in progress; the
+next cleanup gets it).</li>
+<li>Only <code>cleanup -Apply</code> deletes. The list it sends to the
+PC with the VMs is its own: vmtest refuses one typed by hand, and never
+passes one on.</li>
+</ul>
+<h4 id="keeping-clean-up-to-date">Keeping Clean up to date</h4>
+<p>Clean doesn’t get Windows updates by itself. To refresh it, use a
+throwaway task on the first VM:</p>
+<ol type="1">
+<li><code>vmtest begin -VM ClaudeTesting -Repo vmtest -Branch refresh</code>,
+which starts from Clean.</li>
+<li>Apply updates with <code>vmtest run ... -Elevated</code> or Windows
+Update. A VM made with <code>Install-PoolImage.ps1</code> has Windows
+Update switched off: run the script with <code>-AllowUpdates</code>
+first, which turns it back on and changes nothing else, and run it again
+without that afterwards, which turns it off again and leaves the rest as
+it is.</li>
+<li><code>vmtest prepare -Force -Repo vmtest -Branch refresh</code> (the
+same task). This saves the result as the new Clean and frees the
+VM.</li>
+<li><code>vmtest prepare -Pool -Force</code> remakes the copies from the
+new Clean, so they don’t drift apart. It skips a copy a task is using,
+and a copy holding a task’s saved state, and names those tasks; once
+they <code>end</code> (or <code>begin</code> and <code>save</code> on
+another VM), run it again. A copy already made from the current Clean is
+left as it is.</li>
+</ol>
+<h3 id="using-vms-on-another-pc">Using VMs on another PC</h3>
+<p>A PC can use the test VMs of another Windows PC on the same network,
+as well as its own or instead of them. That PC is the host. Commands run
+on its VMs over PowerShell remoting, and nothing else changes for you or
+for Claude. Two PCs with three VMs each make a pool of six.</p>
+<p>It’s off until you run <code>vmtest host</code> (below). After that,
+whenever this PC is on a network the host was set up on, vmtest uses
+both PCs’ VMs:</p>
+<ul>
+<li><code>begin</code> takes a free VM on any of them. It tries the PC
+with this task’s checkpoint first (where it also takes the idle VM
+holding that checkpoint, as on one PC), then the others. Only once no PC
+has a free VM does it save and take another idle one, or use
+<code>-Force</code>. If it starts from Clean on one PC while the task’s
+checkpoint is on another, it says so: a checkpoint can’t move between
+PCs.</li>
+<li>It never gives a task VMs on two PCs: when another open session has
+this task’s VM, or a <code>begin</code> failed partway and left the VM
+held, it stops there.</li>
+<li>Every other command goes to the PC whose VM the task holds.</li>
+<li><code>status</code> lists every PC’s VMs, and <code>where</code>
+says which PC and VM this task holds, and where its checkpoints
+are.</li>
+<li><code>-HostName &lt;computer&gt;</code> (or
+<code>-HostName local</code>) keeps a command to one PC. A
+<code>-HostName</code> vmtest isn’t using at the moment (another
+network, say) is refused, never ignored. <code>prepare</code> stays on
+this PC unless it’s given, or goes to the host when this PC has no test
+VMs of its own.</li>
+</ul>
+<h4 id="on-the-host">On the host</h4>
+<ol type="1">
+<li>Set it up as in “One-time setup” above: Hyper-V, the ClaudeTesting
+VM, and so on. You can run <code>vmtest prepare</code> from the host
+itself, or from the other PC once it’s connected.</li>
+<li>Turn on PowerShell remoting, from an administrator PowerShell:
+<code>Enable-PSRemoting -Force</code></li>
+<li>Make sure its network is Private, not Public, in Settings, Network
+and internet. Remoting refuses Public networks.</li>
+<li>The account you’ll connect with must be in the host’s
+<strong>Hyper-V Administrators</strong> group, or be an administrator
+there. For a Microsoft account, the account name is
+<code>MicrosoftAccount\you@example.com</code>.</li>
+<li>Use the same Windows account that uses vmtest on the host itself, if
+anyone does. vmtest keeps its locks in that account’s
+<code>%LOCALAPPDATA%\vmtest</code>, so a different account would have
+its own locks, and the two could take the same VM.
+<code>vmtest host</code> warns when the account isn’t the one signed in
+at the host’s screen.</li>
+<li>If vmtest is also run on the host itself, from its own copy, keep
+that copy at this version or newer. An older one doesn’t know which
+locks belong to sessions on other PCs, and could take their VMs.</li>
+</ol>
+<h4 id="on-your-pc">On your PC</h4>
+<ol type="1">
+<li>If the two PCs aren’t in a domain, trust the host by name, from an
+administrator PowerShell:
+<code>Set-Item WSMan:\localhost\Client\TrustedHosts -Value HOSTNAME -Concatenate -Force</code></li>
+<li>Run this once, in your own PowerShell window, because it asks for
+the account and password:
+<code>powershell -NoProfile -ExecutionPolicy Bypass -File "$env:VMTEST_HOME\vmtest.ps1" host HOSTNAME</code>
+It:
+<ul>
+<li>checks that the host answers and that the account can manage Hyper-V
+there;</li>
+<li>saves the sign-in to
+<code>%LOCALAPPDATA%\vmtest\hosts\HOSTNAME.xml</code>, protected so that
+only your Windows account on this PC can read it;</li>
+<li>copies vmtest to <code>C:\vmtest-tool</code> on the host (or
+<code>VMTEST_HOST_PATH</code>);</li>
+<li>lists the host’s VMs.</li>
+<li>records the network this PC is on, so the host is used whenever this
+PC is on it again.</li>
+</ul></li>
+<li>That’s all: the next vmtest command uses both PCs. Nothing needs
+restarting.</li>
+<li>To use the host on another network as well, run, once you’re on it:
+<code>powershell -NoProfile -ExecutionPolicy Bypass -File "$env:VMTEST_HOME\vmtest.ps1" host HOSTNAME -AddNetwork</code>
+It checks the saved sign-in and asks for no password. A sign-in saved by
+an earlier vmtest has no network recorded, so run this once for it
+too.</li>
+<li>To choose the PCs yourself, set <code>VMTEST_HOSTS</code>, for
+example <code>setx VMTEST_HOSTS local,HOSTNAME</code>, then restart
+Claude Code. <code>local</code> alone means this PC’s VMs only. To use
+only the host’s VMs (a PC without Hyper-V needs nothing: it uses the
+host alone already), <code>setx VMTEST_HOST HOSTNAME</code>.</li>
+<li>To stop using a host, delete
+<code>%LOCALAPPDATA%\vmtest\hosts\HOSTNAME.xml</code> and
+<code>HOSTNAME.json</code>.</li>
+<li>Run the command in step 2 again whenever the password changes.</li>
+</ol>
+<p>Which networks count: those on this PC’s own network adapters, or on
+a Hyper-V external switch, which shares one. A VPN such as Tailscale,
+and Hyper-V’s internal Default Switch, are connected wherever the PC is,
+so they don’t count. A network is known by its name and its router’s
+hardware address together, so a Wi-Fi network elsewhere with the same
+name doesn’t match. If you replace the router, run
+<code>-AddNetwork</code> again.</p>
+<h4 id="what-happens-to-each-command">What happens to each command</h4>
+<ul>
+<li>Every command except <code>host</code> goes to the PC it’s meant for
+(see above), with the same parameters, and comes back with the same
+output and exit code. A command for this PC’s VM runs here, without the
+network.</li>
+<li><code>begin</code> starts its answer with the PC it chose, for
+example “On HOSTNAME: The test VM…”. VMs on different PCs can have the
+same name, so name the PC too when you tell someone which VM.</li>
+<li>vmtest notes which PC each task’s VM is on in
+<code>%LOCALAPPDATA%\vmtest\placed-*.json</code>, so commands go
+straight there. If the note is out of date, it asks the other PCs.
+<code>end</code> removes it.</li>
+<li>A PC that can’t be reached is skipped, and the output says so.
+<code>end</code> is the exception: that PC may hold the task’s VM for a
+session still using it, so <code>end</code> deletes nothing on any PC
+and exits with an error. Run it again once every PC can be reached, or
+give <code>-HostName</code> to end the task on one PC only; the other
+PC’s checkpoint stays until <code>end</code> reaches it.</li>
+<li><code>cleanup -Apply</code> likewise deletes nothing, and exits with
+an error, if any PC can’t be listed.</li>
+<li>The task is still named from the repo and branch of the folder you
+run vmtest in, here.</li>
+<li>Files on this PC are copied to the host first, then into the VM as
+usual: the folder or file for <code>deploy</code>, the file for
+<code>push</code>, and the script for <code>run -ScriptFile</code>. The
+copies on the host are deleted afterwards. Large builds take longer,
+since they’re copied twice.</li>
+<li><code>shot</code> saves the picture on the host, then copies it back
+to the path you gave.</li>
+<li>Each command first checks that the host’s copy of vmtest is the same
+as this one, and copies it over when it isn’t. Don’t edit the copy on
+the host; it’s replaced.</li>
+<li>Settings such as <code>VMTEST_POOL</code> and
+<code>VMTEST_RESERVE_GB</code> are the host’s own. Set them on the
+host.</li>
+</ul>
+<h4 id="locks-across-pcs">Locks across PCs</h4>
+<ul>
+<li>The locks, checkpoints and pool belong to the host, so several PCs
+can share one host, and a PC’s tasks are kept apart from another PC’s
+exactly as on one PC.</li>
+<li>A lock taken from another PC records that PC’s name along with the
+Claude session.</li>
+<li>With each command, a PC sends the host the list of its processes
+that are open. So a session on the same PC as the one asking can be
+checked: once it has closed, another session there can take over its
+VM.</li>
+<li>A session on any other PC can’t be checked, so it counts as open.
+vmtest never takes a VM from a session that may still be using it. The
+longer idle limit (<code>VMTEST_OPEN_STALE_MINUTES</code>) still frees
+it in the end.</li>
+</ul>
+<h4 id="limits">Limits</h4>
+<ul>
+<li>The host drives its VMs over PowerShell Direct, as on one PC. Only
+the step from your PC to the host uses the network.</li>
+<li>Commands from other PCs wait for each other on the host. A command
+typed at the host’s own keyboard at the same moment doesn’t wait for
+them, so avoid using vmtest on the host itself while other PCs use
+it.</li>
+<li>Two PCs with different versions of vmtest replace each other’s copy
+on the host in turn. Keep them on the same version.</li>
+<li>Outside a domain, the sign-in goes (by NTLM) to whatever PC answers
+to the host’s name. On another network, something else could answer to
+it. That’s why a host is only used on the networks it was set up on,
+matched by name and router. <code>VMTEST_HOSTS</code> and
+<code>VMTEST_HOST</code> don’t check the network, so turn them off away
+from home. With both set, <code>VMTEST_HOSTS</code> decides.</li>
+<li>Each PC lets one vmtest command at a time change its VMs, whether it
+came from that PC or another, by holding a file
+(<code>vmtest-lock.gate</code>) next to the locks.</li>
+<li>One VM per session holds across PCs: <code>begin</code> won’t give a
+session a VM on one PC while it holds one for another task on
+another.</li>
+<li><code>vmtest prepare -Pool</code> takes a few minutes per VM. It
+runs on the host; keep this PC awake until it finishes.</li>
+</ul>
+<h3 id="what-it-can-and-cant-tell-you-about-accessibility">What it can
+and can’t tell you about accessibility</h3>
+<p>vmtest reads the VM through the .NET UI Automation client. Screen
+readers use the native UI Automation API and MSAA, so what vmtest sees
+is close to what they use, but not the same.</p>
+<p>It reports:</p>
+<ul>
+<li>control type, name, AutomationId, value and states;</li>
+<li>the announced type, when an app changes it;</li>
+<li>help text;</li>
+<li>whether a control is offscreen;</li>
+<li>whether a control that should be reachable from the keyboard can’t
+be focused;</li>
+<li>where focus is after every action.</li>
+</ul>
+<p>For classic Win32 controls that the .NET client sees as plain panes
+(the buttons in a MessageBox, for example), it adds their MSAA role, and
+takes their name and value from MSAA when the .NET client has none, as
+in <code>Pane [MSAA role: push button] 'No'</code>. Classic menus are
+read the same way: each item’s name, keyboard shortcut and state, with
+the highlighted one marked. <code>invoke</code> presses such controls
+through MSAA’s default action.</p>
+<p>It doesn’t tell you:</p>
+<ul>
+<li><strong>What a screen reader actually says.</strong> “Focus:” is a
+snapshot after the action.
+<ul>
+<li>If an app moves focus without the matching event, a screen reader
+may say nothing.</li>
+<li>Notifications and live regions aren’t recorded.</li>
+<li>Speech capture with NVDA is issue #141.</li>
+</ul></li>
+<li><strong>Whether something works from the keyboard,</strong> when you
+use <code>invoke</code>, <code>setvalue</code> or <code>focus</code>.
+Those act through the accessibility API directly. Use
+<code>keys "{TAB}"</code> and friends to check keyboard access.</li>
+<li><strong>Everything a screen reader reads.</strong> <code>tree</code>
+shows the control view. Some text screen readers read in browse mode
+isn’t in it. Position in a set (“2 of 5”), heading levels and LabeledBy
+aren’t shown.</li>
+</ul>
+</main>
+</body>
+</html>

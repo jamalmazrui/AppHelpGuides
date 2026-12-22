@@ -1,0 +1,572 @@
+﻿<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US" xml:lang="en-US">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.15" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>TG Drop Deck help</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      color: light-dark(#1a1a1a, #fdfdfd);
+      background-color: #fdfdfd;
+      background-color: light-dark(#fdfdfd, #1a1a1a);
+      color-scheme: light dark;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a, a:visited {
+      color: inherit;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid;
+      border-color: #e6e6e6;
+      border-color: light-dark(#e6e6e6, #4c4c4c);
+      color: #606060;
+      color: light-dark(#606060, #b6b6b6);
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid currentColor;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
+    }
+    th {
+      border-top: 1px solid currentColor;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode, :not(pre) > code.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+  </style>
+</head>
+<body>
+<nav id="TOC" role="doc-toc" aria-label="Contents">
+<ul>
+<li><a href="#tg-drop-deck-help" id="toc-tg-drop-deck-help">TG Drop Deck
+help</a>
+<ul>
+<li><a href="#contents" id="toc-contents">Contents</a></li>
+<li><a href="#tg-drop-deck" id="toc-tg-drop-deck">TG Drop Deck</a></li>
+</ul></li>
+</ul>
+</nav>
+<main>
+<h1 id="tg-drop-deck-help">TG Drop Deck help</h1>
+<p>This guide holds the help for TG Drop Deck, made by Tony Gebhard,
+gathered in December 2026 from its readme in its public repository on
+GitHub. <a href="https://github.com/tonygeb23/tg-drop-deck">Its home
+page</a> has its downloads and the latest version.</p>
+<p>TG Drop Deck is listed in the Blind Apps directory of programs by
+blind makers. Pictures in its pages, such as badges and screenshots, are
+left out, and so are parts written only for people who build or support
+the program.</p>
+<p>The help text belongs to its publisher and is gathered here unchanged
+for accessible reading. This guide’s own arrangement and wording are
+available under <a
+href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA
+4.0</a>.</p>
+<h2 id="contents">Contents</h2>
+<ul>
+<li>TG Drop Deck
+<ul>
+<li><a href="#about-tg-drop-deck">About TG Drop Deck</a></li>
+<li><a href="#the-demo-pack">The demo pack</a></li>
+<li><a href="#the-keyboard">The keyboard</a></li>
+<li><a href="#running-it">Running it</a></li>
+<li><a href="#tests">Tests</a></li>
+<li><a href="#what-it-does">What it does</a></li>
+<li><a href="#why">Why</a></li>
+</ul></li>
+</ul>
+<h2 id="tg-drop-deck">TG Drop Deck</h2>
+<h3 id="about-tg-drop-deck">About TG Drop Deck</h3>
+<p>Made by Tony Gebhard. <a
+href="https://github.com/tonygeb23/tg-drop-deck">Its home page</a> has
+its downloads and the latest version.</p>
+<p>An accessible soundboard and playout desk for podcasts, radio and
+live shows. Eighty sounds a keypress away, a playlist that crossfades, a
+processed microphone, and a stream to your own station. Keyboard first,
+screen reader first.</p>
+<p>Free, MIT licensed. Windows, and a native Mac copy for VoiceOver in
+<code>mac/</code>, both reading the same board file.</p>
+<ul>
+<li><strong>Download:</strong> <a
+href="https://tgstudios.app/drop-deck/">tgstudios.app/drop-deck</a></li>
+<li><strong>The manual:</strong> <a
+href="https://tgstudios.app/drop-deck-guide/">tgstudios.app/drop-deck-guide</a>
+covers every feature and every key. This page is the short version.</li>
+<li><strong>The Mac manual:</strong> <a
+href="https://tgstudios.app/drop-deck-guide-mac/">tgstudios.app/drop-deck-guide-mac</a>,
+where <code>Ctrl</code> below is <code>Command</code> and
+<code>Alt+Ctrl</code> is <code>Option+Command</code>.</li>
+</ul>
+<h3 id="the-demo-pack">The demo pack</h3>
+<p>Forty pieces of audio load the first time you run it: twenty sound
+effects in bank 1 and twenty looping beds in bank 3, so the app makes a
+noise the moment you open it. They are generated by ElevenLabs through
+<code>tools/make_demo_pack.py</code>, not recorded and not taken from a
+commercial sound library. The beds are trimmed to an exact loop and
+crossfaded so they run without a click, and every effect is normalised
+so nothing clips when two fire at once.</p>
+<p><strong>File → New board</strong> empties all eighty slots.
+<strong>File → Load the demo pack</strong> brings it back.</p>
+<h3 id="the-keyboard">The keyboard</h3>
+<p>Four banks of twenty, all on the number row.</p>
+<table>
+<thead>
+<tr>
+<th>Keys</th>
+<th>What fires</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>1</code>-<code>0</code></td>
+<td>Sound effects 1 to 10</td>
+</tr>
+<tr>
+<td><code>Shift+1</code>-<code>0</code></td>
+<td>Sound effects 11 to 20</td>
+</tr>
+<tr>
+<td><code>Ctrl+1</code>-<code>0</code></td>
+<td>Dialog drops 1 to 10</td>
+</tr>
+<tr>
+<td><code>Ctrl+Shift+1</code>-<code>0</code></td>
+<td>Dialog drops 11 to 20</td>
+</tr>
+<tr>
+<td><code>Alt+Ctrl+1</code>-<code>0</code></td>
+<td>Music beds 1 to 10, press again to stop</td>
+</tr>
+<tr>
+<td><code>Alt+Ctrl+Shift+1</code>-<code>0</code></td>
+<td>Music beds 11 to 20</td>
+</tr>
+</tbody>
+</table>
+<p>Bank 4 takes hotkeys of your own instead of fixed keys.
+<code>Ctrl+Tab</code> moves between banks.</p>
+<p>Three faders, because a bed, a drop and a song should never fight
+over one: <code>F3</code>/<code>F4</code> for sounds,
+<code>F5</code>/<code>F6</code> for beds,
+<code>F7</code>/<code>F8</code> for the playlist.</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<tbody>
+<tr>
+<td><code>Escape</code></td>
+<td>Stop everything. Two presses by default, one to four in
+Preferences</td>
+</tr>
+<tr>
+<td><code>Ctrl+Space</code></td>
+<td>Stop only the sound you started last, and again for the one
+before</td>
+</tr>
+<tr>
+<td><code>Ctrl+F</code></td>
+<td>Search every bank by name</td>
+</tr>
+<tr>
+<td><code>Ctrl+L</code></td>
+<td>What is playing right now</td>
+</tr>
+<tr>
+<td><code>Ctrl+B</code></td>
+<td>Go live on your video platform, and come off air</td>
+</tr>
+<tr>
+<td><code>Alt+Shift+B</code></td>
+<td>Go live on your radio station, and come off air</td>
+</tr>
+<tr>
+<td><code>Alt+Shift+V</code></td>
+<td>The picture: a card, artwork, a camera, your screen, or both,
+changed on air or off</td>
+</tr>
+<tr>
+<td><code>Ctrl+R</code></td>
+<td>Start and stop recording</td>
+</tr>
+<tr>
+<td><code>Ctrl+Shift+R</code></td>
+<td>Record the picture as well as the sound, to one MP4</td>
+</tr>
+<tr>
+<td><code>Ctrl+M</code></td>
+<td>Microphone on and off</td>
+</tr>
+<tr>
+<td><code>Ctrl+D</code></td>
+<td>Ducking on or off</td>
+</tr>
+<tr>
+<td><code>Alt+Enter</code></td>
+<td>Properties: name, level and both hotkeys in one place</td>
+</tr>
+<tr>
+<td><code>F1</code></td>
+<td>Every shortcut, in a window you can read</td>
+</tr>
+</tbody>
+</table>
+<h3 id="running-it">Running it</h3>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><span class="ex">pip</span> install <span class="at">-r</span> requirements.txt</span>
+<span id="cb1-2"><span class="ex">python</span> main.py</span></code></pre></div>
+<p>Python 3.11 or newer. <code>accessible_output2</code> is optional and
+worth having: it adds speech and braille for the things a screen reader
+cannot know on its own, like a bed starting or a fader moving.</p>
+<p>Your board lives in
+<code>%APPDATA%\TG Studios\TG Drop Deck\board.json</code> and saves
+itself as you change it and when you quit.</p>
+<p><strong>The portable copy keeps everything beside itself
+instead</strong>, in a folder called <code>userdata</code> next to the
+executable, so the whole program is one folder you can move, copy to a
+stick or delete. The first time a portable copy starts it copies
+whatever was in AppData into that folder and tells you the old one can
+be deleted. Nothing there is removed for you.</p>
+<p>An installed copy can do the same: make a folder called
+<code>userdata</code> beside <code>TG Drop Deck.exe</code> and it is
+used from the next start. Setting <code>TGDROPDECK_DATA</code> to a
+folder overrides both.</p>
+<p>Stream keys are in neither folder. Windows Credential Manager keeps
+those, for one user on one machine, so a copy of the folder taken
+somewhere else asks for the stream key again.</p>
+<h3 id="tests">Tests</h3>
+<p>Each file is a script, so run them individually or all at once:</p>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><span class="cf">for</span> f <span class="kw">in</span> tests/test_<span class="pp">*</span>.py<span class="kw">;</span> <span class="cf">do</span> <span class="ex">python</span> <span class="st">&quot;</span><span class="va">$f</span><span class="st">&quot;</span> <span class="kw">||</span> <span class="bu">echo</span> <span class="st">&quot;FAILED </span><span class="va">$f</span><span class="st">&quot;</span><span class="kw">;</span> <span class="cf">done</span></span></code></pre></div>
+<p>On a machine somebody is using, run them through
+<code>python tools/run_private.py</code> instead, all of them or the
+files you name. It starts each one on a private desktop with speech
+silenced, so no window takes the foreground and nothing is read
+aloud.</p>
+<p>Fifty seven files, and they run with no sound card: the engine tests
+render the mixer by hand and check the samples, including that ducking
+really ducks by the amount it claims.</p>
+<h3 id="what-it-does">What it does</h3>
+<p><strong>Eighty slots, four banks.</strong> Effects and drops overlap
+freely and never cut each other off. Beds loop, toggle on the same key,
+and only one plays at a time. Land on any slot and press
+<code>Space</code>: empty opens a file browser, full plays it. Point a
+slot at a folder instead of a file and every press plays a different
+sound from it, never the same one twice running, which is the six
+jingles that all mean “down the chart” on one key. Files are referenced
+where they sit and never copied, so <strong>Relink missing
+sounds</strong> repoints a whole board when your library moves.</p>
+<p><strong>A playlist beside the soundboard.</strong>
+<code>Ctrl+Shift+P</code> to it, <code>Ctrl+Shift+S</code> back. Paste
+in a whole album, and each track hands over to the next before it ends.
+That overlap is the crossfade, and it is a box under the running order
+rather than a setting to go hunting for. Artist and title come from each
+file’s own tags, in columns a screen reader reads one at a time, and
+every track has a tick. A beep before a track ends is the countdown
+clock a sighted presenter watches; it plays on the card you listen on,
+so with headphones there it stays out of the show. Save a running order
+as M3U and open it anywhere.</p>
+<p><strong>Streaming to your own station.</strong>
+<code>Alt+Shift+B</code> sends the programme to Icecast, a Liquidsoap
+harbor or SHOUTcast, in MP3, AAC or Ogg Opus. Sounds, beds, playlist and
+microphone go out; your preview and your end of track beep do not,
+because those are yours. Encoding and the network run on their own
+thread, so a bad connection costs the stream and never your own audio,
+and it reconnects by itself. <code>F7</code> and <code>F8</code> become
+a monitor fader on air, so you can turn the music down to hear your
+screen reader while listeners still get it at full level.
+<code>Ctrl+Shift+A</code> says who is listening, and handles the awkward
+case that is really the common one: when the server you send to is not
+the server people listen on.</p>
+<p><strong>And to YouTube, Facebook or Restream, with
+<code>Ctrl+B</code>.</strong> Those will not take sound on its own, so
+something has to be on the screen: a card with your station name and
+whatever is playing, which costs about 64 kbps, your own artwork, a
+camera, your screen, or your screen with the camera small in the corner.
+<code>Alt+Shift+V</code> changes it while you are on air without
+dropping the connection. <code>Ctrl+Shift+F</code> says what the camera
+can see, in shot or not, centred, close enough, lit, because you cannot
+look at a preview window.</p>
+<p><strong><code>Ctrl+B</code> and <code>Alt+Shift+B</code> say what
+they are about to send</strong> and wait for Enter: where the show is
+going, what it is sending, what is on the screen, and whether your
+microphone is on the air. They also say what would spoil the broadcast
+without stopping it, which is the half worth having. Turn the question
+off if you would rather it did not ask.</p>
+<p>Nothing goes out until you press <code>Ctrl+B</code> or
+<code>Alt+Shift+B</code>.</p>
+<p><strong>On air sound.</strong> What goes to the stream, the
+recordings and the send can be evened out, so a loud song and a quiet
+one arrive closer together, and kept under a ceiling you choose,
+measured between the samples as well as on them. Ordinary music stays
+under it with Even out the music on Gentle or Firm; with it Off, or with
+hard material such as noise, the loudest moments can still come out up
+to about a decibel over. Your own output is never touched, so a key
+sounds as soon as it always did. <code>Alt+Shift+P</code> bypasses it
+for a moment, to compare. Songs and pads can have their loudness matched
+as well, each measured once in the background, and a level you set on a
+pad yourself always wins.</p>
+<p><strong>Your stream key stays yours.</strong> It is kept in Windows
+Credential Manager, goes only to the server it was saved for, and over
+rtmps only once the server’s certificate has been checked. An exported
+board leaves out your passwords, any stream key and your own
+folders.</p>
+<p><strong>A microphone with a real chain.</strong> A gate, a high pass
+filter, a three band equaliser, a compressor and a limiter, in that
+order, plus VST3 effects. Every parameter is a row in a list, in plain
+words with real units, read out as you change it, so a plugin whose own
+window no screen reader can read becomes a list any screen reader can.
+While ducking is on, beds and the playlist go down whenever the
+microphone is open and come back when you close it, and you can hear
+yourself on an output of its own, What I listen on. Whether your voice
+goes out at all is one box on the Microphone page: Send my microphone to
+streams, recordings and other programs.</p>
+<p>Nothing opens your microphone but you pressing
+<code>Ctrl+M</code>.</p>
+<p><strong>Recording.</strong> <code>Ctrl+R</code> for the sound,
+<code>Ctrl+Shift+R</code> for the picture and the sound together in one
+MP4. A picture recording uses whatever <code>Alt+Shift+V</code> is set
+to, whether or not you are streaming anywhere, and it says which picture
+that is when it starts.</p>
+<p>The same mix that goes on air, to Documents, in WAV, MP3, AAC or Ogg
+Opus. It does not need you to be on air, it does not fight with the
+stream, and closing the app finishes the file first so a recording
+always opens.</p>
+<p><strong>Other audio on the air with you.</strong>
+<code>Alt+Shift+S</code>. Anything Windows offers as an input: a
+co-host’s microphone, a hardware mixer. Or one single program, captured
+straight from it with no cable in the middle and nothing to install, the
+same thing OBS calls Application Audio Capture (Windows 10 build 20348
+or later). <strong>Your screen reader is in that list</strong>, NVDA,
+JAWS, Narrator and the rest, so a demonstration or a tutorial goes out
+the way any other program does. <code>Alt+Ctrl+Shift+S</code> mutes,
+solos, renames or removes any of them mid show, from a list you drive
+with the arrow keys.</p>
+<p><strong>Ducking.</strong> Fire an effect or a drop and the beds drop
+about nine decibels and slide back up when it finishes. That is the
+thing radio does that makes a show sound produced rather than
+assembled.</p>
+<h3 id="why">Why</h3>
+<p>Every other soundboard assumes you can see a grid and hit it with a
+mouse. This one assumes you cannot, and that turns out to be faster for
+everybody: your hand never leaves the number row.</p>
+</main>
+</body>
+</html>
