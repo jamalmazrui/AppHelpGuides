@@ -1,0 +1,391 @@
+﻿<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US" xml:lang="en-US">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.15" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>QUILL Tasks help</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      color: light-dark(#1a1a1a, #fdfdfd);
+      background-color: #fdfdfd;
+      background-color: light-dark(#fdfdfd, #1a1a1a);
+      color-scheme: light dark;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a, a:visited {
+      color: inherit;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid;
+      border-color: #e6e6e6;
+      border-color: light-dark(#e6e6e6, #4c4c4c);
+      color: #606060;
+      color: light-dark(#606060, #b6b6b6);
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid currentColor;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
+    }
+    th {
+      border-top: 1px solid currentColor;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body>
+<nav id="TOC" role="doc-toc" aria-label="Contents">
+<ul>
+<li><a href="#quill-tasks-help" id="toc-quill-tasks-help">QUILL Tasks
+help</a>
+<ul>
+<li><a href="#contents" id="toc-contents">Contents</a></li>
+<li><a href="#tutorials-and-lessons"
+id="toc-tutorials-and-lessons">Tutorials and lessons</a></li>
+<li><a href="#user-guide" id="toc-user-guide">User guide</a></li>
+<li><a href="#miscellaneous"
+id="toc-miscellaneous">Miscellaneous</a></li>
+</ul></li>
+</ul>
+</nav>
+<main>
+<h1 id="quill-tasks-help">QUILL Tasks help</h1>
+<p>This guide holds Community Access’s own help for QUILL Tasks, its
+task list app, gathered from quillforall.org in December 2026: the user
+guide, three lessons and the development release notes. The app is an
+early preview with no installer yet, meant for trying with made-up
+tasks, so the guide is short because the source is short. Its sibling
+guides cover the rest of the QUILL family from the same publisher:
+QUILL, QUILL Cast, Quill Converter, Quill GitHub, Quill Inkwell, QUILL
+Lite, QUILL Media Player, QuillPress, Quill Radio, QUILL Scan, QUILL
+Studio, QUILL Tasks, QUILL Transcribe, QuillVille and Quill Weather.</p>
+<p>The help text belongs to its publisher and is gathered here unchanged
+for accessible reading. This guide’s own arrangement and wording are
+available under <a
+href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA
+4.0</a>.</p>
+<h2 id="contents">Contents</h2>
+<ul>
+<li>Tutorials and lessons
+<ul>
+<li><a href="#replace-a-device">Replace a device</a></li>
+<li><a href="#try-sync">Try sync</a></li>
+<li><a href="#your-first-task">Your first task</a></li>
+</ul></li>
+<li>User guide
+<ul>
+<li><a href="#quill-tasks-user-guide">QUILL Tasks user guide</a></li>
+</ul></li>
+<li>Miscellaneous
+<ul>
+<li><a href="#quill-tasks-development-release-notes">QUILL Tasks
+development release notes</a></li>
+</ul></li>
+</ul>
+<h2 id="tutorials-and-lessons">Tutorials and lessons</h2>
+<h3 id="replace-a-device">Replace a device</h3>
+<h4 id="replace-a-device-replace-a-device">Replace a device</h4>
+<p>Moving to another computer? You can bring your synced tasks with you.
+Try this with a fictional workspace on a private-sync test service. Have
+your workspace ID and a current test account token ready. If the old
+device still has offline edits, sync it when you can. Those edits stay
+on that device until they reach the service.</p>
+<h5 id="if-you-still-have-a-trusted-device">If you still have a trusted
+device</h5>
+<ul>
+<li>On the replacement, open Replace a device in the browser or start
+the desktop app with its <code>--replace</code> option. Choose Ask a
+trusted device. On desktop, choose where to save the new profile.</li>
+<li>Enter the workspace ID and account token. Submit the request. Leave
+this screen open.</li>
+<li>On the unlocked trusted device, use the Devices menu on desktop or
+Approve another device on the web. Read or copy the full pairing text
+directly from the replacement screen through a separate trusted channel.
+Approve only the device you recognize.</li>
+<li>On the replacement, choose Check approval. If the request is still
+pending, finish the approval step. After ten minutes, an unapproved
+request expires. Cancel and start again with fresh pairing text.</li>
+</ul>
+<h5 id="if-the-old-device-is-gone">If the old device is gone</h5>
+<p>Choose Use offline recovery kit instead. Enter the workspace ID and
+token, then paste the kit from your offline copy. Keep the private kit
+on your own device. If recovery fails, check that you selected the kit
+for this workspace and that your account token is current. You can
+cancel and try again. Without a trusted device or its matching kit,
+account sign-in alone cannot recover the workspace key.</p>
+<h5 id="when-your-tasks-appear">When your tasks appear</h5>
+<p>The replacement can now fetch synced tasks. Desktop setup creates a
+new profile and leaves your old profile intact. The browser keeps its
+unlocked key in memory for this tab. Closing the tab ends that session.
+Revoking a device stops future sync. Data already stored on it may still
+be readable.</p>
+<ul>
+<li>Previous: Try sync</li>
+<li>Contents</li>
+</ul>
+<h3 id="try-sync">Try sync</h3>
+<h4 id="try-sync-try-sync">Try sync</h4>
+<h5 id="take-the-atlas-to-your-browser">Take the atlas to your
+browser</h5>
+<p>For this exercise, use the local demo on one computer. Start the
+local service as described in the setup instructions, then choose Sync
+on the desktop. Open the local demo page, copy the code from Development
+enrollment into Development enrollment from desktop, and choose Unlock.
+Treat that code like a key. It belongs only in your own local demo
+page.</p>
+<p>Change the title to “Return the moon atlas on Friday” and choose Save
+title. Choose Sync on the desktop to see the new wording. In this
+preview, “Friday” is part of the title. It does not schedule a
+reminder.</p>
+<h5 id="if-you-see-two-versions">If you see two versions</h5>
+<p>Two edits can cross paths. If you rename the same task on the desktop
+and in an older browser view, both titles appear as Conflicting version
+after sync. Read both before continuing. This preview preserves them for
+inspection. Choosing a winning version in a conflict dialog is
+planned.</p>
+<h5 id="what-you-can-try-today">What you can try today</h5>
+<p>Quick Add, Inbox, rename, complete/reopen, undo and manual sync are
+ready to try with fictional data. The separate private-sync prototype
+exercises accounts, device approval and recovery in a local test
+environment. Managed sign-in, production key storage, reminders and
+projects are still in development. The keyboard checks ran on Linux.
+Windows x64, Windows ARM64 and JAWS, NVDA and Narrator still need
+hands-on testing.</p>
+<ul>
+<li>Previous: Your first task</li>
+<li>Next: Replace a device</li>
+<li>Contents</li>
+</ul>
+<h3 id="your-first-task">Your first task</h3>
+<h4 id="your-first-task-your-first-task">Your first task</h4>
+<h5 id="catch-your-first-task">Catch your first task</h5>
+<ul>
+<li>Press Ctrl+N to focus Quick Add.</li>
+<li>Type “Return the moon atlas” and press Enter.</li>
+<li>Listen or look for “Saved on this device”. Focus stays in Quick Add,
+ready for another thought.</li>
+<li>Tab to Inbox. Use the arrow keys to find “Open • Return the moon
+atlas”.</li>
+</ul>
+<h5 id="finish-it-then-change-your-mind">Finish it, then change your
+mind</h5>
+<p>Select the atlas in Inbox. Tab to Complete or reopen and press Space.
+Focus returns to the task, whose state now reads “Completed”. Activate
+Undo last edit to bring it back to “Open”. Undo is available for the
+last rename or completion change in the current window. You can also
+choose these actions from the Task menu.</p>
+<p>Close and reopen the desktop app from the same working directory.
+Your saved task is still there. If the local sync service is
+unavailable, keep using the desktop and choose Sync again when the
+service is running.</p>
+<ul>
+<li>Next: Try sync</li>
+<li>Contents</li>
+</ul>
+<h2 id="user-guide">User guide</h2>
+<h3 id="quill-tasks-user-guide">QUILL Tasks user guide</h3>
+<h4 id="quill-tasks-user-guide-quill-tasks-user-guide">QUILL Tasks user
+guide</h4>
+<p>A thought arrives halfway through something else. Give it a line in
+Quick Add, press Enter, and get back to what you were doing. This guide
+walks through a first task on your computer and an optional trip to the
+browser.</p>
+<h5 id="before-you-start">Before you start</h5>
+<p>This is an early preview with no installer yet. Use a made-up task.
+Once the desktop window is open, you can do the first two exercises
+offline.</p>
+<h5 id="choose-a-chapter">Choose a chapter</h5>
+<ul>
+<li>Your first task walks through Quick Add, completion and undo. Start
+here with the service offline.</li>
+<li>Try sync shows how a title reaches the browser and what happens when
+two edits cross.</li>
+<li>Replace a device helps you open the same workspace on a replacement
+computer.</li>
+</ul>
+<h5 id="more-about-this-preview">More about this preview</h5>
+<p>Read the development release notes for the current feature list. The
+product requirements describe the planned app and its release gates.</p>
+<h2 id="miscellaneous">Miscellaneous</h2>
+<h3 id="quill-tasks-development-release-notes">QUILL Tasks development
+release notes</h3>
+<h4
+id="quill-tasks-development-release-notes-quill-tasks-development-release-notes">QUILL
+Tasks development release notes</h4>
+<h5 id="a-task-that-can-travel">A task that can travel</h5>
+<p>You can type a task once, keep working offline, then bring it into a
+browser through the local sync service. Start with “Return the moon
+atlas”. One Enter saves it and leaves Quick Add ready for your next
+idea.</p>
+<h5 id="changes-you-can-try">Changes you can try</h5>
+<ul>
+<li>Capture and find. Press Ctrl+N to reach Quick Add. Find the saved
+title in Inbox using the arrow keys.</li>
+<li>Finish or undo. Complete the selected task or reopen it. Undo the
+last completion change or rename in the current desktop window.</li>
+<li>Try a second view. Sync, open the local web page, edit the title and
+sync again. If two edits cross, the preview keeps both versions.</li>
+</ul>
+<h5 id="before-you-use-it">Before you use it</h5>
+<p>This preview has no installer yet and is meant for fictional data.
+The private-sync checks passed with PostgreSQL, Chromium and a native
+Linux window. Windows hardware and screen-reader validation, production
+sign-in and key protection are still ahead. For a keyboard walkthrough,
+open the QUILL Tasks user guide.</p>
+</main>
+</body>
+</html>

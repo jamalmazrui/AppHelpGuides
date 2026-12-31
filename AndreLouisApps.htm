@@ -274,6 +274,8 @@ Generator</a></li>
 Downloader</a></li>
 <li><a href="#fastread" id="toc-fastread">FastRead</a></li>
 <li><a href="#filedentify" id="toc-filedentify">FileDentify</a></li>
+<li><a href="#harmonic-thread" id="toc-harmonic-thread">Harmonic
+Thread</a></li>
 <li><a href="#midicleaner" id="toc-midicleaner">MidiCleaner</a></li>
 <li><a href="#miditomove" id="toc-miditomove">MidiToMove</a></li>
 <li><a href="#minuter" id="toc-minuter">Minuter</a></li>
@@ -290,6 +292,7 @@ Sync</a></li>
 id="toc-samsung-galaxy-voices">Samsung Galaxy Voices</a></li>
 <li><a href="#samsung-tv-voices" id="toc-samsung-tv-voices">Samsung TV
 Voices</a></li>
+<li><a href="#signalscope" id="toc-signalscope">SignalScope</a></li>
 <li><a href="#soundwave" id="toc-soundwave">soundWave</a></li>
 <li><a href="#streamsift" id="toc-streamsift">StreamSift</a></li>
 <li><a href="#wikifusion" id="toc-wikifusion">WikiFusion</a></li>
@@ -443,6 +446,22 @@ features</a></li>
 <li><a href="#filedentify-source-layout">FileDentify: Source
 layout</a></li>
 </ul></li>
+<li>Harmonic Thread
+<ul>
+<li><a href="#about-harmonic-thread">About Harmonic Thread</a></li>
+<li><a href="#harmonic-thread-ableton-move-and-schwung">Harmonic Thread:
+Ableton Move and Schwung</a></li>
+<li><a href="#harmonic-thread-midi-banks-and-program-numbers">Harmonic
+Thread: MIDI banks and program numbers</a></li>
+<li><a href="#harmonic-thread-midi-drum-parts">Harmonic Thread: MIDI
+drum parts</a></li>
+<li><a href="#harmonic-thread-playing-and-editing">Harmonic Thread:
+Playing and editing</a></li>
+<li><a href="#harmonic-thread-plug-in-formats">Harmonic Thread: Plug-in
+formats</a></li>
+<li><a href="#harmonic-thread-signed-desktop-updates">Harmonic Thread:
+Signed desktop updates</a></li>
+</ul></li>
 <li>MidiCleaner
 <ul>
 <li><a href="#about-midicleaner">About MidiCleaner</a></li>
@@ -549,6 +568,17 @@ notice</a></li>
 Repository layout</a></li>
 <li><a href="#samsung-tv-voices-updating-both-samsung-add-ons">Samsung
 TV Voices: Updating Both Samsung Add-ons</a></li>
+</ul></li>
+<li>SignalScope
+<ul>
+<li><a href="#about-signalscope">About SignalScope</a></li>
+<li><a href="#signalscope-audit-notes">SignalScope: Audit Notes</a></li>
+<li><a href="#signalscope-controls">SignalScope: Controls</a></li>
+<li><a href="#signalscope-dashboard">SignalScope: Dashboard</a></li>
+<li><a href="#signalscope-install-a-local-build">SignalScope: Install a
+Local Build</a></li>
+<li><a href="#signalscope-install-from-schwung-manager">SignalScope:
+Install from Schwung Manager</a></li>
 </ul></li>
 <li>soundWave
 <ul>
@@ -1801,6 +1831,120 @@ or prints the report when output is redirected. <code>fd.com</code> and
 manual, terminal mode, libmagic integration, signatures, models, and
 file-inspection domains are kept in separate files instead of one
 monolithic source file.</p>
+<h2 id="harmonic-thread">Harmonic Thread</h2>
+<h3 id="about-harmonic-thread">About Harmonic Thread</h3>
+<p>Made by Andre “Onj” Louis. <a
+href="https://github.com/OnjLouis/Harmonic-Thread">Its home page</a> has
+its downloads and the latest version.</p>
+<p>Harmonic Thread is an algorithmic MIDI synthesizer from OnjMusic. It
+grew out of the keys, chords, bass, and percussion in Andre Louis’s
+“Sing with me.” The original sounds open the Factory bank. The rest of
+the bank ranges from springy basses and struck metal to slow noise
+textures and synthetic drum kits.</p>
+<p><a
+href="https://github.com/OnjLouis/harmonic-thread/releases/latest">Download
+the plug-ins</a></p>
+<h3 id="harmonic-thread-ableton-move-and-schwung">Harmonic Thread:
+Ableton Move and Schwung</h3>
+<p>In Schwung Manager, open <strong>Modules</strong>, choose
+<strong>Install Custom Module</strong>, and paste the repository URL
+below.</p>
+<pre class="text"><code>https://github.com/OnjLouis/harmonic-thread</code></pre>
+<p>You can also upload <code>harmonic-thread-module.tar.gz</code> from
+the <a
+href="https://github.com/OnjLouis/harmonic-thread/releases/latest">Schwung
+release</a>. Choose <strong>Harmonic Thread</strong> as a sound
+generator in a Schwung Signal Chain slot. All 128 Factory sounds, 128 GM
+instruments and eight GM kits are included. <a
+href="https://github.com/OnjLouis/Harmonic-Thread/blob/main/Schwung/README.md">Move
+controls and setup</a></p>
+<h3 id="harmonic-thread-midi-banks-and-program-numbers">Harmonic Thread:
+MIDI banks and program numbers</h3>
+<p>General MIDI enables 16 independently addressable parts. Bank 0
+selects the 128 GM programs, with the eight GM rhythm kits on channel
+10. To select any of the 128 Factory sounds, send CC0 with value 64 and
+CC32 with value 0, then send Program Change on that channel. Selecting
+this bank also enables the 16-part MIDI mode when needed. Factory kits
+can play on any part. Factory pitched sounds can play on channel 10.</p>
+<p>In QWS, select bank <strong>8192</strong>. Use programs 1–128 in a
+one-based program list. The corresponding raw MIDI values are 0–127. The
+bank latches when Program Change arrives. Send CC0 and CC32 with value
+0, followed by Program Change, to return the part to GM. Live MIDI bank
+selection depends on the host forwarding Bank Select and Program Change
+to the plug-in.</p>
+<p><a
+href="https://github.com/OnjLouis/Harmonic-Thread/blob/main/FACTORY-PROGRAMS.md">Factory
+programs in MIDI order</a></p>
+<h4 id="source-and-licence">Source and licence</h4>
+<p>Harmonic Thread is distributed under the GNU Affero General Public
+License version 3. See <a
+href="https://github.com/OnjLouis/Harmonic-Thread/blob/main/LICENSE">the
+licence</a>, <a
+href="https://github.com/OnjLouis/Harmonic-Thread/blob/main/THIRD-PARTY-NOTICES.md">third-party
+notices</a>, and <a
+href="https://github.com/OnjLouis/Harmonic-Thread/blob/main/BUILDING.md">build
+instructions</a>.</p>
+<h3 id="harmonic-thread-midi-drum-parts">Harmonic Thread: MIDI drum
+parts</h3>
+<p>In desktop plug-ins, GM, GM2, GS Reset and XG System On start with
+drums on channel 10. Roland GS Use for Rhythm Part and Yamaha XG Part
+Mode messages can switch any of the 16 channels between melody and
+drums. After XG System On, selecting bank MSB 127 or 126 followed by a
+program change requests a drum kit. Returning that part to bank 0 and
+sending a program change restores melody. XG single-part bank and
+program messages also select the corresponding GM sound. Yamaha-specific
+variations and effects are approximated or ignored. Each drum channel
+can use a different kit. A program change selects a sound on that
+channel and leaves the assignment in place. The host must pass SysEx
+through to the plug-in. These messages select Harmonic Thread sounds,
+without emulating a Roland or Yamaha sound set.</p>
+<h3 id="harmonic-thread-playing-and-editing">Harmonic Thread: Playing
+and editing</h3>
+<p>Choose a preset in the plug-in or use the OnjMusic NKS pack with the
+VST3. Tab and Shift+Tab move between controls. Arrow keys change a
+focused choice or value. Press Enter on a numeric control to type its
+value, or F1 to read help for the focused control. Alt+Page Up or
+Alt+Page Down changes control page on Windows. Use Option with those
+keys on macOS.</p>
+<p>The same built-in presets are available in every format. In the
+desktop plug-ins, Open preset and Save preset read and write portable
+<code>.htpreset</code> files for sharing settings and custom kits. On
+Move, the Set saves instrument edits, and Schwung’s My Presets menu can
+save reusable sounds.</p>
+<h3 id="harmonic-thread-plug-in-formats">Harmonic Thread: Plug-in
+formats</h3>
+<ul>
+<li>Windows x64 has VST3, CLAP, and a legacy VST2-compatible DLL for
+hosts such as foobar2000 with a compatible MIDI component.</li>
+<li>macOS on Apple silicon has Audio Unit (AUv2), VST3, and CLAP. Use
+the AU in Logic directly or the VST3 inside Komplete Kontrol.</li>
+</ul>
+<p>On Windows, put the complete VST3 bundle in
+<code>C:\Program Files\Common Files\VST3</code>, the CLAP file in
+<code>C:\Program Files\Common Files\CLAP</code>, or the legacy DLL in
+the folder your host scans for VST2. On macOS, put a complete bundle in
+the matching folder under <code>/Library/Audio/Plug-Ins</code>
+(<code>Components</code>, <code>VST3</code>, or <code>CLAP</code>).
+Install the format your host uses, then rescan in that host. To update,
+replace the old bundle at the same path.</p>
+<p>The plug-in works offline and synthesizes all sounds locally. It
+needs no sample library, account, or companion process.</p>
+<h3 id="harmonic-thread-signed-desktop-updates">Harmonic Thread: Signed
+desktop updates</h3>
+<p>Keep the complete Update folder together. You need Python 3.9 or
+newer, with the Python launcher on Windows or OpenSSL on Mac. Quit hosts
+before confirming. Open <strong>Update Harmonic Thread.cmd</strong> on
+Windows or <strong>Update Harmonic Thread.command</strong> in Finder on
+Mac. The updater checks the signed manifest and package size and
+SHA-256. It replaces only installed formats and shows each rollback
+archive. To restore, quit the host, move the replacement aside and
+extract its previous.zip in the original folder.</p>
+<p>For a custom Windows VST2 path such as a foobar2000 instrument
+folder, keep the Update folder beside the DLL. Alternatively pass
+<strong>–directory</strong> and the quoted folder path once per custom
+folder. Use <strong>–check</strong> to verify the available release
+without changing anything. System-wide folders may require administrator
+rights. The NKS bank and Schwung module are separate.</p>
 <h2 id="midicleaner">MidiCleaner</h2>
 <h3 id="about-midicleaner">About MidiCleaner</h3>
 <p>Made by Andre “Onj” Louis. <a
@@ -1869,23 +2013,23 @@ release notes.</li>
 </ul>
 <h3 id="midicleaner-build">MidiCleaner: Build</h3>
 <p>Run:</p>
-<div class="sourceCode" id="cb7"><pre
-class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb7-1"><span class="op">.</span>\Build<span class="op">.</span><span class="fu">ps1</span></span></code></pre></div>
+<div class="sourceCode" id="cb8"><pre
+class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb8-1"><span class="op">.</span>\Build<span class="op">.</span><span class="fu">ps1</span></span></code></pre></div>
 <p>The build script uses the Windows .NET Framework C# compiler and
 writes the executable beneath the current user’s temporary folder by
 default. Pass <code>-OutputPath</code> to choose another
 destination:</p>
-<div class="sourceCode" id="cb8"><pre
-class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb8-1"><span class="op">.</span>\Build<span class="op">.</span><span class="fu">ps1</span> <span class="op">-</span>OutputPath <span class="st">&quot;C:\Tools\MidiCleaner\MidiCleaner.exe&quot;</span></span></code></pre></div>
+<div class="sourceCode" id="cb9"><pre
+class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb9-1"><span class="op">.</span>\Build<span class="op">.</span><span class="fu">ps1</span> <span class="op">-</span>OutputPath <span class="st">&quot;C:\Tools\MidiCleaner\MidiCleaner.exe&quot;</span></span></code></pre></div>
 <p>The build script does not create an INI file by default. Use
 <code>-CreateDefaultIni</code> when you want a starter
 <code>MidiCleaner.ini</code> beside the executable. It does not
 overwrite existing portable settings.</p>
 <h3 id="midicleaner-command-line">MidiCleaner: Command Line</h3>
 <p>Silent conversion opens no main window:</p>
-<div class="sourceCode" id="cb9"><pre
-class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb9-1">MidiCleaner<span class="op">.</span><span class="fu">exe</span> <span class="op">--</span>silent <span class="st">&quot;C:\Music\song.mid&quot;</span></span>
-<span id="cb9-2">MidiCleaner<span class="op">.</span><span class="fu">exe</span> <span class="op">--</span>silent <span class="st">&quot;C:\Music\Folder&quot;</span></span></code></pre></div>
+<div class="sourceCode" id="cb10"><pre
+class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb10-1">MidiCleaner<span class="op">.</span><span class="fu">exe</span> <span class="op">--</span>silent <span class="st">&quot;C:\Music\song.mid&quot;</span></span>
+<span id="cb10-2">MidiCleaner<span class="op">.</span><span class="fu">exe</span> <span class="op">--</span>silent <span class="st">&quot;C:\Music\Folder&quot;</span></span></code></pre></div>
 <p>Useful switches:</p>
 <ul>
 <li><code>--file path</code>, <code>--folder path</code>, or positional
@@ -1988,22 +2132,22 @@ release notes.</li>
 href="https://onj.me/donate">onj.me</a> for optional support.</li>
 </ul>
 <h3 id="miditomove-build">MidiToMove: Build</h3>
-<div class="sourceCode" id="cb10"><pre
-class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb10-1"><span class="op">.</span>\Build<span class="op">.</span><span class="fu">ps1</span></span></code></pre></div>
+<div class="sourceCode" id="cb11"><pre
+class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb11-1"><span class="op">.</span>\Build<span class="op">.</span><span class="fu">ps1</span></span></code></pre></div>
 <p>The build script writes beneath the current user’s temporary folder
 by default. Pass <code>-OutputPath</code> to choose another
 destination:</p>
-<div class="sourceCode" id="cb11"><pre
-class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb11-1"><span class="op">.</span>\Build<span class="op">.</span><span class="fu">ps1</span> <span class="op">-</span>OutputPath <span class="st">&quot;C:\Tools\MidiToMove\MidiToMove.exe&quot;</span></span></code></pre></div>
+<div class="sourceCode" id="cb12"><pre
+class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb12-1"><span class="op">.</span>\Build<span class="op">.</span><span class="fu">ps1</span> <span class="op">-</span>OutputPath <span class="st">&quot;C:\Tools\MidiToMove\MidiToMove.exe&quot;</span></span></code></pre></div>
 <p>The build script does not create an INI file by default. Use
 <code>-CreateDefaultIni</code> when you want a starter
 <code>MidiToMove.ini</code> beside the executable.</p>
 <h3 id="miditomove-command-line">MidiToMove: Command line</h3>
-<div class="sourceCode" id="cb12"><pre
-class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb12-1">MidiToMove<span class="op">.</span><span class="fu">exe</span> <span class="op">--</span>output <span class="st">&quot;C:\Output\Bundles&quot;</span> <span class="st">&quot;C:\Music\song.mid&quot;</span></span>
-<span id="cb12-2">MidiToMove<span class="op">.</span><span class="fu">exe</span> <span class="op">--</span>output <span class="st">&quot;C:\Output\Bundles&quot;</span> <span class="st">&quot;C:\Music\MIDI Folder&quot;</span></span>
-<span id="cb12-3">MidiToMove<span class="op">.</span><span class="fu">exe</span> <span class="op">--</span>no-drum-preference <span class="st">&quot;C:\Music\song.mid&quot;</span></span>
-<span id="cb12-4">MidiToMove<span class="op">.</span><span class="fu">exe</span> <span class="op">--</span>no-preserve-date <span class="st">&quot;C:\Music\song.mid&quot;</span></span></code></pre></div>
+<div class="sourceCode" id="cb13"><pre
+class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb13-1">MidiToMove<span class="op">.</span><span class="fu">exe</span> <span class="op">--</span>output <span class="st">&quot;C:\Output\Bundles&quot;</span> <span class="st">&quot;C:\Music\song.mid&quot;</span></span>
+<span id="cb13-2">MidiToMove<span class="op">.</span><span class="fu">exe</span> <span class="op">--</span>output <span class="st">&quot;C:\Output\Bundles&quot;</span> <span class="st">&quot;C:\Music\MIDI Folder&quot;</span></span>
+<span id="cb13-3">MidiToMove<span class="op">.</span><span class="fu">exe</span> <span class="op">--</span>no-drum-preference <span class="st">&quot;C:\Music\song.mid&quot;</span></span>
+<span id="cb13-4">MidiToMove<span class="op">.</span><span class="fu">exe</span> <span class="op">--</span>no-preserve-date <span class="st">&quot;C:\Music\song.mid&quot;</span></span></code></pre></div>
 <p><code>--scenes</code> is intentionally not supported. Move sets
 always use up to eight scenes. Use <code>--preserve-date</code> or
 <code>--no-preserve-date</code> to override the saved source-date
@@ -2117,20 +2261,20 @@ replacing the current program.</li>
 release notes.</li>
 </ul>
 <h3 id="movetomidi-build">MoveToMidi: Build</h3>
-<div class="sourceCode" id="cb13"><pre
-class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb13-1"><span class="op">.</span>\Build<span class="op">.</span><span class="fu">ps1</span></span></code></pre></div>
+<div class="sourceCode" id="cb14"><pre
+class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb14-1"><span class="op">.</span>\Build<span class="op">.</span><span class="fu">ps1</span></span></code></pre></div>
 <p>The build script writes beneath the current user’s temporary folder
 by default. Pass <code>-OutputPath</code> to choose another
 destination:</p>
-<div class="sourceCode" id="cb14"><pre
-class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb14-1"><span class="op">.</span>\Build<span class="op">.</span><span class="fu">ps1</span> <span class="op">-</span>OutputPath <span class="st">&quot;C:\Tools\MoveToMidi\MoveToMidi.exe&quot;</span></span></code></pre></div>
+<div class="sourceCode" id="cb15"><pre
+class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb15-1"><span class="op">.</span>\Build<span class="op">.</span><span class="fu">ps1</span> <span class="op">-</span>OutputPath <span class="st">&quot;C:\Tools\MoveToMidi\MoveToMidi.exe&quot;</span></span></code></pre></div>
 <p>The build script does not create an INI file by default. Use
 <code>-CreateDefaultIni</code> when you want a starter
 <code>MoveToMidi.ini</code> beside the executable.</p>
 <h3 id="movetomidi-command-line">MoveToMidi: Command line</h3>
-<div class="sourceCode" id="cb15"><pre
-class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb15-1">MoveToMidi<span class="op">.</span><span class="fu">exe</span> <span class="op">--</span>output-folder <span class="st">&quot;C:\Output\MIDI&quot;</span> <span class="st">&quot;C:\Sets&quot;</span></span>
-<span id="cb15-2">MoveToMidi<span class="op">.</span><span class="fu">exe</span> <span class="op">--</span>no-automation <span class="op">--</span>no-preserve-date <span class="st">&quot;C:\Sets\Song.ablbundle&quot;</span></span></code></pre></div>
+<div class="sourceCode" id="cb16"><pre
+class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb16-1">MoveToMidi<span class="op">.</span><span class="fu">exe</span> <span class="op">--</span>output-folder <span class="st">&quot;C:\Output\MIDI&quot;</span> <span class="st">&quot;C:\Sets&quot;</span></span>
+<span id="cb16-2">MoveToMidi<span class="op">.</span><span class="fu">exe</span> <span class="op">--</span>no-automation <span class="op">--</span>no-preserve-date <span class="st">&quot;C:\Sets\Song.ablbundle&quot;</span></span></code></pre></div>
 <p>Unspecified command-line choices use <code>MoveToMidi.ini</code>. Use
 <code>--preserve-date</code> or <code>--no-preserve-date</code> to
 override the saved source-date preference.</p>
@@ -2184,13 +2328,13 @@ Mac builds require Xcode’s Swift 6 toolchain and target macOS 13 or
 later. The Mac package includes both Apple Silicon and Intel
 architectures.</p>
 <p>Mac:</p>
-<div class="sourceCode" id="cb16"><pre
-class="sourceCode sh"><code class="sourceCode bash"><span id="cb16-1"><span class="bu">cd</span> NativeSerials/Mac</span>
-<span id="cb16-2"><span class="ex">swift</span> build</span></code></pre></div>
-<p>Windows:</p>
 <div class="sourceCode" id="cb17"><pre
-class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb17-1"><span class="fu">cd</span> NativeSerials\Windows</span>
-<span id="cb17-2"><span class="op">.</span>\Build<span class="op">.</span><span class="fu">ps1</span></span></code></pre></div>
+class="sourceCode sh"><code class="sourceCode bash"><span id="cb17-1"><span class="bu">cd</span> NativeSerials/Mac</span>
+<span id="cb17-2"><span class="ex">swift</span> build</span></code></pre></div>
+<p>Windows:</p>
+<div class="sourceCode" id="cb18"><pre
+class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb18-1"><span class="fu">cd</span> NativeSerials\Windows</span>
+<span id="cb18-2"><span class="op">.</span>\Build<span class="op">.</span><span class="fu">ps1</span></span></code></pre></div>
 <h3 id="native-serials-privacy">Native Serials: Privacy</h3>
 <p>RAS3 JWT files can contain serial claims. Native Serials decodes them
 locally and never sends data anywhere. Serials are masked in the main
@@ -2497,8 +2641,8 @@ when a release ZIP is available.</li>
 </ul>
 <h3 id="nvda-sync-build">NVDA Sync: Build</h3>
 <p>Run:</p>
-<div class="sourceCode" id="cb18"><pre
-class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb18-1">powershell <span class="op">-</span>ExecutionPolicy Bypass <span class="op">-</span>File <span class="op">.</span>\Build<span class="op">.</span><span class="fu">ps1</span></span></code></pre></div>
+<div class="sourceCode" id="cb19"><pre
+class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb19-1">powershell <span class="op">-</span>ExecutionPolicy Bypass <span class="op">-</span>File <span class="op">.</span>\Build<span class="op">.</span><span class="fu">ps1</span></span></code></pre></div>
 <p>The portable app and the flat, backward-compatible
 <code>NVDASync.zip</code> updater package are written beneath the
 selected output folder. Release builds pass a private RSA key to
@@ -2576,8 +2720,8 @@ and usage details.</p>
 <h3 id="portableapps-sync-building">PortableApps Sync: Building</h3>
 <p>The project targets .NET Framework and uses the Windows C# compiler
 already present on supported Windows systems:</p>
-<div class="sourceCode" id="cb19"><pre
-class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb19-1">powershell <span class="op">-</span>NoProfile <span class="op">-</span>ExecutionPolicy Bypass <span class="op">-</span>File <span class="op">.</span>\Build<span class="op">.</span><span class="fu">ps1</span> <span class="op">-</span>OutputRoot <span class="st">&quot;</span><span class="va">$env</span><span class="op">:</span><span class="va">TEMP</span><span class="st">\PortableAppsSync-build&quot;</span></span></code></pre></div>
+<div class="sourceCode" id="cb20"><pre
+class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb20-1">powershell <span class="op">-</span>NoProfile <span class="op">-</span>ExecutionPolicy Bypass <span class="op">-</span>File <span class="op">.</span>\Build<span class="op">.</span><span class="fu">ps1</span> <span class="op">-</span>OutputRoot <span class="st">&quot;</span><span class="va">$env</span><span class="op">:</span><span class="va">TEMP</span><span class="st">\PortableAppsSync-build&quot;</span></span></code></pre></div>
 <p>To sign a release package, pass a private RSA XML key through
 <code>-SigningKeyPath</code>. Private keys must remain outside the
 repository and release package.</p>
@@ -2760,8 +2904,8 @@ tree and engine libraries, matching the shipped guest executable.</p>
 <p>Build a disposable copy of <code>extractor/vdfs-tools</code> on an
 ARM32 GNU/Linux system with GCC, Make and the normal development
 libraries:</p>
-<div class="sourceCode" id="cb20"><pre
-class="sourceCode sh"><code class="sourceCode bash"><span id="cb20-1"><span class="va">CFLAGS</span><span class="op">=</span><span class="st">&#39;-fcommon -include sys/sysmacros.h&#39;</span> <span class="fu">make</span> <span class="at">-j2</span> unpack</span></code></pre></div>
+<div class="sourceCode" id="cb21"><pre
+class="sourceCode sh"><code class="sourceCode bash"><span id="cb21-1"><span class="va">CFLAGS</span><span class="op">=</span><span class="st">&#39;-fcommon -include sys/sysmacros.h&#39;</span> <span class="fu">make</span> <span class="at">-j2</span> unpack</span></code></pre></div>
 <p>The compatibility flags allow the legacy headers to compile with
 modern GCC and glibc. The Makefile separately configures the bundled
 libraries and gives the old LZO conformance checks defined
@@ -2802,6 +2946,103 @@ Releases</a> and <a
 href="https://github.com/OnjLouis/samsungGalaxyVoices/releases">Galaxy
 Releases</a>, install both in NVDA’s add-on manager, and restart NVDA.
 Installed voices and settings are preserved.</p>
+<h2 id="signalscope">SignalScope</h2>
+<h3 id="about-signalscope">About SignalScope</h3>
+<p>Made by Andre “Onj” Louis. <a
+href="https://github.com/OnjLouis/schwung-signalscope">Its home page</a>
+has its downloads and the latest version.</p>
+<p>SignalScope is an unofficial interactive <a
+href="https://github.com/charlesvestal/schwung">Schwung</a> tool for
+Ableton Move. It combines a compact system dashboard with an optional
+orchestra that turns nearby WiFi networks or active processes into
+pitched voices.</p>
+<h3 id="signalscope-audit-notes">SignalScope: Audit Notes</h3>
+<ul>
+<li>ConnMan does not expose signal values in its service list. The
+current nearby-network fallback preserves ConnMan’s ordering and derives
+approximate levels for orchestra dynamics; those fallback values are not
+RF measurements.</li>
+<li>Process, disk, and WiFi inspection use short synchronous system
+commands. Schwung normally requests them from the tool UI, but host
+callback-thread guarantees are not documented by the included API
+header.</li>
+<li>The connected-WiFi state is reset before each read so a disconnect
+does not leave stale SSID or bitrate data on screen.</li>
+</ul>
+<h3 id="signalscope-controls">SignalScope: Controls</h3>
+<ul>
+<li>Bottom pads: select <code>CPU</code>, <code>MEM</code>,
+<code>PROC</code>, <code>WIFI</code>, <code>NET</code>,
+<code>DISK</code>, <code>UP</code>, or <code>ORCH</code></li>
+<li>Main encoder: change tab</li>
+<li><code>Play</code>: refresh the current tab; WiFi and orchestra views
+also rescan</li>
+<li><code>Rec</code>: toggle automatic refresh</li>
+<li><code>Back</code>: exit</li>
+<li>CPU: Steps 5 and 6 speak and reset peaks sampled since opening the
+tool. Turn on automatic refresh to track peaks between manual
+refreshes.</li>
+<li>DISK: Steps 5 and 6 speak the read and write rates on the
+user-storage partition. Disk samples only while the DISK view is open.
+Storage traffic can include delayed writeback and unrelated activity; a
+write is not proof that a set was saved.</li>
+<li>Orchestra: Steps 1 and 2 choose WiFi or process data, Step 3
+refreshes, and Step 4 toggles sound</li>
+<li>Orchestra: Step 5 freezes the current voice lineup and strengths or
+returns to live data. Musical controls still work while frozen;
+switching the source unfreezes it.</li>
+<li><code>Master</code>: orchestra gain</li>
+<li>Knobs 1-4: waveform, key, repeat rate, and decay</li>
+<li>Knobs 5-8: pan for voices 1-4</li>
+<li>Track buttons 1-4: Major 7, Minor 7, Suspended 7, or Pentatonic
+scale</li>
+</ul>
+<h3 id="signalscope-dashboard">SignalScope: Dashboard</h3>
+<ul>
+<li>CPU use, CPU temperature, load, and top processes</li>
+<li>memory, storage, and uptime</li>
+<li>WiFi link and network counters</li>
+<li>nearby WiFi networks</li>
+</ul>
+<p>The CPU temperature reader is intentionally separated from the
+module. A tiny root-owned SysV service calls <code>vcgencmd</code> every
+five seconds and publishes only the result to
+<code>/run/signalscope-cpu-temp</code>; the Schwung module itself
+remains unprivileged. The service executes its own root-owned code, not
+files in the writable Schwung module directory.</p>
+<h3 id="signalscope-install-a-local-build">SignalScope: Install a Local
+Build</h3>
+<p>The module is installed at
+<code>/data/UserData/schwung/modules/tools/signalscope</code>.
+Installation also requires root SSH access once to register the
+temperature service.</p>
+<div class="sourceCode" id="cb22"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb22-1"><span class="bu">export</span> <span class="va">SIGNALSCOPE_BUILD_ROOT</span><span class="op">=</span>/path/to/signalscope-build</span>
+<span id="cb22-2"><span class="ex">./scripts/install.sh</span></span></code></pre></div>
+<p>Restart Schwung or reboot Move after replacing the module DSP.</p>
+<h3 id="signalscope-install-from-schwung-manager">SignalScope: Install
+from Schwung Manager</h3>
+<p>Download <code>signalscope-module.tar.gz</code> from the <a
+href="https://github.com/OnjLouis/schwung-signalscope/releases/latest">latest
+release</a>, then open <code>http://move.local:7700</code>, choose the
+custom-module installer, and upload the tarball. Alternatively, give the
+custom installer this repository URL and Schwung Manager will follow
+<code>release.json</code> to the current package:</p>
+<pre class="text"><code>https://github.com/OnjLouis/schwung-signalscope</code></pre>
+<p>The dashboard and orchestra work immediately after import. CPU
+temperature is optional because Move restricts <code>vcgencmd</code> to
+root. To enable it on a fresh installation, use the matching
+<code>scripts/signalscope-temperature.init</code> from a trusted source
+checkout. Run the following from that checkout, not from a copy on the
+Move’s shared drive:</p>
+<div class="sourceCode" id="cb24"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb24-1"><span class="fu">ssh</span> root@move.local <span class="st">&#39;set -e; test ! -e /etc/init.d/signalscope-temperature; umask 022; cat &gt; /etc/init.d/signalscope-temperature; chmod 0755 /etc/init.d/signalscope-temperature; update-rc.d signalscope-temperature defaults; /etc/init.d/signalscope-temperature start&#39;</span> <span class="op">&lt;</span> scripts/signalscope-temperature.init</span></code></pre></div>
+<p>Repeat this after a firmware update if the update removes the service
+from the system partition. The module remains installed and temperature
+works again without restarting Move. To replace an existing service
+rather than install it for the first time, use the local build installer
+below. Without the helper, SignalScope displays and announces
+temperature as unavailable rather than failing.</p>
 <h2 id="soundwave">soundWave</h2>
 <h3 id="about-soundwave">About soundWave</h3>
 <p>Made by Andre “Onj” Louis. <a
@@ -3100,10 +3341,10 @@ contribution.</p>
 <p>The shared discovery engine requires the .NET 10 SDK to build. The
 Windows app uses the .NET 10 Desktop Runtime (x64). From the source
 directory:</p>
-<div class="sourceCode" id="cb21"><pre
-class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb21-1">dotnet build Tests<span class="op">/</span>Tests<span class="op">.</span><span class="fu">csproj</span> <span class="op">-</span>c Release <span class="op">--</span>artifacts-path <span class="op">../</span>StreamSift-build</span>
-<span id="cb21-2">dotnet <span class="op">../</span>StreamSift-build<span class="op">/</span>bin<span class="op">/</span>Tests<span class="op">/</span>release<span class="op">/</span>Tests<span class="op">.</span><span class="fu">dll</span></span>
-<span id="cb21-3">dotnet publish Windows<span class="op">/</span>StreamSift<span class="op">.</span><span class="fu">csproj</span> <span class="op">-</span>c Release <span class="op">--</span>artifacts-path <span class="op">../</span>StreamSift-build <span class="op">--</span>no-self-contained <span class="op">-</span>r win-x64</span></code></pre></div>
+<div class="sourceCode" id="cb25"><pre
+class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb25-1">dotnet build Tests<span class="op">/</span>Tests<span class="op">.</span><span class="fu">csproj</span> <span class="op">-</span>c Release <span class="op">--</span>artifacts-path <span class="op">../</span>StreamSift-build</span>
+<span id="cb25-2">dotnet <span class="op">../</span>StreamSift-build<span class="op">/</span>bin<span class="op">/</span>Tests<span class="op">/</span>release<span class="op">/</span>Tests<span class="op">.</span><span class="fu">dll</span></span>
+<span id="cb25-3">dotnet publish Windows<span class="op">/</span>StreamSift<span class="op">.</span><span class="fu">csproj</span> <span class="op">-</span>c Release <span class="op">--</span>artifacts-path <span class="op">../</span>StreamSift-build <span class="op">--</span>no-self-contained <span class="op">-</span>r win-x64</span></code></pre></div>
 <p>The test runner performs local deterministic checks without using an
 account or touching a player. Pass public HTTP or HTTPS addresses as
 separate arguments to run the same discovery engine against those sites.
@@ -3126,9 +3367,9 @@ href="https://learn.microsoft.com/en-us/dotnet/core/install/windows">Microsoft�
 Windows prerequisites</a> and <a
 href="https://dotnet.microsoft.com/en-us/download/dotnet/6.0">.NET
 6.0.36 Desktop Runtime downloads</a>.</p>
-<div class="sourceCode" id="cb22"><pre
-class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb22-1">dotnet publish Windows<span class="op">/</span>StreamSift<span class="op">.</span><span class="fu">csproj</span> <span class="op">-</span>c Release <span class="op">-</span>p<span class="op">:</span>StreamSiftWindows7<span class="op">=</span>true <span class="op">-</span>r win-x86 <span class="op">--</span>no-self-contained <span class="op">--</span>artifacts-path <span class="op">../</span>StreamSift-win7-x86</span>
-<span id="cb22-2">dotnet publish Windows<span class="op">/</span>StreamSift<span class="op">.</span><span class="fu">csproj</span> <span class="op">-</span>c Release <span class="op">-</span>p<span class="op">:</span>StreamSiftWindows7<span class="op">=</span>true <span class="op">-</span>r win-x64 <span class="op">--</span>no-self-contained <span class="op">--</span>artifacts-path <span class="op">../</span>StreamSift-win7-x64</span></code></pre></div>
+<div class="sourceCode" id="cb26"><pre
+class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb26-1">dotnet publish Windows<span class="op">/</span>StreamSift<span class="op">.</span><span class="fu">csproj</span> <span class="op">-</span>c Release <span class="op">-</span>p<span class="op">:</span>StreamSiftWindows7<span class="op">=</span>true <span class="op">-</span>r win-x86 <span class="op">--</span>no-self-contained <span class="op">--</span>artifacts-path <span class="op">../</span>StreamSift-win7-x86</span>
+<span id="cb26-2">dotnet publish Windows<span class="op">/</span>StreamSift<span class="op">.</span><span class="fu">csproj</span> <span class="op">-</span>c Release <span class="op">-</span>p<span class="op">:</span>StreamSiftWindows7<span class="op">=</span>true <span class="op">-</span>r win-x64 <span class="op">--</span>no-self-contained <span class="op">--</span>artifacts-path <span class="op">../</span>StreamSift-win7-x64</span></code></pre></div>
 <p>Build <code>WindowsTests/WindowsTests.csproj</code> with the same
 property and runtime identifier to exercise the legacy updater. The
 Windows 7 release family uses <code>win7-v&lt;version&gt;</code> tags
@@ -3142,8 +3383,8 @@ desktop release.</p>
 The universal app bundles a native copy of the shared scanner, so users
 do not need .NET installed. The build runs the app’s isolated
 self-tests.</p>
-<div class="sourceCode" id="cb23"><pre
-class="sourceCode bash"><code class="sourceCode bash"><span id="cb23-1"><span class="fu">bash</span> Mac/Build.sh ../StreamSift-mac-build</span></code></pre></div>
+<div class="sourceCode" id="cb27"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb27-1"><span class="fu">bash</span> Mac/Build.sh ../StreamSift-mac-build</span></code></pre></div>
 <h2 id="wikifusion">WikiFusion</h2>
 <h3 id="about-wikifusion">About WikiFusion</h3>
 <p>Made by Andre “Onj” Louis. <a

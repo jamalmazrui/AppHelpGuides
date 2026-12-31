@@ -1,0 +1,715 @@
+﻿<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US" xml:lang="en-US">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.15" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Instant Access help</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      color: light-dark(#1a1a1a, #fdfdfd);
+      background-color: #fdfdfd;
+      background-color: light-dark(#fdfdfd, #1a1a1a);
+      color-scheme: light dark;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a, a:visited {
+      color: inherit;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid;
+      border-color: #e6e6e6;
+      border-color: light-dark(#e6e6e6, #4c4c4c);
+      color: #606060;
+      color: light-dark(#606060, #b6b6b6);
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid currentColor;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
+    }
+    th {
+      border-top: 1px solid currentColor;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body>
+<nav id="TOC" role="doc-toc" aria-label="Contents">
+<ul>
+<li><a href="#instant-access-help" id="toc-instant-access-help">Instant
+Access help</a>
+<ul>
+<li><a href="#contents" id="toc-contents">Contents</a></li>
+<li><a href="#instant-access" id="toc-instant-access">Instant
+Access</a></li>
+</ul></li>
+</ul>
+</nav>
+<main>
+<h1 id="instant-access-help">Instant Access help</h1>
+<p>This guide holds the help for Instant Access, made by Kamal Yaser,
+gathered in December 2026 from its readme in its public repository on
+GitHub. <a href="https://github.com/kamalyaser31/instantAccess">Its home
+page</a> has its downloads and the latest version.</p>
+<p>Instant Access is listed in the Blind Apps directory of programs by
+blind makers. Pictures in its pages, such as badges and screenshots, are
+left out, and so are parts written only for people who build or support
+the program.</p>
+<p>The help text belongs to its publisher and is gathered here unchanged
+for accessible reading. This guide’s own arrangement and wording are
+available under <a
+href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA
+4.0</a>.</p>
+<h2 id="contents">Contents</h2>
+<ul>
+<li>Instant Access
+<ul>
+<li><a href="#about-instant-access">About Instant Access</a></li>
+<li><a href="#everything-you-can-set">Everything you can set</a></li>
+<li><a href="#examples">Examples</a></li>
+<li><a href="#find-an-item-when-you-forget-its-key">Find an item when
+you forget its key</a></li>
+<li><a href="#if-something-goes-wrong">If something goes wrong</a></li>
+<li><a href="#install-it">Install it</a></li>
+<li><a href="#make-your-first-item">Make your first item</a></li>
+<li><a href="#use-your-items">Use your items</a></li>
+<li><a href="#what-it-solves">What it solves</a></li>
+</ul></li>
+</ul>
+<h2 id="instant-access">Instant Access</h2>
+<h3 id="about-instant-access">About Instant Access</h3>
+<p>Made by Kamal Yaser. <a
+href="https://github.com/kamalyaser31/instantAccess">Its home page</a>
+has its downloads and the latest version.</p>
+<ul>
+<li><strong>Author:</strong> Kamal Yaser</li>
+<li><strong>Version:</strong> 2026.8</li>
+<li><strong>Compatibility:</strong> NVDA 2024.1 and later</li>
+</ul>
+<p>Every day you open the same programs, visit the same websites and
+type the same replies. Each of these takes many key presses, and every
+shortcut you add is one more to remember.</p>
+<p>Instant Access gives you one key that opens your own private
+keyboard. Press <code>NVDA+E</code>, then one key of your choice, and
+the job is done. That job can be one step or a long chain of steps.</p>
+<h3 id="everything-you-can-set">Everything you can set</h3>
+<h4 id="the-settings-panel">The settings panel</h4>
+<p>Open it from <strong>Preferences</strong>, <strong>Settings</strong>,
+<strong>instant Access</strong>. The list shows each item’s name, type,
+shortcut and details.</p>
+<ul>
+<li><strong>Filter:</strong> Narrow the list by item name. Reordering
+doesn’t work while the filter is in use.</li>
+<li><strong>Add</strong>, <strong>Edit</strong>,
+<strong>Delete:</strong> Manage your items. In the list,
+<code>Enter</code> edits and <code>Delete</code> deletes.</li>
+<li><strong>Duplicate:</strong> Copy an item with all its actions. The
+copy has no shortcut yet.</li>
+<li><strong>Test:</strong> Run the selected item now. If it types,
+presses keys, or reads the selected text or File Explorer, the add-on
+asks you first, then waits 3 seconds so you can switch to the window you
+want.</li>
+<li><code>Ctrl+Up</code> and <code>Ctrl+Down</code> in the list: Move
+the selected item. The new order is saved at once.</li>
+<li><strong>Verbosity level:</strong> <strong>Beginner</strong> speaks
+full messages, such as “instant Access On. 10 commands loaded”.
+<strong>Advanced</strong> uses short tones.</li>
+<li><strong>Announce the item name when it runs:</strong> Turn this off
+if you don’t want to hear names. Each item can change this for
+itself.</li>
+</ul>
+<h4 id="item-options">Item options</h4>
+<ul>
+<li><strong>Name:</strong> A name that no other item uses.</li>
+<li><strong>Actions:</strong> The steps of the item. Use
+<strong>Add</strong>, <strong>Edit</strong>, <strong>Duplicate</strong>,
+<strong>Delete</strong>, <strong>Move up</strong> and <strong>Move
+down</strong>. In the list, <code>Delete</code> deletes, and
+<code>Ctrl+Up</code> and <code>Ctrl+Down</code> move an action.</li>
+<li><strong>Interval between actions (seconds):</strong> A pause after
+each action, except the last one.</li>
+<li><strong>Stop executing remaining actions if an action
+fails:</strong> This is ticked by default. If you untick it, the next
+actions still run after a failure.</li>
+<li><strong>Announce the name when this item runs:</strong> <strong>Use
+the general setting</strong>, <strong>Announce</strong> or <strong>Do
+not announce</strong>. Errors are always spoken.</li>
+<li><strong>Enabled:</strong> Untick this to turn the item off without
+deleting it. It doesn’t run or appear in the mode, and the settings list
+marks it as disabled. Its shortcut stays reserved.</li>
+<li><strong>Keep instant Access mode open after this item runs:</strong>
+Tick this to keep instant Access mode active after the item runs so you
+can press another shortcut right away (for example, chaining several
+text snippets in one session). Consecutive text snippets pasted or typed
+in the same open session automatically get a single separating space
+unless one side already has whitespace or the next snippet starts with
+punctuation (such as <code>.</code> or <code>,</code>). Press
+<code>Escape</code> or <code>NVDA+E</code>, switch to another
+application, or run an item without this option to close the mode. If
+the item presses keys or runs an NVDA command, the mode pauses until it
+finishes, so keys you press meanwhile go to the program.</li>
+<li><strong>Restrict this shortcut to work in certain apps:</strong>
+Tick this to limit the item to some programs. Then fill in <strong>App
+names, separated by commas</strong>, or press <strong>Choose
+app…</strong> to pick from running and installed programs. If the field
+is empty when you tick the box, it is filled with the program you were
+using before you opened the settings.</li>
+<li><strong>Shortcut:</strong> Press this button, then press one key,
+such as <code>G</code>, or a combination, such as
+<code>Ctrl+Shift+G</code>. The dialog warns you right away if the key
+clashes with another item (including disabled ones), overlaps a global
+or app-specific item, or overrides a browse key while browsing is
+enabled. Letters and punctuation work the same under Arabic and English
+keyboard layouts. Layouts with Latin letters, such as German, keep their
+own names for keys such as <code>ö</code>. On NVDA 2025.1 and later,
+<code>Windows</code> combinations such as <code>Win+E</code> are
+captured without opening Windows shortcuts. Every item needs one.
+<code>Escape</code> and the keys of the add-on’s own commands
+(<code>NVDA+E</code> and <code>NVDA+Shift+E</code> unless you changed
+them in <strong>Input gestures</strong>) are reserved and can’t be
+used.</li>
+</ul>
+<p>An item without a restriction is global. If a global item and a
+restricted item use the same key, the restricted item wins in its
+program.</p>
+<p>To add a second program to an item, go to that program and press
+<code>NVDA+Shift+E</code> twice quickly. Then paste the name into the
+field after a comma.</p>
+<h4 id="action-types">Action types</h4>
+<ul>
+<li><strong>Website:</strong> Opens an address in your default browser.
+It also opens other kinds of address, such as
+<code>ms-settings:bluetooth</code> for a page of Windows Settings, or
+<code>mailto:name@example.com</code>.</li>
+<li><strong>Program:</strong> Starts a program. You can give a full
+path, a name Windows already knows such as <code>notepad</code> or
+<code>cmd</code>, a Start Menu shortcut (<code>.lnk</code>), or a
+Windows shell target such as <code>shell:AppsFolder\...</code> (for
+Microsoft Store apps), <code>ms-settings:sound</code>, or
+<code>tel:12345</code>. Press <strong>Select program…</strong> to pick
+from running and installed programs, including Microsoft Store apps,
+which keep working after the app is updated. You can also add
+<strong>Arguments</strong>, and tick <strong>Run as
+administrator</strong> (desktop programs only; virtual shell and Store
+app targets cannot run as administrator). Batch files (<code>.bat</code>
+and <code>.cmd</code>) work here too.</li>
+<li><strong>Folder:</strong> Opens a folder in File Explorer.</li>
+<li><strong>File:</strong> Opens a file in its default program.</li>
+<li><strong>NVDA command:</strong> Runs an NVDA command. Press
+<strong>Select command</strong> to choose one from a list you can
+filter.</li>
+<li><strong>Text snippet:</strong> Uses your own text in one of three
+ways:
+<ul>
+<li><strong>Paste (default):</strong> Pastes it, then puts your old text
+back on the clipboard. Only text can be restored: if the clipboard holds
+an image, or files copied in File Explorer, they are lost. In that case,
+choose <strong>Type the text</strong> instead.</li>
+<li><strong>Type the text:</strong> Types it as if you pressed the keys.
+<strong>Typing delay</strong> sets the pause between characters. In
+messaging apps such as Telegram or WhatsApp, and in web browsers, line
+breaks are sent with <code>Shift+Enter</code> so the message is not sent
+early.</li>
+<li><strong>Copy:</strong> Puts it on the clipboard.</li>
+<li>In fields that report a single line, line breaks are replaced with
+spaces when pasting or typing. Some programs don’t report this, and your
+line breaks are kept there.</li>
+</ul></li>
+<li><strong>Keystrokes:</strong> Presses keys, one key or shortcut per
+line, such as <code>alt+f4</code> or <code>shift+f10</code>. NVDA treats
+them as if you pressed them yourself, so they also work in browse mode.
+<ul>
+<li>To repeat a key, add a space and a number: <code>down 5</code>.</li>
+<li>A line that starts with <code>#</code> is skipped, so you can use it
+for a note.</li>
+<li><strong>Add keystroke:</strong> Press this button, then press the
+keys you want, one after another, and press <code>Escape</code> to
+finish. Each key becomes a new line, and a key pressed several times in
+a row becomes one line, such as <code>down 3</code>. On NVDA 2025.1 and
+later, you hear each key as you record it: <code>Ctrl</code>,
+<code>Alt</code>, <code>Shift</code> or <code>Windows</code> pressed
+alone when you release it, and a held key only once. Modifiers are
+written in the order you pressed them, and the right ones get their
+side, such as <code>right ctrl</code>. The Start menu does not open.
+Numeric keypad keys use separate names such as <code>numpad1</code>,
+<code>numpadEnter</code>, and <code>numpadDivide</code>; keypad
+navigation keys use names such as <code>numpadHome</code>. With older
+NVDA versions, a modifier pressed alone is heard only with the next key,
+and a keypad key may not reach the recorder; type its name yourself
+then. <code>Escape</code> finishes recording, so type <code>esc</code>
+if you need it.</li>
+<li><strong>Delay between keystrokes (seconds):</strong> The pause
+between keys.</li>
+</ul></li>
+</ul>
+<p>Every action also has:</p>
+<ul>
+<li><strong>Delay before executing this action (seconds):</strong> A
+pause before this action. Use it when one step needs more time than the
+others, such as a slow program.</li>
+<li><strong>Test:</strong> Tries this one action without saving. If it
+types, presses keys, or reads the selected text or File Explorer, the
+add-on asks you first, then waits 3 seconds so you can switch to the
+window you want.</li>
+</ul>
+<h4 id="variables">Variables</h4>
+<p>A variable is a word in braces that the add-on replaces when the item
+runs. They work in text snippets, website addresses and program
+arguments. Press <strong>Insert variable</strong> next to the field to
+choose one:</p>
+<ul>
+<li><strong>Date</strong> (<code>{date}</code>) and
+<strong>Time</strong> (<code>{time}</code>): Now, in your Windows
+format. When a text snippet starting or ending with <code>{date}</code>
+is inserted right next to other text, a separating space is added
+automatically without duplicating spaces. No space is added inside
+brackets or quotes, or before punctuation.</li>
+<li><strong>Clipboard text</strong> (<code>{clipboard}</code>): The text
+you copied.</li>
+<li><strong>Selected text</strong> (<code>{selection}</code>): The text
+selected when the item starts.</li>
+<li><strong>Selected file</strong> (<code>{file}</code>): The file
+selected in File Explorer. If several are selected, all of them are
+used.</li>
+<li><strong>Open folder</strong> (<code>{folder}</code>): The folder
+open in File Explorer.</li>
+</ul>
+<p>Good to know:</p>
+<ul>
+<li>If an item needs selected text, a selected file or an open folder
+and there is none, it stops before doing anything and tells you
+why.</li>
+<li>If a File Explorer window has several tabs, the file or folder may
+come from a tab other than the one you see.</li>
+<li><code>{clipboard}</code>, <code>{selection}</code>,
+<code>{file}</code> and <code>{folder}</code> can’t be used in the
+arguments of <code>.bat</code> and <code>.cmd</code> files, or of a
+shortcut to one, because the text could run as commands.</li>
+<li>To type a brace, double it: <code>{{</code> gives <code>{</code> and
+<code>}}</code> gives <code>}</code>.</li>
+<li>If you made items with an older version, check any text that
+contains braces. Words such as <code>{date}</code> are now replaced, and
+<code>{{</code> now gives <code>{</code>.</li>
+</ul>
+<h4 id="arguments">Arguments</h4>
+<p>Arguments tell a program what to do when it starts. To find a
+program’s arguments, look in its help pages, or run it in Command Prompt
+with <code>--help</code> or <code>/?</code>.</p>
+<h4 id="back-up-and-move-your-items">Back up and move your items</h4>
+<p>Use <strong>Export settings</strong> to save everything to a file,
+and <strong>Import settings</strong> to load a file. After you choose a
+file, the add-on asks what to do:</p>
+<ul>
+<li><strong>Replace:</strong> The items and settings in the file replace
+all of yours.</li>
+<li><strong>Merge:</strong> Items with a new name and a free shortcut
+are added, and your settings stay as they are. The add-on tells you how
+many were added and skipped.</li>
+</ul>
+<p>The add-on keeps a backup of your items in
+<code>config.json.bak</code>. If your settings file is ever damaged, it
+offers to restore the backup.</p>
+<h3 id="examples">Examples</h3>
+<p>Together, these eight examples use every action type and every
+variable. Each one lists what to enter when you add the item. Change the
+names, paths and keys to suit you.</p>
+<h4 id="search-for-the-selected-text">Search for the selected text</h4>
+<p>Select some words in any program, then search for them on Google in
+one step.</p>
+<ul>
+<li><strong>Name:</strong> <code>Search selection</code></li>
+<li><strong>Shortcut:</strong> <code>S</code></li>
+<li><strong>Action:</strong> Type <strong>Website</strong>, Path or URL
+<code>https://www.google.com/search?q={selection}</code></li>
+</ul>
+<p>To search for the text you copied instead, use
+<code>{clipboard}</code> in place of <code>{selection}</code>.</p>
+<h4 id="start-your-work">Start your work</h4>
+<p>Open your work folder, today’s file and your email, with one key.</p>
+<ul>
+<li><strong>Name:</strong> <code>Start work</code></li>
+<li><strong>Shortcut:</strong> <code>W</code></li>
+<li><strong>Interval between actions:</strong> <code>2</code></li>
+<li><strong>Actions:</strong>
+<ol type="1">
+<li>Type <strong>Folder</strong>, Path or URL <code>C:\Work</code></li>
+<li>Type <strong>File</strong>, Path or URL
+<code>C:\Work\plan.docx</code></li>
+<li>Type <strong>Website</strong>, Path or URL
+<code>https://mail.google.com</code></li>
+</ol></li>
+</ul>
+<p>The interval gives each program time to open. <strong>Stop executing
+remaining actions if an action fails</strong> is ticked by default, so
+if a step fails, the steps after it don’t run.</p>
+<h4 id="paste-a-reply-with-todays-date">Paste a reply with today’s
+date</h4>
+<p>Paste a ready reply, only in the programs you choose. Your copied
+text comes back afterwards.</p>
+<ul>
+<li><strong>Name:</strong> <code>Quick reply</code></li>
+<li><strong>Shortcut:</strong> <code>R</code></li>
+<li><strong>Restrict this shortcut to work in certain apps:</strong>
+Ticked, with the names <code>thunderbird, winword</code></li>
+<li><strong>Action:</strong> Type <strong>Text snippet</strong>, Snippet
+action <strong>Paste</strong>, with these two lines of text:
+<ol type="1">
+<li><code>Thank you for your message. I will reply soon.</code></li>
+<li><code>Sent on {date}</code></li>
+</ol></li>
+</ul>
+<p>In another program, the same key can run a different item. Use
+<code>NVDA+Shift+E</code> to find the exact name of a program. If you
+write your email in a browser, use the browser’s name, such as
+<code>chrome</code> or <code>msedge</code>.</p>
+<h4 id="type-the-date-and-time">Type the date and time</h4>
+<p>Start a note with the current date and time, in any place that
+accepts text.</p>
+<ul>
+<li><strong>Name:</strong> <code>Time stamp</code></li>
+<li><strong>Shortcut:</strong> <code>T</code></li>
+<li><strong>Action:</strong> Type <strong>Text snippet</strong>, Snippet
+action <strong>Type the text</strong>, with the text
+<code>{date} {time}:</code></li>
+</ul>
+<h4 id="open-the-selected-file-in-notepad">Open the selected file in
+Notepad</h4>
+<p>Select a file in File Explorer, then open it in Notepad, even if it
+opens in another program by default.</p>
+<ul>
+<li><strong>Name:</strong> <code>Open in Notepad</code></li>
+<li><strong>Shortcut:</strong> <code>O</code></li>
+<li><strong>Action:</strong> Type <strong>Program</strong>, Path or URL
+<code>notepad</code>, Arguments <code>{file}</code></li>
+</ul>
+<p>To change a file that Windows protects, tick <strong>Run as
+administrator</strong>. Windows shows its usual prompt. If you decline
+it, the add-on says “Cancelled”.</p>
+<h4 id="copy-the-path-of-this-folder">Copy the path of this folder</h4>
+<p>While you are in a folder in File Explorer, copy its full path to
+send it to someone or paste it elsewhere.</p>
+<ul>
+<li><strong>Name:</strong> <code>Copy folder path</code></li>
+<li><strong>Shortcut:</strong> <code>P</code></li>
+<li><strong>Action:</strong> Type <strong>Text snippet</strong>, Snippet
+action <strong>Copy</strong>, with the text <code>{folder}</code></li>
+</ul>
+<h4 id="copy-the-current-line">Copy the current line</h4>
+<p>In a document, copy the line you are on without selecting it by
+hand.</p>
+<ul>
+<li><strong>Name:</strong> <code>Copy line</code></li>
+<li><strong>Shortcut:</strong> <code>L</code></li>
+<li><strong>Action:</strong> Type <strong>Keystrokes</strong>, with
+<strong>Delay between keystrokes</strong> <code>0.1</code>, and these
+three lines:
+2. <code>shift+end</code>
+3. <code>ctrl+c</code></li>
+</ul>
+<p>Press the <strong>Add keystroke</strong> button to record the keys
+instead of typing their names.</p>
+<h4 id="open-the-add-on-store">Open the Add-on Store</h4>
+<p>Some NVDA commands have no key at all. Give one a key of your
+own.</p>
+<ul>
+<li><strong>Name:</strong> <code>Add-on Store</code></li>
+<li><strong>Shortcut:</strong> <code>A</code></li>
+<li><strong>Action:</strong> Type <strong>NVDA command</strong>. Press
+<strong>Select command</strong>, type <code>store</code> in the filter,
+and choose the command that opens the Add-on Store.</li>
+</ul>
+<h3 id="find-an-item-when-you-forget-its-key">Find an item when you
+forget its key</h3>
+<p>This is off by default. To turn it on, tick <strong>Enable browsing
+items in the instant Access layer</strong> in the add-on settings.</p>
+<p>Now, in Instant Access mode:</p>
+<ul>
+<li><code>Down Arrow</code> or <code>Tab</code>: Hear the next
+item.</li>
+<li><code>Up Arrow</code> or <code>Shift+Tab</code>: Hear the previous
+item.</li>
+<li><code>Enter</code>: Run the item you last heard, and leave the mode.
+If you have not moved to an item yet, the add-on tells you and keeps the
+mode open.</li>
+<li><code>F1</code> or <code>H</code>: Open a list of your items, and
+leave the mode.</li>
+</ul>
+<p>The arrow keys go around in a circle: after the last item, you return
+to the first.</p>
+<p>In the list opened by <code>F1</code> or <code>H</code>:</p>
+<ol type="1">
+<li>Type a word in the <strong>Filter</strong> field. It searches names,
+shortcuts, app names, action types, and what each action does, such as a
+website address or a file path. If you type several words, an item must
+match all of them.</li>
+<li>Press <code>Tab</code> to reach the list, then use the arrow
+keys.</li>
+<li>Press <code>Enter</code> to run the selected item, or
+<code>Escape</code> to close the list.</li>
+</ol>
+<p>Only the items you can use in the current program appear: global
+items, and items restricted to this program.</p>
+<p>Your own items come first. If an item uses <code>H</code> or
+<code>F1</code>, that key runs the item, and the other browse keys still
+work.</p>
+<p>Two settings change what you hear:</p>
+<ul>
+<li><strong>Browse announcement:</strong> Name, then shortcut; shortcut,
+then name; or name only.</li>
+<li><strong>Browse order:</strong> The order of the settings list,
+alphabetical by name, or by shortcut.</li>
+</ul>
+<h3 id="if-something-goes-wrong">If something goes wrong</h3>
+<ol type="1">
+<li>Do the thing that failed.</li>
+<li>Press <code>NVDA+F1</code> to open the NVDA log.</li>
+<li>Find the lines that contain <code>instantAccess:</code>, and copy
+them.</li>
+<li>Post them on the <a
+href="https://github.com/kamalyaser31/instantAccess/issues">issues
+page</a> with a short note about what you did.</li>
+</ol>
+<p>These lines can show your item names and file paths, so read them
+before you post.</p>
+<p>See what changed in each version in the <a
+href="https://github.com/kamalyaser31/instantAccess/blob/main/changelog.html">changelog</a>
+(or on <a
+href="https://github.com/kamalyaser31/instantAccess/blob/main/changelog.md">GitHub</a>).</p>
+<h4 id="developer">Developer</h4>
+<ul>
+<li><strong>Developer:</strong> Kamal Yaser</li>
+<li><strong>Email:</strong> <a
+href="mailto:kamalyaser31@gmail.com">kamalyaser31@gmail.com</a></li>
+<li><strong>Telegram:</strong> <a href="https://t.me/kamalyaser31"><span
+class="citation" data-cites="kamalyaser31">@kamalyaser31</span></a></li>
+</ul>
+<h3 id="install-it">Install it</h3>
+<ol type="1">
+<li>In NVDA, open <strong>Tools</strong>, then <strong>Add-on
+Store</strong>.</li>
+<li>Find Instant Access in the available add-ons and install it.</li>
+<li>Restart NVDA.</li>
+</ol>
+<p>You can also download the add-on from the <a
+href="https://github.com/kamalyaser31/instantAccess/releases">releases
+page</a>, open the file, and restart NVDA.</p>
+<h3 id="make-your-first-item">Make your first item</h3>
+<p>This takes about two minutes. You will make an item that opens
+Notepad when you press <code>NVDA+E</code>, then <code>N</code>.</p>
+<ol type="1">
+<li>Press <code>NVDA+N</code>, open <strong>Preferences</strong>, then
+<strong>Settings</strong>.</li>
+<li>In the categories list, choose <strong>instant Access</strong>.</li>
+<li>Press the <strong>Add</strong> button. A new dialog opens.</li>
+<li>In the <strong>Name</strong> field, type
+<code>Open Notepad</code>.</li>
+<li>Press the <strong>Add</strong> button in this dialog to add an
+action. Another dialog opens.</li>
+<li>In the <strong>Type</strong> list, choose
+<strong>Program</strong>.</li>
+<li>In the <strong>Path or URL</strong> field, type
+<code>notepad</code>, then press <strong>OK</strong>.</li>
+<li>Press the <strong>Shortcut</strong> button, then press
+<code>N</code>.</li>
+<li>Press <strong>OK</strong> to close the item, then
+<strong>OK</strong> to close the settings.</li>
+<li>Press <code>NVDA+E</code>, then <code>N</code>. Notepad opens.</li>
+</ol>
+<p>That is the whole idea. An <strong>item</strong> has a name, a key,
+and one or more <strong>actions</strong>. To add more steps, edit the
+item and add more actions. They run in order.</p>
+<h3 id="use-your-items">Use your items</h3>
+<ul>
+<li><code>NVDA+E</code>: Turn Instant Access mode on or off. Then press
+the key of an item to run it.</li>
+<li><code>Escape</code>: Leave the mode without running anything.</li>
+<li>Any other key that has no item (or only belongs to another program):
+The add-on tells you, and keeps the mode open so you can press another
+key. A shortcut with <code>Alt</code>, <code>Windows</code> or the NVDA
+key closes the mode, so press it again to use it.</li>
+<li><code>NVDA+E</code> while an item or a test is running: Stop it, and
+drop any items waiting to run.</li>
+<li><code>NVDA+Shift+E</code>: Hear the name of the program you are
+in.</li>
+<li><code>NVDA+Shift+E</code> pressed twice quickly: Copy that name to
+the clipboard.</li>
+</ul>
+<p>To use other keys instead of <code>NVDA+E</code> or
+<code>NVDA+Shift+E</code>, open <strong>Preferences</strong>, then
+<strong>Input gestures</strong>, and look in the <strong>instant
+Access</strong> category.</p>
+<p>Items run one at a time, so they can’t mix up your clipboard or your
+keystrokes. If you run several quickly, they wait in line.</p>
+<h3 id="what-it-solves">What it solves</h3>
+<ul>
+<li><strong>Too many shortcuts to remember.</strong> All your work sits
+behind <code>NVDA+E</code>, and one key can mean different things in
+different programs.</li>
+<li><strong>Forgetting a key.</strong> Open a list of your items, type a
+word to find one, and press <code>Enter</code>. This list is off until
+you turn on browsing in the settings, as explained below.</li>
+<li><strong>Doing the same steps again and again.</strong> One item can
+open a folder, start a program, wait, and open a website.</li>
+<li><strong>Copying text from one place to another.</strong> An item can
+use the selected text, the clipboard, or the selected file. For example,
+one key can search Google for the words you selected.</li>
+<li><strong>Keys that have no shortcut.</strong> An item can press keys
+for you, such as opening a menu and moving down five times.</li>
+</ul>
+</main>
+</body>
+</html>

@@ -185,6 +185,71 @@
       margin: 0 0.8em 0.2em -1.6em;
       vertical-align: middle;
     }
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode, :not(pre) > code.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
   </style>
 </head>
 <body>
@@ -194,7 +259,12 @@
 id="toc-apps-by-quin-gillespie">Apps by Quin Gillespie</a>
 <ul>
 <li><a href="#contents" id="toc-contents">Contents</a></li>
+<li><a href="#backtalk" id="toc-backtalk">Backtalk</a></li>
+<li><a href="#equalphoto" id="toc-equalphoto">EqualPhoto</a></li>
+<li><a href="#evvdroid" id="toc-evvdroid">evvdroid</a></li>
 <li><a href="#fedra" id="toc-fedra">Fedra</a></li>
+<li><a href="#macdirstat" id="toc-macdirstat">MacDirStat</a></li>
+<li><a href="#nvgt-bridge" id="toc-nvgt-bridge">nvgt-bridge</a></li>
 <li><a href="#taskmon" id="toc-taskmon">taskmon</a></li>
 </ul></li>
 </ul>
@@ -218,12 +288,77 @@ href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA
 4.0</a>.</p>
 <h2 id="contents">Contents</h2>
 <ul>
+<li>Backtalk
+<ul>
+<li><a href="#about-backtalk">About Backtalk</a></li>
+<li><a href="#backtalk-documentation">Backtalk: Documentation</a></li>
+<li><a href="#backtalk-install">Backtalk: Install</a></li>
+<li><a href="#backtalk-third-party-data">Backtalk: Third-party
+data</a></li>
+<li><a href="#backtalk-updates">Backtalk: Updates</a></li>
+<li><a href="#backtalk-why-backtalk">Backtalk: Why Backtalk</a></li>
+</ul></li>
+<li>EqualPhoto
+<ul>
+<li><a href="#about-equalphoto">About EqualPhoto</a></li>
+<li><a href="#equalphoto-accessibility">EqualPhoto:
+Accessibility</a></li>
+<li><a href="#equalphoto-build">EqualPhoto: Build</a></li>
+<li><a href="#equalphoto-faq">EqualPhoto: FAQ</a></li>
+<li><a href="#equalphoto-sensitivity-levels">EqualPhoto: Sensitivity
+levels</a></li>
+<li><a href="#equalphoto-the-problem">EqualPhoto: The problem</a></li>
+<li><a href="#equalphoto-the-solution">EqualPhoto: The solution</a></li>
+<li><a href="#equalphoto-what-counts-as-sensitive">EqualPhoto: What
+counts as sensitive</a></li>
+</ul></li>
+<li>evvdroid
+<ul>
+<li><a href="#about-evvdroid">About evvdroid</a></li>
+<li><a href="#evvdroid-building">evvdroid: Building</a></li>
+<li><a href="#evvdroid-dictionaries">evvdroid: Dictionaries</a></li>
+<li><a href="#evvdroid-interrupting">evvdroid: Interrupting</a></li>
+<li><a href="#evvdroid-languages">evvdroid: Languages</a></li>
+<li><a href="#evvdroid-layout">evvdroid: Layout</a></li>
+<li><a href="#evvdroid-pauses">evvdroid: Pauses</a></li>
+<li><a href="#evvdroid-settings">evvdroid: Settings</a></li>
+<li><a href="#evvdroid-unofficial">evvdroid: Unofficial</a></li>
+<li><a href="#evvdroid-voice-phrase-prediction-abbreviations">evvdroid:
+Voice, phrase prediction, abbreviations</a></li>
+<li><a href="#evvdroid-wear-os">evvdroid: Wear OS</a></li>
+<li><a href="#evvdroid-what-works">evvdroid: What works</a></li>
+</ul></li>
 <li>Fedra
 <ul>
 <li><a href="#about-fedra">About Fedra</a></li>
 <li><a href="#fedra-before-committing">Fedra: Before Committing</a></li>
 <li><a href="#fedra-building">Fedra: Building</a></li>
 <li><a href="#fedra-documentation">Fedra: Documentation</a></li>
+</ul></li>
+<li>MacDirStat
+<ul>
+<li><a href="#about-macdirstat">About MacDirStat</a></li>
+<li><a href="#macdirstat-build">MacDirStat: Build</a></li>
+<li><a href="#macdirstat-download">MacDirStat: Download</a></li>
+<li><a href="#macdirstat-two-builds">MacDirStat: Two builds</a></li>
+<li><a href="#macdirstat-what-the-sizes-mean">MacDirStat: What the sizes
+mean</a></li>
+</ul></li>
+<li>nvgt-bridge
+<ul>
+<li><a href="#about-nvgt-bridge">About nvgt-bridge</a></li>
+<li><a href="#nvgt-bridge-build">nvgt-bridge: Build</a></li>
+<li><a href="#nvgt-bridge-for-game-developers">nvgt-bridge: For game
+developers</a></li>
+<li><a href="#nvgt-bridge-how-it-works">nvgt-bridge: How it
+works</a></li>
+<li><a href="#nvgt-bridge-install">nvgt-bridge: Install</a></li>
+<li><a href="#nvgt-bridge-known-issues">nvgt-bridge: Known
+issues</a></li>
+<li><a href="#nvgt-bridge-requirements">nvgt-bridge:
+Requirements</a></li>
+<li><a href="#nvgt-bridge-set-up">nvgt-bridge: Set up</a></li>
+<li><a href="#nvgt-bridge-settings">nvgt-bridge: Settings</a></li>
 </ul></li>
 <li>taskmon
 <ul>
@@ -232,6 +367,638 @@ href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA
 <li><a href="#taskmon-prerequisites">taskmon: Prerequisites</a></li>
 </ul></li>
 </ul>
+<h2 id="backtalk">Backtalk</h2>
+<h3 id="about-backtalk">About Backtalk</h3>
+<p>Made by Quin Gillespie. <a
+href="https://github.com/trypsynth/backtalk">Its home page</a> has its
+downloads and the latest version.</p>
+<p>Backtalk is a screen reader for Android. It’s built from <a
+href="https://github.com/google/talkback">Google’s TalkBack</a> source
+code, with changes that make it faster and give you more control.
+Backtalk isn’t affiliated with Google.</p>
+<h3 id="backtalk-documentation">Backtalk: Documentation</h3>
+<ul>
+<li><a
+href="https://github.com/trypsynth/backtalk/blob/master/docs/features.md">What
+Backtalk adds</a> describes each feature and where its setting is.</li>
+<li><a
+href="https://github.com/trypsynth/backtalk/blob/master/docs/scripting.md">Writing
+Backtalk scripts</a> is the guide to scripts. Ready-made scripts are in
+<a
+href="https://github.com/trypsynth/backtalk-scripts">backtalk-scripts</a>.</li>
+<li><a
+href="https://github.com/trypsynth/backtalk/blob/master/themes.md">Sound
+themes</a> is the guide to installing and making sound themes.</li>
+<li><a
+href="https://github.com/trypsynth/backtalk/blob/master/docs/building.md">Building
+Backtalk</a> is for people who want to build the app themselves.</li>
+<li><a
+href="https://github.com/trypsynth/backtalk/blob/master/docs/android-quirks.md">Android
+accessibility quirks</a> is for people who work on the code.</li>
+<li><a
+href="https://github.com/trypsynth/backtalk/blob/master/docs/speech-api.md">Speech
+API</a>, <a
+href="https://github.com/trypsynth/backtalk/blob/master/docs/braille-display-api.md">Braille
+display API</a> and <a
+href="https://github.com/trypsynth/backtalk/blob/master/docs/direct-touch-api.md">Direct
+touch for developers</a> are for developers of other apps.</li>
+</ul>
+<h4 id="contributing">Contributing</h4>
+<p>Before you open a pull request, read <a
+href="https://github.com/trypsynth/backtalk/blob/master/CONTRIBUTING.md">Contributing
+to Backtalk</a>.</p>
+<h3 id="backtalk-install">Backtalk: Install</h3>
+<ol type="1">
+<li>Download <code>backtalk.apk</code> from the <a
+href="https://github.com/trypsynth/backtalk/releases/tag/stable">stable
+release</a> page, and install it.</li>
+<li>Go to Settings &gt; Accessibility on your phone.</li>
+<li>If Google’s TalkBack is on, turn it off.</li>
+<li>Turn on Backtalk.</li>
+</ol>
+<p>The names of these screens can differ between phones.</p>
+<p>Backtalk installs next to Google’s TalkBack and doesn’t replace it.
+The two apps have separate settings.</p>
+<p>There are three files on the release page:</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>File</th>
+<th>For</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>backtalk.apk</code></td>
+<td>Phones, tablets, and Android TV.</td>
+</tr>
+<tr>
+<td><code>backtalk-nogms.apk</code></td>
+<td>Phones without Google Play services, such as GrapheneOS without
+sandboxed Google Play. It’s about 30 MB larger, because it carries its
+own model to read text in images.</td>
+</tr>
+<tr>
+<td><code>backtalk-wear.apk</code></td>
+<td>Wear OS watches.</td>
+</tr>
+</tbody>
+</table>
+<h4 id="if-android-says-the-setting-is-restricted">If Android says the
+setting is restricted</h4>
+<p>On Android 13 and later, Android can refuse to turn on an
+accessibility service that didn’t come from an app store. To allow
+Backtalk:</p>
+<ol type="1">
+<li>Try to turn on Backtalk once.</li>
+<li>Go to Settings &gt; Apps &gt; Backtalk.</li>
+<li>Open More options, and select Allow restricted settings.</li>
+<li>Turn on Backtalk again.</li>
+</ol>
+<h4 id="if-android-blocks-the-install">If Android blocks the
+install</h4>
+<p>Google Play Protect can block Backtalk as a harmful or suspected
+malicious app. It’s cautious about any app with an accessibility
+service, because such an app can control the phone. The warning can name
+Play Protect or only Android System, and it might have no button to
+continue. To install Backtalk:</p>
+<ol type="1">
+<li>Open the Play Store, and select your profile picture.</li>
+<li>Select Play Protect, and then Settings.</li>
+<li>Pause or turn off Scan apps with Play Protect.</li>
+<li>Install <code>backtalk.apk</code>.</li>
+<li>Turn Scan apps with Play Protect on again.</li>
+</ol>
+<p>Updates install without the warning after that.</p>
+<p>On a Samsung phone, also turn off Auto Blocker in Settings &gt;
+Security and privacy while you install, if it’s on.</p>
+<p>If the install is still blocked, install the file from a computer
+with <code>adb install backtalk.apk</code>. This needs USB debugging,
+which is in developer options.</p>
+<h4 id="android-tv">Android TV</h4>
+<p>The same <code>backtalk.apk</code> installs on Android TV and Google
+TV. Backtalk on a TV has only been tried on an emulator.</p>
+<ol type="1">
+<li>Turn on developer options and network debugging on the TV.</li>
+<li>Connect with <code>adb connect</code> and the TV’s IP address.</li>
+<li>Install the file with <code>adb install backtalk.apk</code>.</li>
+<li>Turn on Backtalk in the TV’s accessibility settings. On most TVs,
+this is Settings &gt; Device Preferences &gt; Accessibility.</li>
+</ol>
+<p>To open Backtalk settings on a TV, select Backtalk settings in the
+apps on the home screen.</p>
+<h4 id="if-you-have-a-very-old-backtalk">If you have a very old
+Backtalk</h4>
+<p>Early builds of Backtalk installed as
+<code>com.android.talkback</code>. When one of those updates, the new
+Backtalk installs next to it:</p>
+<ol type="1">
+<li>Update as usual. The accessibility settings open.</li>
+<li>Turn on the new Backtalk when asked. Your settings and custom labels
+move over.</li>
+<li>The old Backtalk turns itself off, and a notification asks to remove
+it. Select the notification to uninstall the old app.</li>
+</ol>
+<p>On-device AI models don’t move over, so download them again. If you
+used the braille keyboard or an accessibility shortcut, turn them on
+again for the new Backtalk.</p>
+<h3 id="backtalk-third-party-data">Backtalk: Third-party data</h3>
+<p>The emoji names are from the <a
+href="https://cldr.unicode.org/">Unicode CLDR</a> and the Unicode emoji
+data, copyright Unicode, Inc., used under the Unicode License v3. The
+license is in
+<code>utils/src/main/assets/emoji_names/LICENSE</code>.</p>
+<p>Scripts run in <a
+href="https://github.com/quickjs-ng/quickjs">QuickJS-NG</a>, copyright
+Fabrice Bellard, Charlie Gordon, Ben Noordhuis, and Saúl Ibarra
+Corretgé, used under the MIT License. The license is in
+<code>scripting/quickjs/src/main/assets/quickjs/LICENSE</code>.</p>
+<p>3D audio uses the MIT Media Lab KEMAR measurements, by Bill Gardner
+and Keith Martin.</p>
+<h3 id="backtalk-updates">Backtalk: Updates</h3>
+<p>Backtalk checks for a new version when it starts, and about once a
+day. When there’s one, a notification shows what changed. Select the
+notification to download and install the update. The first time, Android
+asks you to allow Backtalk to install apps.</p>
+<p>There are two kinds of build:</p>
+<ul>
+<li>Stable releases are builds that people have used for a while without
+problems. Backtalk updates to these unless you choose otherwise.</li>
+<li>Development builds are made from each change. They’re less tested
+and can change from day to day. To get them, turn on Development builds
+in Backtalk settings.</li>
+</ul>
+<p>These settings are at the end of Backtalk settings:</p>
+<ul>
+<li>Check for updates checks now.</li>
+<li>What’s new lists the changes in the version you have. The same list
+is in <a
+href="https://github.com/trypsynth/backtalk/blob/master/CHANGELOG.md">CHANGELOG.md</a>.</li>
+<li>Automatically check for updates turns the daily check on or
+off.</li>
+</ul>
+<p>On a TV, notifications often don’t show, so use Check for updates. A
+watch downloads its update over Wi-Fi.</p>
+<h3 id="backtalk-why-backtalk">Backtalk: Why Backtalk</h3>
+<p>Backtalk is TalkBack, but better. If you know TalkBack, you already
+know Backtalk. The gestures, menus, and settings are the same, and
+anything that teaches TalkBack also teaches Backtalk.</p>
+<p>Here’s what you get on top:</p>
+<ul>
+<li>Speed. Backtalk speaks sooner after each swipe, tap, and screen
+change.</li>
+<li>Control. You can change more of what Backtalk says, which sounds it
+plays, and what each gesture does.</li>
+<li>Fixes. Problems in TalkBack are fixed here without the wait for
+Google’s next release.</li>
+<li>Scripts. Small programs can change how Backtalk works in an app, so
+an app that’s hard to use doesn’t have to stay that way.</li>
+</ul>
+<p>Backtalk stays close to Google’s code. Each new TalkBack release is
+merged in, so Backtalk keeps up with new versions of Android.</p>
+<p>For everything Backtalk adds, see <a
+href="https://github.com/trypsynth/backtalk/blob/master/docs/features.md">What
+Backtalk adds</a>.</p>
+<h2 id="equalphoto">EqualPhoto</h2>
+<h3 id="about-equalphoto">About EqualPhoto</h3>
+<p>Made by Quin Gillespie. <a
+href="https://github.com/trypsynth/EqualPhoto">Its home page</a> has its
+downloads and the latest version.</p>
+<p>Intelligent image display, for sighted people. Finally, equality.</p>
+<h3 id="equalphoto-accessibility">EqualPhoto: Accessibility</h3>
+<p>EqualPhoto is fully accessible. VoiceOver users get exactly the same
+refusal as everyone else, read aloud, at no extra charge. This is the
+only image app where blind and sighted users have an identical
+experience.</p>
+<h4 id="privacy">Privacy</h4>
+<p>Everything runs on your Mac. Your images are never sent anywhere,
+which is for the best, because they may contain sensitive content.</p>
+<h4 id="download">Download</h4>
+<p>Get <code>EqualPhoto.zip</code> from the <a
+href="https://github.com/trypsynth/EqualPhoto/releases">Releases</a>
+page, unzip it, and open <code>EqualPhoto.app</code>. Requires macOS 14
+or later.</p>
+<h3 id="equalphoto-build">EqualPhoto: Build</h3>
+<pre><code>./build.sh
+open EqualPhoto.app</code></pre>
+<p>Needs macOS 14 or later and Xcode’s Swift toolchain.</p>
+<p>To make a signed, notarized zip (needs a Developer ID certificate and
+a <code>notarytool</code> keychain profile):</p>
+<pre><code>./build.sh release &lt;profile&gt;</code></pre>
+<h4 id="command-line">Command line</h4>
+<p>For redacting at scale:</p>
+<pre><code>EqualPhoto.app/Contents/MacOS/EqualPhoto --redact in.jpg out.png --sensitivity cupertino</code></pre>
+<h3 id="equalphoto-faq">EqualPhoto: FAQ</h3>
+<p>Q: Can I turn it off?</p>
+<p>A: No. That would be sensitive.</p>
+<p>Q: It covered something that obviously wasn’t sensitive.</p>
+<p>A: You don’t know that. You couldn’t see it.</p>
+<p>Q: Is this a joke?</p>
+<p>A: Intelligent FAQ can not answer this question because it may
+contain sensitive content.</p>
+<h3 id="equalphoto-sensitivity-levels">EqualPhoto: Sensitivity
+levels</h3>
+<ul>
+<li>Lenient: faces and barcodes. For thrill seekers.</li>
+<li>Cautious: adds text. The default, since you were probably going to
+read it.</li>
+<li>Concerned: adds people and animals, and starts forming opinions
+about the scene in general.</li>
+<li>Cupertino: the entire image is blacked out, because it is an image,
+and someone might look at it.</li>
+</ul>
+<h3 id="equalphoto-the-problem">EqualPhoto: The problem</h3>
+<p>Blind people who ask their devices to describe an image are regularly
+told:</p>
+<blockquote>
+<p>Intelligent image description can not describe this image because it
+may contain sensitive content.</p>
+</blockquote>
+<p>Asked what the sensitive content was, one such device explained that
+the image “displays a private video meeting with multiple participants,
+their names, and visible chat messages.” In other words, it was a
+screenshot.</p>
+<p>Meanwhile, sighted people have been looking at images completely
+unsupervised. Faces. Text. Sometimes a dog. Nobody is checking whether
+they can handle it.</p>
+<h3 id="equalphoto-the-solution">EqualPhoto: The solution</h3>
+<p>EqualPhoto extends the same protection to everyone. Open, drop, or
+paste an image, and on-device intelligence will find anything that could
+conceivably be sensitive and put a black bar over it. It will then
+inform you that it can not display the image.</p>
+<p>You may ask what the sensitive content is. You will receive an
+answer. You will not find it satisfying.</p>
+<p>You may also press Show Original. You are welcome to press it as many
+times as you like.</p>
+<h3 id="equalphoto-what-counts-as-sensitive">EqualPhoto: What counts as
+sensitive</h3>
+<ul>
+<li>Faces, because they belong to people, and people have lawyers.</li>
+<li>People, because they have bodies.</li>
+<li>Text, because it could say anything, and usually does.</li>
+<li>Animals, because none of them are wearing clothes.</li>
+<li>Barcodes, because it’s text that’s hiding something.</li>
+</ul>
+<p>If nothing sensitive is found, the image is displayed under protest
+and the absence of sensitive content is treated as suspicious.</p>
+<h2 id="evvdroid">evvdroid</h2>
+<h3 id="about-evvdroid">About evvdroid</h3>
+<p>Made by Quin Gillespie. <a
+href="https://github.com/trypsynth/evvdroid">Its home page</a> has its
+downloads and the latest version.</p>
+<p>Eloquence as a text-to-speech engine for Android and Wear OS.</p>
+<p>The speech comes from <a
+href="https://github.com/Mudb0y/openevv">openevv</a>, a C rebuild of
+IBM’s Embedded ViaVoice. This repo cross-compiles that engine for
+Android, wraps it in JNI, and puts a <code>TextToSpeechService</code>
+around it. openevv is a submodule and is not edited in place.</p>
+<h3 id="evvdroid-building">evvdroid: Building</h3>
+<p>Needs the Android SDK, NDK r23 or later, JDK 17, Python 3 and bash.
+No Android Studio, and the wrapper fetches its own Gradle.</p>
+<pre><code>git submodule update --init --recursive
+export ANDROID_NDK_HOME=/path/to/ndk
+./gradlew installDebug
+./gradlew connectedDebugAndroidTest</code></pre>
+<p>First build is about half an hour on sixteen cores. Most of that is
+the engine writing each language’s rules out of text with Python and
+decompiling them into C, which is per language rather than per ABI, so
+only the first ABI pays for it; after that it is about three minutes per
+ABI. <code>-Pevvdroid.langs=lang/enus</code> is one language and about
+four minutes.</p>
+<p>Ten languages make <code>libevvjni.so</code> about 45 MB, and a
+library is stored uncompressed so that it is mapped straight out of the
+APK rather than unpacked at install. So one APK per ABI is the default
+rather than one holding all three.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>property</th>
+<th>default</th>
+<th>effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>evvdroid.abis</code></td>
+<td><code>arm64-v8a,armeabi-v7a,x86_64</code></td>
+<td>which ABIs to build</td>
+</tr>
+<tr>
+<td><code>evvdroid.rules</code></td>
+<td><code>c</code></td>
+<td><code>bytecode</code> skips the decompiling, so minutes rather than
+half an hour, and runs at under half the speed</td>
+</tr>
+<tr>
+<td><code>evvdroid.langs</code></td>
+<td>all ten</td>
+<td>language modules to link in, space separated, first one wins a
+caller that names none</td>
+</tr>
+<tr>
+<td><code>evvdroid.abiSplits</code></td>
+<td><code>true</code></td>
+<td>one APK per ABI, plus a universal one</td>
+</tr>
+</tbody>
+</table>
+<p><code>-Pevvdroid.abis=arm64-v8a -Pevvdroid.rules=bytecode</code> is
+the fast loop for working on the Kotlin. Compiled rules are the default
+because interrupting and restarting costs about a third of what it costs
+interpreted, and a screen reader interrupts constantly.</p>
+<p>A fix to openevv that upstream has not taken yet goes in
+<code>native/patches</code> and is applied at build time. There is
+one:</p>
+<ul>
+<li><code>0001-compare-tokens-by-byte-difference.patch</code>. The
+engine keeps only the low byte of what <code>memcmp</code> answers.
+Android’s <code>memcmp</code> on x86_64 answers a difference in the
+fourth byte as a multiple of 4096, whose low byte is nought, so
+different tokens compare equal. The tokeniser then never finishes
+reading the engine’s own setup string and no instance is ever made: on
+an x86_64 emulator the engine is bound but never speaks. The patch
+compares byte by byte, which is what glibc answers and what the engine’s
+baselines were recorded against. It changes arm64 as well: Android’s
+<code>memcmp</code> there answers only -1 or 1, so comparisons the
+engine reads as one apart were not the ones glibc gives, and what an
+arm64 phone says can differ slightly from before. Proposed upstream as
+<a href="https://github.com/Mudb0y/openevv/pull/53">openevv#53</a>; once
+the submodule is past it, the patch goes.</li>
+</ul>
+<p>A build leaves its patches applied in <code>native/openevv</code>, so
+clear them with <code>git -C native/openevv checkout -- .</code> before
+moving the submodule.</p>
+<h3 id="evvdroid-dictionaries">evvdroid: Dictionaries</h3>
+<p>Three rows pick a file each for the main, root and abbreviation
+volumes. “Remove dictionaries” clears all three.</p>
+<p>The files people share are text: a word, a tab, then either a
+respelling (<code>dee oe jeigh</code>) or a pronunciation in the
+engine’s own alphabet (<code>`[Ekspoz1e]</code>). <a
+href="https://github.com/mohamed00/altibmttsdictionaries">mohamed00/altibmttsdictionaries</a>
+has the English pair.</p>
+<p>The engine’s own loader will not read them. <code>eciLoadDict</code>
+answers <code>eciDictAccessError</code> for every one because it expects
+IBM’s saved binary form, so the text is parsed here and the engine is
+taught a word at a time through <code>eciUpdateDict</code>. 3000 entries
+take about 450 ms, once, when the service starts. They reload only when
+the files change.</p>
+<p>A picked file is copied into app storage. A content URI belongs to
+whichever app supplied it, may not be readable later, and the speech
+service reads it from another process.</p>
+<p>No dictionary is shipped here. See LICENSE.</p>
+<h3 id="evvdroid-interrupting">evvdroid: Interrupting</h3>
+<p>A screen reader wants each string to cut off the one before it. Two
+things make that work.</p>
+<p>The engine cannot abandon an utterance, so long text is handed over
+in sentence-sized pieces and asking for silence waits out a piece rather
+than a whole paragraph. The rule for where a piece may end is openevv’s,
+ported from its NVDA driver: a sentence end is free because the engine
+already pauses there, anywhere else costs about 0.4s, so a full stop has
+to prove itself. A word with a dot inside it is an abbreviation, and a
+short capitalised word is an initial.</p>
+<p>Synthesis is paced to real time. The engine produces 1.3s of audio in
+12 ms and Android queues every byte of it, so a reader swiping quickly
+would leave five or six items queued while the first is still playing
+and lose all of them when it asks for silence. Output runs no more than
+300 ms ahead. Measured on the same text: 2229 ms of audio handed over in
+700 ms of speaking without that limit, about 1000 ms with it.</p>
+<h3 id="evvdroid-languages">evvdroid: Languages</h3>
+<p>All ten are in the APK. Nothing is downloaded and nothing is missing,
+so Android’s own language list for the engine is the list below and each
+one has the same eight voices.</p>
+<table>
+<thead>
+<tr>
+<th>language</th>
+<th>locale</th>
+<th>engine number</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>US English</td>
+<td>eng-USA</td>
+<td>0x00010000</td>
+</tr>
+<tr>
+<td>British English</td>
+<td>eng-GBR</td>
+<td>0x00010001</td>
+</tr>
+<tr>
+<td>Castilian Spanish</td>
+<td>spa-ESP</td>
+<td>0x00020000</td>
+</tr>
+<tr>
+<td>Mexican Spanish</td>
+<td>spa-MEX</td>
+<td>0x00020001</td>
+</tr>
+<tr>
+<td>French</td>
+<td>fra-FRA</td>
+<td>0x00030000</td>
+</tr>
+<tr>
+<td>Canadian French</td>
+<td>fra-CAN</td>
+<td>0x00030001</td>
+</tr>
+<tr>
+<td>German</td>
+<td>deu-DEU</td>
+<td>0x00040000</td>
+</tr>
+<tr>
+<td>Italian</td>
+<td>ita-ITA</td>
+<td>0x00050000</td>
+</tr>
+<tr>
+<td>Japanese</td>
+<td>jpn-JPN</td>
+<td>0x00080000</td>
+</tr>
+<tr>
+<td>Polish</td>
+<td>pol-POL</td>
+<td>0x00110000</td>
+</tr>
+</tbody>
+</table>
+<p>Which one speaks is the caller’s to say. A screen reader asks by
+locale and the voice name carries it too, so <code>pol-POL-Reed</code>
+is Reed speaking Polish. A locale that matches on the language but not
+the country still gets an answer: text marked Australian is read by the
+first English module in the build rather than refused.</p>
+<p>Text reaches the engine as bytes in the language’s own code set, and
+the three answers are in <code>EngineText</code>. Eight of the ten read
+the Windows Western set, one byte a character, and anything outside it
+is flattened first: curly quotes become plain ones, an accent that
+decomposes gives up its base letter so Dvořák is readable, and
+everything else becomes a space rather than a noise. Polish has eight
+letters that set has no room for, so the module declares them and the
+engine converts its text from UTF-8; everything but those eight is
+flattened as before. Japanese has a romanizer in front of the engine and
+that reads Shift-JIS, which is fixed when the instance is made and
+cannot be moved afterwards.</p>
+<p>Polish capitals reach the letter rules as lowercase, which is
+openevv’s and is right for every sound. Nothing here notices a
+capital.</p>
+<p>The settings screen has a Preview language row, so a voice can be
+tuned while listening to the language it will be heard in, and each
+language has a sentence of its own to say. That row changes the preview
+and nothing else. What a screen reader hears is the language it asked
+for.</p>
+<h3 id="evvdroid-layout">evvdroid: Layout</h3>
+<pre><code>native/openevv          the engine, a submodule, untouched
+native/android.mk       two make targets openevv has no reason to carry
+native/build-native.sh  cross-compiles the engine, links libevvjni.so
+native/tools            drives openevv&#39;s own test gate over adb
+app/src/main/cpp        JNI bridge
+app/src/main/kotlin     the service, engine wrapper, settings</code></pre>
+<p>The engine is built by its own Makefile rather than CMake, because
+that Makefile generates the language rules with Python first. Gradle
+runs the script and picks the result up as prebuilt
+<code>jniLibs</code>.</p>
+<p>Everything links into one shared object, <code>libevvjni.so</code>.
+Android only packages files named <code>lib*.so</code>, and openevv’s
+own library records a soname of <code>libeci.so.1</code>, which nothing
+would then find.</p>
+<p><code>native/tools/probe-on-device.sh</code> stands in for openevv’s
+own probe, so its gate, <code>test/matrix.sh check enus</code>, drives
+an Android build over adb unchanged. That is 98 cases comparing sample
+hashes and reported answers against baselines recorded on x86. Every
+other language has a gate of its own under the same name, and
+<code>test/matrix.sh</code> walks all ten.</p>
+<h3 id="evvdroid-pauses">evvdroid: Pauses</h3>
+<p>Eloquence pauses generously, which reads well in prose and badly in a
+screen reader where most utterances are a few words. The engine has no
+setting for it but it takes an annotation: <code>`p</code> and a number
+is a pause of that many milliseconds, and one placed in front of a
+punctuation mark replaces the pause that mark would have had.</p>
+<p>Three choices. Do not shorten leaves the engine alone. Shorten at end
+of text trims only the gap after the last thing said. Shorten all pauses
+trims punctuation as well, which is the default and takes a sentence
+with commas to 65 percent of its original time.</p>
+<p>The rule is davidacm’s, from the <a
+href="https://github.com/davidacm/NVDA-IBMTTS-Driver">NVDA IBMTTS
+driver</a>, which calls these JAWS-like pauses. A mark counts when it
+follows a letter, digit or space and is followed by whitespace, a slash
+or the end, which leaves the point in 3.14, the colon in 2:30 and the
+comma in 1,024 alone.</p>
+<h3 id="evvdroid-settings">evvdroid: Settings</h3>
+<p>Launcher icon, or the gear beside the engine in the text-to-speech
+settings. Sliders for the seven numeric voice parameters, plus gender,
+voice, preview language, sample rate, pauses, phrase prediction,
+abbreviations and dictionaries. Background and stability, at the bottom,
+opens Android’s battery optimisation and app hibernation screens and the
+phone maker’s auto start screen, and counts why Android has stopped
+evvdroid, from its exit history on Android 11 and later. Nothing speaks
+on its own: a setting takes effect when you set it, and “Speak a sample”
+is how you hear it.</p>
+<p>Each row is one control. A label, a bar and a number would be three
+stops for a screen reader, so each row merges into a single node with
+<code>clearAndSetSemantics</code>. It reads as “Speed, 20 percent” and
+adjusts in place.</p>
+<p>Values are percentages. The engine uses three scales (gender is 0 or
+1, speed runs to 250, the rest to 100), so a raw number means nothing
+without knowing which.</p>
+<p>The row takes the keyboard and the bar inside it does not. A Compose
+slider keeps a focus of its own, which no screen reader can see once the
+semantics belong to the row, and it answers the End key by going to the
+maximum. So the bar is out of the tab order and the row answers the keys
+itself.</p>
+<p>An arrow moves one percent. TalkBack adjusts any slider by a
+twentieth of the range it is given, and the number of steps a Compose
+slider declares never reaches the platform, so TalkBack’s own arrow asks
+for five. Five percent of the speed scale is the difference between too
+slow to bear and faster than was wanted, so the row reads a request to
+move as a request to move one.</p>
+<p>Speech rate from the system is a multiplier, so it is treated as one.
+The engine’s speed scale is far from linear: speed 100 speaks 2.7 times
+the default rate and speed 200 speaks 16.6 times. A measured curve
+converts between the two rather than multiplying, so 200 percent is
+about twice as fast and very high rates saturate at the engine’s
+ceiling.</p>
+<p>Voice settings belong to the voice. Set Reed’s pitch to 55, go to
+Glen and come back, and Reed is still at 55. Only “Reset voice to
+defaults” forgets it, and only for the voice you are on.</p>
+<p>Speed is the listener’s, not the voice’s. Six presets ship at engine
+speed 50 and Glen and Sandy ship at 70, half again as fast, so a preset
+brings its other seven settings and leaves the speed alone.</p>
+<p>Sliders start at the voice’s own values. Each preset carries its own
+head size, inflection and volume: Reed is inflection 30 and volume 92,
+Bobby is 35 and 90. A parameter you have not set is never sent to the
+engine, so a fresh install sounds like Eloquence always has.</p>
+<h3 id="evvdroid-unofficial">evvdroid: Unofficial</h3>
+<p>A hobby project. Nobody’s product. Not from IBM, Nuance, Cerence,
+Google or the openevv project, and none of them have endorsed or
+reviewed it.</p>
+<p>It is not a supported screen reader engine. If you set it as your
+TalkBack voice and it stops talking, you have to undo that yourself, so
+read “Turning it off” before you turn it on.</p>
+<p>No warranty. See LICENSE, and read the part about language data
+before redistributing anything.</p>
+<h3 id="evvdroid-voice-phrase-prediction-abbreviations">evvdroid: Voice,
+phrase prediction, abbreviations</h3>
+<p>The voice is whichever the settings screen says. A caller that names
+a voice does not override it, because a client holds on to the Voice
+object it was given: a screen reader that connected while Reed was
+selected goes on asking for Reed however many times the setting changes
+underneath it. The name is still what decides the language.</p>
+<p>Phrase prediction is the engine guessing where the phrase boundaries
+in a sentence are and shaping the intonation to match. That reads well
+in prose and gets in the way in a screen reader, where a line is usually
+a fragment and the guess is wrong, so it is off. It is an annotation
+rather than a parameter, so it goes out with every utterance.</p>
+<p>Expand abbreviations is <code>eciDictionary</code>, which is inverted
+in the engine: zero turns it on. Off by default, and re-sent with every
+utterance, since it is the one setting with nothing to say whether
+something else has moved it.</p>
+<h3 id="evvdroid-wear-os">evvdroid: Wear OS</h3>
+<p>Runs on a watch. Tested on a Pixel Watch 4, which is armeabi-v7a.</p>
+<p>A Pixel Watch has no USB, so adb is wireless. On the watch: Settings,
+System, About, Versions, tap Build number seven times. Then Developer
+options, ADB debugging on, Wireless debugging on, Pair new device. Watch
+and computer on the same Wi-Fi, with the watch’s Wi-Fi actually on
+rather than dropped for Bluetooth.</p>
+<pre><code>adb mdns services                 # the watch announces both ports
+adb pair 192.168.x.x:PAIRPORT     # then the six digits on screen
+adb connect 192.168.x.x:PORT
+adb -s SERIAL shell getprop ro.product.cpu.abilist
+./gradlew installDebug -Pevvdroid.abis=armeabi-v7a</code></pre>
+<h3 id="evvdroid-what-works">evvdroid: What works</h3>
+<ul>
+<li>Ten languages, which is every module openevv has: US and British
+English, Castilian and Mexican Spanish, French of France and of Canada,
+German, Italian, Polish and Japanese.</li>
+<li>Eight preset voices: Reed, Shelley, Bobby, Rocko, Glen, Sandy,
+Grandma, Grandpa. Offered through the Android voice API, so they appear
+separately.</li>
+<li>All eight voice parameters: speed, pitch, inflection, head size,
+roughness, breathiness, volume, gender.</li>
+<li>Speech rate and pitch from the system settings.</li>
+<li>Pronunciation dictionaries.</li>
+<li>Android 6 and later. arm64-v8a, armeabi-v7a, x86_64.</li>
+</ul>
+<p><code>app/src/androidTest</code> runs on a device. 82 checks.</p>
+<h4 id="turning-it-on">Turning it on</h4>
+<p>TalkBack settings, Text-to-speech settings, Preferred engine,
+Eloquence (openevv). The gear next to it opens the voice settings.</p>
+<h4 id="turning-it-off">Turning it off</h4>
+<p>TalkBack settings, Text-to-speech settings, Preferred engine,
+Google.</p>
 <h2 id="fedra">Fedra</h2>
 <h3 id="about-fedra">About Fedra</h3>
 <p>Made by Quin Gillespie. <a
@@ -276,6 +1043,233 @@ per-user cache.</p>
 hotkeys, please see the <a
 href="https://github.com/trypsynth/fedra/blob/main/doc/readme.md">User
 Manual</a>.</p>
+<h2 id="macdirstat">MacDirStat</h2>
+<h3 id="about-macdirstat">About MacDirStat</h3>
+<p>Made by Quin Gillespie. <a
+href="https://github.com/trypsynth/MacDirStat">Its home page</a> has its
+downloads and the latest version.</p>
+<p>A small disk usage app for the Mac, in the spirit of WinDirStat. Pick
+a drive or folder, press Scan, and get a tree of everything in it,
+sorted by size. Works well with VoiceOver.</p>
+<ul>
+<li>Scan a whole drive or any folder, stop at any time, and scan again
+without losing your place.</li>
+<li>Sort by name, size, file count, or status.</li>
+<li>List only folders, only files, or items that couldn’t be read,
+largest first.</li>
+<li>Show items in Finder, copy paths, and export everything to a CSV
+file.</li>
+<li>See clearly what couldn’t be read. A folder is only called empty if
+it really is.</li>
+</ul>
+<p>MacDirStat does all its work on your Mac. It never connects to the
+internet, and it never changes or deletes what it scans.</p>
+<h3 id="macdirstat-build">MacDirStat: Build</h3>
+<div class="sourceCode" id="cb11"><pre
+class="sourceCode sh"><code class="sourceCode bash"><span id="cb11-1"><span class="ex">./build.sh</span></span>
+<span id="cb11-2"><span class="ex">open</span> MacDirStat.app</span></code></pre></div>
+<p>To make a signed, notarized zip (needs a Developer ID certificate and
+a <code>notarytool</code> keychain profile):</p>
+<div class="sourceCode" id="cb12"><pre
+class="sourceCode sh"><code class="sourceCode bash"><span id="cb12-1"><span class="ex">./build.sh</span> release <span class="op">&lt;</span>profile<span class="op">&gt;</span></span></code></pre></div>
+<p>To run the tests:</p>
+<div class="sourceCode" id="cb13"><pre
+class="sourceCode sh"><code class="sourceCode bash"><span id="cb13-1"><span class="ex">swift</span> test</span></code></pre></div>
+<p><code>MacDirStat.xcodeproj</code> has a scheme for each build:
+<code>MacDirStat</code> and <code>MacDirStat App Store</code>. Version
+numbers and identifiers for both live in
+<code>Config/Shared.xcconfig</code>. See <a
+href="https://github.com/trypsynth/MacDirStat/blob/main/APP_STORE.md">APP_STORE.md</a>
+for App Store releases.</p>
+<h3 id="macdirstat-download">MacDirStat: Download</h3>
+<p>Get <code>MacDirStat.zip</code> from the <a
+href="https://github.com/trypsynth/MacDirStat/releases">Releases</a>
+page, unzip it, and move <code>MacDirStat.app</code> to Applications.
+Requires macOS 15 or later.</p>
+<p>To scan everything, give the app Full Disk Access in System Settings
+&gt; Privacy &amp; Security &gt; Full Disk Access. Without it, protected
+folders are marked No access, and their size isn’t included.</p>
+<h3 id="macdirstat-two-builds">MacDirStat: Two builds</h3>
+<p>Both come from this source and do nearly the same things. What they
+can read is different.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th></th>
+<th>Standalone</th>
+<th>Mac App Store</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Price</td>
+<td>Free</td>
+<td>Paid</td>
+</tr>
+<tr>
+<td>Sandboxed</td>
+<td>No</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Reads</td>
+<td>Everything macOS allows</td>
+<td>Only the drives and folders you choose</td>
+</tr>
+<tr>
+<td>Scanning a drive</td>
+<td>Starts right away</td>
+<td>Asks you to confirm the drive the first time</td>
+</tr>
+<tr>
+<td>Full Disk Access</td>
+<td>Optional, and shows protected folders too</td>
+<td>Not used</td>
+</tr>
+<tr>
+<td>Updates</td>
+<td>Downloaded by hand</td>
+<td>Through the App Store</td>
+</tr>
+</tbody>
+</table>
+<p>Full Disk Access doesn’t override the App Sandbox, so the App Store
+build doesn’t ask for it. In that build, protected folders, such as
+those holding Mail and Messages data, are marked No access.</p>
+<h3 id="macdirstat-what-the-sizes-mean">MacDirStat: What the sizes
+mean</h3>
+<ul>
+<li><strong>Size on Disk</strong> is the space allocated to an item.
+<strong>Logical Size</strong> is the length of its contents, and can be
+turned on in the View menu.</li>
+<li>Copies made on an APFS drive can share storage, but each copy is
+listed at full size. Snapshots can also hold on to deleted data. So
+deleting something may free less space than its size.</li>
+<li>A file with several hard links is counted once.</li>
+<li>Symbolic links aren’t followed, and other volumes are listed but not
+counted.</li>
+<li>Files that are only in the cloud are listed, and never
+downloaded.</li>
+</ul>
+<h2 id="nvgt-bridge">nvgt-bridge</h2>
+<h3 id="about-nvgt-bridge">About nvgt-bridge</h3>
+<p>Made by Quin Gillespie. <a
+href="https://github.com/trypsynth/nvgt-bridge">Its home page</a> has
+its downloads and the latest version.</p>
+<p>NVGT Bridge is an Android accessibility service for audio games
+written in Kotlen.</p>
+<p>Audio games need direct touch. A screen reader such as TalkBack
+captures your taps and swipes for Explore by Touch, so the game never
+receives them. NVGT Bridge turns Explore by Touch off while you are in a
+game, and turns it back on the moment a menu, a dialog or the keyboard
+appears. You do not have to suspend TalkBack or turn it off.</p>
+<h3 id="nvgt-bridge-build">nvgt-bridge: Build</h3>
+<div class="sourceCode" id="cb14"><pre
+class="sourceCode sh"><code class="sourceCode bash"><span id="cb14-1"><span class="fu">git</span> clone https://github.com/trypsynth/nvgt-bridge.git</span>
+<span id="cb14-2"><span class="bu">cd</span> nvgt-bridge</span>
+<span id="cb14-3"><span class="ex">./gradlew</span> assembleDebug</span></code></pre></div>
+<p>To build a signed release, put a keystore at
+<code>keys/release.jks</code> with the key alias <code>nvgt</code>, and
+put its password in <code>local.properties</code>:</p>
+<pre class="properties"><code>store.password=your-password</code></pre>
+<p>Without those, <code>./gradlew assembleRelease</code> still works and
+produces an unsigned APK.</p>
+<p>Run the tests:</p>
+<div class="sourceCode" id="cb16"><pre
+class="sourceCode sh"><code class="sourceCode bash"><span id="cb16-1"><span class="ex">./gradlew</span> testDebugUnitTest          <span class="co"># unit tests</span></span>
+<span id="cb16-2"><span class="ex">./gradlew</span> connectedDebugAndroidTest  <span class="co"># instrumented tests, needs a device</span></span></code></pre></div>
+<h3 id="nvgt-bridge-for-game-developers">nvgt-bridge: For game
+developers</h3>
+<p>Add native support so your players do not have to find your game in
+the list and turn it on.</p>
+<p>Add this <code>&lt;meta-data&gt;</code> tag to your
+<code>AndroidManifest.xml</code>, inside either
+<code>&lt;application&gt;</code> or your main
+<code>&lt;activity&gt;</code>:</p>
+<div class="sourceCode" id="cb17"><pre
+class="sourceCode xml"><code class="sourceCode xml"><span id="cb17-1">&lt;<span class="kw">meta-data</span></span>
+<span id="cb17-2">    <span class="ot">android:name=</span><span class="st">&quot;dev.nvgt.capability.DIRECT_TOUCH&quot;</span></span>
+<span id="cb17-3">    <span class="ot">android:value=</span><span class="st">&quot;true&quot;</span> /&gt;</span></code></pre></div>
+<p>NVGT Bridge turns your game on the first time it sees it. The player
+can still turn it off if they want to.</p>
+<h3 id="nvgt-bridge-how-it-works">nvgt-bridge: How it works</h3>
+<p>While you are in a game you enabled, NVGT Bridge passes your touches
+straight to the game. It gives control back to your screen reader
+when:</p>
+<ul>
+<li>a dialog or a text field appears</li>
+<li>the keyboard opens</li>
+<li>you open the notification shade or the quick settings panel</li>
+<li>another app opens on top of the game</li>
+<li>the screen turns off</li>
+</ul>
+<h3 id="nvgt-bridge-install">nvgt-bridge: Install</h3>
+<p>NVGT Bridge is not on Google Play yet, so you install it from an
+APK.</p>
+<p>Android applies extra restrictions to sideloaded apps that request
+accessibility permissions. To avoid them, install with one of these:</p>
+<ul>
+<li><strong>ADB</strong>: <code>adb install nvgt-bridge.apk</code></li>
+<li><strong>A session based installer</strong>, such as App Manager from
+F-Droid. These use the <code>PackageInstaller</code> session API, which
+most file managers do not.</li>
+</ul>
+<p>If you install another way and the accessibility switch is greyed out
+with <strong>“Restricted setting”</strong>, do this:</p>
+<ol type="1">
+<li>Open <strong>Settings &gt; Apps</strong>.</li>
+<li>Select <strong>NVGT Bridge</strong>.</li>
+<li>Open the menu in the top right corner.</li>
+<li>Select <strong>Allow restricted settings</strong> and confirm.</li>
+</ol>
+<h3 id="nvgt-bridge-known-issues">nvgt-bridge: Known issues</h3>
+<ul>
+<li>The app is not on Google Play yet, so you have to sideload it.</li>
+<li>NVGT Bridge looks for dialogs and text fields up to five levels deep
+in the view tree. A game that nests a text field deeper than that may
+not give control back to your screen reader on its own. Use the quick
+settings tile to pause NVGT Bridge if this happens.</li>
+</ul>
+<p>Please open an issue if you find something else, or if you want a
+feature added.</p>
+<h3 id="nvgt-bridge-requirements">nvgt-bridge: Requirements</h3>
+<ul>
+<li>Android 11 or later</li>
+<li>TalkBack, or another screen reader that uses Explore by Touch</li>
+</ul>
+<h3 id="nvgt-bridge-set-up">nvgt-bridge: Set up</h3>
+<ol type="1">
+<li>Open <strong>Settings &gt; Accessibility</strong>.</li>
+<li>Select <strong>NVGT Bridge</strong> and turn the switch on.</li>
+<li>Open the app from your app drawer, or select
+<strong>Settings</strong> on the same Accessibility page.</li>
+<li>Find your games in the list and turn each one on.</li>
+</ol>
+<p>Games that declare native support (see below) are turned on for you
+the first time NVGT Bridge sees them. After that your choice is
+remembered, so you can turn one off and it stays off.</p>
+<h3 id="nvgt-bridge-settings">nvgt-bridge: Settings</h3>
+<ul>
+<li><strong>Per app switch</strong>: choose which games get direct
+touch.</li>
+<li><strong>Direct typing</strong>: by default the keyboard area keeps
+working with your screen reader. Turn this on for a game that draws its
+own keyboard. Use the <strong>Configure</strong> action on any app in
+the list.</li>
+<li><strong>Haptic feedback</strong>: a short vibration when direct
+touch turns on and off. Off by default.</li>
+<li><strong>Quick settings tile</strong>: add the <strong>Bridge
+Toggle</strong> tile to pause and resume NVGT Bridge without leaving
+your game.</li>
+<li><strong>Backup and restore</strong>: save your settings to a JSON
+file and load them on another device. Use the menu in the top right
+corner.</li>
+</ul>
 <h2 id="taskmon">taskmon</h2>
 <h3 id="about-taskmon">About taskmon</h3>
 <p>Made by Quin Gillespie. <a

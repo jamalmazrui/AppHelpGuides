@@ -1,0 +1,319 @@
+﻿<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US" xml:lang="en-US">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.15" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>BrailleR help</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      color: light-dark(#1a1a1a, #fdfdfd);
+      background-color: #fdfdfd;
+      background-color: light-dark(#fdfdfd, #1a1a1a);
+      color-scheme: light dark;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a, a:visited {
+      color: inherit;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid;
+      border-color: #e6e6e6;
+      border-color: light-dark(#e6e6e6, #4c4c4c);
+      color: #606060;
+      color: light-dark(#606060, #b6b6b6);
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid currentColor;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
+    }
+    th {
+      border-top: 1px solid currentColor;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body>
+<nav id="TOC" role="doc-toc" aria-label="Contents">
+<ul>
+<li><a href="#brailler-help" id="toc-brailler-help">BrailleR help</a>
+<ul>
+<li><a href="#contents" id="toc-contents">Contents</a></li>
+<li><a href="#brailler" id="toc-brailler">BrailleR</a></li>
+</ul></li>
+</ul>
+</nav>
+<main>
+<h1 id="brailler-help">BrailleR help</h1>
+<p>This guide holds the help for BrailleR, made by Jonathan Godfrey,
+gathered in December 2026 from its readme in its public repository on
+GitHub. <a href="https://github.com/ajrgodfrey/BrailleR">Its home
+page</a> has its downloads and the latest version.</p>
+<p>BrailleR is listed in the Blind Apps directory of programs by blind
+makers. Pictures in its pages, such as badges and screenshots, are left
+out, and so are parts written only for people who build or support the
+program.</p>
+<p>The help text belongs to its publisher and is gathered here unchanged
+for accessible reading. This guide’s own arrangement and wording are
+available under <a
+href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA
+4.0</a>.</p>
+<h2 id="contents">Contents</h2>
+<ul>
+<li>BrailleR
+<ul>
+<li><a href="#about-brailler">About BrailleR</a></li>
+<li><a href="#blind-peoples-use-of-r">Blind people’s use of R</a></li>
+<li><a href="#code-of-conduct">Code of Conduct</a></li>
+<li><a href="#installation-of-brailler">Installation of
+BrailleR</a></li>
+<li><a href="#specific-objectives-of-brailler">Specific objectives of
+BrailleR</a></li>
+<li><a href="#wish-list">Wish list</a></li>
+<li><a href="#you-can-help">You can help</a></li>
+</ul></li>
+</ul>
+<h2 id="brailler">BrailleR</h2>
+<h3 id="about-brailler">About BrailleR</h3>
+<p>Made by Jonathan Godfrey. <a
+href="https://github.com/ajrgodfrey/BrailleR">Its home page</a> has its
+downloads and the latest version.</p>
+<p>BrailleR version numbers are of the form a.b.c, where a is the major
+version b is the minor version, and c is the pactch version. From July
+2023, the version number starts with a 1 because development over ten
+years means we believe the package delivers on the original aims of the
+BrailleR Project. The minor version is odd for development and even for
+CRAN releases. Patch version increments just help track progress.</p>
+<p>The BrailleR package does have dependencies, all of which are
+available on CRAN.</p>
+<h3 id="blind-peoples-use-of-r">Blind people’s use of R</h3>
+<p>Blind people cannot use RStudio and depending on the combination of
+operating system and screen reading software we choose to use, we might
+have differing levels of success with the standard R GUI.</p>
+<p>R is perhaps the most blind-friendly statistical software option
+because all scripts can be written in plain text, using the text editor
+a user prefers, and all output can be saved in a wide range of file
+formats. The advent of R markdown and other reproducible research
+techniques can offer the blind user a degree of efficiency that is not
+offered in many other statistical software options. In addition, the
+processed Rmd files are usually HTML which are the best supported files
+in terms of screen reader development.</p>
+<h3 id="code-of-conduct">Code of Conduct</h3>
+<p>Please note that this project is released with a <a
+href="https://github.com/ajrgodfrey/BrailleR/blob/master/CONDUCT.md">Contributor
+Code of Conduct.</a> By participating in the BrailleR Project, you are
+agreeing to this code of conduct. Please check you agree with its terms
+before participating.</p>
+<h3 id="installation-of-brailler">Installation of BrailleR</h3>
+<p>Use the following commands if using the CRAN version of BrailleR:</p>
+<pre><code>chooseCRANmirror(ind=1)
+install.packages(&quot;BrailleR&quot;)</code></pre>
+<p>Or, if the CRAN version is not recent enough or your liking:</p>
+<pre><code>chooseCRANmirror(ind=1)
+install.packages(&quot;remotes&quot;)
+remotes::install_github(&quot;ajrgodfrey/BrailleR&quot;, upgrade=TRUE, quiet=TRUE)</code></pre>
+<h3 id="specific-objectives-of-brailler">Specific objectives of
+BrailleR</h3>
+<ol type="1">
+<li>Make accessing output simpler.</li>
+<li>Gain access to the content depicted in a graph.</li>
+<li>Make it easier for blind users to create their own R markdown
+documents.</li>
+<li>Replace the tasks other users can do quickly using the RStudio
+IDE.</li>
+</ol>
+<p>If these criteria are all met, then the <code>BrailleR</code> package
+can support blind people through their first courses in statistics, and
+perhaps/hopefully into second or third courses.</p>
+<h3 id="wish-list">Wish list</h3>
+<p>Some issues to resolve:</p>
+<ol type="1">
+<li>Get extra bits of information for WTF() coming through, such as
+other shapes, lines etc.</li>
+<li>ascertain which shiny app widgets are useful for blind users’ screen
+reading software.</li>
+<li>link various plot objects to sonify package.</li>
+<li>get more graphics ready for making into SVG for use on Tiger
+products; mostly in SVGThis() method</li>
+<li>Get more Graph types working with the additional XML to make them
+interactive.</li>
+<li>get graph files named properly by TwoFactors(); including boxplots
+etc vs each factor not both.</li>
+<li>In OneFactor() and TwoFactors(): ensure that boxplots are created
+for each factor unless a level is short of reps.</li>
+<li>WTF() doesn’t pick up multiple outliers in boxplot() as more than
+one point</li>
+<li>fix VI.lm to cater for the weighted lm case.</li>
+<li>check the css is working for VI.lm()</li>
+<li>work out how to change colours in R console for low vision users as
+commands and/or settings</li>
+<li>create function to re-create vignettes from Rnw source into
+HTML</li>
+<li>Multiple language support was started but is in serious need of some
+love.</li>
+<li>Functions for the VI method to be completed include: VI.prcomp(),
+VI.factanal(), VI.glm(), VI.htest()?</li>
+</ol>
+<h3 id="you-can-help">You can help</h3>
+<p>Any assistance to fill in the numerous gaps in what BrailleR delivers
+will be most gratefully received. As the primary developer of this
+package is himself blind, attempts to find out if the tools being
+created actually do replace visual elements or tasks requires a sighted
+person to sit alongside to offer commentary.</p>
+</main>
+</body>
+</html>

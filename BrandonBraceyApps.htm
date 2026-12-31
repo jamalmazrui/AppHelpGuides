@@ -259,8 +259,12 @@
 id="toc-apps-by-brandon-bracey">Apps by Brandon Bracey</a>
 <ul>
 <li><a href="#contents" id="toc-contents">Contents</a></li>
+<li><a href="#blindpilot-for-android"
+id="toc-blindpilot-for-android">BlindPilot for Android</a></li>
 <li><a href="#blindradio" id="toc-blindradio">BlindRadio</a></li>
 <li><a href="#blindrss" id="toc-blindrss">BlindRSS</a></li>
+<li><a href="#blindrss-for-android"
+id="toc-blindrss-for-android">BlindRSS for Android</a></li>
 <li><a href="#blindrss-for-ios" id="toc-blindrss-for-ios">BlindRSS for
 iOS</a></li>
 </ul></li>
@@ -285,6 +289,19 @@ href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA
 4.0</a>.</p>
 <h2 id="contents">Contents</h2>
 <ul>
+<li>BlindPilot for Android
+<ul>
+<li><a href="#about-blindpilot-for-android">About BlindPilot for
+Android</a></li>
+<li><a href="#blindpilot-for-android-coding-agents">BlindPilot for
+Android: Coding agents</a></li>
+<li><a href="#blindpilot-for-android-features">BlindPilot for Android:
+Features</a></li>
+<li><a href="#blindpilot-for-android-remote-conversations">BlindPilot
+for Android: Remote conversations</a></li>
+<li><a href="#blindpilot-for-android-speech-and-sound-packs">BlindPilot
+for Android: Speech and sound packs</a></li>
+</ul></li>
 <li>BlindRadio
 <ul>
 <li><a href="#about-blindradio">About BlindRadio</a></li>
@@ -309,6 +326,17 @@ install</a></li>
 <li><a href="#blindrss-privacy-policy">BlindRSS: Privacy policy</a></li>
 <li><a href="#blindrss-translations">BlindRSS: Translations</a></li>
 </ul></li>
+<li>BlindRSS for Android
+<ul>
+<li><a href="#about-blindrss-for-android">About BlindRSS for
+Android</a></li>
+<li><a href="#blindrss-for-android-build">BlindRSS for Android:
+Build</a></li>
+<li><a href="#blindrss-for-android-features">BlindRSS for Android:
+Features</a></li>
+<li><a href="#blindrss-for-android-providers-setup">BlindRSS for
+Android: Providers setup</a></li>
+</ul></li>
 <li>BlindRSS for iOS
 <ul>
 <li><a href="#about-blindrss-for-ios">About BlindRSS for iOS</a></li>
@@ -325,6 +353,194 @@ VoiceOver</a></li>
 works</a></li>
 </ul></li>
 </ul>
+<h2 id="blindpilot-for-android">BlindPilot for Android</h2>
+<h3 id="about-blindpilot-for-android">About BlindPilot for Android</h3>
+<p>Made by Brandon Bracey. <a
+href="https://github.com/serrebidev/BlindPilot-Android">Its home
+page</a> has its downloads and the latest version.</p>
+<p>Accessible AI chat for blind Android users, built for TalkBack and
+Backtalk. A native Kotlin port of <a
+href="https://github.com/serrebidev/BlindPilot">BlindPilot</a>.</p>
+<p><strong>Questions, bugs, or release news?</strong> Join the <a
+href="https://t.me/SerrebiProjects">SerrebiProjects Telegram group</a>,
+the fastest place to get help.</p>
+<p>More serrebi projects: <a
+href="https://projects.serrebiradio.com">projects.serrebiradio.com</a></p>
+<h3 id="blindpilot-for-android-coding-agents">BlindPilot for Android:
+Coding agents</h3>
+<p>On a computer, set a password in
+<code>OPENCODE_SERVER_PASSWORD</code>, run
+<code>opencode serve --hostname 0.0.0.0 --port 4096</code>, and add an
+account of the type Coding agent on a computer. HTTPS works anywhere.
+Plain HTTP works only to an address on your own network or Tailscale,
+and only after you allow it for that account. OpenCode 1 is not
+supported.</p>
+<p>On this device, open Menu, Coding agent, On this device, and confirm
+the setup. It downloads about 150 MB. Then connect a model provider
+under Menu, Coding agent, Model providers.</p>
+<p>Claude Code and Codex are separate installations on the same page,
+about 100 MB and 150 MB. After the installation, choose Sign in in the
+Coding agent menu. Claude Code takes a Claude account or an Anthropic
+API key, Codex a ChatGPT account or an OpenAI API key. For these two,
+the terminal, the changed files and the file browser use OpenCode’s
+server, which needs no sign-in for that.</p>
+<p>The on-device agent is not in a security sandbox. It runs with
+BlindPilot’s own permissions, so a command you approve can read or
+change BlindPilot’s data. New sessions ask before every command and file
+change; keep that on unless you trust the project. Settings, hooks,
+plugins and MCP servers that a project brings along are not loaded on
+this device, because they can start programs without asking. This
+includes <code>opencode.json</code>, <code>.claude/settings.json</code>,
+<code>.mcp.json</code> and <code>.codex/config.toml</code>.</p>
+<h3 id="blindpilot-for-android-features">BlindPilot for Android:
+Features</h3>
+<ul>
+<li><p>Conversation settings override the model, instructions,
+reasoning, temperature, maximum output, streaming, OpenRouter tools,
+sounds and completion previews. Restore defaults returns to the profile
+and general preferences.</p></li>
+<li><p>Browse messages by type lists prompts, answers, errors, thinking
+and tools. Details shows the recorded model and reported tokens and cost
+for new replies. Delete from here asks before removing the selected
+message and all later messages in this chat.</p></li>
+<li><p>Attach file offers documents, a camera preview photo and
+clipboard content. Choose a saved photo for full resolution. Remove
+attachments lets you remove one item or all of them. Pending attachments
+stay with the chat.</p></li>
+<li><p>Cloud chat: OpenRouter, OpenAI, ChatGPT plan sign-in, Claude,
+Gemini, Z.AI, Moonshot AI, Kimi, DeepSeek, Groq, Mistral, xAI, Ollama
+Cloud, Demon Route, Venice AI, Command Code, OpenCode Go, Ollama (local,
+editable base URL, API key optional; cleartext allowed only to localhost
+and 127.0.0.1), and any OpenAI-compatible service. Streaming,
+cancellation, attachments (images, PDF, UTF-8 text), OpenRouter server
+tools, and reasoning effort.</p></li>
+<li><p>Coding agents: <a href="https://opencode.ai">OpenCode</a> 2 on a
+computer, or on this device inside a small Alpine Linux environment that
+BlindPilot installs for you. <a href="https://code.claude.com">Claude
+Code</a> and <a href="https://github.com/openai/codex">Codex</a> also
+run on this device. Sessions with history, live answers, tool rows,
+questions, slash commands, a shell command, agents such as plan and
+build, changed files read in words, a project file browser, model
+provider keys and browser sign-in, MCP servers, following a session that
+is already working, a terminal made for screen readers, the project’s
+own web pages in your browser, and ZIP import and export of on-device
+projects. The agent asks before it runs commands, changes files, or
+leaves the project folder.</p></li>
+<li><p>Send while a chat is working: the message waits in a queue, or
+stops the current answer, as you choose in Preferences.</p></li>
+<li><p>Voice conversation: speak, hear the answer, and speak again.
+BlindPilot quick input can also be Android’s digital assistant
+app.</p></li>
+<li><p>Long chats can compact themselves before the next message. Task
+status says what each running chat is doing and for how long.</p></li>
+<li><p>Pull request status: reads the state and checks of a public
+GitHub pull request that a message links to.</p></li>
+<li><p>Storage: shows what uses space and cleans up files that no
+conversation needs. Models you never use can be hidden from the model
+list, and one set of instructions can apply to every profile.</p></li>
+<li><p>Remote Hermes over its WebSocket gateway: sessions, history,
+slash commands, questions, and approvals.</p></li>
+<li><p>On-device models: llama.cpp runs GGUF models offline. Browse
+Hugging Face’s GGUF index by most downloaded, most liked, trending, or
+recently updated. Or import a file or download from an address. Every
+download is checked against the publisher’s SHA-256.</p></li>
+<li><p>Device assistance: an opt-in accessibility service lets a model
+read the screen and propose one action at a time. You approve every
+action, and Stop is always available in the app and in the notification.
+Your screen reader stays on.</p></li>
+<li><p>Open chats, like desktop Chat tabs: each chat works on its own
+answer while you read or write in another, and one that finishes off
+screen is announced by name. Device control, on-device models, and
+Hermes run one at a time.</p></li>
+<li><p>Thinking: when a model shares its thinking, a Thinking row before
+the answer gives its word count and opens to read or copy. Announced
+once, never streamed aloud, never saved.</p></li>
+<li><p>Profiles with system prompt, generation settings, and a default
+account and model. Conversation history with search, rename, export, and
+delete. Saved prompts.</p></li>
+<li><p>Conversation groups: use the Groups action to add a conversation
+to several groups. The Show button filters to one group, ungrouped
+conversations, or all conversations.</p></li>
+<li><p>Working sound: an optional soft tone every 2 or 5 seconds while a
+request runs (Preferences; off by default, never spoken
+announcements).</p></li>
+<li><p>Diagnostics: a redacted in-app log of app starts and status
+changes (Menu, Diagnostics) with copy and clear; capped at 256 KB.
+Messages are not logged; conversation titles can appear.</p></li>
+<li><p>Export in Markdown, Web page (HTML), or Plain text, and Copy
+conversation as plain text. Attachment names are listed in exports;
+attachment files are not included.</p></li>
+<li><p>Browse code blocks and Browse links across the whole open
+conversation, with copy, read, open, and copy-as-Markdown
+actions.</p></li>
+<li><p>Retry from here on a message or a response: a new conversation
+keeps the earlier history and puts that message and its attachments back
+in the composer without sending.</p></li>
+<li><p>Saved prompts keep your order (Move up, Move down) and can be
+edited, and Save as prompt and send (next to Send) saves the current
+message as a prompt and sends it.</p></li>
+<li><p>Find in all conversations: Search messages in the Conversations
+list searches message text, not just titles.</p></li>
+<li><p>Jump to latest response and Repeat last announcement in the
+menu.</p></li>
+<li><p>Model lists sort A to Z, Z to A, newest first, or oldest
+first.</p></li>
+<li><p>Ask aside: a separate question about the conversation so far, to
+any account and model. No tools, nothing saved.</p></li>
+<li><p>Compact conversation: summarizes all but the newest six messages
+into a new conversation. The original stays unchanged.</p></li>
+<li><p>Failed connections and busy services (HTTP 408, 429, 500, 502,
+503, 504) are retried at most twice with cancellable waits, never after
+the answer has started.</p></li>
+<li><p>Preferences: read back each sent message, sounds for sent,
+answered and failed, a notification when a task finishes in the
+background (choosing it opens that conversation), and update checks at
+startup.</p></li>
+<li><p>Updates itself: Check for updates downloads the new version,
+checks it against the published SHA-256, and hands it to Android’s
+installer. Accounts and conversations are kept.</p></li>
+<li><p>Usage report: an OpenRouter account’s usage, limit and
+balance.</p></li>
+<li><p>Screen reader actions: swipe up or down on a message or
+conversation in TalkBack or Backtalk to choose an action. Messages offer
+read all, copy, edit, edit and resend, resend, regenerate, retry from
+here, save as prompt, new chat from here, ask aside, share, links, code
+blocks, and delete. Conversations offer open, rename, export, copy, and
+delete. Long press shows the same actions as a menu.</p></li>
+</ul>
+<p>Keyboard: Control+Enter sends, Control+N or Control+T starts a new
+chat, Control+Tab and Control+Shift+Tab switch open chats, Control+W
+closes the current chat, Control+L lists conversations, Control+M opens
+the menu, Control+R jumps to the latest response, Control+Shift+R
+repeats the last announcement, and Escape stops this chat’s task.</p>
+<h4 id="status">Status</h4>
+<p>This is a pre-release. Samsung Galaxy AI integration waits on
+Samsung’s partner SDK approval. Full TalkBack and Backtalk acceptance
+testing is still in progress.</p>
+<h4 id="install">Install</h4>
+<p>Download the APK from the latest release and open it on the device.
+Android 9 or later on arm64 is required.</p>
+<h3 id="blindpilot-for-android-remote-conversations">BlindPilot for
+Android: Remote conversations</h3>
+<p>Menu, Remote conversations drives a conversation on another computer
+signed in to the same Brynify account: choose the computer, open one of
+its BlindPilot conversations, and read its answer as it streams, send
+messages, stop the response, and answer its questions and permission
+prompts from here. Sign in with your Brynify account on this device
+first; the computer at the other end needs BlindPilot listening (its
+Brynify menu, Listen for requests). Sharing as View there limits this
+device to watching.</p>
+<h3 id="blindpilot-for-android-speech-and-sound-packs">BlindPilot for
+Android: Speech and sound packs</h3>
+<p>Menu, Speech output and events selects the screen reader, Android
+text to speech or silent status text. Choose events individually. Enable
+live replies globally or in Conversation settings. Stop speech cancels
+pending app narration for the current reply. Control+Space sends or
+stops the open chat. Screen reader gestures remain under Android
+control.</p>
+<p>Menu, Sound packs edits three sets of event tones. Choose Silent or
+preview a tone for each event. Save activates the pack. Enable event
+sounds and the working sound in Preferences.</p>
 <h2 id="blindradio">BlindRadio</h2>
 <h3 id="about-blindradio">About BlindRadio</h3>
 <p>Made by Brandon Bracey. <a
@@ -635,6 +851,63 @@ href="https://github.com/serrebidev/BlindRSS/issues">Issues</a>. For
 questions, feedback, and release news, join the <a
 href="https://t.me/SerrebiProjects">SerrebiProjects Telegram
 group</a>.</p>
+<h2 id="blindrss-for-android">BlindRSS for Android</h2>
+<h3 id="about-blindrss-for-android">About BlindRSS for Android</h3>
+<p>Made by Brandon Bracey. <a
+href="https://github.com/serrebidev/BlindRSS-Android">Its home page</a>
+has its downloads and the latest version.</p>
+<p>TalkBack-first Android port of desktop BlindRSS (Python/wxPython
+v2.3.9). Kotlin + Jetpack Compose, Room, WorkManager, Media3 ExoPlayer.
+minSdk 26, targetSdk 35.</p>
+<p><strong>Questions, bugs, or release news?</strong> Join the <a
+href="https://t.me/SerrebiProjects">SerrebiProjects Telegram group</a>,
+the fastest place to get help.</p>
+<p>More serrebi projects: <a
+href="https://projects.serrebiradio.com">projects.serrebiradio.com</a></p>
+<p>See <a
+href="https://github.com/serrebidev/BlindRSS-Android/blob/main/AUDIT.md">AUDIT.md</a>
+for the full feature/provider matrix, accessibility notes, and known
+gaps.</p>
+<h3 id="blindrss-for-android-build">BlindRSS for Android: Build</h3>
+<p>Windows (JDK 21, Android SDK at
+<code>%LOCALAPPDATA%\Android\Sdk</code>):</p>
+<pre><code>gradlew.bat testDebugUnitTest assembleDebug</code></pre>
+<p>Debug APK: <code>app/build/outputs/apk/debug/app-debug.apk</code>
+(signed with debug key).</p>
+<h3 id="blindrss-for-android-features">BlindRSS for Android:
+Features</h3>
+<ul>
+<li>Local RSS/Atom/RDF/JSON-Feed, OPML import/export, URL feed discovery
+(YouTube channel/playlist, Reddit, Lemmy/PieFed, Mastodon, Bluesky and
+GitHub shortcuts)</li>
+<li>Hosted sync: Miniflux, Inoreader, The Old Reader, BazQux, Feedbin,
+Google Reader/FreshRSS, Fever, NewsBlur</li>
+<li>All/Unread/Read/Favorites, categories, Smart Folders, Deleted
+restore/purge, Feeds-with-errors, filter rules</li>
+<li>Edit feed: rename, move to another category, change a local feed’s
+address (synced to your provider)</li>
+<li>Full-text extraction, search, podcast playback (speed, seek,
+chapters, sleep timer, offline downloads, resume)</li>
+<li>YouTube videos read as articles (description, chapters, transcript,
+top comments); Reddit and Lemmy threads read whole</li>
+<li>Directory search: Apple Podcasts, gPodder, Feedsearch, Mastodon,
+Bluesky, PieFed</li>
+<li>Configurable browser identity and clearance cookies for
+bot-protected feeds; refresh complete sound</li>
+<li>Offline user guide (Home menu and Settings &gt; About)</li>
+<li>Background sync with new-article notifications, per-feed mute</li>
+<li>TalkBack: labelled controls, merged article rows with custom
+actions, headings, live-region sync announcements</li>
+</ul>
+<h3 id="blindrss-for-android-providers-setup">BlindRSS for Android:
+Providers setup</h3>
+<p>Build: clone with <code>--recursive</code> (or run
+<code>git submodule update --init</code>); yt-dlp support comes from the
+<code>third_party/youtubedl-kotlin</code> submodule.</p>
+<p>Settings → Add provider → pick one → enter credentials → Sign in. The
+login is tested before anything is saved; a first sync runs after.
+Credentials are stored encrypted (Android Keystore AES-GCM). Inoreader:
+paste an OAuth access token (App ID/Key fields provided).</p>
 <h2 id="blindrss-for-ios">BlindRSS for iOS</h2>
 <h3 id="about-blindrss-for-ios">About BlindRSS for iOS</h3>
 <p>Made by Brandon Bracey. <a
@@ -665,10 +938,10 @@ re-signs on install.</li>
 </ol>
 <p>Run the accessibility checker from the techniques repo against the
 sources:</p>
-<div class="sourceCode" id="cb2"><pre
-class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><span class="ex">brew</span> tap cvs-health/ios-swiftui-accessibility-techniques https://github.com/cvs-health/ios-swiftui-accessibility-techniques.git</span>
-<span id="cb2-2"><span class="ex">brew</span> install <span class="at">--HEAD</span> cvs-health/ios-swiftui-accessibility-techniques/a11y-check</span>
-<span id="cb2-3"><span class="ex">a11y-check</span> BlindRSS</span></code></pre></div>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb3-1"><span class="ex">brew</span> tap cvs-health/ios-swiftui-accessibility-techniques https://github.com/cvs-health/ios-swiftui-accessibility-techniques.git</span>
+<span id="cb3-2"><span class="ex">brew</span> install <span class="at">--HEAD</span> cvs-health/ios-swiftui-accessibility-techniques/a11y-check</span>
+<span id="cb3-3"><span class="ex">a11y-check</span> BlindRSS</span></code></pre></div>
 <p>CI runs the same check on every push and attaches the report to the
 build artifacts. Unit tests cover the feed parsers, HTML text, and OPML.
 Run them with Command-U on a Mac, or in CI.</p>

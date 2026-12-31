@@ -1,0 +1,847 @@
+﻿<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US" xml:lang="en-US">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.15" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>naqlink help</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      color: light-dark(#1a1a1a, #fdfdfd);
+      background-color: #fdfdfd;
+      background-color: light-dark(#fdfdfd, #1a1a1a);
+      color-scheme: light dark;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a, a:visited {
+      color: inherit;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid;
+      border-color: #e6e6e6;
+      border-color: light-dark(#e6e6e6, #4c4c4c);
+      color: #606060;
+      color: light-dark(#606060, #b6b6b6);
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid currentColor;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
+    }
+    th {
+      border-top: 1px solid currentColor;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode, :not(pre) > code.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+  </style>
+</head>
+<body>
+<nav id="TOC" role="doc-toc" aria-label="Contents">
+<ul>
+<li><a href="#naqlink-help" id="toc-naqlink-help">naqlink help</a>
+<ul>
+<li><a href="#contents" id="toc-contents">Contents</a></li>
+<li><a href="#naqlink" id="toc-naqlink">naqlink</a></li>
+</ul></li>
+</ul>
+</nav>
+<main>
+<h1 id="naqlink-help">naqlink help</h1>
+<p>This guide holds the help for naqlink, made by Ahmed Samy El-khouly,
+gathered in December 2026 from its readme in its public repository on
+GitHub. <a href="https://github.com/ahmedthebest31/naqlink">Its home
+page</a> has its downloads and the latest version.</p>
+<p>naqlink is listed in the Blind Apps directory of programs by blind
+makers. Pictures in its pages, such as badges and screenshots, are left
+out, and so are parts written only for people who build or support the
+program.</p>
+<p>The help text belongs to its publisher and is gathered here unchanged
+for accessible reading. This guide’s own arrangement and wording are
+available under <a
+href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA
+4.0</a>.</p>
+<h2 id="contents">Contents</h2>
+<ul>
+<li>naqlink
+<ul>
+<li><a href="#about-naqlink">About naqlink</a></li>
+<li><a href="#settings">⚙️ Settings</a></li>
+<li><a href="#what-it-does">✨ What it does</a></li>
+<li><a href="#linux-requirements">🐧 Linux Requirements</a></li>
+<li><a href="#download">📥 Download</a></li>
+<li><a href="#automatic-updates">🔄 Automatic Updates</a></li>
+<li><a href="#what-protects-the-share">🔒 What protects the
+share</a></li>
+<li><a href="#how-to-use">🚀 How to Use</a></li>
+<li><a href="#releasing">🚀 Releasing</a></li>
+<li><a href="#technical-details">🛠️ Technical Details</a></li>
+<li><a href="#development">🧪 Development</a></li>
+</ul></li>
+</ul>
+<h2 id="naqlink">naqlink</h2>
+<h3 id="about-naqlink">About naqlink</h3>
+<p>Made by Ahmed Samy El-khouly. <a
+href="https://github.com/ahmedthebest31/naqlink">Its home page</a> has
+its downloads and the latest version.</p>
+<p>Website: <a
+href="https://ahmedthebest31.github.io/naqlink/">https://ahmedthebest31.github.io/naqlink/</a></p>
+<p><strong>Send a file to any device on your network. The other device
+needs nothing installed.</strong></p>
+<p>naqlink turns one computer into a small file server for the network
+it is on. The other side, whether that is an Android phone, an iPad, a
+smart TV browser or another laptop, opens a web address and gets a
+normal file browser: browse folders, download, upload, play a video and
+come back to it later.</p>
+<p>No account. No cloud. Nothing leaves the local network. One binary on
+one machine, a browser on every other.</p>
+<p>It is small on purpose. No sign-in, no accounts, nothing to set up:
+run it on the device that has the files and open the address on the
+other one. The point is moving a file from one device to another faster
+than anything else you have.</p>
+<pre><code>http://naqlink-a1b2c3.local    the address to type; it survives a change of network
+http://192.168.1.20:8000       the same share by IP, shown when the name is not available</code></pre>
+<h4 id="why-not-something-else">Why not something else</h4>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th></th>
+<th>Needs an app on both devices</th>
+<th>Traffic leaves your network</th>
+<th>Works with a TV or an old tablet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cloud drive or chat app</td>
+<td>app or browser</td>
+<td><strong>yes</strong></td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Cable or USB stick</td>
+<td>no</td>
+<td>no</td>
+<td><strong>no</strong></td>
+</tr>
+<tr>
+<td>AirDrop</td>
+<td>no, but an Apple device on each end</td>
+<td>no</td>
+<td>no</td>
+</tr>
+<tr>
+<td>App-to-app LAN tools</td>
+<td><strong>yes, both sides</strong></td>
+<td>no</td>
+<td>no</td>
+</tr>
+<tr>
+<td><strong>naqlink</strong></td>
+<td><strong>no, only the sending machine</strong></td>
+<td><strong>no</strong></td>
+<td><strong>yes, any browser</strong></td>
+</tr>
+</tbody>
+</table>
+<p>The one thing it will not do: it is not a way to publish files to the
+internet. It is built for a network you already trust, usually your own
+home, and the security section below says so plainly.</p>
+<h4 id="try-it-in-a-minute">Try it in a minute</h4>
+<ol type="1">
+<li>Download the build for your system from <a
+href="https://github.com/ahmedthebest31/naqlink/releases">Releases</a>.</li>
+<li>Run it, pick a folder, press <strong>Start sharing</strong>.</li>
+<li>Scan the QR code with your phone, or type the address the window
+shows into any browser on the same network.</li>
+</ol>
+<h4 id="screenshots">Screenshots</h4>
+<p>The window on the machine that shares the folder: the folder it is
+serving, the address another device types, and the code for that address
+beside it.</p>
+<p>The same folder open in a phone browser, where each file becomes a
+card with its size, its date and its actions under the name.</p>
+<p>A video you started earlier waits at the top of the page, so you can
+pick it up where you left it.</p>
+<p>A video plays in the browser, with the way back to the folder and the
+way to download the file instead.</p>
+<h4 id="status">Status</h4>
+<ul>
+<li>The test suite runs on <strong>Linux and Windows</strong> in CI on
+every push, and both jobs must pass before a change lands.</li>
+<li>Built from one codebase for Windows (x64 and ARM64), macOS (Apple
+Silicon and Intel) and Linux; each Windows build is smoke tested on a
+clean runner before it is packaged.</li>
+<li>The release workflow refuses to build when the version in the tag,
+<code>pyproject.toml</code>, <code>naqlink_build.iss</code> and
+<code>version.json</code> disagree.</li>
+</ul>
+<h3 id="settings">⚙️ Settings</h3>
+<p>Everything the program remembers lives in <strong>Settings</strong>,
+in five tabs. The port and the address to listen on sit next to the
+folder, because they decide the address other devices type in.</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Tab</th>
+<th>Setting</th>
+<th>Default</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sharing</td>
+<td>Folder</td>
+<td>none</td>
+<td>The one folder the share shows, with everything inside it. Nothing
+outside it can be opened, whatever a visitor asks for.</td>
+</tr>
+<tr>
+<td>Sharing</td>
+<td>Port</td>
+<td>8000</td>
+<td>The number in the address, <code>http://192.168.1.20:8000</code>. If
+another program already holds it, the window offers the next free port
+and remembers the answer.</td>
+</tr>
+<tr>
+<td>Sharing</td>
+<td>Listen on</td>
+<td>All network interfaces</td>
+<td>All of them, or this device only, which is useful for trying the
+share on the same machine.</td>
+</tr>
+<tr>
+<td>Sharing</td>
+<td>Allow uploads</td>
+<td>off</td>
+<td>Lets visitors send files to you. They land in the shared
+folder.</td>
+</tr>
+<tr>
+<td>Sharing</td>
+<td>Rename uploads with device name</td>
+<td>off</td>
+<td>Adds the sending device’s name to each upload, so two phones sending
+<code>photo.jpg</code> do not replace each other’s file.</td>
+</tr>
+<tr>
+<td>Sharing</td>
+<td>Limit upload file size</td>
+<td>on, 2048 MB</td>
+<td>Refuses anything bigger, between 1 MB and 100 GB. The size is
+checked while the file is written, not only from what the browser
+claims.</td>
+</tr>
+<tr>
+<td>Sharing</td>
+<td>Let visitors delete and rename files</td>
+<td>on</td>
+<td>Shows the delete and rename buttons in the browser.</td>
+</tr>
+<tr>
+<td>Sharing</td>
+<td>Show hidden files</td>
+<td>off</td>
+<td>Files and folders whose name starts with a dot stay out of the
+listing.</td>
+</tr>
+<tr>
+<td>Security</td>
+<td>Use a password</td>
+<td>off</td>
+<td>While it is off, any device on the network can open the share. The
+password is stored only as a scrypt hash.</td>
+</tr>
+<tr>
+<td>Security</td>
+<td>Use HTTPS</td>
+<td>off</td>
+<td>Serves the share over HTTPS with a self-signed certificate. Browsers
+warn once about the certificate.</td>
+</tr>
+<tr>
+<td>Security</td>
+<td>Stop the share after</td>
+<td>30 minutes</td>
+<td>Stops the server when nobody has asked it for anything for that
+long. It can be set to never.</td>
+</tr>
+<tr>
+<td>Network</td>
+<td>Publish a.local name</td>
+<td>on</td>
+<td>Gives the share a name like <code>naqlink-a1b2c3.local</code> that
+survives a change of network. When the name is not available the window
+shows the IP address instead.</td>
+</tr>
+<tr>
+<td>Network</td>
+<td>Connected devices</td>
+<td></td>
+<td>The devices that have opened the share, with a Disconnect button for
+each, and Allow again to let one back in.</td>
+</tr>
+<tr>
+<td>Appearance</td>
+<td>Language</td>
+<td>English</td>
+<td>English or Arabic. Arabic switches the whole interface to right to
+left.</td>
+</tr>
+<tr>
+<td>Appearance</td>
+<td>Theme</td>
+<td>Dark</td>
+<td>Dark or light, for the window and for the page other devices
+open.</td>
+</tr>
+<tr>
+<td>Behaviour</td>
+<td>Start minimised in the tray</td>
+<td>off</td>
+<td>Opens without showing the window.</td>
+</tr>
+<tr>
+<td>Behaviour</td>
+<td>Start when I sign in to this computer</td>
+<td>off</td>
+<td>A Windows run-key entry or a Linux autostart file. macOS is not
+supported and the switch says so.</td>
+</tr>
+<tr>
+<td>Behaviour</td>
+<td>Start sharing as soon as the window opens</td>
+<td>off</td>
+<td>Starts the server at launch instead of waiting for the button.</td>
+</tr>
+<tr>
+<td>Behaviour</td>
+<td>Keep sharing in the tray when the window is closed</td>
+<td>on</td>
+<td>Closing the window leaves the share running. The tray icon stops it,
+reopens the window or quits.</td>
+</tr>
+</tbody>
+</table>
+<h4 id="guest-links">Guest links</h4>
+<p>A guest link hands one file or one folder to somebody without giving
+them the password. Open the row’s menu in the browser, choose the guest
+link, and say how many minutes it should work; the share page shows an
+address you can send. Anyone who opens that address gets that one entry
+until it expires, and the longest expiry is 24 hours. The links are held
+in memory, so stopping the share or quitting the program cancels all of
+them.</p>
+<h4 id="idle-timeout">Idle timeout</h4>
+<p>The share stops itself when nothing has asked it for anything for the
+time set in Settings, 30 minutes by default, so it is not left open on
+the network after everybody has gone. Any request counts: browsing a
+folder, downloading a file, a video being streamed, or somebody opening
+a guest link. Set it to never to keep the share running until you stop
+it yourself. The window stays open and the share can be started again
+from it.</p>
+<h3 id="what-it-does">✨ What it does</h3>
+<ul>
+<li>📡 <strong>No Receiver App Required</strong>: any device with a
+browser downloads or uploads files directly.</li>
+<li>🔀 <strong>Two-Way Transfer</strong>: download from the PC and
+upload to the PC, with drag and drop, a size cap, a free-space check,
+and resumable chunked uploads that show speed and time left.</li>
+<li>🎬 <strong>Video and Audio in the Browser</strong>: a player page
+that remembers where each device stopped and carries on where another
+device stopped, a <strong>Continue watching</strong> list, subtitle
+conversion (<code>.srt</code> to WebVTT), and a plain download link for
+browsers that cannot play the file.</li>
+<li>📺 <strong>Television Mode</strong>: larger rows and buttons, thick
+focus rings and arrow-key movement for a remote control, switched on by
+the TV mode button or by adding <code>?tv=1</code> to the address.</li>
+<li>🔐 <strong>Password Protection</strong>: a login page with a scrypt
+hash, a per-client lockout after repeated wrong passwords, and a saved
+password so it survives a restart.</li>
+<li>📏 <strong>Upload Size Limit</strong>: cap uploads from 1 MB to 100
+GB.</li>
+<li>🗂️ <strong>Folder Browsing</strong>: subfolders, breadcrumbs, sizes
+and dates, delete and rename from the browser, and one click to download
+a whole folder as a zip.</li>
+<li>🏷️ <strong>Named Devices</strong>: each device names itself, the
+window lists who is connected, and one device can be disconnected
+without disturbing the others.</li>
+<li>🔗 <strong>Guest Links</strong>: hand out a short link for one file
+with an expiry, without giving the password away.</li>
+<li>📱 <strong>QR Code Access</strong>: scan the code with your phone to
+open the share instantly.</li>
+<li>🌙 <strong>Dark &amp; Light Themes</strong>: switchable from the
+menu or the settings dialog.</li>
+<li>🈯 <strong>English and Arabic</strong>: Modern Standard Arabic with
+a full right-to-left interface, for the window and for the page other
+devices open.</li>
+<li>🧭 <strong>A Stable Address</strong>: an optional
+<code>.local</code> name (<code>naqlink-&lt;id&gt;.local</code>) that
+survives a change of network, with the IP address shown whenever the
+name is not available.</li>
+<li>🖥️ <strong>Runs in the Tray</strong>: closing the window keeps
+sharing; the tray starts and stops the share and quits. Start minimised,
+start with the system, and stop the share automatically after an idle
+period.</li>
+<li>♿ <strong>Built for Screen Readers</strong>: every control has a
+label tied to it, status changes are announced as text, and nothing
+depends on seeing where something is.</li>
+<li>🛡️ <strong>Security First</strong>: a session cookie and CSRF token
+on every change, hidden dotfiles, documents forced to download instead
+of rendering, no server banner, and optional HTTPS.</li>
+<li>🔄 <strong>Automatic Updates</strong>: the app checks for new
+versions and installs them silently.</li>
+<li>💻 <strong>Truly Cross-Platform</strong>: one codebase for Windows,
+macOS, and Linux.</li>
+</ul>
+<h3 id="linux-requirements">🐧 Linux Requirements</h3>
+<p>The Linux build is produced on Ubuntu 22.04, so it runs on any
+distribution with <strong>glibc 2.35 or newer</strong> (Ubuntu 22.04+,
+Debian 12+, Fedora 36+, and their derivatives).</p>
+<p>Qt draws the window through its xcb platform plugin, and that plugin
+loads a set of system libraries the app does not bundle. Without them
+the window never appears and Qt prints
+<code>Could not load the Qt platform plugin "xcb"</code>. On Debian and
+Ubuntu:</p>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><span class="fu">sudo</span> apt-get install <span class="at">-y</span> libegl1 libgl1 libxkbcommon0 libxkbcommon-x11-0 libdbus-1-3 <span class="dt">\</span></span>
+<span id="cb2-2">  libxcb-cursor0 libxcb-shape0 libxcb-icccm4 libxcb-keysyms1 libxcb-randr0 <span class="dt">\</span></span>
+<span id="cb2-3">  libxcb-render-util0 libxcb-image0 libxcb-xinerama0 libxcb-xkb1 libxcb-sync1 <span class="dt">\</span></span>
+<span id="cb2-4">  libxcb-util1 libx11-xcb1 libxcb-glx0</span></code></pre></div>
+<p>On Fedora and RHEL:</p>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb3-1"><span class="fu">sudo</span> dnf install <span class="at">-y</span> mesa-libGL libxkbcommon libxkbcommon-x11 dbus-libs libxcb <span class="dt">\</span></span>
+<span id="cb3-2">  xcb-util-wm xcb-util-keysyms xcb-util-image xcb-util-renderutil xcb-util-cursor libX11-xcb</span></code></pre></div>
+<h3 id="download">📥 Download</h3>
+<p>Grab the latest release from the <a
+href="https://github.com/ahmedthebest31/naqlink/releases">Releases
+page</a>:</p>
+<ul>
+<li>🪟 <strong>Windows x64 Installer</strong>
+(<code>naqlink-windows-x64-setup.exe</code>), Inno Setup installer,
+installs per user into <code>%LOCALAPPDATA%\naqlink</code>.</li>
+<li>🪟 <strong>Windows on ARM Installer</strong>
+(<code>naqlink-windows-arm64-setup.exe</code>), the same installer built
+for ARM64 Windows.</li>
+<li>🪟 <strong>Windows x64 Portable</strong>
+(<code>naqlink-windows-x64-portable.zip</code>), the same program
+without an install: unzip it anywhere and run
+<code>naqlink.exe</code>.</li>
+<li>🪟 <strong>Windows on ARM Portable</strong>
+(<code>naqlink-windows-arm64-portable.zip</code>), the portable build
+for ARM64 Windows.</li>
+<li>🐧 <strong>Linux x64</strong> (<code>naqlink-linux-x64.zip</code>),
+a folder holding the <code>naqlink</code> executable and the files it
+needs.</li>
+<li>🍎 <strong>macOS Apple Silicon</strong>
+(<code>naqlink-mac-apple-silicon.zip</code>), <code>naqlink.app</code>
+for M-series Macs.</li>
+<li>🍎 <strong>macOS Intel</strong>
+(<code>naqlink-mac-intel.zip</code>), <code>naqlink.app</code> for Intel
+Macs.</li>
+<li>✅ **checksums-*.txt**: SHA256 checksums for verifying every
+asset.</li>
+</ul>
+<p>On Windows the installer is the normal choice: it installs per user
+and keeps the updater working. The portable zip is there for a machine
+you cannot install on or a USB stick you carry; it is the same build
+with no installer and no updater, so updates are a fresh download. Linux
+and macOS ship as a folder in a zip, not a single file: unzip it, keep
+the folder together, and run the program inside it. On macOS open
+<code>naqlink.app</code>. The executable needs the libraries beside it,
+so do not move it out on its own.</p>
+<h4 id="macos-first-launch">🍎 macOS first launch</h4>
+<p>The macOS builds are not signed, so macOS warns the first time. Clear
+the quarantine flag on the app before opening it:</p>
+<pre><code>xattr -dr com.apple.quarantine naqlink.app</code></pre>
+<h3 id="automatic-updates">🔄 Automatic Updates</h3>
+<p>naqlink checks for updates on startup, and can skip a version or be
+reminded later. On Windows, when a new version is available, the
+installer downloads, is checked against the SHA-256 published with the
+same release, and only then runs silently and restarts the app. If the
+download does not match, or the release publishes no checksum, the file
+is deleted and never run, and the window offers the release page so you
+can download it yourself. On macOS and Linux, in-app updates are not
+available; download the latest release from the Releases page.</p>
+<p>The updater refuses any download link that is not https on a GitHub
+release host, ignores a version that is not newer than the one you run,
+and treats the published manifest as untrusted input. It cannot protect
+you from the repository itself being taken over, since the manifest and
+the checksum come from the same place.</p>
+<h3 id="what-protects-the-share">🔒 What protects the share</h3>
+<ul>
+<li>Nothing leaves your network. The server listens on your own machine
+and the only way in is an address on the local network. There is no
+relay, no cloud service and no account to sign in to.</li>
+<li>With no password set, every device on the network can open the
+share. That is the default, and the first run says it plainly before
+anything is shared.</li>
+<li>Every path a visitor asks for is resolved and checked against the
+shared folder, so <code>..</code> and a link pointing outside it are
+refused rather than followed.</li>
+<li>Once a password is set, every change (uploads, deletes, renames,
+guest links) has to come from a signed-in session and carry its CSRF
+token, so a page on another site cannot make your browser do something
+here. Wrong passwords are counted per device and locked out for a while,
+longer each time. With no password set there is no session to protect
+and the token is not asked for.</li>
+<li>An upload is written to a temporary file inside the share and only
+renamed into place once it is complete, so a half-sent file never
+appears as a finished one.</li>
+<li>The password is kept as a scrypt hash, and the salt and cost travel
+with it, so the file cannot be read to recover the password.</li>
+<li>HTTPS is off by default, which means the traffic on a home network
+is plain HTTP. Turning it on encrypts it, with a self-signed certificate
+that makes the browser warn once; the certificate proves nothing to
+somebody who was not told to expect it.</li>
+<li>There are no accounts and no per-file permissions: one password for
+everyone who is let in, and nothing stops a visitor from downloading
+everything they can see.</li>
+<li>The <code>.local</code> name is a convenience for typing the
+address, not a protection.</li>
+</ul>
+<p>The honest limit: naqlink is built to share a folder with people on a
+network you already trust, usually your own home. It is not a way to
+publish files to the internet, and the password is there to keep out a
+neighbour, not an attacker who already has your network.</p>
+<h3 id="how-to-use">🚀 How to Use</h3>
+<ol type="1">
+<li>Run the application. The first run says plainly that the folder you
+pick will be visible to every device on the network, and offers a
+password right there.</li>
+<li>Choose the folder to share.</li>
+<li>Click <strong>Start sharing</strong>.</li>
+<li>Scan the displayed QR code with your phone, or type the shown
+address into any browser on the local network.</li>
+<li>Everything else lives in <strong>Settings</strong>: uploads and the
+size cap, delete and rename, hidden files, the password, HTTPS, the idle
+timeout, the <code>.local</code> name, the connected devices, the theme
+and the language, and whether closing the window keeps the share
+running.</li>
+</ol>
+<h4 id="command-line">Command line</h4>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Flag</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--minimized</code></td>
+<td>Start in the tray without opening the window.</td>
+</tr>
+<tr>
+<td><code>--smoke-test</code></td>
+<td>Open the window, print <code>smoke-test: window shown</code> and
+exit, so a build can be checked on a clean machine.</td>
+</tr>
+</tbody>
+</table>
+<h4 id="where-settings-live">Where settings live</h4>
+<p><code>config.json</code> in the application data folder:
+<code>%LOCALAPPDATA%\naqlink</code> on Windows, and the program’s own
+folder when run from source. The program creates it the first time it
+runs; it is not part of the repository, because it holds your folder,
+your settings and the hash of your password. <code>activity.log</code>
+sits next to it and keeps what the window shows, rotated at half a
+megabyte. Both are ignored by git.</p>
+<p>Delete <code>config.json</code> to go back to the defaults; the
+folder and the password are forgotten with it.</p>
+<h3 id="releasing">🚀 Releasing</h3>
+<p>The version lives in four places: the git tag (<code>v1.0.0</code>),
+<code>pyproject.toml</code>, <code>naqlink_build.iss</code> and
+<code>version.json</code>. They must agree, and the workflow refuses to
+build when they do not.</p>
+<ol type="1">
+<li>Set the version in <code>pyproject.toml</code>,
+<code>naqlink_build.iss</code> and <code>version.json</code>, commit it,
+and push the tag, for example
+<code>git tag v1.0.0 &amp;&amp; git push origin v1.0.0</code>.</li>
+<li>Write the release notes in the GitHub release. They become the
+“what’s new” text in the update prompt, so plain sentences are better
+than a list of commit subjects.</li>
+<li>Publish the release. The workflow checks the tag against the three
+files, builds Windows (x64 and ARM64), Linux and macOS (Apple Silicon
+and Intel), smoke tests each Windows executable, packages the x64
+installer, uploads everything with checksums, and then writes
+<code>version.json</code> for that tag, with the download address of the
+installer it just uploaded and the notes as the “what’s new” text, and
+commits it back to main.</li>
+<li>The manifest job fails, loudly and without committing, when the
+release has no <code>naqlink-windows-x64-setup.exe</code> or no
+<code>checksums-windows-x64.txt</code>, because a manifest without
+either would point every installed copy at a file that is not there. A
+prerelease is skipped, so it cannot take over the update for everyone
+else.</li>
+</ol>
+<p>Nothing else is edited by hand, and the updater only ever reads a
+manifest that points at assets which really exist. A change to the
+updater itself, like any other change, reaches installed copies when the
+next release is published, since that is when the manifest is
+written.</p>
+<h4 id="license">📄 License</h4>
+<p>This project is licensed under the <a
+href="https://github.com/ahmedthebest31/naqlink/blob/main/LICENSE">GNU
+General Public License v3.0</a>. Feel free to contribute, fork, or
+report issues.</p>
+<h3 id="technical-details">🛠️ Technical Details</h3>
+<p>Built with:</p>
+<ul>
+<li>🐍 <strong>Python 3.14</strong></li>
+<li>🧩 <strong>PySide6</strong>: modern desktop GUI</li>
+<li>🏭 <strong>Flask</strong>: web server backend</li>
+<li>🔐 <strong>cryptography</strong>: the self-signed certificate for
+HTTPS</li>
+<li>🧭 <strong>zeroconf</strong>: optional, only for the
+<code>.local</code> name</li>
+<li>📦 <strong>uv</strong>: fast, reliable dependency management</li>
+<li>📦 <strong>PyInstaller</strong>: standalone executables</li>
+<li>🪟 <strong>Inno Setup</strong>: Windows installer</li>
+</ul>
+<h3 id="development">🧪 Development</h3>
+<div class="sourceCode" id="cb5"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb5-1"><span class="ex">uv</span> sync <span class="at">--group</span> dev <span class="at">--extra</span> mdns</span>
+<span id="cb5-2"><span class="ex">uv</span> run ruff check.</span>
+<span id="cb5-3"><span class="ex">uv</span> run pytest <span class="at">-q</span></span></code></pre></div>
+<p>The suite covers the server, the storage layer, the security helpers,
+the templates, the settings, the window and the dialogs. The window and
+the dialogs are tested headless with
+<code>QT_QPA_PLATFORM=offscreen</code>.</p>
+</main>
+</body>
+</html>

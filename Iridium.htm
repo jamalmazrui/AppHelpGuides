@@ -1,0 +1,1065 @@
+﻿<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US" xml:lang="en-US">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.15" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Iridium help</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      color: light-dark(#1a1a1a, #fdfdfd);
+      background-color: #fdfdfd;
+      background-color: light-dark(#fdfdfd, #1a1a1a);
+      color-scheme: light dark;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a, a:visited {
+      color: inherit;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid;
+      border-color: #e6e6e6;
+      border-color: light-dark(#e6e6e6, #4c4c4c);
+      color: #606060;
+      color: light-dark(#606060, #b6b6b6);
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid currentColor;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
+    }
+    th {
+      border-top: 1px solid currentColor;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode, :not(pre) > code.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+  </style>
+</head>
+<body>
+<nav id="TOC" role="doc-toc" aria-label="Contents">
+<ul>
+<li><a href="#iridium-help" id="toc-iridium-help">Iridium help</a>
+<ul>
+<li><a href="#contents" id="toc-contents">Contents</a></li>
+<li><a href="#iridium" id="toc-iridium">Iridium</a></li>
+</ul></li>
+</ul>
+</nav>
+<main>
+<h1 id="iridium-help">Iridium help</h1>
+<p>This guide holds the help for Iridium, made by André Polykanine,
+gathered in December 2026 from its readme in its public repository on
+GitHub. <a href="https://github.com/Oire/Iridium-php">Its home page</a>
+has its downloads and the latest version.</p>
+<p>Iridium is listed in the Blind Apps directory of programs by blind
+makers. Pictures in its pages, such as badges and screenshots, are left
+out, and so are parts written only for people who build or support the
+program.</p>
+<p>The help text belongs to its publisher and is gathered here unchanged
+for accessible reading. This guide’s own arrangement and wording are
+available under <a
+href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA
+4.0</a>.</p>
+<h2 id="contents">Contents</h2>
+<ul>
+<li>Iridium
+<ul>
+<li><a href="#about-iridium">About Iridium</a></li>
+<li><a href="#contributing">Contributing</a></li>
+<li><a href="#requirements">Requirements</a></li>
+<li><a href="#mac-and-request-signing">✍ Mac and Request
+Signing</a></li>
+<li><a
+href="#splittoken-simple-yet-secure-token-suitable-for-authentication-cookies-and-password-recovery">🍪
+SplitToken, Simple Yet Secure Token Suitable for Authentication Cookies
+and Password Recovery</a></li>
+<li><a href="#password">🔒 Password</a></li>
+<li><a href="#base64-handling-url-safe-way">🖇 Base64 Handling, URL-safe
+Way</a></li>
+<li><a href="#crypt">🗝 Crypt</a></li>
+</ul></li>
+</ul>
+<h2 id="iridium">Iridium</h2>
+<h3 id="about-iridium">About Iridium</h3>
+<p>Made by André Polykanine. <a
+href="https://github.com/Oire/Iridium-php">Its home page</a> has its
+downloads and the latest version.</p>
+<p>Welcome to Iridium, a security library for encrypting data, hashing
+passwords, managing secure tokens and signing API requests! This library
+consists of several classes, or modules, and can be used for hashing and
+verifying passwords, encrypting and decrypting data, for managing secure
+tokens suitable for authentication cookies, password reset, API access
+and various other tasks, as well as for authenticating messages and
+whole HTTP requests with a shared key.</p>
+<h3 id="contributing">Contributing</h3>
+<p>All contributions are welcome. Please fork, make a feature branch,
+hack on the code, commit, push your branch and send a pull request.</p>
+<p>Before committing, don’t forget to run all the needed checks,
+otherwise the CI will complain afterwards:</p>
+<pre class="shell"><code>docker compose build
+docker compose up -d
+docker compose exec php composer install
+docker compose exec php vendor/bin/phpunit
+docker compose exec php vendor/bin/psalm
+docker compose exec php vendor/bin/php-cs-fixer fix
+docker compose down</code></pre>
+<p>If PHP CS Fixer finds any code style errors, fix them in your code.
+When your pull request is submitted, make sure all checks passed on
+CI.</p>
+<h3 id="requirements">Requirements</h3>
+<p>Requires PHP 8.3 or later with <em>PDO</em>, <em>pdo_mysql</em>,
+<em>Mbstring</em>, <em>OpenSSL</em> and <em>Sodium</em> enabled.</p>
+<p>For local development, <a
+href="https://docs.docker.com/get-docker/">Docker</a> and <a
+href="https://docs.docker.com/compose/">Docker Compose</a> are used to
+provide a FrankenPHP + MariaDB environment.</p>
+<h4 id="installation">Installation</h4>
+<p>Install via <a href="https://getcomposer.org/">Composer</a>:</p>
+<pre class="shell"><code>composer require oire/iridium</code></pre>
+<h4 id="running-tests">Running Tests</h4>
+<pre class="shell"><code>docker compose build
+docker compose up -d
+docker compose exec php composer install
+docker compose exec php vendor/bin/phpunit</code></pre>
+<h4 id="running-psalm-analysis">Running Psalm Analysis</h4>
+<pre class="shell"><code>docker compose exec php vendor/bin/psalm</code></pre>
+<h3 id="mac-and-request-signing">✍ Mac and Request Signing</h3>
+<p>As of v3.2, a shared key can also <em>authenticate</em>: prove that a
+message, or a whole HTTP request, comes from someone who holds the key
+and was not changed on the way. Nothing is encrypted and the key never
+travels.</p>
+<p><strong>Which one do I need?</strong> A SplitToken is a
+<em>bearer</em> credential: whoever presents it is let in, the server
+stores only a hash of it, and it suits many revocable credentials that
+each belong to a user. A signed request suits a credential that both
+sides hold, such as a secret built into an app or shared between two
+services: the secret is never sent, so a proxy or a request log cannot
+harvest it, and a captured request cannot be replayed against another
+endpoint or with another body.</p>
+<h4 id="mac">Mac</h4>
+<div class="sourceCode" id="cb5"><pre
+class="sourceCode php"><code class="sourceCode php"><span id="cb5-1"><span class="kw">use</span> Oire\Iridium\<span class="fu">Key</span>\SharedKey<span class="ot">;</span></span>
+<span id="cb5-2"><span class="kw">use</span> Oire\Iridium\Mac<span class="ot">;</span></span>
+<span id="cb5-3"></span>
+<span id="cb5-4"><span class="va">$sharedKey</span> <span class="op">=</span> <span class="kw">new</span> SharedKey(<span class="va">$keyFromYourEnvFile</span>)<span class="ot">;</span></span>
+<span id="cb5-5"></span>
+<span id="cb5-6"><span class="va">$mac</span> <span class="op">=</span> Mac::sign(<span class="st">&#39;The message&#39;</span><span class="ot">,</span> <span class="va">$sharedKey</span><span class="ot">,</span> <span class="st">&#39;myapp-webhooks-v1&#39;</span>)<span class="ot">;</span></span>
+<span id="cb5-7"></span>
+<span id="cb5-8"><span class="cf">if</span> (<span class="op">!</span>Mac::verify(<span class="st">&#39;The message&#39;</span><span class="ot">,</span> <span class="va">$mac</span><span class="ot">,</span> <span class="va">$sharedKey</span><span class="ot">,</span> <span class="st">&#39;myapp-webhooks-v1&#39;</span>)) {</span>
+<span id="cb5-9">    <span class="co">// Not authentic</span></span>
+<span id="cb5-10">}</span></code></pre></div>
+<p>The third argument is the <strong>context</strong>: a short label
+saying what this MAC is for. It is required, and it is what makes one
+shared key safe for several jobs. The shared key is never used directly:
+the MAC key is derived from it with HKDF-SHA256 (empty salt, 32 bytes,
+info <code>Iridium|Mac|V1|</code> followed by the context). A MAC made
+under one context is therefore worthless under another, and no MAC can
+ever be confused with anything the Crypt module does with the same key.
+Put a version in the context (<code>-v1</code>), so that you can change
+your message format later without the old and the new being
+interchangeable.</p>
+<p>The MAC itself is HMAC-SHA256, 32 bytes, returned as URL-safe Base64
+without padding. Verification is constant-time, and a MAC that is
+malformed or of the wrong length is simply not valid:
+<code>verify()</code> returns <code>false</code> and throws only when
+the context is empty (<code>MacException</code>).</p>
+<h5 id="mac-methods">Mac Methods</h5>
+<ul>
+<li><code>static sign(string $message, SharedKey $key, string $context): string</code>
+— Returns the MAC in readable form.</li>
+<li><code>static verify(string $message, string $mac, SharedKey $key, string $context): bool</code>
+— Checks a MAC returned by <code>sign()</code>.</li>
+<li><code>static signRaw(string $message, SharedKey $key, string $context): string</code>
+and
+<code>static verifyRaw(string $message, string $rawMac, SharedKey $key, string $context): bool</code>
+— The same with the MAC as 32 raw bytes.</li>
+<li><code>static deriveKey(SharedKey $key, string $context): string</code>
+— The derived 32-byte MAC key. You do not need it to sign or verify; it
+is there so that a client written in another language can be checked
+against it.</li>
+</ul>
+<h4 id="key-ring">Key Ring</h4>
+<p>Keys get rotated, and for a while old and new clients call the same
+server. A <code>KeyRing</code> maps a <strong>key ID</strong> to its
+key, so each request says which key signed it:</p>
+<div class="sourceCode" id="cb6"><pre
+class="sourceCode php"><code class="sourceCode php"><span id="cb6-1"><span class="kw">use</span> Oire\Iridium\<span class="fu">Key</span>\KeyRing<span class="ot">;</span></span>
+<span id="cb6-2"></span>
+<span id="cb6-3"><span class="va">$keyRing</span> <span class="op">=</span> KeyRing::fromPairs([</span>
+<span id="cb6-4">    [<span class="va">$_ENV</span>[<span class="st">&#39;API_KEY_ID&#39;</span>]<span class="ot">,</span> <span class="va">$_ENV</span>[<span class="st">&#39;API_KEY&#39;</span>]]<span class="ot">,</span></span>
+<span id="cb6-5">    [<span class="va">$_ENV</span>[<span class="st">&#39;API_KEY_ID_PREVIOUS&#39;</span>] <span class="op">??</span> <span class="kw">null</span><span class="ot">,</span> <span class="va">$_ENV</span>[<span class="st">&#39;API_KEY_PREVIOUS&#39;</span>] <span class="op">??</span> <span class="kw">null</span>]<span class="ot">,</span></span>
+<span id="cb6-6">])<span class="ot">;</span></span></code></pre></div>
+<p><strong>A slot that is not filled does not exist.</strong> A pair
+whose ID or key is null or empty is skipped, never put on the ring as an
+empty key. This is the whole point of the class: a MAC under an empty
+key can be forged by anyone, so an unused rotation slot must not be
+comparable at all. A key that <em>is</em> present must be a valid shared
+key (<code>SharedKeyException</code>), and an ID may appear only once
+(<code>KeyRingException</code>).</p>
+<ul>
+<li><code>static fromPairs(iterable $pairs): self</code> — Builds a ring
+from <code>[key ID, key]</code> pairs, skipping unfilled slots.</li>
+<li><code>add(string $keyId, SharedKey $key): self</code> — Puts a key
+on the ring. Returns <code>$this</code> for chainability.</li>
+<li><code>find(string $keyId): SharedKey|null</code> — The key an ID
+selects, or null.</li>
+<li><code>isEmpty(): bool</code>, <code>getKeyIds(): array</code> — For
+checking your configuration and for logging.</li>
+</ul>
+<h4 id="signing-a-request">Signing a Request</h4>
+<p>The client signs the method, the path and the body, and sends three
+extra values with the request. Iridium does not name the headers; use
+whatever your API uses.</p>
+<div class="sourceCode" id="cb7"><pre
+class="sourceCode php"><code class="sourceCode php"><span id="cb7-1"><span class="kw">use</span> Oire\Iridium\Request\RequestSigner<span class="ot">;</span></span>
+<span id="cb7-2"></span>
+<span id="cb7-3"><span class="va">$signer</span> <span class="op">=</span> <span class="kw">new</span> RequestSigner(<span class="va">$keyId</span><span class="ot">,</span> <span class="va">$sharedKey</span><span class="ot">,</span> <span class="st">&#39;myapp-api-v1&#39;</span>)<span class="ot">;</span></span>
+<span id="cb7-4"><span class="va">$signed</span> <span class="op">=</span> <span class="va">$signer</span>-&gt;sign(<span class="st">&#39;POST&#39;</span><span class="ot">,</span> <span class="st">&#39;/api/orders&#39;</span><span class="ot">,</span> <span class="va">$body</span>)<span class="ot">;</span></span>
+<span id="cb7-5"></span>
+<span id="cb7-6"><span class="co">// $signed-&gt;keyId, $signed-&gt;timestamp, $signed-&gt;signature</span></span>
+<span id="cb7-7"><span class="co">// e.g. X-MyApp-Key-Id, X-MyApp-Timestamp, X-MyApp-Signature</span></span></code></pre></div>
+<h4 id="verifying-a-request">Verifying a Request</h4>
+<div class="sourceCode" id="cb8"><pre
+class="sourceCode php"><code class="sourceCode php"><span id="cb8-1"><span class="kw">use</span> Oire\Iridium\Request\RequestVerifier<span class="ot">;</span></span>
+<span id="cb8-2"></span>
+<span id="cb8-3"><span class="va">$verifier</span> <span class="op">=</span> <span class="kw">new</span> RequestVerifier(<span class="va">$keyRing</span><span class="ot">,</span> <span class="st">&#39;myapp-api-v1&#39;</span>)<span class="ot">;</span></span>
+<span id="cb8-4"></span>
+<span id="cb8-5"><span class="va">$failure</span> <span class="op">=</span> <span class="va">$verifier</span>-&gt;verify(</span>
+<span id="cb8-6">    <span class="va">$method</span><span class="ot">,</span></span>
+<span id="cb8-7">    <span class="va">$path</span><span class="ot">,</span>        <span class="co">// as received: percent-encoded, no base path, no query string</span></span>
+<span id="cb8-8">    <span class="va">$rawBody</span><span class="ot">,</span></span>
+<span id="cb8-9">    <span class="va">$keyIdHeader</span><span class="ot">,</span> <span class="co">// null when the header is absent</span></span>
+<span id="cb8-10">    <span class="va">$timestampHeader</span><span class="ot">,</span></span>
+<span id="cb8-11">    <span class="va">$signatureHeader</span><span class="ot">,</span></span>
+<span id="cb8-12">)<span class="ot">;</span></span>
+<span id="cb8-13"></span>
+<span id="cb8-14"><span class="cf">if</span> (<span class="va">$failure</span> <span class="op">!==</span> <span class="kw">null</span>) {</span>
+<span id="cb8-15">    <span class="va">$logger</span>-&gt;warning(<span class="st">&#39;Request rejected&#39;</span><span class="ot">,</span> [<span class="st">&#39;failure&#39;</span> =&gt; <span class="va">$failure</span>-&gt;value<span class="ot">,</span> <span class="st">&#39;keyId&#39;</span> =&gt; <span class="va">$keyIdHeader</span>])<span class="ot">;</span></span>
+<span id="cb8-16"></span>
+<span id="cb8-17">    <span class="co">// Answer every failure the same way</span></span>
+<span id="cb8-18">}</span></code></pre></div>
+<p><code>verify()</code> returns <code>null</code> for an accepted
+request and a <code>RequestVerificationFailure</code> otherwise:
+<code>MissingFields</code>, <code>MalformedField</code>,
+<code>UnknownKeyId</code>, <code>BadSignature</code> or
+<code>StaleTimestamp</code>. <strong>The reason is for your log, not for
+your response</strong>: answer every failure identically, or the
+endpoint tells a stranger which key IDs exist. Log the key ID and the
+failure, never the signature. The signature is checked before the age of
+the timestamp, so <code>StaleTimestamp</code> always means a correctly
+signed request from a machine whose clock is off, and nothing else; you
+may want to send your server time with the rejection, so that such a
+client can correct its next timestamp (<code>sign()</code> accepts
+one).</p>
+<p>The timestamp must be within the <strong>acceptance window</strong>
+of the server clock, either way: 300 seconds unless you pass another
+value as the third constructor argument. There is no nonce, so an
+identical request is accepted again for as long as its timestamp stays
+inside the window. That makes the window your replay window: keep it
+short, and make the operations behind it safe to repeat.</p>
+<h4 id="the-signed-string">The Signed String</h4>
+<p>For clients in other languages. The signature is
+<code>Mac::sign()</code> over five lines joined by a single line feed,
+with no trailing line feed:</p>
+<pre><code>myapp-api-v1
+POST
+/api/orders
+1753900000</code></pre>
+<ul>
+<li>The first line is the context, which is also the label the MAC key
+is derived under.</li>
+<li>The method is upper-cased. The path is signed exactly as it travels:
+percent-encoded, without scheme, host or query string. Both sides must
+agree on it byte for byte, so mind base paths and trailing slashes.</li>
+<li>The timestamp is Unix seconds as decimal text, at most ten digits,
+without leading zeros, signed exactly as sent.</li>
+<li>An empty body hashes the empty string; the line is never left
+out.</li>
+</ul>
+<p><a
+href="https://github.com/Oire/Iridium-php/blob/master/tests/fixtures/request-signing-vectors.json"><code>tests/fixtures/request-signing-vectors.json</code></a>
+holds byte-exact test vectors — the derived MAC key, plain MACs and
+whole signed requests — computed outside PHP. Check your client against
+them.</p>
+<h3
+id="splittoken-simple-yet-secure-token-suitable-for-authentication-cookies-and-password-recovery">🍪
+SplitToken, Simple Yet Secure Token Suitable for Authentication Cookies
+and Password Recovery</h3>
+<p>SplitToken is a class inside Iridium that can be used for generating
+and validating secure tokens suitable for authentication cookies,
+password recovery, API keys and various other tasks.</p>
+<h4 id="the-split-tokens-concept">The Split Tokens Concept</h4>
+<p>You can read everything about the split tokens authentication in <a
+href="https://paragonie.com/blog/2017/02/split-tokens-token-based-authentication-protocols-without-side-channels">this
+2017 article</a> by <a href="https://paragonie.com">Paragon
+Initiatives</a>. Iridium implements the idea outlined in that article in
+PHP.</p>
+<h4 id="storage-interface">Storage Interface</h4>
+<p>As of v3.0, <code>SplitToken</code> is decoupled from PDO via the
+<code>TokenStorageInterface</code>. The library ships with
+<code>PdoTokenStorage</code> for MySQL/MariaDB, but you can implement
+the interface for any backend.</p>
+<h5 id="tokenstorageinterface-methods">TokenStorageInterface
+Methods</h5>
+<ul>
+<li><code>persist(string $selector, string $hashedVerifier, ?int $userId, ?int $tokenType, ?string $additionalInfo, ?int $expirationTime): void</code>
+— Store a token.</li>
+<li><code>retrieve(string $selector): array|false</code> — Retrieve a
+token record by selector.</li>
+<li><code>updateExpiration(string $selector, int $expirationTime): void</code>
+— Update the expiration time.</li>
+<li><code>delete(string $selector): void</code> — Delete a token by
+selector.</li>
+<li><code>clearExpired(): int</code> — Delete all expired tokens.
+Returns the count of deleted tokens.</li>
+</ul>
+<h5
+id="listabletokenstorageinterface">ListableTokenStorageInterface</h5>
+<p>Single-use tokens such as password reset links never need to be
+enumerated: the user clicks the link, and the token is spent. Long-lived
+tokens are different. If you issue personal access tokens for an API,
+the owner has to be able to see what they issued and revoke one of them,
+and neither is possible with the methods above.
+<code>ListableTokenStorageInterface</code> extends
+<code>TokenStorageInterface</code> with the four operations that
+need:</p>
+<ul>
+<li><code>findByUserId(int $userId): list&lt;StoredToken&gt;</code> —
+Every token belonging to a user, oldest first.</li>
+<li><code>findBySelector(string $selector): ?StoredToken</code> — One
+token, for display or administration. Unlike <code>retrieve()</code>,
+which exists to feed <code>fromString()</code>, this returns a value
+object.</li>
+<li><code>touch(string $selector, int $usedAt): void</code> — Record
+that a token was used. Throttle this yourself; a chatty API client would
+otherwise force a write on every request.</li>
+<li><code>clearExpiredBefore(int $expiredBefore): int</code> — Delete
+tokens that expired at or before a cutoff. See <em>Clear Expired
+Tokens</em> below for why the cutoff matters.</li>
+</ul>
+<p><code>StoredToken</code> is a readonly value object carrying
+<code>id</code>, <code>userId</code>, <code>selector</code>,
+<code>tokenType</code>, <code>additionalInfo</code>,
+<code>expirationTime</code>, <code>createdAt</code> and
+<code>lastUsedAt</code>, plus <code>isEternal()</code>,
+<code>isExpired()</code> and <code>getExpirationDate()</code>. It
+deliberately carries neither the token nor the verifier: a listing is
+something you show a user, and neither of those halves belongs on a
+screen.</p>
+<p>Both bundled storages implement this interface. It needs two extra
+columns — see <em>Create a Table</em> below.</p>
+<h5 id="pdotokenstorage">PdoTokenStorage</h5>
+<div class="sourceCode" id="cb10"><pre
+class="sourceCode php"><code class="sourceCode php"><span id="cb10-1"><span class="kw">use</span> Oire\Iridium\Storage\PdoTokenStorage<span class="ot">;</span></span>
+<span id="cb10-2"></span>
+<span id="cb10-3"><span class="va">$storage</span> <span class="op">=</span> <span class="kw">new</span> PdoTokenStorage(<span class="va">$pdoConnection</span>)<span class="ot">;</span></span>
+<span id="cb10-4"><span class="co">// Or with a custom table name:</span></span>
+<span id="cb10-5"><span class="va">$storage</span> <span class="op">=</span> <span class="kw">new</span> PdoTokenStorage(<span class="va">$pdoConnection</span><span class="ot">,</span> <span class="st">&#39;my_tokens_table&#39;</span>)<span class="ot">;</span></span></code></pre></div>
+<h5 id="doctrinedbaltokenstorage">DoctrineDbalTokenStorage</h5>
+<p>For applications already using Doctrine. <code>doctrine/dbal</code>
+is a suggested dependency only, so the library itself stays
+dependency-free — install it yourself if you use this storage.</p>
+<div class="sourceCode" id="cb11"><pre
+class="sourceCode php"><code class="sourceCode php"><span id="cb11-1"><span class="kw">use</span> Oire\Iridium\Storage\DoctrineDbalTokenStorage<span class="ot">;</span></span>
+<span id="cb11-2"></span>
+<span id="cb11-3"><span class="va">$storage</span> <span class="op">=</span> <span class="kw">new</span> DoctrineDbalTokenStorage(<span class="va">$dbalConnection</span>)<span class="ot">;</span></span>
+<span id="cb11-4"><span class="co">// From Doctrine ORM:</span></span>
+<span id="cb11-5"><span class="va">$storage</span> <span class="op">=</span> <span class="kw">new</span> DoctrineDbalTokenStorage(<span class="va">$entityManager</span>-&gt;getConnection())<span class="ot">;</span></span></code></pre></div>
+<h4 id="usage-examples">Usage Examples</h4>
+<p>Each time you use <code>SplitToken::create()</code> to generate a new
+token or <code>SplitToken::fromString()</code> to instantiate a new
+SplitToken object from a user-provided token, you need to provide a
+<code>TokenStorageInterface</code> instance. The bundled
+<code>PdoTokenStorage</code> wraps a PDO connection.</p>
+<h5 id="create-a-table">Create a Table</h5>
+<p>First you need to create the <code>iridium_tokens</code> table. For
+MySQL/MariaDB the statement is as follows:</p>
+<div class="sourceCode" id="cb12"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb12-1"><span class="kw">CREATE</span> <span class="kw">TABLE</span> <span class="cf">IF</span> <span class="kw">NOT</span> <span class="kw">EXISTS</span> iridium_tokens (</span>
+<span id="cb12-2">    <span class="kw">id</span> <span class="dt">INT</span> <span class="kw">NOT</span> <span class="kw">NULL</span> AUTO_INCREMENT <span class="kw">PRIMARY</span> <span class="kw">KEY</span>,</span>
+<span id="cb12-3">    user_id <span class="dt">INT</span>,</span>
+<span id="cb12-4">    token_type <span class="dt">INT</span>,</span>
+<span id="cb12-5">    selector <span class="dt">VARCHAR</span>(<span class="dv">255</span>) <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">UNIQUE</span>,</span>
+<span id="cb12-6">    verifier <span class="dt">VARCHAR</span>(<span class="dv">255</span>) <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">UNIQUE</span>,</span>
+<span id="cb12-7">    additional_info TEXT,</span>
+<span id="cb12-8">    expiration_time BIGINT</span>
+<span id="cb12-9">) ENGINE<span class="op">=</span>InnoDB <span class="kw">DEFAULT</span> CHARSET<span class="op">=</span>utf8mb4 COLLATE<span class="op">=</span>utf8mb4_unicode_ci;</span></code></pre></div>
+<p>If you want to use <code>ListableTokenStorageInterface</code>, add
+two more columns:</p>
+<div class="sourceCode" id="cb13"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb13-1"><span class="kw">ALTER</span> <span class="kw">TABLE</span> iridium_tokens</span>
+<span id="cb13-2">    <span class="kw">ADD</span> <span class="kw">COLUMN</span> created_at <span class="dt">TIMESTAMP</span> <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">DEFAULT</span> <span class="fu">CURRENT_TIMESTAMP</span>,</span>
+<span id="cb13-3">    <span class="kw">ADD</span> <span class="kw">COLUMN</span> last_used_at <span class="dt">TIMESTAMP</span> <span class="kw">NULL</span>;</span></code></pre></div>
+<p>You may need to adjust the syntax to suit your particular database
+driver, as well as add foreign key constraints to match your
+<code>users</code> table.</p>
+<h5 id="create-a-token">Create a Token</h5>
+<p>First you need to create a token. There are some parameters you can
+set, but only the storage is required, all the other parameters have
+default values.</p>
+<ul>
+<li><code>storage</code> — Storage backend, as a
+<code>TokenStorageInterface</code> instance.</li>
+<li><code>expirationTime</code> — Time when the token expires. Stored as
+timestamp (big integer), but can be set either as an integer or as a
+string. If you provide a string, it will be fed to the
+<code>DateTimeImmutable</code> constructor. There is also a special
+value <code>0</code> (zero). If you set the expiration time to 0, the
+default expiration time will be used, it is equal to current time plus
+one hour. If <code>expirationTime</code> is set to <code>null</code>,
+the token is eternal, i.e., it never expires. The default value is
+<code>0</code>, i.e., expiration in one hour.</li>
+<li><code>userId</code> — ID of the user the token belongs to, as an
+unsigned integer. If it is set and is 0 or less, an exception will be
+thrown.</li>
+<li><code>tokenType</code> — If you want to perform an additional check
+of the token (say, separate password recovery tokens from e-mail change
+tokens), you may set a token type as an integer. In the examples
+throughout this file we’ll use plain numbers, but we suggest using an
+enum instead.</li>
+<li><code>additionalInfo</code> — Any additional information you want to
+convey with the token, as string. For instance, you can pass some JSON
+data here. The information can be additionally encrypted. <strong>Note
+again!</strong> Do not use this to store passwords, even obsolete ones,
+this can be decrypted.</li>
+<li><code>additionalInfoKey</code> — an Iridium shared key used to
+encrypt the additional info.</li>
+</ul>
+<p>To create a token for user with ID of <code>123</code> and with token
+type of <code>3</code> expiring in half an hour, and store it into the
+database, do the following. You can of course use named arguments:</p>
+<div class="sourceCode" id="cb14"><pre
+class="sourceCode php"><code class="sourceCode php"><span id="cb14-1"><span class="kw">use</span> Oire\Iridium\SplitToken<span class="ot">;</span></span>
+<span id="cb14-2"><span class="kw">use</span> Oire\Iridium\Storage\PdoTokenStorage<span class="ot">;</span></span>
+<span id="cb14-3"></span>
+<span id="cb14-4"><span class="co">// You should have set your $dbConnection first as a PDO instance</span></span>
+<span id="cb14-5"><span class="va">$storage</span> <span class="op">=</span> <span class="kw">new</span> PdoTokenStorage(<span class="va">$dbConnection</span>)<span class="ot">;</span></span>
+<span id="cb14-6"><span class="va">$splitToken</span> <span class="op">=</span>  SplitToken::create(</span>
+<span id="cb14-7">        storage<span class="ot">:</span> <span class="va">$storage</span><span class="ot">,</span></span>
+<span id="cb14-8">        expirationTime<span class="ot">:</span> <span class="fu">time</span>() <span class="op">+</span> <span class="dv">1800</span><span class="ot">,</span></span>
+<span id="cb14-9">        userId<span class="ot">:</span> <span class="dv">123</span><span class="ot">,</span></span>
+<span id="cb14-10">        tokenType<span class="ot">:</span> <span class="dv">3</span><span class="ot">,</span></span>
+<span id="cb14-11">        additionalInfo<span class="ot">:</span> <span class="st">&#39;{&quot;some&quot;: &quot;data&quot;}&#39;</span></span>
+<span id="cb14-12">    )</span>
+<span id="cb14-13">    -&gt;persist()<span class="ot">;</span></span></code></pre></div>
+<p>Use <code>$splitToken-&gt;getToken()</code> to actually get the newly
+created token as a string. If you want to create a non-expirable token,
+explicitly set <code>expirationTime</code> to <code>null</code>.</p>
+<h5 id="set-and-validate-a-user-provided-token">Set and Validate a
+User-Provided Token</h5>
+<p>If you received an Iridium token from the user, you also need to
+instantiate SplitToken and validate the token. To do this, use
+<code>SplitToken::fromString()</code> instead of <code>create()</code>.
+You don’t need to set all the properties as their values are taken from
+the database. This method takes three parameters: the token as string, a
+<code>TokenStorageInterface</code> instance, and optionally the
+additional info decryption key as Iridium shared key.</p>
+<div class="sourceCode" id="cb15"><pre
+class="sourceCode php"><code class="sourceCode php"><span id="cb15-1"><span class="kw">use</span> Oire\Iridium\<span class="bu">Exception</span>\InvalidTokenException<span class="ot">;</span></span>
+<span id="cb15-2"><span class="kw">use</span> Oire\Iridium\SplitToken<span class="ot">;</span></span>
+<span id="cb15-3"></span>
+<span id="cb15-4"><span class="cf">try</span> {</span>
+<span id="cb15-5">    <span class="va">$splitToken</span> <span class="op">=</span> SplitToken::fromString(<span class="va">$token</span><span class="ot">,</span> <span class="va">$storage</span>)<span class="ot">;</span></span>
+<span id="cb15-6">} <span class="cf">catch</span> (InvalidTokenException <span class="va">$e</span>) {</span>
+<span id="cb15-7">    <span class="co">// The token is invalid, not found, tampered with, expired or revoked</span></span>
+<span id="cb15-8">}</span></code></pre></div>
+<p><strong>Note</strong>! As of v3.1 an expired token is rejected, and
+so is a revoked one, because revocation is stored as an expiration at
+the time of revocation. Before v3.1 <code>fromString()</code> returned
+such tokens and left the check to you, which meant that a caller who did
+not know to call <code>isExpired()</code> authenticated revoked tokens
+by default.</p>
+<p>If you need the object in order to <em>report</em> on it — to tell a
+user when their password reset link died, say — pass
+<code>allowExpired: true</code>. Never do this to authenticate:</p>
+<div class="sourceCode" id="cb16"><pre
+class="sourceCode php"><code class="sourceCode php"><span id="cb16-1"><span class="va">$splitToken</span> <span class="op">=</span> SplitToken::fromString(<span class="va">$token</span><span class="ot">,</span> <span class="va">$storage</span><span class="ot">,</span> allowExpired<span class="ot">:</span> <span class="kw">true</span>)<span class="ot">;</span></span>
+<span id="cb16-2"></span>
+<span id="cb16-3"><span class="cf">if</span> (<span class="va">$splitToken</span>-&gt;isExpired()) {</span>
+<span id="cb16-4">    <span class="fu">printf</span>(<span class="st">&#39;This link expired on %s.&#39;</span><span class="ot">,</span> <span class="va">$splitToken</span>-&gt;getExpirationDateFormatted())<span class="ot">;</span></span>
+<span id="cb16-5">}</span></code></pre></div>
+<h5 id="revoke-a-token">Revoke a Token</h5>
+<p>After a token is used once for authentication, password reset and
+other sensitive operation, is expired or compromised, you must revoke,
+i.e., invalidate it. If you use Iridium tokens as API keys, tokens for
+unsubscribing from email lists and so on, you can make your token
+eternal or set the expiration time far in the future and not revoke the
+token after first use, certainly. If an eternal token is compromised,
+you must revoke it, also. The <code>revokeToken()</code> method returns
+a <code>SplitToken</code> instance with the token-related parameters set
+to <code>null</code>. When revoking a token, you have two
+possibilities:</p>
+<ul>
+<li>Setting the expiration time for the token to the time of revocation
+(default). The token is refused at once, and
+<code>getExpirationDate()</code> tells when it stopped working;</li>
+<li>Deleting the token from the database whatsoever. To do this, pass
+<code>true</code> as the parameter to the <code>revokeToken()</code>
+method:</li>
+</ul>
+<div class="sourceCode" id="cb17"><pre
+class="sourceCode php"><code class="sourceCode php"><span id="cb17-1"><span class="co">// Given that $splitToken contains a valid token</span></span>
+<span id="cb17-2"><span class="va">$splitToken</span> <span class="op">=</span> <span class="va">$splitToken</span>-&gt;revokeToken(<span class="kw">true</span>)<span class="ot">;</span></span></code></pre></div>
+<h5 id="revoking-by-selector">Revoking by Selector</h5>
+<p><code>revokeToken()</code> is an instance method, and the only way to
+obtain an instance is <code>fromString()</code>, which needs the
+plaintext token. For a long-lived token that plaintext is exactly what
+nobody has any more: the owner was shown it once and told it would never
+be shown again. Revoking such a token from a management screen is
+therefore impossible through <code>revokeToken()</code>.</p>
+<p>Use the static <code>revokeBySelector()</code> instead, with a
+selector taken from <code>getSelector()</code> or from a listing:</p>
+<div class="sourceCode" id="cb18"><pre
+class="sourceCode php"><code class="sourceCode php"><span id="cb18-1">SplitToken::revokeBySelector(<span class="va">$storage</span><span class="ot">,</span> <span class="va">$selector</span>)<span class="ot">;</span></span>
+<span id="cb18-2"><span class="co">// Or, to delete the row rather than expire it:</span></span>
+<span id="cb18-3">SplitToken::revokeBySelector(<span class="va">$storage</span><span class="ot">,</span> <span class="va">$selector</span><span class="ot">,</span> <span class="kw">true</span>)<span class="ot">;</span></span></code></pre></div>
+<h5 id="clear-expired-tokens">Clear Expired Tokens</h5>
+<p>From time to time you will need to delete all expired tokens from the
+database to reduce the table size and search times. There is a method to
+do this. It is static, so you have to provide your
+<code>TokenStorageInterface</code> instance as its parameter. It returns
+the number of tokens deleted from the database.</p>
+<div class="sourceCode" id="cb19"><pre
+class="sourceCode php"><code class="sourceCode php"><span id="cb19-1"><span class="va">$deletedTokens</span> <span class="op">=</span> SplitToken::clearExpiredTokens(<span class="va">$storage</span>)<span class="ot">;</span></span></code></pre></div>
+<p><strong>Note</strong>! This deletes revoked tokens too, since
+revocation is stored as an expiration at the time of revocation. Running
+it erases the record of what was revoked and when. Where that history
+matters — and for API keys it usually does — use a cutoff instead, which
+sweeps only what expired long enough ago to be uninteresting:</p>
+<div class="sourceCode" id="cb20"><pre
+class="sourceCode php"><code class="sourceCode php"><span id="cb20-1"><span class="co">// Keep about three months of revocation history.</span></span>
+<span id="cb20-2"><span class="va">$deletedTokens</span> <span class="op">=</span> <span class="va">$storage</span>-&gt;clearExpiredBefore(<span class="fu">time</span>() <span class="op">-</span> <span class="dv">90</span> <span class="op">*</span> <span class="dv">86400</span>)<span class="ot">;</span></span></code></pre></div>
+<h5 id="notes-on-expiration-times">Notes on Expiration Times</h5>
+<ul>
+<li>All expiration times are internally stored as UTC timestamps.</li>
+<li>Expiration times are set, compared and formatted according to the
+time of the PHP server, so you won’t be in trouble even if your database
+server time is slightly off for some reason.</li>
+<li>Expiration time with value <code>0</code> (zero) sets the default
+value, i.e., the token will expire in an hour. Since a bare
+<code>0</code> reads like “no expiration” and silently gives you an hour
+instead, prefer the <code>SplitToken::EXPIRATION_DEFAULT</code> constant
+when you mean it.</li>
+<li>If expiration time is set to <code>null</code>, the token is eternal
+and never expires. <strong>This is what you want for API keys</strong>,
+and it must be passed explicitly — the default is one hour.</li>
+<li>A revoked token’s expiration time is the time of revocation, the
+current time of the PHP server. Before v3.3 it was set a day earlier
+(<code>SplitToken::REVOCATION_TIME_OFFSET</code>, now <code>0</code>,
+deprecated and to be removed in 4.0), so an application showing when a
+token stopped working showed a date a day early.</li>
+<li>Microseconds for expiration times are ignored for now, their support
+is planned for a future version.</li>
+</ul>
+<h4 id="error-handling">Error Handling</h4>
+<p>SplitToken throws two types of exceptions:</p>
+<ul>
+<li><code>InvalidTokenException</code> is thrown when something really
+wrong happens to the token itself or to SQL queries related to the token
+(for example, a token is not found, it has been tampered with, its
+length is invalid or a PDO statement cannot be executed);</li>
+<li><code>SplitTokenException</code> is thrown in most cases when you do
+something erroneously (for example, try to store an empty token into the
+database, try to set a negative user ID etc.).</li>
+</ul>
+<h4 id="methods">Methods</h4>
+<p>Below all of the SplitToken public methods are outlined.</p>
+<ul>
+<li><code>static create(TokenStorageInterface $storage, int|string|null $expirationTime = SplitToken::EXPIRATION_DEFAULT, int|null $userId = null, int|null $tokenType = null, string|null $additionalInfo = null, Oire\Iridium\Key\SharedKey|null $additionalInfoKey = null): self</code>
+— Generate a new token. All the parameters are described above, only the
+storage is required. Expiration time is by default set to <code>0</code>
+which means the token expires in one hour. If
+<code>$additionalInfoKey</code> is not null, the additional info is
+encrypted with this key. Throws <code>SplitTokenException</code> if
+trying to set a non-positive user ID.</li>
+<li><code>static fromString(string $token, TokenStorageInterface $storage, Oire\Iridium\Key\SharedKey|null $additionalInfoKey = null, bool $allowExpired = false): self</code>
+— Set and validate a user-provided token. If
+<code>$additionalInfoKey</code> is not null, decrypts the additional
+info stored in the database with this key. Throws
+<code>InvalidTokenException</code> if the token is expired or revoked,
+unless <code>$allowExpired</code> is <code>true</code>.</li>
+<li><code>getToken(): ?string</code> — Get the token for the current
+SplitToken instance as a string, or null if the token was revoked.</li>
+<li><code>getSelector(): ?string</code> — Get the selector, i.e., the
+public half of the token used to look its record up, or null if the
+token was revoked. Needed by anything that acts on a stored token
+without holding its plaintext.</li>
+<li><code>getUserId(): ?int</code> — Get the ID of the user the token
+belongs to, or null if not set.</li>
+<li><code>getExpirationTime(): ?int</code> — Get expiration time for the
+token as raw timestamp, or null if the token is eternal.</li>
+<li><code>getExpirationDate(): ?DateTimeImmutable</code> — Get
+expiration time for the token as a DateTimeImmutable object. Returns the
+date in the current time zone of your PHP server, or null if the token
+is eternal.</li>
+<li><code>getExpirationDateFormatted(string $format = 'Y-m-d H:i:s'): ?string</code>
+— Get expiration time for the token as date string, or null if the token
+is eternal. The default format is <code>2020-11-15 12:34:56</code>. The
+<code>$format</code> parameter must be a valid <a
+href="https://www.php.net/manual/en/function.date.php">date
+format</a>.</li>
+<li><code>isEternal(): bool</code> — check if the token is eternal and
+never expires. Returns <code>true</code> if the token is eternal,
+<code>false</code> if it has expiration time set in the future or
+already expired.</li>
+<li><code>isExpired(): bool</code> — Check if the token is expired.
+Returns <code>true</code> if the token has already expired,
+<code>false</code> otherwise.</li>
+<li><code>getTokenType(): int|null</code> — Get the type for the current
+token. Returns integer if the token type was set before, or null if the
+token has no type.</li>
+<li><code>getAdditionalInfo(): string|null</code> — Get additional info
+for the token. Returns string or null, if additional info was not set
+before.</li>
+<li><code>persist(): self</code> — Store the token into the database.
+Returns <code>$this</code> for chainability.</li>
+<li><code>revokeToken(bool $deleteToken = false): self</code> — Revoke.
+i.e., invalidate the current token after it is used. If the
+<code>$deleteToken</code> parameter is set to <code>true</code>, the
+token will be deleted from the database, and <code>getToken()</code>
+will return <code>null</code>. If it is set to <code>false</code>
+(default), the expiration time for the token will be set to the time of
+revocation, so the token is expired at once. Returns <code>$this</code>
+for chainability.</li>
+<li><code>static revokeBySelector(TokenStorageInterface $storage, string $selector, bool $deleteToken = false): void</code>
+— Revoke a token identified by its selector. This is the only revocation
+route open to a token whose plaintext nobody holds.</li>
+<li><code>static clearExpiredTokens(TokenStorageInterface $storage): int</code>
+— Delete all expired tokens from the database. Receives the storage
+instance as parameter. Returns the number of deleted tokens, as integer.
+Note that this deletes revoked tokens too.</li>
+</ul>
+<h3 id="password">🔒 Password</h3>
+<p>The Password class is used to hash passwords and verify that a
+provided hash is valid.</p>
+<h4 id="usage-examples-1">Usage Examples</h4>
+<p>To lock, i.e., hash a password, use the following:</p>
+<div class="sourceCode" id="cb21"><pre
+class="sourceCode php"><code class="sourceCode php"><span id="cb21-1"><span class="kw">use</span> Oire\Iridium\<span class="bu">Exception</span>\PasswordException<span class="ot">;</span></span>
+<span id="cb21-2"><span class="kw">use</span> Oire\Iridium\<span class="fu">Key</span>\SharedKey<span class="ot">;</span></span>
+<span id="cb21-3"><span class="kw">use</span> Oire\Iridium\Password<span class="ot">;</span></span>
+<span id="cb21-4"></span>
+<span id="cb21-5"><span class="co">// You should have $key somewhere in an environment variable</span></span>
+<span id="cb21-6"><span class="va">$sharedKey</span> <span class="op">=</span> <span class="kw">new</span> SharedKey(<span class="va">$key</span>)<span class="ot">;</span></span>
+<span id="cb21-7"></span>
+<span id="cb21-8"><span class="cf">try</span> {</span>
+<span id="cb21-9">    <span class="va">$storeMe</span> <span class="op">=</span> Password::lock(<span class="va">$_POST</span>[<span class="st">&#39;password&#39;</span>]<span class="ot">,</span> <span class="va">$sharedKey</span>)<span class="ot">;</span></span>
+<span id="cb21-10">} <span class="cf">catch</span> (PasswordException <span class="va">$e</span>) {</span>
+<span id="cb21-11">    <span class="co">// Handle errors</span></span>
+<span id="cb21-12">}</span></code></pre></div>
+<p>Then you can store your password in the database. To check whether a
+provided password is valid, use the following:</p>
+<div class="sourceCode" id="cb22"><pre
+class="sourceCode php"><code class="sourceCode php"><span id="cb22-1"><span class="cf">try</span> {</span>
+<span id="cb22-2">    <span class="va">$isPasswordValid</span> <span class="op">=</span> Password::check(<span class="va">$_POST</span>[<span class="st">&#39;password&#39;</span>]<span class="ot">,</span> <span class="va">$hashFromDatabase</span><span class="ot">,</span> <span class="va">$sharedKey</span>)<span class="ot">;</span></span>
+<span id="cb22-3">} <span class="cf">catch</span> (PasswordException <span class="va">$e</span>) {</span>
+<span id="cb22-4">    <span class="co">// Handle errors. Something went wrong: most often it&#39;s a wrong or corrupted key</span></span>
+<span id="cb22-5">}</span>
+<span id="cb22-6"></span>
+<span id="cb22-7"><span class="cf">if</span> (<span class="va">$isPasswordValid</span>) {</span>
+<span id="cb22-8">    <span class="co">// OK</span></span>
+<span id="cb22-9">} <span class="cf">else</span> {</span>
+<span id="cb22-10">    <span class="co">// Wrong password</span></span>
+<span id="cb22-11">}</span></code></pre></div>
+<p>To check if a stored password hash needs rehashing (for example,
+after PHP upgrades its default algorithm parameters):</p>
+<div class="sourceCode" id="cb23"><pre
+class="sourceCode php"><code class="sourceCode php"><span id="cb23-1"><span class="cf">if</span> (Password::needsRehash(<span class="va">$hashFromDatabase</span><span class="ot">,</span> <span class="va">$sharedKey</span>)) {</span>
+<span id="cb23-2">    <span class="co">// Re-lock the password with the same key</span></span>
+<span id="cb23-3">    <span class="va">$newHash</span> <span class="op">=</span> Password::lock(<span class="va">$_POST</span>[<span class="st">&#39;password&#39;</span>]<span class="ot">,</span> <span class="va">$sharedKey</span>)<span class="ot">;</span></span>
+<span id="cb23-4">    <span class="co">// Store $newHash in the database</span></span>
+<span id="cb23-5">}</span></code></pre></div>
+<p>You can also use Crypt to reencrypt the password with another key,
+just use <code>Crypt::swapKey()</code> and provide your password hash to
+it. Remember that you cannot “decrypt” a password and obviously must not
+store unhashed plain-text passwords, this poses a huge security
+risk.</p>
+<h4 id="methods-1">Methods</h4>
+<p>The Password class has the following methods:</p>
+<ul>
+<li><code>static lock(string $password, SharedKey $key): string</code> —
+Locks, i.e., hashes a password and encrypts it with a given key. Returns
+the encrypted hash in readable and storable format. A hashed password
+cannot be restored, so it is safe to be stored in a database.</li>
+<li><code>static check(string $password, string $encryptedHash, SharedKey $key): bool</code>
+— Verifies whether a given password matches the provided hash. Returns
+<code>true</code> on success and <code>false</code> on failure.</li>
+<li><code>static needsRehash(string $encryptedHash, SharedKey $key): bool</code>
+— Checks if a stored password hash needs rehashing (e.g., because PHP’s
+default algorithm parameters have changed). Returns <code>true</code> if
+the hash should be re-locked, <code>false</code> otherwise.</li>
+</ul>
+<h3 id="base64-handling-url-safe-way">🖇 Base64 Handling, URL-safe
+Way</h3>
+<p>The Base64 module encodes data to Base64 URL-safe way and decodes
+encoded data.</p>
+<h4 id="usage-examples-2">Usage Examples</h4>
+<div class="sourceCode" id="cb24"><pre
+class="sourceCode php"><code class="sourceCode php"><span id="cb24-1"><span class="kw">use</span> Oire\Iridium\Base64<span class="ot">;</span></span>
+<span id="cb24-2"><span class="kw">use</span> Oire\Iridium\<span class="bu">Exception</span>\Base64Exception<span class="ot">;</span></span>
+<span id="cb24-3"></span>
+<span id="cb24-4"><span class="va">$text</span> <span class="op">=</span> <span class="st">&quot;The quick brown fox jumps over the lazy dog&quot;</span><span class="ot">;</span></span>
+<span id="cb24-5"><span class="va">$encoded</span> <span class="op">=</span> Base64::encode(<span class="va">$text</span>)<span class="ot">;</span></span>
+<span id="cb24-6"><span class="kw">echo</span> <span class="va">$encoded</span><span class="op">.</span><span class="cn">PHP_EOL</span><span class="ot">;</span></span></code></pre></div>
+<p>This will output:</p>
+<pre class="shell"><code>VGhlIHF1aWNrIGJyb3duIGZveCBqdW1wcyBvdmVyIHRoZSBsYXp5IGRvZw</code></pre>
+<p>By default, the <code>encode()</code> method truncates padding
+<code>=</code> signs as PHP’s built-in decoder handles this correctly.
+However, if the second parameter is given and set to <code>true</code>,
+<code>=</code> signs will be replaced with tildes (<code>~</code>),
+i.e.:</p>
+<div class="sourceCode" id="cb26"><pre
+class="sourceCode php"><code class="sourceCode php"><span id="cb26-1"><span class="va">$encoded</span> <span class="op">=</span> Base64::encode(<span class="va">$text</span><span class="ot">,</span> <span class="kw">true</span>)<span class="ot">;</span></span>
+<span id="cb26-2"><span class="kw">echo</span> <span class="va">$encoded</span><span class="op">.</span><span class="cn">PHP_EOL</span><span class="ot">;</span></span></code></pre></div>
+<p>This will output:</p>
+<pre class="shell"><code>VGhlIHF1aWNrIGJyb3duIGZveCBqdW1wcyBvdmVyIHRoZSBsYXp5IGRvZw~~</code></pre>
+<p>To decode the data, simply call <code>Base64::decode()</code>:</p>
+<div class="sourceCode" id="cb28"><pre
+class="sourceCode php"><code class="sourceCode php"><span id="cb28-1"><span class="va">$encoded</span> <span class="op">=</span> <span class="st">&quot;VGhlIHF1aWNrIGJyb3duIGZveCBqdW1wcyBvdmVyIHRoZSBsYXp5IGRvZw&quot;</span><span class="ot">;</span></span>
+<span id="cb28-2"></span>
+<span id="cb28-3"><span class="cf">try</span> {</span>
+<span id="cb28-4">    <span class="va">$decoded</span> <span class="op">=</span> Base64::decode(<span class="va">$encoded</span>)<span class="ot">;</span></span>
+<span id="cb28-5">} <span class="cf">catch</span>(Base64Exception <span class="va">$e</span>) {</span>
+<span id="cb28-6">    <span class="co">// Handle errors</span></span>
+<span id="cb28-7">}</span>
+<span id="cb28-8"></span>
+<span id="cb28-9"><span class="kw">echo</span> <span class="va">$decoded</span><span class="op">.</span><span class="cn">PHP_EOL</span><span class="ot">;</span></span></code></pre></div>
+<p>This will output:</p>
+<pre class="shell"><code>The quick brown fox jumps over the lazy dog</code></pre>
+<h4 id="methods-2">Methods</h4>
+<p>The Base64 class has the following methods:</p>
+<ul>
+<li><code>static encode(string $data, bool $preservePadding = false): string</code>
+— Encodes provided data into URL-safe Base64. If
+<code>preservePadding</code> is set to <code>true</code>, the padding
+<code>=</code> signs will be replaced by tildes (<code>~</code>). If set
+to <code>false</code> (default), padding signs will be truncated.</li>
+<li><code>static decode(string $encodedData): string</code> — decodes
+provided Base64 data and returns the original string.</li>
+</ul>
+<h3 id="crypt">🗝 Crypt</h3>
+<p>The Crypt module is used to encrypt and decrypt data.
+<strong>Note</strong>! Do not use this for managing passwords! Passwords
+must not be encrypted, they must be <em>hashed</em> instead. To manage
+passwords, use the Password module (see below). Currently the Crypt
+module supports only shared key encryption, i.e., encryption and
+decryption is performed with one single key.</p>
+<p>As of v3.0, Crypt uses <strong>AES-256-GCM</strong> (authenticated
+encryption with associated data) for new encryptions. Data encrypted
+with the previous AES-256-CTR + HMAC-SHA384 scheme (v1) is still
+transparently decrypted for backward compatibility. The
+<code>swapKey()</code> method automatically migrates v1 ciphertext to v2
+(GCM) when re-encrypting.</p>
+<h4 id="shared-key">🔑 Shared Key</h4>
+<p>This objects holds a key used to encrypt and decrypt data with the
+Crypt module. First you need to create a key and save it somewhere
+(i.e., in a .env file):</p>
+<div class="sourceCode" id="cb30"><pre
+class="sourceCode php"><code class="sourceCode php"><span id="cb30-1"><span class="kw">use</span> Oire\Iridium\<span class="fu">Key</span>\SharedKey<span class="ot">;</span></span>
+<span id="cb30-2"></span>
+<span id="cb30-3"><span class="va">$sharedKey</span> <span class="op">=</span> SharedKey::create()<span class="ot">;</span></span>
+<span id="cb30-4"><span class="va">$key</span> <span class="op">=</span> <span class="va">$sharedKey</span>-&gt;getKey()<span class="ot">;</span></span>
+<span id="cb30-5"><span class="co">// Save the key instead</span></span>
+<span id="cb30-6"><span class="kw">echo</span> <span class="va">$key</span> <span class="op">.</span> <span class="cn">PHP_EOL</span><span class="ot">;</span></span></code></pre></div>
+<p>This will output a readable and storable string, something similar to
+this:</p>
+<pre class="shell"><code>AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8</code></pre>
+<h5 id="sharedkey-methods">SharedKey Methods</h5>
+<p>Generally, you will only need the <code>getKey()</code> method for
+storing the key in a safe place. You can also benefit from using the
+<code>__toString()</code> method and treat the key object as a string.
+However, let’s describe all the methods for the sake of
+completeness:</p>
+<ul>
+<li><code>__construct(string|null $key = null)</code> — Class
+constructor. If a key is provided, it will be applied to create a new
+SharedKey instance. If not, a random key will be generated instead.</li>
+<li><code>static create(string|null $key = null): self</code> — Static
+factory method. Creates a new SharedKey instance. If a key is provided,
+it will be validated and used. If not, a random key will be
+generated.</li>
+<li><code>getRawKey(): string</code> — Returns the key in raw binary
+form. Needed mostly for internal use.</li>
+<li><code>getKey(): string</code> — Returns the key in readable and
+storable form. Use this to retrieve a newly generated random key.</li>
+<li><code>deriveKeys(string|null $salt = null): DerivedKeys</code> —
+Uses <a href="https://en.wikipedia.org/wiki/HKDF">hash key derivation
+function</a> to derive encryption and authentication keys and returns a
+<code>DerivedKeys</code> object, see below. Use this only if you really
+know what you are doing. It is used internally by the Crypt module. If
+the salt is provided, derives the keys based on that salt (used for
+decryption). In 99,(9)% of cases you don’t need to use this method
+directly.</li>
+<li><code>__toString(): string</code> — Returns the readable and
+storable key when the object is called as a string.</li>
+</ul>
+<h4 id="derived-keys">Derived Keys</h4>
+<p>The DerivedKeys object holds the keys derived by the
+<code>deriveKeys()</code> method of the shared key. Again, in 99,(9)% of
+cases you don’t want to use it, but let’s enumerate its methods.</p>
+<ul>
+<li><code>__construct(string $salt, string $encryptionKey, string $authenticationKey)</code>
+— Class constructor. Is instantiated by the <code>deriveKeys()</code>
+method of the <code>SharedKey</code> object.</li>
+<li><code>getSalt(): string</code> — Gets the encryption salt.</li>
+<li><code>getEncryptionKey(): string</code> — Gets the derived
+encryption key.</li>
+<li><code>getAuthenticationKey(): string</code> — Gets the derived
+authentication key.</li>
+<li><code>areValid(): bool</code> — Checks if the derived keys are
+valid. Returns <code>true</code> if the keys are valid,
+<code>false</code> otherwise.</li>
+</ul>
+<h4 id="crypt-usage-examples">Crypt Usage Examples</h4>
+<p>If you created a shared key as shown above, you can encrypt your data
+with this key:</p>
+<div class="sourceCode" id="cb32"><pre
+class="sourceCode php"><code class="sourceCode php"><span id="cb32-1"><span class="kw">use</span> Oire\Iridium\<span class="fu">Crypt</span><span class="ot">;</span></span>
+<span id="cb32-2"><span class="kw">use</span> Oire\Iridium\<span class="fu">Key</span>\SharedKey<span class="ot">;</span></span>
+<span id="cb32-3"></span>
+<span id="cb32-4"><span class="va">$data</span> <span class="op">=</span> <span class="st">&#39;Mischief managed!&#39;</span><span class="ot">;</span></span>
+<span id="cb32-5"><span class="va">$sharedKey</span> <span class="op">=</span> <span class="kw">new</span> SharedKey(<span class="va">$key</span>)<span class="ot">;</span></span>
+<span id="cb32-6"><span class="va">$encrypted</span> <span class="op">=</span> <span class="fu">Crypt</span>::encrypt(<span class="va">$data</span><span class="ot">,</span> <span class="va">$sharedKey</span>)<span class="ot">;</span></span></code></pre></div>
+<p>That’s it, you may store your encrypted data in a database or perform
+other actions with them. To decrypt the data with the same key, use the
+following:</p>
+<div class="sourceCode" id="cb33"><pre
+class="sourceCode php"><code class="sourceCode php"><span id="cb33-1"><span class="va">$decrypted</span> <span class="op">=</span> <span class="fu">Crypt</span>::decrypt(<span class="va">$encrypted</span><span class="ot">,</span> <span class="va">$sharedKey</span>)<span class="ot">;</span></span></code></pre></div>
+<h4 id="exceptions">Exceptions</h4>
+<p>Crypt throws <code>EncryptionException</code>,
+<code>DecryptionException</code> and sometimes a more general
+<code>CryptException</code>. If something is wrong with the key, a
+<code>SharedKeyException</code> is thrown.</p>
+<h4 id="methods-3">Methods</h4>
+<p>The Crypt class has the following methods:</p>
+<ul>
+<li><code>static encrypt(string $data, SharedKey $key): string</code> —
+Encrypts given data with a given key. Returns the encrypted data in
+readable and storable form.</li>
+<li><code>static decrypt(string $encryptedData, SharedKey $key): string</code>
+— Decrypts previously encrypted data with the same key they were
+encrypted with and returns the original string.</li>
+<li><code>static swapKey(string $data, SharedKey $oldKey, SharedKey $newKey): string</code>
+— Reencrypts encrypted data with a different key and returns the newly
+encrypted data.</li>
+</ul>
+</main>
+</body>
+</html>

@@ -1,0 +1,1161 @@
+﻿<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US" xml:lang="en-US">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.15" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Apps by Taylor Arndt</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      color: light-dark(#1a1a1a, #fdfdfd);
+      background-color: #fdfdfd;
+      background-color: light-dark(#fdfdfd, #1a1a1a);
+      color-scheme: light dark;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a, a:visited {
+      color: inherit;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid;
+      border-color: #e6e6e6;
+      border-color: light-dark(#e6e6e6, #4c4c4c);
+      color: #606060;
+      color: light-dark(#606060, #b6b6b6);
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid currentColor;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
+    }
+    th {
+      border-top: 1px solid currentColor;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode, :not(pre) > code.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+  </style>
+</head>
+<body>
+<nav id="TOC" role="doc-toc" aria-label="Contents">
+<ul>
+<li><a href="#apps-by-taylor-arndt" id="toc-apps-by-taylor-arndt">Apps
+by Taylor Arndt</a>
+<ul>
+<li><a href="#contents" id="toc-contents">Contents</a></li>
+<li><a href="#swift-agents" id="toc-swift-agents">Swift Agents</a></li>
+<li><a href="#wx-accessible-grid"
+id="toc-wx-accessible-grid">wx-accessible-grid</a></li>
+<li><a href="#wx-accessible-menubar"
+id="toc-wx-accessible-menubar">wx-accessible-menubar</a></li>
+<li><a href="#wx-accessible-webview"
+id="toc-wx-accessible-webview">wx-accessible-webview</a></li>
+</ul></li>
+</ul>
+</nav>
+<main>
+<h1 id="apps-by-taylor-arndt">Apps by Taylor Arndt</h1>
+<p>This guide holds the help for the smaller programs made by Taylor
+Arndt, gathered in December 2026 from each program’s readme in its
+public repository on GitHub, or its maker’s own pages about it. Each
+program is a category of its own, and its first article, About it, links
+to its home page, where its downloads and latest version are.</p>
+<p>These programs are listed in the Blind Apps directory of programs by
+blind makers. A larger program by the same maker has a guide of its own
+in this collection. Pictures in the pages, such as badges and
+screenshots, are left out, and so are parts written only for people who
+build or support the programs.</p>
+<p>The help text belongs to its publisher and is gathered here unchanged
+for accessible reading. This guide’s own arrangement and wording are
+available under <a
+href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA
+4.0</a>.</p>
+<h2 id="contents">Contents</h2>
+<ul>
+<li>Swift Agents
+<ul>
+<li><a href="#about-swift-agents">About Swift Agents</a></li>
+<li><a href="#swift-agents-about">Swift Agents: About</a></li>
+<li><a href="#swift-agents-before-and-after">Swift Agents: Before and
+After</a></li>
+<li><a href="#swift-agents-companion-skills">Swift Agents: Companion
+Skills</a></li>
+<li><a href="#swift-agents-contributing">Swift Agents:
+Contributing</a></li>
+<li><a href="#swift-agents-how-it-works">Swift Agents: How It
+Works</a></li>
+<li><a href="#swift-agents-installation">Swift Agents:
+Installation</a></li>
+<li><a href="#swift-agents-prerequisites">Swift Agents:
+Prerequisites</a></li>
+<li><a href="#swift-agents-the-problem">Swift Agents: The
+Problem</a></li>
+<li><a href="#swift-agents-the-team">Swift Agents: The Team</a></li>
+<li><a href="#swift-agents-usage">Swift Agents: Usage</a></li>
+</ul></li>
+<li>wx-accessible-grid
+<ul>
+<li><a href="#about-wx-accessible-grid">About
+wx-accessible-grid</a></li>
+<li><a href="#wx-accessible-grid-how-it-works">wx-accessible-grid: How
+it works</a></li>
+<li><a href="#wx-accessible-grid-keyboard">wx-accessible-grid:
+Keyboard</a></li>
+<li><a href="#wx-accessible-grid-status">wx-accessible-grid:
+Status</a></li>
+<li><a href="#wx-accessible-grid-use-it">wx-accessible-grid: Use
+it</a></li>
+<li><a href="#wx-accessible-grid-what-you-get">wx-accessible-grid: What
+you get</a></li>
+</ul></li>
+<li>wx-accessible-menubar
+<ul>
+<li><a href="#about-wx-accessible-menubar">About
+wx-accessible-menubar</a></li>
+<li><a href="#wx-accessible-menubar-api">wx-accessible-menubar:
+API</a></li>
+<li><a
+href="#wx-accessible-menubar-born-out-of-vrp">wx-accessible-menubar:
+Born out of VRP</a></li>
+<li><a href="#wx-accessible-menubar-platforms">wx-accessible-menubar:
+Platforms</a></li>
+<li><a href="#wx-accessible-menubar-the-idea">wx-accessible-menubar: The
+idea</a></li>
+<li><a href="#wx-accessible-menubar-the-problem">wx-accessible-menubar:
+The problem</a></li>
+<li><a href="#wx-accessible-menubar-usage">wx-accessible-menubar:
+Usage</a></li>
+<li><a
+href="#wx-accessible-menubar-where-it-helps-most">wx-accessible-menubar:
+Where it helps most</a></li>
+</ul></li>
+<li>wx-accessible-webview
+<ul>
+<li><a href="#about-wx-accessible-webview">About
+wx-accessible-webview</a></li>
+<li><a href="#wx-accessible-webview-api">wx-accessible-webview:
+API</a></li>
+<li><a
+href="#wx-accessible-webview-born-out-of-quill">wx-accessible-webview:
+Born out of Quill</a></li>
+<li><a href="#wx-accessible-webview-contributing">wx-accessible-webview:
+Contributing</a></li>
+<li><a href="#wx-accessible-webview-the-idea">wx-accessible-webview: The
+idea</a></li>
+<li><a href="#wx-accessible-webview-the-problem">wx-accessible-webview:
+The problem</a></li>
+<li><a href="#wx-accessible-webview-usage">wx-accessible-webview:
+Usage</a></li>
+</ul></li>
+</ul>
+<h2 id="swift-agents">Swift Agents</h2>
+<h3 id="about-swift-agents">About Swift Agents</h3>
+<p>Made by Taylor Arndt. <a
+href="https://github.com/Techopolis/swift-agents">Its home page</a> has
+its downloads and the latest version.</p>
+<p><strong>16 specialized Swift agents for Claude Code and VS Code
+Copilot.</strong></p>
+<p>Built by <a href="https://github.com/taylorarndt">Taylor Arndt</a> at
+<a href="https://github.com/Techopolis">Techopolis</a>. Swift 6.2 strict
+concurrency, Apple Foundation Models, on-device AI, SwiftUI best
+practices, and mobile accessibility — enforced on every prompt.</p>
+<p>Agents handle the review workflow. <a
+href="https://github.com/Techopolis/awesome-ios-ai">Marketplace
+skills</a> provide the deep reference knowledge. This keeps agents slim,
+fast, and focused.</p>
+<h3 id="swift-agents-about">Swift Agents: About</h3>
+<p>Built by <a href="https://github.com/taylorarndt">Taylor Arndt</a>,
+COO at <a href="https://github.com/Techopolis">Techopolis</a>. Developer
+and accessibility specialist. Part of <a
+href="https://github.com/Techopolis/awesome-ios-ai">awesome-ios-ai</a>,
+a community-curated list of AI tools for Swift and iOS development.</p>
+<h3 id="swift-agents-before-and-after">Swift Agents: Before and
+After</h3>
+<p><strong>Without Swift Agents:</strong></p>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode swift"><code class="sourceCode swift"><span id="cb1-1"><span class="kw">class</span> SettingsViewModel<span class="op">:</span> <span class="dt">ObservableObject</span> <span class="op">{</span></span>
+<span id="cb1-2">    <span class="at">@Published</span> <span class="kw">var</span> <span class="va">notifications</span> <span class="op">=</span> <span class="kw">false</span></span>
+<span id="cb1-3"><span class="op">}</span></span>
+<span id="cb1-4"></span>
+<span id="cb1-5"><span class="kw">struct</span> SettingsView<span class="op">:</span> <span class="dt">View</span> <span class="op">{</span></span>
+<span id="cb1-6">    <span class="at">@StateObject</span> <span class="kw">var</span> <span class="va">vm</span> <span class="op">=</span> SettingsViewModel<span class="op">()</span></span>
+<span id="cb1-7">    <span class="kw">var</span> <span class="va">body</span><span class="op">:</span> some View <span class="op">{</span></span>
+<span id="cb1-8">        NavigationView <span class="op">{</span></span>
+<span id="cb1-9">            Toggle<span class="op">(</span><span class="st">&quot;Notifications&quot;</span><span class="op">,</span> isOn<span class="op">:</span> $vm<span class="op">.</span>notifications<span class="op">)</span></span>
+<span id="cb1-10">        <span class="op">}</span></span>
+<span id="cb1-11">    <span class="op">}</span></span>
+<span id="cb1-12"><span class="op">}</span></span></code></pre></div>
+<p><strong>With Swift Agents:</strong></p>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode swift"><code class="sourceCode swift"><span id="cb2-1"><span class="at">@Observable</span></span>
+<span id="cb2-2"><span class="kw">class</span> SettingsViewModel <span class="op">{</span></span>
+<span id="cb2-3">    <span class="kw">var</span> <span class="va">notifications</span> <span class="op">=</span> <span class="kw">false</span></span>
+<span id="cb2-4"><span class="op">}</span></span>
+<span id="cb2-5"></span>
+<span id="cb2-6"><span class="kw">struct</span> SettingsView<span class="op">:</span> <span class="dt">View</span> <span class="op">{</span></span>
+<span id="cb2-7">    <span class="at">@State</span> <span class="kw">private</span> <span class="kw">var</span> <span class="va">vm</span> <span class="op">=</span> SettingsViewModel<span class="op">()</span></span>
+<span id="cb2-8">    <span class="kw">var</span> <span class="va">body</span><span class="op">:</span> some View <span class="op">{</span></span>
+<span id="cb2-9">        NavigationStack <span class="op">{</span></span>
+<span id="cb2-10">            Toggle<span class="op">(</span><span class="st">&quot;Notifications&quot;</span><span class="op">,</span> isOn<span class="op">:</span> $vm<span class="op">.</span>notifications<span class="op">)</span></span>
+<span id="cb2-11">                <span class="op">.</span>accessibilityLabel<span class="op">(</span><span class="st">&quot;Push notifications&quot;</span><span class="op">)</span></span>
+<span id="cb2-12">                <span class="op">.</span>accessibilityHint<span class="op">(</span><span class="st">&quot;Enables or disables push notifications for this app&quot;</span><span class="op">)</span></span>
+<span id="cb2-13">        <span class="op">}</span></span>
+<span id="cb2-14">    <span class="op">}</span></span>
+<span id="cb2-15"><span class="op">}</span></span></code></pre></div>
+<p>Modern <code>@Observable</code> instead of
+<code>ObservableObject</code>. <code>NavigationStack</code> instead of
+deprecated <code>NavigationView</code>. Accessibility labels and hints
+so VoiceOver users know what the toggle does.</p>
+<h3 id="swift-agents-companion-skills">Swift Agents: Companion
+Skills</h3>
+<p>Agents are slim reviewers. They rely on marketplace skills for deep
+reference knowledge. The installer offers to install these
+automatically. You can also install them manually:</p>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb3-1"><span class="ex">npx</span> skills add avdlee/swift-concurrency-agent-skill@swift-concurrency <span class="at">-g</span> <span class="at">-y</span></span>
+<span id="cb3-2"><span class="ex">npx</span> skills add dimillian/skills@swiftui-liquid-glass <span class="at">-g</span> <span class="at">-y</span></span>
+<span id="cb3-3"><span class="ex">npx</span> skills add dimillian/skills@swiftui-ui-patterns <span class="at">-g</span> <span class="at">-y</span></span>
+<span id="cb3-4"><span class="ex">npx</span> skills add dimillian/skills@ios-debugger-agent <span class="at">-g</span> <span class="at">-y</span></span></code></pre></div>
+<p>The full companion skills list is maintained at <a
+href="https://github.com/Techopolis/awesome-ios-ai">awesome-ios-ai</a>.</p>
+<h4 id="configuration">Configuration</h4>
+<p>If agents stop loading silently, increase the character budget:</p>
+<div class="sourceCode" id="cb4"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb4-1"><span class="bu">export</span> <span class="va">SLASH_COMMAND_TOOL_CHAR_BUDGET</span><span class="op">=</span>50000</span></code></pre></div>
+<h3 id="swift-agents-contributing">Swift Agents: Contributing</h3>
+<p>Contributions welcome. See <a
+href="https://github.com/Techopolis/swift-agents/blob/main/CONTRIBUTING.md">CONTRIBUTING.md</a>
+for guidelines.</p>
+<p>Areas where help is especially welcome: - Additional Swift Evolution
+proposals coverage - Framework-specific patterns (MapKit, HealthKit,
+CloudKit) - watchOS specialist knowledge - Corrections to anything the
+agents get wrong</p>
+<p>Found an agent gap? Use the <a
+href="https://github.com/Techopolis/swift-agents/issues/new?template=agent_gap.yml">Agent
+Gap</a> issue template.</p>
+<h3 id="swift-agents-how-it-works">Swift Agents: How It Works</h3>
+<p>A <code>UserPromptSubmit</code> hook fires on every prompt. If the
+task involves Swift code, the hook delegates to the
+<strong>swift-lead</strong>. The lead evaluates the task and invokes the
+relevant specialists. Multiple specialists can review a single task.</p>
+<p>Agents are slim workflow reviewers (~50-80 lines each). They flag
+issues and enforce patterns. For deep reference knowledge, they rely on
+<a href="https://skills.sh/?q=swift">marketplace skills</a> that load on
+demand. The installer offers to install companion skills
+automatically.</p>
+<h3 id="swift-agents-installation">Swift Agents: Installation</h3>
+<h4 id="one-liner-recommended">One-Liner (Recommended)</h4>
+<div class="sourceCode" id="cb5"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb5-1"><span class="ex">curl</span> <span class="at">-fsSL</span> https://raw.githubusercontent.com/Techopolis/swift-agents/main/install.sh <span class="kw">|</span> <span class="fu">bash</span></span></code></pre></div>
+<p>The installer asks which tool(s) and where (project or global). It
+also offers to install companion skills from the marketplace.</p>
+<h4 id="non-interactive">Non-Interactive</h4>
+<div class="sourceCode" id="cb6"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb6-1"><span class="co"># Claude Code — project</span></span>
+<span id="cb6-2"><span class="ex">curl</span> <span class="at">-fsSL</span> https://raw.githubusercontent.com/Techopolis/swift-agents/main/install.sh <span class="kw">|</span> <span class="fu">bash</span> <span class="at">-s</span> <span class="at">--</span> <span class="at">--project</span></span>
+<span id="cb6-3"></span>
+<span id="cb6-4"><span class="co"># Claude Code — global</span></span>
+<span id="cb6-5"><span class="ex">curl</span> <span class="at">-fsSL</span> https://raw.githubusercontent.com/Techopolis/swift-agents/main/install.sh <span class="kw">|</span> <span class="fu">bash</span> <span class="at">-s</span> <span class="at">--</span> <span class="at">--global</span></span>
+<span id="cb6-6"></span>
+<span id="cb6-7"><span class="co"># VS Code Copilot — project</span></span>
+<span id="cb6-8"><span class="ex">curl</span> <span class="at">-fsSL</span> https://raw.githubusercontent.com/Techopolis/swift-agents/main/install.sh <span class="kw">|</span> <span class="fu">bash</span> <span class="at">-s</span> <span class="at">--</span> <span class="at">--vscode</span></span>
+<span id="cb6-9"></span>
+<span id="cb6-10"><span class="co"># VS Code Copilot — global</span></span>
+<span id="cb6-11"><span class="ex">curl</span> <span class="at">-fsSL</span> https://raw.githubusercontent.com/Techopolis/swift-agents/main/install.sh <span class="kw">|</span> <span class="fu">bash</span> <span class="at">-s</span> <span class="at">--</span> <span class="at">--vscode-global</span></span>
+<span id="cb6-12"></span>
+<span id="cb6-13"><span class="co"># Both — project</span></span>
+<span id="cb6-14"><span class="ex">curl</span> <span class="at">-fsSL</span> https://raw.githubusercontent.com/Techopolis/swift-agents/main/install.sh <span class="kw">|</span> <span class="fu">bash</span> <span class="at">-s</span> <span class="at">--</span> <span class="at">--both</span></span>
+<span id="cb6-15"></span>
+<span id="cb6-16"><span class="co"># Both — global</span></span>
+<span id="cb6-17"><span class="ex">curl</span> <span class="at">-fsSL</span> https://raw.githubusercontent.com/Techopolis/swift-agents/main/install.sh <span class="kw">|</span> <span class="fu">bash</span> <span class="at">-s</span> <span class="at">--</span> <span class="at">--both-global</span></span></code></pre></div>
+<h4 id="manual-install">Manual Install</h4>
+<p><strong>Project-level</strong> (recommended, travels with the
+repo):</p>
+<div class="sourceCode" id="cb7"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb7-1"><span class="fu">git</span> clone https://github.com/Techopolis/swift-agents.git</span>
+<span id="cb7-2"><span class="fu">cp</span> <span class="at">-r</span> swift-agents/.claude /path/to/your/swift-project/</span></code></pre></div>
+<p><strong>Global</strong> (available in all projects):</p>
+<div class="sourceCode" id="cb8"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb8-1"><span class="fu">git</span> clone https://github.com/Techopolis/swift-agents.git</span>
+<span id="cb8-2"><span class="fu">cp</span> <span class="at">-r</span> swift-agents/.claude/agents/<span class="pp">*</span>.md ~/.claude/agents/</span>
+<span id="cb8-3"><span class="fu">mkdir</span> <span class="at">-p</span> ~/.claude/hooks</span>
+<span id="cb8-4"><span class="fu">cp</span> swift-agents/.claude/hooks/hooks.json ~/.claude/hooks/</span></code></pre></div>
+<p>Then merge the hook into your
+<code>~/.claude/settings.json</code>:</p>
+<div class="sourceCode" id="cb9"><pre
+class="sourceCode json"><code class="sourceCode json"><span id="cb9-1"><span class="fu">{</span></span>
+<span id="cb9-2">  <span class="dt">&quot;hooks&quot;</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb9-3">    <span class="dt">&quot;UserPromptSubmit&quot;</span><span class="fu">:</span> <span class="ot">[</span></span>
+<span id="cb9-4">      <span class="fu">{</span></span>
+<span id="cb9-5">        <span class="dt">&quot;hooks&quot;</span><span class="fu">:</span> <span class="ot">[</span></span>
+<span id="cb9-6">          <span class="fu">{</span></span>
+<span id="cb9-7">            <span class="dt">&quot;type&quot;</span><span class="fu">:</span> <span class="st">&quot;command&quot;</span><span class="fu">,</span></span>
+<span id="cb9-8">            <span class="dt">&quot;command&quot;</span><span class="fu">:</span> <span class="st">&quot;/Users/yourname/.claude/hooks/swift-team-eval.sh&quot;</span></span>
+<span id="cb9-9">          <span class="fu">}</span></span>
+<span id="cb9-10">        <span class="ot">]</span></span>
+<span id="cb9-11">      <span class="fu">}</span></span>
+<span id="cb9-12">    <span class="ot">]</span></span>
+<span id="cb9-13">  <span class="fu">}</span></span>
+<span id="cb9-14"><span class="fu">}</span></span></code></pre></div>
+<h4 id="updating">Updating</h4>
+<p>If you enabled auto-updates during install, agents update daily at
+9:00 AM. To update manually:</p>
+<div class="sourceCode" id="cb10"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb10-1"><span class="fu">bash</span> update.sh              <span class="co"># Update global install</span></span>
+<span id="cb10-2"><span class="fu">bash</span> update.sh <span class="at">--project</span>    <span class="co"># Update project install</span></span></code></pre></div>
+<h4 id="uninstalling">Uninstalling</h4>
+<div class="sourceCode" id="cb11"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb11-1"><span class="fu">bash</span> uninstall.sh           <span class="co"># Interactive</span></span>
+<span id="cb11-2"><span class="fu">bash</span> uninstall.sh <span class="at">--global</span>  <span class="co"># Remove global install</span></span>
+<span id="cb11-3"><span class="fu">bash</span> uninstall.sh <span class="at">--project</span> <span class="co"># Remove from current project</span></span></code></pre></div>
+<h4 id="verify">Verify</h4>
+<p>Start Claude Code in your Swift project and type
+<code>/agents</code>. You should see all 16 agents.</p>
+<h3 id="swift-agents-prerequisites">Swift Agents: Prerequisites</h3>
+<p><strong>For Claude Code:</strong> - <a
+href="https://docs.anthropic.com/en/docs/claude-code">Claude Code</a>
+CLI installed - A Claude Code subscription (Pro, Max, or Team)</p>
+<p><strong>For VS Code Copilot:</strong> - <a
+href="https://code.visualstudio.com/">VS Code</a> (1.106+) or VS Code
+Insiders - <a
+href="https://marketplace.visualstudio.com/items?itemName=GitHub.copilot">GitHub
+Copilot</a> extension - A GitHub Copilot subscription</p>
+<h3 id="swift-agents-the-problem">Swift Agents: The Problem</h3>
+<p>AI coding tools write Swift like it is 2020. They use
+ObservableObject when <span class="citation"
+data-cites="Observable">@Observable</span> exists. They ignore actor
+isolation. They produce views with no accessibility modifiers. They have
+never heard of Apple Foundation Models or <span class="citation"
+data-cites="Generable">@Generable</span>.</p>
+<h3 id="swift-agents-the-team">Swift Agents: The Team</h3>
+<table>
+<colgroup>
+<col style="width: 53%" />
+<col style="width: 46%" />
+</colgroup>
+<thead>
+<tr>
+<th>Agent</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>swift-lead</strong></td>
+<td>Orchestrator. Routes tasks to the right specialists.</td>
+</tr>
+<tr>
+<td><strong>concurrency-specialist</strong></td>
+<td>Swift 6.2 strict concurrency, actors, Sendable, async/await.</td>
+</tr>
+<tr>
+<td><strong>foundation-models-specialist</strong></td>
+<td>Apple Foundation Models (iOS 26+), <span class="citation"
+data-cites="Generable">@Generable</span>, <span class="citation"
+data-cites="Guide">@Guide</span>, tool calling.</td>
+</tr>
+<tr>
+<td><strong>on-device-ai-architect</strong></td>
+<td>MLX Swift, llama.cpp, Core ML, device tier planning, multi-backend
+fallback.</td>
+</tr>
+<tr>
+<td><strong>mobile-a11y-specialist</strong></td>
+<td>iOS/macOS accessibility, VoiceOver, Dynamic Type, focus
+management.</td>
+</tr>
+<tr>
+<td><strong>swiftui-specialist</strong></td>
+<td>Modern SwiftUI, <span class="citation"
+data-cites="Observable">@Observable</span>, state management,
+NavigationStack.</td>
+</tr>
+<tr>
+<td><strong>app-review-guardian</strong></td>
+<td>App Store review compliance, privacy manifests, IAP rules.</td>
+</tr>
+<tr>
+<td><strong>testing-specialist</strong></td>
+<td>Swift Testing, XCTest, testable architecture.</td>
+</tr>
+<tr>
+<td><strong>swift-security-specialist</strong></td>
+<td>Keychain, CryptoKit, biometric auth, ATS, certificate pinning.</td>
+</tr>
+<tr>
+<td><strong>coreml-specialist</strong></td>
+<td>Core ML conversion, quantization, deployment.</td>
+</tr>
+<tr>
+<td><strong>mlx-specialist</strong></td>
+<td>MLX Swift, MLXLLM, MLXVLM, GPU memory, LoRA.</td>
+</tr>
+<tr>
+<td><strong>meta-glasses-sdk-specialist</strong></td>
+<td>Meta Wearables DAT, camera streaming, device pairing.</td>
+</tr>
+<tr>
+<td><strong>swiftdata-specialist</strong></td>
+<td>SwiftData persistence, <span class="citation"
+data-cites="Model">@Model</span>, <span class="citation"
+data-cites="Query">@Query</span>, migration.</td>
+</tr>
+<tr>
+<td><strong>visionos-specialist</strong></td>
+<td>visionOS, RealityKit, ARKit, immersive spaces.</td>
+</tr>
+<tr>
+<td><strong>storekit-specialist</strong></td>
+<td>StoreKit 2, subscriptions, entitlement verification.</td>
+</tr>
+<tr>
+<td><strong>performance-specialist</strong></td>
+<td>Instruments, MetricKit, hang detection, memory management.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="swift-agents-usage">Swift Agents: Usage</h3>
+<h4 id="claude-code">Claude Code</h4>
+<h5 id="automatic-via-hook">Automatic (via hook)</h5>
+<p>Just write code normally. The hook fires on every prompt and the
+swift-lead routes to the right specialists.</p>
+<h5 id="manual-invoke-directly">Manual (invoke directly)</h5>
+<pre><code>/concurrency-specialist review the async code in NetworkService.swift
+/foundation-models-specialist help me implement @Generable for recipe output
+/mobile-a11y-specialist audit the accessibility of ProfileView.swift
+/swiftui-specialist review the navigation stack implementation
+/swift-lead full review of the chat feature</code></pre>
+<h4 id="vs-code-copilot">VS Code Copilot</h4>
+<p>After installing, agents are available in VS Code Copilot’s agent
+mode. Use <code>@swift-lead</code>,
+<code>@concurrency-specialist</code>, <code>@swiftui-specialist</code>,
+etc. in Copilot Chat.</p>
+<h2 id="wx-accessible-grid">wx-accessible-grid</h2>
+<h3 id="about-wx-accessible-grid">About wx-accessible-grid</h3>
+<p>Made by Taylor Arndt. <a
+href="https://github.com/Community-Access/wx-accessible-grid">Its home
+page</a> has its downloads and the latest version.</p>
+<p>An accessible data grid for wxPython that a blind person can actually
+use. It is a <strong>real native wx control</strong>: a
+<code>wx.dataview.DataViewListCtrl</code>. On macOS that wraps
+<code>NSTableView</code>, so VoiceOver reads the table, its rows, and
+each cell value out of the box. On Windows and Linux it is the native
+list view, read by NVDA, JAWS, and Orca. No WebView, no HTML, and
+nothing to announce by hand: the screen reader does row and cell
+navigation itself.</p>
+<p>The control matters. The stock <code>wx.grid.Grid</code> reads poorly
+in NVDA and JAWS. A plain <code>wx.ListCtrl</code> in report mode is
+worse: on macOS it falls back to wx’s generic, custom-drawn
+implementation, which exposes nothing to NSAccessibility, so it is
+<strong>silent under VoiceOver</strong>. An earlier version of this
+library used a WebView to get around that. <code>DataViewListCtrl</code>
+wraps a real native table on each platform instead, so it carries the
+platform’s own accessibility for free, no workaround needed.</p>
+<p>It is built for data entry, not a spreadsheet engine. There are no
+formulas. What there is, is a native grid that is fully
+keyboard-operable and announced correctly, with editing that round-trips
+through your model.</p>
+<h3 id="wx-accessible-grid-how-it-works">wx-accessible-grid: How it
+works</h3>
+<p><code>AccessibleGrid</code> wraps a
+<code>wx.dataview.DataViewListCtrl</code>. On macOS that is a
+<code>NSTableView</code>; on Windows and Linux it is the platform’s
+native list view. Because it is a real native table, the platform
+accessibility layer (NSAccessibility, UIA, AT-SPI) exposes the table,
+its rows, and each cell to the screen reader directly. No HTML, no
+WebView bridge, no injected JavaScript, and no hand-rolled
+announcements.</p>
+<p><code>DataViewListCtrl</code> is not a virtual control: it stores the
+rows, so the grid reads your model’s <code>cell_text(row, column)</code>
+once per cell when it builds, and again only for the rows you refresh.
+For very large data sets you would move to a <code>DataViewCtrl</code>
+with a custom model; that is out of scope here. The model carries all
+the data in plain Python with no wx, so it can be tested headless.
+Editing is host-driven: read the selection, edit through your model with
+a native control, then call <code>refresh_rows</code>.</p>
+<h3 id="wx-accessible-grid-keyboard">wx-accessible-grid: Keyboard</h3>
+<ul>
+<li>Arrow up and down: move the current row. The screen reader reads the
+row.</li>
+<li>On macOS, VoiceOver reads across the cells of the focused row by
+column using its own table navigation (VO+Left/Right); the app does not
+have to do anything for that.</li>
+<li>On Windows, with an <code>announce</code> callback passed in, Left
+and Right move a cell cursor across the columns of the focused row and
+each cell is spoken as “value, column”. The cursor stops at the first
+and last columns; it does not wrap.</li>
+<li>Standard native <code>DataViewListCtrl</code> selection (Shift and
+Ctrl with arrows or click) extends or toggles the multi-selection.</li>
+<li>Editing and row actions are wired by the host through the selection
+and focus helpers (for example a native edit dialog, or a context menu
+on <code>Shift+F10</code>), so they use real native controls that read
+correctly.</li>
+</ul>
+<h3 id="wx-accessible-grid-status">wx-accessible-grid: Status</h3>
+<p>Version 0.8.0. The library is built on <code>DataViewListCtrl</code>
+(since 0.7.0) after the earlier <code>wx.ListCtrl</code> version was
+found to be silent under VoiceOver on macOS (a structural limitation of
+wx’s generic list on macOS, not a bug that could be patched). 0.8.0 adds
+the optional Left/Right cell cursor back on top of that backend, gated
+on the <code>announce</code> callback, so Windows/NVDA users get
+cell-by-cell reading while macOS/VoiceOver keeps its native default
+untouched. The native channel grid in Versatile Radio Programmer proved
+this control out on real hardware. Tested here with headless unit tests
+for the model and wx smoke tests for the widget. A full manual pass with
+VoiceOver on macOS and NVDA/JAWS on Windows is the next milestone;
+reports welcome.</p>
+<h3 id="wx-accessible-grid-use-it">wx-accessible-grid: Use it</h3>
+<p>Describe your columns and provide the row data through a model, then
+drop the grid into a sizer. The grid asks your model for each cell’s
+text as it builds.</p>
+<div class="sourceCode" id="cb13"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb13-1"><span class="im">import</span> wx</span>
+<span id="cb13-2"><span class="im">from</span> wx_accessible_grid <span class="im">import</span> AccessibleGrid, GridModel, Column</span>
+<span id="cb13-3"></span>
+<span id="cb13-4"><span class="kw">class</span> ChannelModel(GridModel):</span>
+<span id="cb13-5">    <span class="kw">def</span> <span class="fu">__init__</span>(<span class="va">self</span>, rows):</span>
+<span id="cb13-6">        <span class="va">self</span>._rows <span class="op">=</span> rows</span>
+<span id="cb13-7">        <span class="va">self</span>._cols <span class="op">=</span> [</span>
+<span id="cb13-8">            Column(<span class="st">&quot;num&quot;</span>, <span class="st">&quot;#&quot;</span>, is_row_header<span class="op">=</span><span class="va">True</span>),</span>
+<span id="cb13-9">            Column(<span class="st">&quot;name&quot;</span>, <span class="st">&quot;Name&quot;</span>),</span>
+<span id="cb13-10">            Column(<span class="st">&quot;mode&quot;</span>, <span class="st">&quot;Mode&quot;</span>),</span>
+<span id="cb13-11">            Column(<span class="st">&quot;active&quot;</span>, <span class="st">&quot;Active&quot;</span>),</span>
+<span id="cb13-12">            Column(<span class="st">&quot;volume&quot;</span>, <span class="st">&quot;Volume&quot;</span>),</span>
+<span id="cb13-13">        ]</span>
+<span id="cb13-14"></span>
+<span id="cb13-15">    <span class="kw">def</span> columns(<span class="va">self</span>):</span>
+<span id="cb13-16">        <span class="cf">return</span> <span class="va">self</span>._cols</span>
+<span id="cb13-17"></span>
+<span id="cb13-18">    <span class="kw">def</span> row_count(<span class="va">self</span>):</span>
+<span id="cb13-19">        <span class="cf">return</span> <span class="bu">len</span>(<span class="va">self</span>._rows)</span>
+<span id="cb13-20"></span>
+<span id="cb13-21">    <span class="kw">def</span> cell_text(<span class="va">self</span>, row, column):</span>
+<span id="cb13-22">        <span class="co"># the text the table shows and the screen reader reads for this cell</span></span>
+<span id="cb13-23">        <span class="cf">if</span> column <span class="op">==</span> <span class="st">&quot;num&quot;</span>:</span>
+<span id="cb13-24">            <span class="cf">return</span> <span class="bu">str</span>(row <span class="op">+</span> <span class="dv">1</span>)</span>
+<span id="cb13-25">        val <span class="op">=</span> <span class="va">self</span>._rows[row][column]</span>
+<span id="cb13-26">        <span class="cf">if</span> column <span class="op">==</span> <span class="st">&quot;active&quot;</span>:</span>
+<span id="cb13-27">            <span class="cf">return</span> <span class="st">&quot;Yes&quot;</span> <span class="cf">if</span> val <span class="cf">else</span> <span class="st">&quot;No&quot;</span></span>
+<span id="cb13-28">        <span class="cf">return</span> <span class="bu">str</span>(val)</span>
+<span id="cb13-29"></span>
+<span id="cb13-30">grid <span class="op">=</span> AccessibleGrid(panel, ChannelModel(rows), label<span class="op">=</span><span class="st">&quot;Memory channels&quot;</span>)</span>
+<span id="cb13-31">sizer.Add(grid.control, <span class="dv">1</span>, wx.EXPAND)</span></code></pre></div>
+<p>On Windows, where the native control does not speak a per-cell
+cursor, pass an <code>announce</code> callback to turn on Left/Right
+cell navigation:</p>
+<div class="sourceCode" id="cb14"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb14-1">grid <span class="op">=</span> AccessibleGrid(panel, ChannelModel(rows), label<span class="op">=</span><span class="st">&quot;Memory channels&quot;</span>,</span>
+<span id="cb14-2">                      announce<span class="op">=</span>speak)   <span class="co"># speak(&quot;146.520, Frequency&quot;)</span></span>
+<span id="cb14-3">row, col <span class="op">=</span> grid.current_cell()          <span class="co"># where the cursor is, for a per-cell edit</span></span></code></pre></div>
+<p>Leave <code>announce</code> off on macOS so VoiceOver stays the
+single voice. With it off, the grid behaves exactly as it does without
+the parameter (no cursor, no key handling).</p>
+<p>The grid exposes the native selection so the host can act on it:</p>
+<div class="sourceCode" id="cb15"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb15-1">nums <span class="op">=</span> grid.selected_rows()      <span class="co"># selected rows, or the focused row if none</span></span>
+<span id="cb15-2">grid.select_rows([<span class="dv">3</span>, <span class="dv">4</span>, <span class="dv">5</span>])      <span class="co"># replace the selection</span></span>
+<span id="cb15-3">grid.focus_row(<span class="dv">3</span>)                <span class="co"># make that the current row and ensure it is read</span></span>
+<span id="cb15-4">grid.refresh_rows([<span class="dv">3</span>])           <span class="co"># update just those rows&#39; cells after an edit</span></span>
+<span id="cb15-5">grid.refresh()                   <span class="co"># update every cell (or rebuild if rows changed)</span></span>
+<span id="cb15-6">grid.set_columns()               <span class="co"># rebuild columns when the dataset&#39;s shape changes</span></span></code></pre></div>
+<p>The <code>dev</code> extra
+(<code>pip install "wx-accessible-grid[dev]"</code>) adds pytest for the
+model tests, which run without wx.</p>
+<h3 id="wx-accessible-grid-what-you-get">wx-accessible-grid: What you
+get</h3>
+<ul>
+<li>A native table. Arrow up and down to move by row, and the screen
+reader reads the row. On macOS, VoiceOver also reads across the cells of
+a row by column (“Frequency, 146.520”), because <code>NSTableView</code>
+exposes every cell, not just the row.</li>
+<li>Native multi-select. Selecting rows for a bulk operation (move,
+reorder, delete a region) is a real native selection the user already
+knows how to drive. The host reads the selected rows, acts through the
+model, and refreshes.</li>
+<li>Selection and focus helpers that keep the screen reader honest.
+Moving to a row sets it as the current item before taking focus, so it
+is read once and not announced stale-then-correct.</li>
+<li>An optional app-level Left/Right cell cursor, for platforms where
+the native control does not announce per-cell. On Windows the native
+list view does not speak a cell cursor as you arrow within a row, so
+pass an <code>announce</code> callback and the grid voices each cell as
+“value, column” itself. On macOS you leave it off: VoiceOver already
+reads cells with VO+Left/Right, a separate key channel, so the two never
+collide.</li>
+<li>Editing round-trips through your model, so the value the screen
+reader confirms is the validated, normalized one, never the raw
+keystrokes.</li>
+<li>A pure-Python model with no wx in it. Columns, row count, and cell
+text are all plain Python, so they are unit-testable headless, without a
+display.</li>
+</ul>
+<h4 id="install">Install</h4>
+<div class="sourceCode" id="cb16"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb16-1"><span class="ex">pip</span> install wx-accessible-grid</span></code></pre></div>
+<p>That pulls in wxPython.</p>
+<h2 id="wx-accessible-menubar">wx-accessible-menubar</h2>
+<h3 id="about-wx-accessible-menubar">About wx-accessible-menubar</h3>
+<p>Made by Taylor Arndt. <a
+href="https://github.com/Community-Access/wx-accessible-menubar">Its
+home page</a> has its downloads and the latest version.</p>
+<p>Keyboard-accessible native menu bars for wxPython. Plain Alt
+activates the bar, Alt plus a mnemonic opens a menu, F10 works, Left and
+Right walk across the top-level menus, and focus returns to your content
+afterward. It works in plain native apps and, crucially, in apps where a
+focused <code>wx.html2.WebView</code> (Edge WebView2) would otherwise
+eat every keystroke before the menu bar sees it.</p>
+<p>It drives the real native menu bar. It does not draw its own menu,
+because a native Win32 menu is the thing NVDA and JAWS already read
+perfectly.</p>
+<h3 id="wx-accessible-menubar-api">wx-accessible-menubar: API</h3>
+<h4
+id="accessiblemenubarframe-menubar-focus_targetnone-webviewnone-restore_focusnone-bridge_name...-bare_alt_ms200"><code>AccessibleMenuBar(frame, menubar, *, focus_target=None, webview=None, restore_focus=None, bridge_name=..., bare_alt_ms=200)</code></h4>
+<ul>
+<li><code>frame</code> — the <code>wx.Frame</code> that owns the menu
+bar.</li>
+<li><code>menubar</code> — your <code>wx.MenuBar</code>. It is set on
+the frame if it is not already.</li>
+<li><code>focus_target</code> — a <code>wx.Window</code> to focus after
+a menu closes, after the window is maximized, and after it is
+reactivated. For a webview app this is the webview, so the in-page key
+handling keeps working.</li>
+<li><code>webview</code> — an optional <code>wx.html2.WebView</code>.
+When given, the menu keys are also caught inside the page and bridged
+back automatically.</li>
+<li><code>restore_focus</code> — an optional callable used instead of
+<code>focus_target.SetFocus</code>.</li>
+<li><code>bridge_name</code> — the script-message handler name for the
+webview bridge. Change it only if it collides with one you already
+use.</li>
+<li><code>bare_alt_ms</code> — how long the native path waits before
+treating a lone Alt as a tap. Any other key cancels it.</li>
+<li><code>capture_native_keys</code> — off by default. On a normal
+Windows app the OS already routes Alt to the menu bar, so we don’t hook
+it. Turn this on only if you have a native control that eats Alt itself
+and you want the library to drive the menu bar for it.</li>
+</ul>
+<h3 id="wx-accessible-menubar-born-out-of-vrp">wx-accessible-menubar:
+Born out of VRP</h3>
+<p>This is a generalized extraction of the menu-bar keyboard handling
+built for VRP, the accessible CHIRP radio programmer, which hosts its UI
+in a webview and needed a menu bar a blind user could actually
+drive.</p>
+<h4 id="created-by">Created by</h4>
+<p>Taylor Arndt, a Community Access project.</p>
+<h4 id="contributing">Contributing</h4>
+<p>See <a
+href="https://github.com/Community-Access/wx-accessible-menubar/blob/main/CONTRIBUTING.md">CONTRIBUTING.md</a>.
+Bug reports, screen-reader testing, and pull requests are all
+welcome.</p>
+<h3 id="wx-accessible-menubar-platforms">wx-accessible-menubar:
+Platforms</h3>
+<ul>
+<li>Windows is where the work happens: the synthetic Alt signal
+(<code>SC_KEYMENU</code>) and the webview key bridge.</li>
+<li>macOS uses the global Apple menu bar, which is already accessible:
+VoiceOver reaches it with VO+M, Full Keyboard Access with Ctrl+F2.
+Option is a typing key on Mac, so the library does not hijack it.
+<code>activate()</code> and <code>open()</code> are no-ops there by
+design; focus restoration still runs.</li>
+<li>Linux desktops route Alt to the menu bar themselves for native-focus
+apps.</li>
+</ul>
+<p>Wherever the synthetic driving doesn’t apply, the library stays out
+of the way and the native, screen-reader-aware mechanism takes over.</p>
+<p>Methods you can call yourself:</p>
+<ul>
+<li><code>activate()</code> — highlight the menu bar (what plain Alt and
+F10 do).</li>
+<li><code>open(index)</code> — open a top-level menu by position.</li>
+<li><code>handle_bridge_message(raw)</code> — if your app already owns
+the webview’s script-message channel, route messages here instead of
+passing <code>webview=</code>.</li>
+</ul>
+<h3 id="wx-accessible-menubar-the-idea">wx-accessible-menubar: The
+idea</h3>
+<p>Catch the keys where they actually are, then hand them to the real
+menu bar.</p>
+<ul>
+<li>In a native-control app the frame still sees the keys, so a
+frame-level key hook catches Alt, Alt plus a mnemonic, and F10.</li>
+<li>In a webview app the one place that still sees the keys is the page
+itself, so a tiny key listener is injected into the webview and bridged
+back over the webview’s own script-message channel.</li>
+</ul>
+<p>Either way, on Windows the menu bar is opened by posting the exact
+message Alt normally sends (<code>WM_SYSCOMMAND</code> with
+<code>SC_KEYMENU</code>). That puts the genuine menu bar into its
+keyboard loop, so Left and Right move across the top-level menus and Up,
+Down, and Enter work natively, read correctly by the screen reader. On
+other platforms it falls back to native handling and a popup, so it is
+safe to attach everywhere.</p>
+<h4 id="install-1">Install</h4>
+<div class="sourceCode" id="cb17"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb17-1"><span class="ex">pip</span> install wx-accessible-menubar</span></code></pre></div>
+<p>It depends only on wxPython.</p>
+<h3 id="wx-accessible-menubar-the-problem">wx-accessible-menubar: The
+problem</h3>
+<p>A native <code>wx.MenuBar</code> is the most screen-reader-friendly
+menu you can ship: the OS handles Alt, mnemonics, arrow navigation, and
+announces everything to NVDA and JAWS for free. The trouble is reaching
+it from the keyboard when something swallows Alt first.</p>
+<p>The worst offender is <code>wx.html2.WebView</code>. On Windows it is
+Edge WebView2, which runs out of process and captures the keyboard at
+the OS level. wx never sees Alt at all (wxWidgets issue #24786), so the
+menu bar simply never opens. Even a frame-level
+<code>EVT_CHAR_HOOK</code> fires zero times, because the keys never
+reach wx.</p>
+<h3 id="wx-accessible-menubar-usage">wx-accessible-menubar: Usage</h3>
+<p>Build your menu bar as usual, with <code>&amp;</code> mnemonics in
+the top-level labels, then wrap it. For a plain native app:</p>
+<div class="sourceCode" id="cb18"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb18-1"><span class="im">from</span> wx_accessible_menubar <span class="im">import</span> AccessibleMenuBar</span>
+<span id="cb18-2"></span>
+<span id="cb18-3">bar <span class="op">=</span> wx.MenuBar()</span>
+<span id="cb18-4">file_menu <span class="op">=</span> wx.Menu()</span>
+<span id="cb18-5">file_menu.Append(wx.ID_OPEN, <span class="st">&quot;&amp;Open</span><span class="ch">\t</span><span class="st">Ctrl+O&quot;</span>)</span>
+<span id="cb18-6">bar.Append(file_menu, <span class="st">&quot;&amp;File&quot;</span>)</span>
+<span id="cb18-7"><span class="co"># ... more menus ...</span></span>
+<span id="cb18-8"></span>
+<span id="cb18-9">AccessibleMenuBar(<span class="va">self</span>, bar, focus_target<span class="op">=</span><span class="va">self</span>.text_ctrl)</span></code></pre></div>
+<p>For an app whose content is a webview, pass the underlying
+<code>wx.html2.WebView</code> so the page-side listener gets installed
+too. If you use <code>wx-accessible-webview</code>, that control is
+<code>AccessibleWebView.view</code>:</p>
+<div class="sourceCode" id="cb19"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb19-1">AccessibleMenuBar(</span>
+<span id="cb19-2">    <span class="va">self</span>,</span>
+<span id="cb19-3">    bar,</span>
+<span id="cb19-4">    webview<span class="op">=</span><span class="va">self</span>.web.view,        <span class="co"># the wx.html2.WebView</span></span>
+<span id="cb19-5">    focus_target<span class="op">=</span><span class="va">self</span>.web.view,   <span class="co"># return focus here after a menu closes</span></span>
+<span id="cb19-6">)</span></code></pre></div>
+<p>That is it. Tap Alt and use the arrow keys.</p>
+<h3
+id="wx-accessible-menubar-where-it-helps-most">wx-accessible-menubar:
+Where it helps most</h3>
+<p>Be honest with yourself about your app. In a plain native app,
+Windows already routes Alt to the menu bar on its own, so here the value
+is consistency and the focus-restoration guarantees (the parts wx
+sometimes flubs after a menu closes or the window is maximized). The
+big, can’t-live-without-it value is the webview and hybrid case, where
+without this the menu bar is unreachable by keyboard.</p>
+<h4 id="pairs-with-wx-accessible-webview">Pairs with
+wx-accessible-webview</h4>
+<p><a
+href="https://github.com/Community-Access/wx-accessible-webview"><code>wx-accessible-webview</code></a>
+makes the content accessible. This makes the menu bar accessible when
+that content holds focus. Together they cover the whole window.</p>
+<h2 id="wx-accessible-webview">wx-accessible-webview</h2>
+<h3 id="about-wx-accessible-webview">About wx-accessible-webview</h3>
+<p>Made by Taylor Arndt. <a
+href="https://github.com/Community-Access/wx-accessible-webview">Its
+home page</a> has its downloads and the latest version.</p>
+<p>Accessible <strong><code>wx.html2.WebView</code></strong> surfaces
+for wxPython — render web content screen readers can actually read,
+verified in <strong>NVDA <em>and</em> JAWS</strong>.</p>
+<p>One small toolkit covering every WebView surface a real app
+needs:</p>
+<ul>
+<li><strong><code>AccessibleWebView</code></strong> — an embeddable
+content view (live region, status, JS bridge, Escape/F6 key bridges,
+open-links-in-browser, text fallback);</li>
+<li><strong><code>SidePreview</code></strong> — a live preview pane that
+updates in place as you type;</li>
+<li><strong><code>AccessibleHtmlDialog</code></strong> — a modal dialog
+with an HTML body and real wx buttons (plus <code>show_message</code> /
+<code>confirm</code> helpers);</li>
+<li><strong><code>AccessibleChatView</code></strong> — a chat surface
+with an in-page composer and suggestion chips.</li>
+</ul>
+<h3 id="wx-accessible-webview-api">wx-accessible-webview: API</h3>
+<h4
+id="accessiblewebview-embeddable-content-view"><code>AccessibleWebView</code>
+— embeddable content view</h4>
+<p><code>AccessibleWebView(parent, *, title, lang="en", live_region=True, handler_name="awv", on_message=None, on_close=None, on_return=None, escape_to_close=False, open_links_externally=False, initial_html="", styles=...)</code></p>
+<ul>
+<li><code>.control</code> — the underlying wx control (WebView, or the
+text fallback).</li>
+<li><code>.using_webview</code> — <code>True</code> if a real WebView
+backend is in use.</li>
+<li><code>.append(html_fragment)</code> — append HTML to the content
+area (announced if <code>live_region</code>).</li>
+<li><code>.set_content(html_body)</code> — replace the content
+area.</li>
+<li><code>.status(text)</code> — announce transient status (assertive
+region).</li>
+<li><code>.clear()</code> — reset to an empty document.</li>
+<li><code>.focus()</code> — move focus into the content.</li>
+<li><code>.run_js(script)</code> — run arbitrary JS in the page.</li>
+</ul>
+<p><code>on_return</code> (Escape <strong>or F6</strong>) is handy for
+handing focus back from a preview pane to an editor;
+<code>open_links_externally</code> opens <code>http(s)</code> links in
+the system browser instead of navigating the embedded view.</p>
+<h4 id="sidepreview-live-preview-pane"><code>SidePreview</code> — live
+preview pane</h4>
+<p><code>SidePreview(parent, *, title="Preview", lang="en", on_return=None, open_links_externally=True, styles=...)</code></p>
+<ul>
+<li><code>.update(body_html)</code> — replace the body in place
+(scroll/SR position preserved).</li>
+<li><code>.control</code>, <code>.focus()</code>.</li>
+</ul>
+<h4
+id="accessiblehtmldialog-modal-dialog"><code>AccessibleHtmlDialog</code>
+— modal dialog</h4>
+<p><code>AccessibleHtmlDialog(parent, title, body_html, buttons=None, *, size=(640, 560), open_links_externally=True, lang="en", styles=...)</code></p>
+<ul>
+<li><code>buttons</code> — list of <code>(label, return_id)</code>; the
+last is the default. Defaults to a single <strong>Close</strong>
+button.</li>
+<li><code>.show_modal() -&gt; int</code> — returns the chosen button id
+(or <code>wx.ID_CANCEL</code> on Escape/close).</li>
+<li>Helpers: <code>show_message(parent, title, body_html, ...)</code>
+(one button) and
+<code>confirm(parent, title, body_html, ...) -&gt; bool</code>
+(OK/Cancel).</li>
+</ul>
+<h4 id="accessiblechatview-chat-surface"><code>AccessibleChatView</code>
+— chat surface</h4>
+<p><code>AccessibleChatView(parent, *, title="Conversation", intro=None, suggestions=(), placeholder=..., composer_label=..., send_label="Send", on_send=None, on_close=None, lang="en")</code></p>
+<ul>
+<li><code>.append_message(speaker, body_html)</code> — add a turn
+(announced via live region).</li>
+<li><code>.status(text)</code>, <code>.hide_suggestions()</code>,
+<code>.set_input_enabled(enabled)</code>, <code>.focus()</code>,
+<code>.clear()</code>.</li>
+</ul>
+<p>The transcript, suggestion chips, <strong>and</strong> the message
+edit field all live inside one accessible page; Enter sends, Shift+Enter
+inserts a newline, suggestions hide after the first message (like Apple
+Intelligence).</p>
+<h4 id="examples">Examples</h4>
+<ul>
+<li><code>examples/demo.py</code> — the minimal content view.</li>
+<li><code>examples/showcase.py</code> — content view +
+<code>AccessibleHtmlDialog</code> + <code>confirm</code>.</li>
+<li><code>examples/markdown_chat.py</code> — a full
+<code>AccessibleChatView</code> Markdown chat.</li>
+</ul>
+<h3 id="wx-accessible-webview-born-out-of-quill">wx-accessible-webview:
+Born out of Quill</h3>
+<p>This came out of building <strong>Quill</strong> — the
+screen-reader-first writing and document environment (a Community Access
+project).</p>
+<p>Accessible embedded web content in wxPython is a problem people had
+been chipping at for <strong>years</strong>. The usual experience: it’d
+<em>sometimes</em> read in NVDA, and <strong>basically never in
+JAWS</strong> — JAWS just wouldn’t treat the embedded WebView as a real
+web document. It had eaten a lot of hours across a lot of attempts.</p>
+<p>Quill needed it badly — the AI chat emits Markdown (headings, lists,
+code), so it wanted real HTML, which meant the WebView, which meant the
+wall. Rather than keep fighting the native control, the breakthrough was
+to stop trying to “fix” the widget and instead drive accessibility
+entirely through the <strong>HTML/ARIA rendered into it</strong> — and
+that finally read correctly in <strong>NVDA <em>and</em>
+JAWS</strong>.</p>
+<p>So after a lot of tries, we got it working. This library is that
+solution, broken out so the whole wxPython community can use it. In
+Quill it now powers the AI chat, the Markdown/HTML preview, the About
+dialog, and the update dialogs.</p>
+<h4 id="created-by-1">Created by</h4>
+<p>Made by <strong>Taylor Arndt</strong>, a <strong>Community
+Access</strong> open-source project — built to be contributed to.</p>
+<h3 id="wx-accessible-webview-contributing">wx-accessible-webview:
+Contributing</h3>
+<p><strong>Anyone can contribute — and we want you to.</strong> Bug
+reports, features, docs, and especially <strong>screen-reader
+testing</strong> (NVDA / JAWS / Narrator / VoiceOver / Orca) are all
+welcome. Open an issue or a pull request — see
+<code>CONTRIBUTING.md</code>.</p>
+<h4 id="contributors">Contributors</h4>
+<p>Everyone who contributes is recognized here automatically:</p>
+<p><sub>Contributor image via
+<a href="https://contrib.rocks">contrib.rocks</a>.</sub></p>
+<h3 id="wx-accessible-webview-the-idea">wx-accessible-webview: The
+idea</h3>
+<p>A WebView’s accessibility is driven by the <strong>HTML you render
+into it</strong>, not by the wx widget. So instead of fighting the
+control, render a <strong>semantic, screen-reader-friendly
+document</strong> — and the screen reader follows it like any web
+page.</p>
+<p><code>AccessibleWebView</code> gives you:</p>
+<ul>
+<li>a semantic page — <code>lang</code>, viewport, readable +
+high-contrast / <code>forced-colors</code> CSS;</li>
+<li>an optional <strong>ARIA live region</strong>
+(<code>role="log" aria-live="polite"</code>) so appended content is
+announced automatically;</li>
+<li>an assertive <code>role="status"</code> region for transient
+announcements;</li>
+<li>a <strong>JS→Python bridge</strong>
+(<code>window.&lt;name&gt;.post(...)</code>) so the page can send events
+back;</li>
+<li>optional <strong>Escape-to-close</strong>, bridged out of the native
+control (which swallows it);</li>
+<li>focus management into the content;</li>
+<li>a graceful <strong>read-only text fallback</strong> when no WebView
+backend is present.</li>
+</ul>
+<h4 id="install-2">Install</h4>
+<div class="sourceCode" id="cb20"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb20-1"><span class="ex">pip</span> install wx-accessible-webview</span></code></pre></div>
+<p>(Requires wxPython 4.2+.)</p>
+<h3 id="wx-accessible-webview-the-problem">wx-accessible-webview: The
+problem</h3>
+<p><code>wx.html2.WebView</code> is a factory-created
+<strong>native</strong> control (Edge <strong>WebView2</strong> on
+Windows, WKWebView on macOS, WebKitGTK on Linux). Because it’s native
+and factory-built, you <strong>can’t meaningfully subclass it</strong>
+to fix accessibility — and embedded in a wxPython app it reads
+inconsistently in NVDA and often <strong>not at all in JAWS</strong>.
+This has blocked accessible rich/HTML content (Markdown, chat, previews)
+in wxPython apps for years.</p>
+<h3 id="wx-accessible-webview-usage">wx-accessible-webview: Usage</h3>
+<div class="sourceCode" id="cb21"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb21-1"><span class="im">import</span> wx</span>
+<span id="cb21-2"><span class="im">from</span> wx_accessible_webview <span class="im">import</span> AccessibleWebView</span>
+<span id="cb21-3"></span>
+<span id="cb21-4">app <span class="op">=</span> wx.App()</span>
+<span id="cb21-5">frame <span class="op">=</span> wx.Frame(<span class="va">None</span>, title<span class="op">=</span><span class="st">&quot;Demo&quot;</span>)</span>
+<span id="cb21-6"></span>
+<span id="cb21-7">view <span class="op">=</span> AccessibleWebView(</span>
+<span id="cb21-8">    frame,</span>
+<span id="cb21-9">    title<span class="op">=</span><span class="st">&quot;Conversation&quot;</span>,</span>
+<span id="cb21-10">    live_region<span class="op">=</span><span class="va">True</span>,            <span class="co"># appended content is announced</span></span>
+<span id="cb21-11">    handler_name<span class="op">=</span><span class="st">&quot;demo&quot;</span>,         <span class="co"># window.demo.postMessage(...)</span></span>
+<span id="cb21-12">    on_message<span class="op">=</span><span class="kw">lambda</span> data: <span class="bu">print</span>(<span class="st">&quot;from page:&quot;</span>, data),</span>
+<span id="cb21-13">    escape_to_close<span class="op">=</span><span class="va">True</span>,</span>
+<span id="cb21-14">    on_close<span class="op">=</span><span class="kw">lambda</span>: frame.Close(),</span>
+<span id="cb21-15">)</span>
+<span id="cb21-16"></span>
+<span id="cb21-17">sizer <span class="op">=</span> wx.BoxSizer(wx.VERTICAL)</span>
+<span id="cb21-18">sizer.Add(view.control, <span class="dv">1</span>, wx.EXPAND)</span>
+<span id="cb21-19">frame.SetSizer(sizer)</span>
+<span id="cb21-20"></span>
+<span id="cb21-21">view.append(<span class="st">&quot;&lt;article&gt;&lt;h2&gt;Quill&lt;/h2&gt;&lt;p&gt;Hi! New messages are announced.&lt;/p&gt;&lt;/article&gt;&quot;</span>)</span>
+<span id="cb21-22">view.status(<span class="st">&quot;Ready&quot;</span>)</span>
+<span id="cb21-23">frame.Show()</span>
+<span id="cb21-24">app.MainLoop()</span></code></pre></div>
+<p>Render Markdown by converting it to HTML yourself (any Markdown
+library) and passing the result to <code>append()</code> /
+<code>set_content()</code> — this package stays dependency-light (just
+wxPython) and leaves rendering choices to you.</p>
+</main>
+</body>
+</html>
