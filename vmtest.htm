@@ -646,6 +646,9 @@ thrown away, and its VM goes to the waiting task. Its next
 <li>While the Claude session holding the VM is still open, that wait is
 <code>VMTEST_OPEN_STALE_MINUTES</code> (eight hours) instead, since the
 session may just be busy with other work.</li>
+<li>To wait for a free VM without ever taking an idle one, set
+<code>VMTEST_STALE_MINUTES</code> to <code>0</code> for that
+<code>begin -Wait</code>. It counts on every PC vmtest uses.</li>
 <li><code>-Force</code> takes a VM another task holds only once that
 task’s session has closed, and anything it hadn’t saved is lost. It
 never takes a VM from a session that may still be open.</li>
@@ -919,6 +922,18 @@ next cleanup gets it).</li>
 PC with the VMs is its own: vmtest refuses one typed by hand, and never
 passes one on.</li>
 </ul>
+<h4 id="when-the-disk-fills-up">When the disk fills up</h4>
+<p>Checkpoints and running VMs share one drive. If it runs out of space,
+Hyper-V pauses every running VM on it.</p>
+<ul>
+<li><code>begin</code> and <code>save</code> say so when less than 30 GB
+is free where the VMs’ disks are, and when one of them fails, its error
+says so too. They only warn: they still do what you asked.</li>
+<li><code>status</code> shows a VM Hyper-V paused this way as
+<code>PausedCritical</code>, with what to do: free up space on that
+drive, then run <code>begin</code> from the task that holds it, which
+resumes it with its programs still open.</li>
+</ul>
 <h4 id="keeping-clean-up-to-date">Keeping Clean up to date</h4>
 <p>Clean doesn’t get Windows updates by itself. To refresh it, use a
 throwaway task on the first VM:</p>
@@ -1075,6 +1090,10 @@ the host; it’s replaced.</li>
 <li>Settings such as <code>VMTEST_POOL</code> and
 <code>VMTEST_RESERVE_GB</code> are the host’s own. Set them on the
 host.</li>
+<li>The idle limits, <code>VMTEST_STALE_MINUTES</code> and
+<code>VMTEST_OPEN_STALE_MINUTES</code>, go along with each command when
+they’re set on this PC, so <code>begin</code> follows the same limits on
+every PC. One that isn’t set here is the host’s own.</li>
 </ul>
 <h4 id="locks-across-pcs">Locks across PCs</h4>
 <ul>

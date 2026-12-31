@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en-US" xml:lang="en-US">
 <head>
   <meta charset="utf-8" />
-  <meta name="generator" content="pandoc 3.14" />
+  <meta name="generator" content="pandoc 3.15" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
   <title>Quill Converter help</title>
   <style>
@@ -141,6 +141,27 @@
     #TOC a:not(:hover) {
       text-decoration: none;
     }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
     span.smallcaps{font-variant: small-caps;}
     em, em em em, em em em em em {
       font-style: italic;
@@ -164,27 +185,7 @@
       margin: 0 0.8em 0.2em -1.6em;
       vertical-align: middle;
     }
-    @media print {
-      html {
-        color-scheme: light only;
-      }
-      html, body, pre, code {
-        background-color: transparent;
-      }
-      body, a, a:visited, blockquote {
-        color: black;
-      }
-      pre, code {
-        padding: 0;
-      }
-      p, h2, h3 {
-        orphans: 3;
-        widows: 3;
-      }
-      h2, h3, h4 {
-        page-break-after: avoid;
-      }
-    }  </style>
+  </style>
 </head>
 <body>
 <nav id="TOC" role="doc-toc" aria-label="Contents">
@@ -223,35 +224,67 @@ href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA
 <li>Keyboard reference
 <ul>
 <li><a
-href="#quill-converter-1.0-every-sound-and-video-format-from-the-keyboard">Quill
-Converter 1.0: every sound and video format, from the keyboard</a></li>
+href="#quill-converter-2.0-every-sound-and-video-format-from-the-keyboard">Quill
+Converter 2.0: every sound and video format, from the keyboard</a></li>
+<li><a href="#quill-converter-key-card">Quill Converter Key
+Card</a></li>
 <li><a href="#quill-converter-keyboard-reference">Quill Converter
 keyboard reference</a></li>
 </ul></li>
 <li>Release notes and changes
 <ul>
-<li><a href="#quill-converter-1.0.0-release-notes">Quill Converter 1.0.0
+<li><a href="#quill-converter-2.0.0-release-notes">Quill Converter 2.0.0
 Release Notes</a></li>
-<li><a href="#quill-converter-1.0.0-release-notes-downloads">Quill
-Converter 1.0.0 Release Notes: Downloads</a></li>
 <li><a
-href="#quill-converter-1.0.0-release-notes-everything-is-included">Quill
-Converter 1.0.0 Release Notes: Everything is included</a></li>
+href="#quill-converter-2.0.0-release-notes-ai-if-you-want-it">Quill
+Converter 2.0.0 Release Notes: AI, if you want it</a></li>
 <li><a
-href="#quill-converter-1.0.0-release-notes-fixes-found-before-release">Quill
-Converter 1.0.0 Release Notes: Fixes found before release</a></li>
-<li><a href="#quill-converter-1.0.0-release-notes-getting-help">Quill
-Converter 1.0.0 Release Notes: Getting help</a></li>
-<li><a href="#quill-converter-1.0.0-release-notes-known-limits">Quill
-Converter 1.0.0 Release Notes: Known limits</a></li>
-<li><a href="#quill-converter-1.0.0-release-notes-try-this-first">Quill
-Converter 1.0.0 Release Notes: Try this first</a></li>
+href="#quill-converter-2.0.0-release-notes-auphonic-a-beta-you-switch-on">Quill
+Converter 2.0.0 Release Notes: Auphonic, a beta you switch on</a></li>
 <li><a
-href="#quill-converter-1.0.0-release-notes-what-is-new-and-why">Quill
-Converter 1.0.0 Release Notes: What is new, and why</a></li>
+href="#quill-converter-2.0.0-release-notes-chapters-joining-and-splitting">Quill
+Converter 2.0.0 Release Notes: Chapters, joining and splitting</a></li>
 <li><a
-href="#quill-converter-1.0.0-release-notes-your-version-and-updates">Quill
-Converter 1.0.0 Release Notes: Your version, and updates</a></li>
+href="#quill-converter-2.0.0-release-notes-checking-a-video-frame-before-you-convert">Quill
+Converter 2.0.0 Release Notes: Checking a video frame before you
+convert</a></li>
+<li><a
+href="#quill-converter-2.0.0-release-notes-choosing-what-to-make">Quill
+Converter 2.0.0 Release Notes: Choosing what to make</a></li>
+<li><a
+href="#quill-converter-2.0.0-release-notes-documents-and-websites-too">Quill
+Converter 2.0.0 Release Notes: Documents and websites too</a></li>
+<li><a href="#quill-converter-2.0.0-release-notes-downloads">Quill
+Converter 2.0.0 Release Notes: Downloads</a></li>
+<li><a
+href="#quill-converter-2.0.0-release-notes-everything-is-included">Quill
+Converter 2.0.0 Release Notes: Everything is included</a></li>
+<li><a
+href="#quill-converter-2.0.0-release-notes-fitting-into-your-day">Quill
+Converter 2.0.0 Release Notes: Fitting into your day</a></li>
+<li><a
+href="#quill-converter-2.0.0-release-notes-getting-files-into-the-queue">Quill
+Converter 2.0.0 Release Notes: Getting files into the queue</a></li>
+<li><a href="#quill-converter-2.0.0-release-notes-getting-help">Quill
+Converter 2.0.0 Release Notes: Getting help</a></li>
+<li><a href="#quill-converter-2.0.0-release-notes-known-limits">Quill
+Converter 2.0.0 Release Notes: Known limits</a></li>
+<li><a
+href="#quill-converter-2.0.0-release-notes-making-it-sound-right">Quill
+Converter 2.0.0 Release Notes: Making it sound right</a></li>
+<li><a
+href="#quill-converter-2.0.0-release-notes-small-things-done-right">Quill
+Converter 2.0.0 Release Notes: Small things, done right</a></li>
+<li><a href="#quill-converter-2.0.0-release-notes-start-here">Quill
+Converter 2.0.0 Release Notes: Start here</a></li>
+<li><a href="#quill-converter-2.0.0-release-notes-try-this-first">Quill
+Converter 2.0.0 Release Notes: Try this first</a></li>
+<li><a
+href="#quill-converter-2.0.0-release-notes-while-it-converts-and-after">Quill
+Converter 2.0.0 Release Notes: While it converts, and after</a></li>
+<li><a
+href="#quill-converter-2.0.0-release-notes-your-version-and-updates">Quill
+Converter 2.0.0 Release Notes: Your version, and updates</a></li>
 <li><a href="#quill-converter-changelog">Quill Converter
 Changelog</a></li>
 </ul></li>
@@ -324,108 +357,123 @@ need</a></li>
 </ul>
 <h2 id="keyboard-reference">Keyboard reference</h2>
 <h3
-id="quill-converter-1.0-every-sound-and-video-format-from-the-keyboard">Quill
-Converter 1.0: every sound and video format, from the keyboard</h3>
+id="quill-converter-2.0-every-sound-and-video-format-from-the-keyboard">Quill
+Converter 2.0: every sound and video format, from the keyboard</h3>
 <h4
-id="quill-converter-1.0-every-sound-and-video-format-from-the-keyboard-quill-converter-1.0-every-sound-and-video-format-from-the-keyboard">Quill
-Converter 1.0: every sound and video format, from the keyboard</h4>
+id="quill-converter-2.0-every-sound-and-video-format-from-the-keyboard-quill-converter-2.0-every-sound-and-video-format-from-the-keyboard">Quill
+Converter 2.0: every sound and video format, from the keyboard</h4>
 <p>Announcement draft from Community Access</p>
-<p>Right-click a file, choose Convert with Quill Converter, press
-Ctrl+Enter. Hear how far it has got, hear when it is done, and hear why
-if anything went wrong.</p>
-<p>Somewhere between “I recorded this in the wrong format” and “my
-player will not open this,” almost everybody hits the wall of media
-conversion. The usual answer is a website that wants your recording
-uploaded to a stranger, or a program whose buttons a screen reader
-cannot name.</p>
-<p>Quill Converter is the other answer. It is a free converter for
+<p>Right-click a file, choose Convert with Quill Converter, and press
+Ctrl+Enter. You hear how far it has got, you hear when it is done, and
+if anything goes wrong, you hear why.</p>
+<p>Picture a listener with a new audiobook. It arrived as forty separate
+MP3 tracks, and her book player wants one file with chapters, so it can
+remember her place. The usual answers are a website that wants her
+recording uploaded to a stranger, or a program whose buttons her screen
+reader cannot name. So the book sits in a folder, unread.</p>
+<p>With Quill Converter she adds the folder, presses Ctrl+J for Join
+into One File, and gets one audiobook back, with every track turned into
+a chapter her player can jump between. Her original tracks are never
+touched.</p>
+<p>That is what Quill Converter is for. It is a free converter for
 Windows, part of the QuillVille family, built for screen readers from
-the first line. Conversion and picture comparison run on your own
-computer.</p>
-<h5 id="a-gift-tag-for-the-right-frame">A gift tag for the right
-frame</h5>
-<p>Suppose you want a still of someone turning over a gift tag. Select
-the video and press Ctrl+Alt+P. Enter the moment to check, in seconds.
-The arrow keys switch between the original and the matching converted
-frame, and the picture fits the window for anyone looking with you,
-without ever being a Tab stop. Press Alt+Enter back in the queue to
-check which audio and subtitle tracks the chosen format can keep.</p>
-<p>Choose Save safe copy of selected frame to cover a private detail
-with a solid rectangle. Say what the picture is for first – Informative,
-Decorative, Functional, Image of text or Complex – then give it a
-description in your own words, or save the words separately. A
-decorative picture gets empty alternative text on purpose, so screen
-readers skip it. The copy starts with fresh pixels and no inherited
-metadata. If you choose to embed reviewed words, they travel with the
-PNG. The original recording stays where it was.</p>
-<p>The keyboard walkthrough, manual writing and saving all work offline.
-If you choose suggestions, you review the exact picture, named service
-and model before approving a single request on your signed-in ChatGPT
-plan or your billing-enabled API key, and the purpose you chose steers
-what it writes. You can decline and keep writing.</p>
-<h5 id="what-it-does">What it does</h5>
-<ul>
-<li>34 formats out, 82 in. 25 sound formats and 9 video formats, from
-MP3, M4A and M4B audiobooks to FLAC, Opus, WAV, MP4, MKV and WebM. Every
-format is spoken with what it is for – “M4B audiobook – remembers your
-place in book players” – so you choose by purpose, not by acronym.</li>
-<li>Fast video. H.264 and H.265 are encoded on your graphics chip when
-it can, several times faster than the processor alone.</li>
-<li>Video with multiple audio tracks. MP4, MKV, MOV and WebM keep
-multiple audio tracks. Other video formats keep the first audio track.
-MKV can also keep compatible subtitle tracks. Video presets are named
+the very first line. The converting happens on your own computer.</p>
+<h5 id="choose-by-purpose-not-by-acronym">Choose by purpose, not by
+acronym</h5>
+<p>Quill Converter writes 34 formats and reads 82, from MP3, M4A and M4B
+audiobooks to FLAC, Opus, WAV, MP4, MKV and WebM. You do not need to
+know which is which, because every format tells you what it is for. M4B,
+for example, is the audiobook format that remembers your place in book
+players.</p>
+<p>Video stays video when you want it to. The video presets are named
 for the result: Same quality, Phones and the web, Smaller file, Smallest
-file, and Change the container only.</li>
-<li>Effects named for the problem. Clean up speech, Podcast ready,
-Audiobook ACX ready, Louder dialogue for films and TV, Night listening
-and more. You should not need to know what a de-esser is to fix
-sibilance.</li>
-<li>Hear it first. Preview (Ctrl+P) plays fifteen seconds exactly as the
-result will sound; Hear Original (Ctrl+Alt+O) plays the same fifteen
-seconds untouched.</li>
-<li>Chapters, kept. A file’s own chapter marks survive every conversion,
-and Quill Converter can make them for you – at the pauses, every few
-minutes, or from a list you wrote. The Chapter Workbench (Ctrl+H) edits
-them by ear.</li>
-<li>Join and split. Join into One File (Ctrl+J) makes one audiobook from
-a folder of tracks, each track a chapter. Split by Chapters
-(Ctrl+Shift+S) goes the other way.</li>
-<li>A video, a whole playlist, or a channel. Paste a YouTube link and
-choose how much to take; every video’s audio arrives in order, tagged as
-one album, and next time only the new ones download.</li>
-<li>Edit Tags (Ctrl+T): title, artist, album and cover art, without
-leaving the queue.</li>
-<li>Right-click in File Explorer. Select fifty files, choose Convert
-with Quill Converter once, and all fifty arrive in one window, in one
-queue.</li>
-</ul>
+file, and Change the container only. MP4, MKV, MOV and WebM keep every
+audio track, so a film’s described-audio track and its second language
+come through, and MKV keeps compatible subtitles too. When your
+computer’s graphics chip can encode H.264 or H.265 video, Quill
+Converter uses it, which is usually much faster than the processor
+alone.</p>
+<h5 id="fix-the-sound-and-hear-it-first">Fix the sound, and hear it
+first</h5>
+<p>Effects are named for the problem they solve: Clean up speech,
+Podcast ready, Audiobook ACX ready, Louder dialogue for films and TV,
+Night listening and more. You should not need to know what a de-esser is
+to fix sibilance.</p>
+<p>Before you spend an hour on a whole book, press Ctrl+P to hear
+fifteen seconds exactly as the result will sound, effects and all.
+Ctrl+Alt+O plays the same fifteen seconds untouched, so you can compare
+the two and change something before you commit.</p>
+<h5 id="chapters-that-survive-the-trip">Chapters that survive the
+trip</h5>
+<p>Chapter marks are how you find your way around a long recording
+without a waveform to glance at, so Quill Converter treats them as part
+of the content. A file’s own chapters come through every conversion.
+Quill Converter can also make chapters for you, at the pauses, every few
+minutes, or from a list you wrote, and the Chapter Workbench (Ctrl+H)
+lets you hear, name and move them.</p>
+<p>The audiobook from the opening story works in reverse, too. Join into
+One File (Ctrl+J) turns a folder of tracks into one book, and Split by
+Chapters (Ctrl+Shift+S) turns one long recording back into a file per
+chapter.</p>
+<h5 id="from-a-link-from-file-explorer-from-wherever-you-are">From a
+link, from File Explorer, from wherever you are</h5>
+<p>Paste a YouTube link into Convert from URL (Ctrl+U) and choose how
+much to take: one video, a whole playlist or a channel. Every video’s
+sound arrives in order, tagged as one album, and next time only the new
+videos download.</p>
+<p>The installer also adds Convert with Quill Converter to the File
+Explorer right-click menu. Select fifty files, choose it once, and all
+fifty arrive in one window, in one queue. When you want to tidy the
+titles, artist, album or cover art, Edit Tags (Ctrl+T) does it without
+leaving the queue.</p>
+<h5 id="check-one-frame-of-a-video">Check one frame of a video</h5>
+<p>Sometimes you want a single still from a video, say the moment
+someone turns over a gift tag. Select the video and press Ctrl+Alt+P,
+then type the moment to check, in seconds. The arrow keys switch between
+the original frame and the converted one. The picture fits the window
+for anyone looking with you, and it is never a Tab stop, because the
+words beside it already say what it shows. Back in the queue, Alt+Enter
+tells you which sound and subtitle tracks the chosen format can
+keep.</p>
+<p>Choose Save safe copy of selected frame to cover a private detail
+with a solid black rectangle. The copy is made from fresh pixels and
+carries none of the original’s hidden details, and the original
+recording stays exactly where it was. You then say what the picture is
+for, Informative, Decorative, Functional, Image of text or Complex, and
+describe it in your own words. A decorative picture gets empty
+alternative text on purpose, so screen readers skip it.</p>
+<p>All of that works offline. If you would like a suggested description,
+you see the exact picture, the named service and the model first, and
+you approve one request on the ChatGPT plan you are signed in with or on
+your own API key. The purpose you chose steers what it writes, and you
+can always say no and keep writing yourself.</p>
 <h5 id="it-tells-you-what-is-happening">It tells you what is
 happening</h5>
-<p>A conversion is not silence until it ends. Progress is counted inside
-each file, so a two-hour audiobook moves from 0 to 100 percent just as a
-queue of fifty songs does. It is spoken at 25, 50 and 75 percent, and
-the status bar, the progress bar and the tray icon’s tooltip say how far
-it has got and about how long is left: “Converting Book.m4b: 42 percent,
-about 3 minutes left”.</p>
+<p>A conversion is never silence until it ends. Progress is counted
+inside each file, so one two-hour audiobook moves from 0 to 100 percent
+just as a queue of fifty songs does. You hear it at 25, 50 and 75
+percent, and the status bar, the progress bar and the tray icon all say
+how far it has got and roughly how long is left: “Converting Book.m4b:
+42 percent, about 3 minutes left”.</p>
 <p>Stop means stop. Ctrl+Enter or the Stop button ends the conversion at
-once – the file in progress too – and removes its unfinished output, so
-nothing half-written is left behind.</p>
-<p>When something fails, the reason is in words – “This file is
-copy-protected and cannot be converted”, “The output drive is full” –
-and Conversion Report (Ctrl+R) lists every file with what happened to
-it, ready to paste into an email.</p>
+once, the file in progress included, and removes its unfinished output,
+so nothing half-written is left behind.</p>
+<p>When something fails, the reason comes in words, such as “The output
+drive is full”, and the Conversion Report (Ctrl+R) lists every file with
+what happened to it, ready to paste into an email.</p>
 <h5 id="everything-is-included">Everything is included</h5>
-<p>Nothing downloads the first time you use a feature. FFmpeg, the mpv
-playback engine, the URL downloader and the tagging library are all
-inside both downloads. Conversion never touches the network; network
-features such as updates, URL downloads and optional picture suggestions
-run when you ask.</p>
-<p>Two downloads, choose one:</p>
+<p>Nothing downloads the first time you use a feature. The conversion
+engine, the player, the link downloader and the tagging tools are all
+inside the download. A conversion runs on your computer. The things that
+go online, such as checking for updates, downloading from a link,
+sending a recording to Auphonic and asking for a picture description,
+happen only when you ask for them.</p>
+<p>There are two downloads, so choose the one that suits you:</p>
 <ul>
-<li>The installer – adds a Start Menu entry, the File Explorer
-right-click, and an uninstaller. It installs the shared QuillVille
-runtime if the computer does not already have it.</li>
-<li>The portable ZIP – unpack anywhere, a USB stick included. It keeps
+<li>The installer adds a Start Menu entry, the File Explorer right-click
+and an uninstaller. It also installs the shared QuillVille runtime if
+the computer does not already have it.</li>
+<li>The portable ZIP unpacks anywhere, a USB stick included. It keeps
 its settings in its own folder and writes nothing to the computer it
 runs on.</li>
 </ul>
@@ -433,28 +481,92 @@ runs on.</li>
 and what the focused control does. Ctrl+F1 opens the full user
 guide.</p>
 <h5 id="it-is-free-and-it-is-yours">It is free, and it is yours</h5>
-<p>Quill Converter is free and open source. No account, no subscription,
-no advertising, nothing phoning home.</p>
+<p>Quill Converter is free and open source. There is no account, no
+subscription and no advertising.</p>
 <p>If it does something wrong, or does not do something you need, write
 to <a
 href="mailto:support@community-access.org">support@community-access.org</a>.
 A person reads every message.</p>
 <ul>
-<li>Download, guides and news: <a
-href="https://www.quillforall.org/converter.html">quillforall.org</a></li>
-<li>Source code: <a
-href="https://github.com/Community-Access/quill">github.com</a></li>
+<li><a href="https://www.quillforall.org/converter.html">Quill Converter
+downloads, guides and news</a></li>
+<li><a href="https://github.com/Community-Access/quill">Quill Converter
+source code on GitHub</a></li>
 </ul>
 <h5 id="please-pass-it-on">Please pass it on</h5>
 <p>If you know somebody who has been uploading their recordings to a
-website just to change the format – or who gave up on a converter whose
-buttons had no names – send them this. That is the entire point.</p>
+website just to change the format, or who gave up on a converter whose
+buttons had no names, send them this. That is the whole point.</p>
+<h3 id="quill-converter-key-card">Quill Converter Key Card</h3>
+<h4 id="quill-converter-key-card-quill-converter-key-card">Quill
+Converter Key Card</h4>
+<p>Quill Converter converts audio and video files, one or a whole folder
+at a time.</p>
+<p>These are the 20 keys you will use most, grouped by task. Every key
+here is a default: if you change a key in the app, the app’s menus show
+your own. Press F1 on any control to hear what it does, and Alt to reach
+the menus.</p>
+<h5 id="add-files">Add files</h5>
+<p>Key</p>
+<p>Action</p>
+<p>Ctrl+O</p>
+<p>Add Files</p>
+<p>Ctrl+Shift+O</p>
+<p>Add Folder</p>
+<p>Ctrl+V</p>
+<p>Paste Files</p>
+<p>Ctrl+U</p>
+<p>Convert from URL</p>
+<h5 id="the-queue">The queue</h5>
+<p>Key</p>
+<p>Action</p>
+<p>Alt+Enter</p>
+<p>File Properties</p>
+<p>Ctrl+T</p>
+<p>Edit Tags</p>
+<p>Ctrl+Delete</p>
+<p>Remove from Queue</p>
+<p>Alt+Up</p>
+<p>Move Up</p>
+<p>Alt+Down</p>
+<p>Move Down</p>
+<h5 id="convert">Convert</h5>
+<p>Key</p>
+<p>Action</p>
+<p>Ctrl+Enter</p>
+<p>Convert Now</p>
+<p>Ctrl+P</p>
+<p>Preview with Your Settings</p>
+<p>Ctrl+J</p>
+<p>Join into One File</p>
+<p>Ctrl+Shift+S</p>
+<p>Split by Chapters</p>
+<p>Ctrl+R</p>
+<p>Conversion Report</p>
+<p>Ctrl+Shift+F</p>
+<p>Open Output Folder</p>
+<h5 id="help-and-settings">Help and settings</h5>
+<p>Key</p>
+<p>Action</p>
+<p>Ctrl+,</p>
+<p>Preferences</p>
+<p>F1</p>
+<p>Help for This Window</p>
+<p>Ctrl+F1</p>
+<p>User Guide</p>
+<p>Ctrl+Alt+K</p>
+<p>Keyboard Shortcuts</p>
+<p>Alt+Shift+/</p>
+<p>Key Card</p>
+<h5 id="more-keys">More keys</h5>
+<p>Every other key is in the Quill Converter user guide and in the Quill
+Converter keyboard reference.</p>
 <h3 id="quill-converter-keyboard-reference">Quill Converter keyboard
 reference</h3>
 <h4
 id="quill-converter-keyboard-reference-quill-converter-keyboard-reference">Quill
 Converter keyboard reference</h4>
-<p>Every key in Quill Converter 1.0.0, in one place, grouped by where
+<p>Every key in Quill Converter 2.0.0, in one place, grouped by where
 you use it. The menus come first, then the main window, then each window
 Quill Converter opens. In the app, Help &gt; Keyboard Shortcuts…
 (Ctrl+Alt+K) lists the menu keys in a read-only window you can arrow
@@ -470,8 +582,8 @@ order this reference lists them.</li>
 <li>Alt on its own, or F10, opens the menu bar. No control on the main
 window uses a menu’s letter, so Alt+F always opens the File menu and
 Alt+I the AI menu.</li>
-<li>F1 says what the window is for, then what the focused control
-does.</li>
+<li>F1 says what the focused control does, then what the window is
+for.</li>
 <li>Shift+F10 or the Applications key opens a list’s context menu, where
 it has one.</li>
 <li>Escape closes a dialog without doing anything more.</li>
@@ -616,8 +728,10 @@ of sending the sample.</p>
 <p>Ctrl+F1</p>
 <p>Release Notes</p>
 <p>Shift+F1</p>
-<p>What’s New (the changelog)</p>
+<p>What’s New (this version)</p>
 <p>Ctrl+Shift+F1</p>
+<p>Changelog (every version)</p>
+<p>Alt+Shift+F12</p>
 <p>Product Requirements</p>
 <p>Alt+Shift+F1</p>
 <p>Keyboard Shortcuts…</p>
@@ -921,6 +1035,8 @@ in Preferences (Ctrl+,).</p>
 <p>Alt+N</p>
 <p>Output format</p>
 <p>Alt+F</p>
+<p>Output bitrate</p>
+<p>Alt+B</p>
 <p>Tags, Cover and Chapter Marks…</p>
 <p>Alt+M</p>
 <p>More Options…</p>
@@ -1057,7 +1173,7 @@ lists</p>
 <p>Stops the sample</p>
 <p>Any Scribe window</p>
 <p>F1</p>
-<p>What the window is for, then the control you are on</p>
+<p>The control you are on, then what the window is for</p>
 <h5 id="help-windows">Help windows</h5>
 <h6 id="activity-shiftf9">Activity (Shift+F9)</h6>
 <p>Control</p>
@@ -1102,492 +1218,483 @@ fields. F1 in either window says what each control does. The Ask window
 and the task window that Make This Right for My Player opens are the
 QUILL family’s own AI windows; F1 there says how they work.</p>
 <h2 id="release-notes-and-changes">Release notes and changes</h2>
-<h3 id="quill-converter-1.0.0-release-notes">Quill Converter 1.0.0
+<h3 id="quill-converter-2.0.0-release-notes">Quill Converter 2.0.0
 Release Notes</h3>
 <h4
-id="quill-converter-1.0.0-release-notes-quill-converter-1.0.0-release-notes">Quill
-Converter 1.0.0 Release Notes</h4>
-<p>Version 1.0.0. Help &gt; About shows the exact build you have.</p>
-<p>Somewhere between “I recorded this in the wrong format” and “my
-player will not open this,” almost everybody hits the wall of media
-conversion. The usual answer is a website that wants you to upload your
-file, sit through an advertisement, and trust a stranger with your
-recording – or a program whose every button is unlabeled to a screen
-reader.</p>
-<p>Quill Converter is the other answer. It runs entirely on your own
-computer, it was built for screen readers from the first line, and with
-1.0.0 it converts video as well as sound.</p>
-<p>This is Quill Converter’s first public release. The app was first
-built in July 2026 as an audio converter; it did not ship then, and the
-months since went into making it the converter we wanted to hand people:
-video, effects you can hear before you commit, chapters that survive
-every conversion, joining and splitting, an Explorer right-click, and
-reasons instead of error codes when something fails. Everything that was
-built along the way is in this one version.</p>
-<p>Here are the moments we think you’ll love. Each one has its own part
-under “What is new, and why”.</p>
+id="quill-converter-2.0.0-release-notes-quill-converter-2.0.0-release-notes">Quill
+Converter 2.0.0 Release Notes</h4>
+<p>Version 2.0.0, the first public release, which is being prepared now.
+Help &gt; About shows the exact build you have.</p>
+<p>A podcaster finishes an interview at midnight. The recording is a
+two-hour WAV file, far too big to send, and the guest’s voice has a low
+hum running under every word. She knows what she wants: a small MP3, the
+hum gone, chapters at each new question. What she does not want is to
+upload the file to a website, sit through an advertisement and trust a
+stranger with her recording, or fight a program whose every button is
+unlabeled to her screen reader.</p>
+<p>Quill Converter is built for that midnight. It runs entirely on your
+own computer, it was made for screen readers from the first line, and it
+converts video as well as sound. She chooses MP3, picks Remove
+electrical hum, listens to fifteen seconds to be sure, asks for chapters
+at the pauses, and presses Ctrl+Enter. Progress is spoken as it goes,
+and when it finishes she hears where the new file went.</p>
+<h3 id="quill-converter-2.0.0-release-notes-ai-if-you-want-it">Quill
+Converter 2.0.0 Release Notes: AI, if you want it</h3>
+<p>The AI menu (Alt+I) does nothing until you use it. Choose Your AI
+(Ctrl+Shift+F8) picks which AI answers you. One choice is the free AI
+the QUILL project hosts; others include your own ChatGPT subscription
+and your own API key. Whatever you choose there is what answers
+everything below.</p>
 <ul>
-<li>Hear it before you commit. Pick an effect named for the problem it
-solves, such as Clean up speech, press Ctrl+P, and hear fifteen seconds
-exactly as the result will sound. Ctrl+Alt+O plays the same stretch as
-it is now, so you can compare.</li>
-<li>Right-click to convert. Select files in File Explorer, press
-Shift+F10, and convert them without opening anything else.</li>
-<li>A link becomes a file. Paste a video, a whole playlist or a channel,
-choose what you want, and Converter downloads and converts it in one
-go.</li>
-<li>Video as well as sound, from 82 formats in to 34 out, each telling
-you what it is for.</li>
-<li>Chapters that survive. Chapters and cover art come through every
-conversion, and the Chapter Workbench lets you hear, name and move
-them.</li>
-<li>See one moment first. Ctrl+Alt+P shows a converted video frame
-beside its source, and saves a safe, described copy of it.</li>
-<li>Join and split recordings without counting seconds by hand.</li>
-<li>Reasons, not error codes. When something fails, you hear why, in a
-sentence, and what to try next.</li>
+<li>Ask (Ctrl+Shift+8) knows the queue’s file details and the last
+report.</li>
+<li>Will This Play on My Device? (Ctrl+Shift+D) says whether the queued
+files will play on the device you name, and what to convert them to if
+not.</li>
+<li>Make This Right for My Player… (Ctrl+F3) starts one conversion from
+a sentence, after telling you what it will do. It needs an AI that can
+carry out tasks.</li>
+<li>Check AI Description… (Alt+Shift+F3) sends one small sample picture
+that comes with Quill Converter, nothing of yours, after asking, and
+tells you whether the AI you are using can describe pictures.</li>
 </ul>
-<h3 id="quill-converter-1.0.0-release-notes-downloads">Quill Converter
-1.0.0 Release Notes: Downloads</h3>
-<p>Two downloads. Choose one.</p>
-<ul>
-<li>Quill-Converter-Setup-Shared-1.0.0.exe – the installer, recommended.
-It installs the shared QuillVille runtime if the computer does not
-already have it, then the app, with a Start Menu entry and an
-uninstaller.</li>
-<li>Quill-Converter-Portable-1.0.0.zip – unpack anywhere, a USB stick or
-a folder with spaces in its name included. It unpacks into one
-<code>QuillConverter</code> folder, whichever unzipping program you use.
-It keeps its settings in its own <code>data</code> folder next to the
-app and writes nothing to the computer it runs on.</li>
-</ul>
+<p>About your files, the AI is told their details, never your folders
+and never the sound itself. Safe Mode turns the AI menu off.</p>
+<p>If a key you save cannot be kept, because the file that holds your
+keys is locked or damaged, Use My Own AI Key says “Your key was not
+saved” and why, and the keys you saved before are never lost.</p>
 <h3
-id="quill-converter-1.0.0-release-notes-everything-is-included">Quill
-Converter 1.0.0 Release Notes: Everything is included</h3>
-<p>Nothing downloads the first time you use a feature. Both downloads
-carry:</p>
+id="quill-converter-2.0.0-release-notes-auphonic-a-beta-you-switch-on">Quill
+Converter 2.0.0 Release Notes: Auphonic, a beta you switch on</h3>
+<p>Auphonic is an online post-production service, and in this first
+release its support is a beta you turn on yourself. Check Auphonic
+(beta) in File &gt; Preferences (Ctrl+,) and its commands appear in the
+Convert menu. Uncheck it and they are hidden again, with your sign-in,
+history and waiting work kept.</p>
+<p>It is still a work in progress: it has not yet had its full trial
+with a real Auphonic account, and the menu and the confirmation both say
+so. Please check the results before you rely on them.</p>
+<p>If you have an Auphonic account, Convert &gt; Process with Auphonic
+(Work in Progress)… (Ctrl+Shift+A) sends the queue’s sound files to it,
+as separate productions or as one multitrack production, and saves the
+results under your output folder. One confirmation lists every file that
+will and will not be sent, and every choice, before anything is
+uploaded. From there:</p>
 <ul>
-<li>FFmpeg and ffprobe, which do the converting and read what is inside
-a file.</li>
-<li>libmpv, the mpv playback engine, as the Chapter Workbench’s
-player.</li>
-<li>yt-dlp, for Convert from URL (a web address), and deno, the
-JavaScript runtime it needs for YouTube.</li>
-<li>mutagen, for carrying cover art and chapters into the converted
-copy.</li>
-<li>The OptiLab Core adapter, for broadcast polish in Advanced Options,
-in builds that include it.</li>
+<li>Tags, Cover and Chapter Marks sets an artist, album, cover picture
+and chapter marks, and More Options sets your own loudness, noise
+reduction, reverb and breath reduction, a second format, captions with a
+transcript, and chapters and show notes written by Auphonic.</li>
+<li>Auphonic Work Waiting (Ctrl+Alt+A) fetches a production Auphonic
+already started, even after Stop, a lost connection or closing the
+app.</li>
+<li>Auphonic Production History (Ctrl+Alt+H) lists every production you
+have sent. Press Enter on one to download its results again, never over
+a file you already have.</li>
+<li>Auphonic Account (Ctrl+Alt+Shift+A) shows your credits and plan, and
+signs you in or out. If Windows will not store or remove your sign-in,
+it says so instead of claiming it worked.</li>
 </ul>
-<p>Conversion never touches the network, and neither does the picture
-comparison. The things that do – Check for Updates, Convert from URL,
-Auphonic, Scribe for Documents, the AI menu, picture suggestions and
-WordPress – each run only when you ask.</p>
+<p>Nothing contacts Auphonic until you ask, Safe Mode turns it off, and
+converting itself stays on your computer.</p>
 <h3
-id="quill-converter-1.0.0-release-notes-fixes-found-before-release">Quill
-Converter 1.0.0 Release Notes: Fixes found before release</h3>
-<ul>
-<li>Mono stays audible at its expected level. Converting mono audio with
-Channels set to Mono no longer loses 6 dB.</li>
-<li>Long fade-outs use far less memory. When the output length is known,
-the converter applies a direct fade instead of holding the decoded
-recording in memory.</li>
-<li>Damaged remembered settings no longer stop startup. Infinite or
-overflowing values are replaced with safe defaults, field by field.</li>
-<li>DAISY tracks and Auphonic presets keep their meaning. Numbered DAISY
-audio uses natural order, and a remembered preset that is no longer in
-the account is named before Quill Converter selects the account
-default.</li>
-<li>AIFF output works. AIFF and AU are written in the byte order those
-formats require; AIFF files from the July build failed.</li>
-<li>32-bit WAV is real 32-bit float, as the Bit depth setting says.</li>
-<li>Several Explorer selections make one queue, not a string of lost
-launches.</li>
-<li>A format’s constraints no longer fail a file half way through a
-batch.</li>
-<li>More secure sites connect. A site whose name has capital letters
-connects, and one whose first address drops the connection is tried at
-its next address, as a web browser does.</li>
-</ul>
-<h3 id="quill-converter-1.0.0-release-notes-getting-help">Quill
-Converter 1.0.0 Release Notes: Getting help</h3>
-<p>Press F1 anywhere to hear what the window is for and what the control
-you are on does. The user guide (Help &gt; User Guide, Ctrl+F1) walks
-through everything in eleven chapters, starting with your first
-conversion, and the Quill Converter Keyboard Reference, beside it, lists
-every key.</p>
-<p>Write to <a
-href="mailto:support@community-access.org">support@community-access.org</a>,
-or use Help &gt; Get Help from Support… (Ctrl+Alt+F2). Community Access
-reads every message.</p>
-<h3 id="quill-converter-1.0.0-release-notes-known-limits">Quill
-Converter 1.0.0 Release Notes: Known limits</h3>
-<ul>
-<li>WebM (VP9) video is slow, and so is H.265 on a computer whose
-graphics chip has no video encoder. MP4 H.264 is the fastest choice.
-Video files are converted one at a time.</li>
-<li>Change the container only can fail when a file’s picture or sound
-does not fit the new container. The report says so in those words;
-choose Same quality instead.</li>
-<li>Copy-protected (DRM) files cannot be converted, such as protected
-Audible books or iTunes purchases. The report says so.</li>
-<li>The Chapter Workbench saves MP3, M4B and M4A. For other formats,
-write a chapter list beside the file and choose it in Chapter marks, or
-convert to M4B or MP3 first.</li>
-<li>Preview ignores chapters; it plays fifteen seconds of sound.</li>
-</ul>
-<h3 id="quill-converter-1.0.0-release-notes-try-this-first">Quill
-Converter 1.0.0 Release Notes: Try this first</h3>
-<ul>
-<li>Open Quill Converter. With nothing queued, focus is on a Getting
-started line that says how to add files; once files are queued, it opens
-on the list of files to convert.</li>
-<li>Press Alt+A and choose a recording, or copy one in File Explorer and
-press Ctrl+V here.</li>
-<li>Press Alt+T and arrow through Convert to. Each format tells you what
-it is for. MP3 plays everywhere, so it is a good first choice.</li>
-<li>Press Alt+E and try Clean up speech, then Ctrl+P to hear fifteen
-seconds exactly as the result will sound. Ctrl+Alt+O plays the same
-fifteen seconds as they are now, so you can compare.</li>
-<li>Press Ctrl+Enter. Progress is spoken as it goes, and the new file
-lands in a folder called Converted beside the original. Your original is
-never changed.</li>
-<li>Press F1 on anything you are unsure of. It tells you what the window
-is for and what that control does.</li>
-</ul>
-<h3 id="quill-converter-1.0.0-release-notes-what-is-new-and-why">Quill
-Converter 1.0.0 Release Notes: What is new, and why</h3>
-<h4 id="a-video-a-whole-playlist-or-a-channel">A video, a whole
-playlist, or a channel</h4>
-<p>Paste a link into Convert from URL (Ctrl+U). One video downloads its
-audio. A playlist asks whether you want all of it or the first few; a
-YouTube channel asks which section (videos, Shorts, live streams), how
-many of the newest, and from how recently. Every video’s audio joins the
-queue in order, numbered and tagged as one album with track numbers,
-ready for Ctrl+Enter – or for Join into One File, which makes a lecture
-series one audiobook with a chapter per video. Paste the same link next
-week and only the new videos download. A private or removed video is
-listed in the report rather than stopping the rest, and Stop works
-mid-download like everywhere else.</p>
-<h4 id="right-click-to-convert">Right-click to convert</h4>
-<p>The installer adds Convert with Quill Converter to the File Explorer
-right-click menu for every audio and video type the app reads. It is
-checked by default, applies to your Windows account only, and the
-uninstaller removes it. Select fifty files, choose it once, and all
-fifty arrive in one window, in one queue – not fifty windows, and not
-one file and forty-nine lost. The fastest way to convert a file is from
-where you already are.</p>
-<h4 id="formats-out-82-in">34 formats out, 82 in</h4>
-<p>Quill Converter writes 25 sound formats and 9 video formats, and
-reads 82 file types: everyday audio, lossless and archival formats such
-as WavPack, APE and DSD, film sound such as AC-3 and DTS, phone formats
-such as AMR, older formats such as RealAudio and Musepack, tracker
-music, and 30 kinds of video file.</p>
-<p>Each format is spoken with what it is for – “M4B audiobook –
-remembers your place in book players” – so you choose by purpose, not by
-acronym. And the list only offers what the bundled FFmpeg can really
-write, so a hundred-file batch never dies half way because an encoder
-was missing.</p>
-<p>Some formats are fussy, and that is now the converter’s problem
-instead of yours. A format that only accepts certain sample rates (AC-3,
-E-AC-3, MP2, Opus, WebM audio, Speex, AMR) gets the nearest rate it
-accepts; AMR is made mono; lossless formats ignore a bit rate that means
-nothing to them.</p>
-<p>Speech does not need a big file. Bit rate in the Advanced section
-goes down to 32 kbps, so a talk or a podcast can be a small MP3, AAC or
-Opus file at 64 kbps or less. Ogg Vorbis cannot go that low, so it is
-given 48 kbps instead of failing.</p>
-<h4 id="video">Video</h4>
-<p>Converting a video to a sound format keeps its sound. Converting it
-to a video format keeps it a video: MP4 (H.264 or H.265), MKV, WebM,
-MOV, AVI, WMV, MPEG-2 or Ogg Theora. The video presets are named for the
-result, not the codec setting: Same quality, Phones and the web, up to
-1080p, Smaller file, up to 720p, Smallest file, up to 480p, and Change
-the container only, which copies the picture and sound untouched in
-seconds.</p>
-<p>H.264 and H.265 run on the computer’s graphics chip when it has a
-video encoder – NVIDIA, Intel or AMD, which most Windows computers have
-– usually faster than the processor alone. It is tried once with a
-moment of test picture and used only if it works, and any file it fails
-on is converted again on the processor. Nothing to set.</p>
-<p>A film’s described-audio track and its second language come through
-in MP4, MKV, MOV and WebM, and MKV keeps the subtitles. We would rather
-a converter never quietly drop the one track a blind viewer needed.</p>
-<h4 id="check-the-picture-before-you-convert">Check the picture before
-you convert</h4>
-<p>Before you spend an hour on a film, see one moment of it. Select a
-queued video, choose its output settings and press Ctrl+Alt+P (Convert
-&gt; Compare Converted Picture…). Type the time to check, in seconds; a
-time that is not a number of seconds, 0 or more, is refused with a
-sentence that says so. Quill Converter encodes up to two seconds from
-there, on your own computer, and opens the comparison on the converted
-frame. The arrow keys switch to the source frame and back, and Tab reads
-each one’s measured dimensions, frame rate, duration and tracks.
-Alt+Enter in the queue reports which tracks the chosen format will lose
-before you convert, and the measured output after.</p>
-<p>The frames are shown in the family’s picture panel, the same one
-QUILL Scan and its Picture Maker use. It fits the window as you resize
-it and is never a Tab stop: it is for anyone looking with you, and the
-words beside it already say what it shows.</p>
-<p>Save safe copy of selected frame covers anything private with solid
-black rectangles and makes a new PNG from fresh pixels, with none of the
-original’s metadata. Review or suggest alt text starts with Purpose of
-the picture (Alt+P): Informative, Decorative, Functional, Image of text
-or Complex, in the W3C images tutorial’s order. A decorative picture’s
-alternative text is empty on purpose, so screen readers skip it; nothing
-is sent to AI, and the words you had written are kept, read only, until
-you choose another purpose. The purpose steers any suggestion: a
-functional picture is described by what it does, an image of text by its
-exact words (only the ones that can be read), and a complex one by its
-point, with the detail in the long description. Four lengths, Concise to
-Long, are yours to edit, copy or save as text, and embedding them in the
-PNG is off until you check it. A suggestion is one request you approve,
-after seeing the exact picture, the named service and model, and which
-account pays: your own API key, or the ChatGPT plan you are signed in
-with. Revise this copy with AI asks for a change to a non-sensitive
-still and shows the result as a separate candidate to compare, keep or
-discard.</p>
-<p>Copy picture with description (Alt+C in the safe copy review) copies
-the safe copy so its short alternative text arrives as alt text when you
-paste it into Word, an Outlook email or a web editor. A list chooses the
-format: the picture with its description, the picture or the description
-alone, the picture as a file, or all of them at once. Nothing is sent or
-saved. An AI suggestion arrives as plain words: any Markdown and
-invisible characters are removed before you see it.</p>
-<p>Have QUILL Studio too? Inspect in QUILL Studio… (Alt+I in Compare
-pictures), or Convert &gt; Inspect Compared Frames in Studio…
-(Ctrl+Alt+Shift+O), opens the two frames in Studio’s picture inspector,
-only when you ask. Without Studio, you are offered a PNG copy of the
-frame instead.</p>
-<h4 id="effects-named-for-the-problem-they-solve">Effects named for the
-problem they solve</h4>
-<p>A new Effects choice on the main window offers twelve recipes named
-for what is wrong: Clean up speech, Podcast ready, Audiobook ACX ready
-(ACX is Audible’s Audiobook Creation Exchange), Clearer voice for
-listening, Louder dialogue for films and TV, Night listening, music and
-broadcast loudness, hum, noise, long silences, and bass. You should not
-have to know what a de-esser is to fix sibilance.</p>
-<p>Custom Effects (Ctrl+E) puts every switch on one page, starting from
-the recipe you chose, so you can take “Podcast ready” and change one
-thing. It also has loudness targets, gain, speed, fades, and “keep from”
-and “keep until” for trimming an intro or making a ringtone. Effects
-apply to the sound of video conversions too.</p>
-<h4 id="hear-it-before-you-convert">Hear it before you convert</h4>
-<p>Preview (Ctrl+P) plays fifteen seconds exactly as the result will
-sound: the clip is really encoded in the chosen format with the chosen
-effects, then played back. Hear Original (Ctrl+Alt+O) plays the same
-fifteen seconds untouched. Compare them, change something, compare again
-– before you spend an hour converting a whole audiobook.</p>
-<h4 id="chapters-through-every-conversion">Chapters, through every
-conversion</h4>
+id="quill-converter-2.0.0-release-notes-chapters-joining-and-splitting">Quill
+Converter 2.0.0 Release Notes: Chapters, joining and splitting</h3>
 <p>Chapter marks are how somebody who cannot glance at a waveform finds
 their way around a long recording, so Quill Converter treats them as
-content, not as metadata that may or may not survive. A new Chapter
-marks choice on the main window (Alt+K) says where they come from:</p>
+part of the content rather than as extras that may or may not survive.
+The Chapter marks choice on the main window (Alt+K) says where they come
+from:</p>
 <ul>
-<li>Keep each file’s own chapters – the default.</li>
-<li>Use the chapter list beside each file – chapters you wrote
+<li>Keep each file’s own chapters, the default.</li>
+<li>Use the chapter list beside each file, for chapters you wrote
 yourself.</li>
-<li>Find chapters at the pauses – a pause of two seconds or more, and no
-chapter shorter than 20 seconds.</li>
-<li>A chapter every 5, 10, 15, 30 or 60 minutes – Part 1, Part 2 and so
-on.</li>
+<li>Find chapters at the pauses, at a pause of two seconds or more, with
+no chapter shorter than 20 seconds.</li>
+<li>A chapter every 5, 10, 15, 30 or 60 minutes, named Part 1, Part 2
+and so on.</li>
 <li>Remove all chapters.</li>
 </ul>
-<p>You can define chapters for any format with a plain text file. Beside
-<code>Lecture 3.mp3</code>, save <code>Lecture 3.chapters.txt</code>
-with lines such as <code>0:00 Welcome</code>,
-<code>1:30 Questions</code> and <code>1:02:05 Summary</code>, and choose
-“Use the chapter list beside each file”. A <code>.cue</code> sheet,
-Podcasting 2.0 <code>.chapters.json</code>, Audacity labels
-(<code>.labels.txt</code>) or a plain <code>.txt</code> that reads as a
-chapter list work too. A file with no list keeps its own chapters.</p>
-<p>Chapters land wherever the format can hold them. FFmpeg writes them
-inside MP3 (ID3 CHAP and CTOC), M4B, M4A, Apple Lossless, M4R, MP4, MOV,
-MKV, MKA, WebM, Opus and WMA. Ogg Vorbis, FLAC, Speex and Ogg video get
-the CHAPTER001 comments their players read. Every other format – WAV,
-AIFF, WavPack, AC-3 and the rest – has no place for chapters, so a
-<code>.cue</code> sheet is written beside the converted file. Nothing is
-silently lost. Keep from and Keep until trim the chapters to the part
-you keep.</p>
+<p>Writing your own list is simple. Beside <code>Lecture 3.mp3</code>,
+save <code>Lecture 3.chapters.txt</code> with lines such as
+<code>0:00 Welcome</code>, <code>1:30 Questions</code> and
+<code>1:02:05 Summary</code>, then choose “Use the chapter list beside
+each file”. A CUE sheet, a Podcasting 2.0 chapters file, Audacity labels
+or a plain text file that reads as a chapter list all work too. A file
+with no list keeps its own chapters.</p>
+<p>Chapters land wherever the format can hold them, inside the file for
+MP3, M4B, M4A, MP4, MKV, WebM, Opus and many more. A format with no
+place for chapters, such as WAV or AIFF, gets a CUE sheet written beside
+the converted file, so nothing is silently lost. Keep from and Keep
+until trim the chapters to the part you keep.</p>
+<h4 id="the-chapter-workbench">The Chapter Workbench</h4>
 <p>The Chapter Workbench (Queue &gt; Chapter Workbench…, Ctrl+H) opens
-the highlighted MP3, M4B or M4A in the Audio Studio’s Chapter Workbench,
-with a player: rename, split at the playhead, set a start to the
-playhead, merge, find chapters at silences, import and export chapter
-lists (Audacity labels, CUE, timestamps, Podcasting 2.0 JSON, and CSV,
-which is comma-separated values, edit the book’s details or, with All
-tags…, every tag in the Tag Editor, save, and split into files. The
-player is libmpv, now bundled in both downloads, so it seeks
-exactly.</p>
+the highlighted MP3, M4B or M4A file with a player. You can rename
+chapters, split at the playhead, move a start to the playhead, merge,
+find chapters at silences, import and export chapter lists, edit the
+book’s details, save, and split into files. The player is included in
+the download, so it seeks exactly.</p>
 <h4 id="join-and-split">Join and split</h4>
 <p>Join into One File (Ctrl+J) puts the whole queue, in order, into one
 sound file with one chapter per source, named from its title or a tidied
-file name – inside the file for every format that holds chapters, MP3
-included, and as comments or a <code>.cue</code> sheet for the rest. A
-folder of MP3 chapters becomes one audiobook your book player can
-navigate.</p>
+file name. A folder of MP3 tracks becomes one audiobook your book player
+can navigate.</p>
 <p>Split by Chapters (Ctrl+Shift+S) goes the other way: one file per
 chapter, numbered, titled and tagged, in a folder named after the book.
 It follows the Chapter marks choice, so “A chapter every 30 minutes”
 cuts a ten-hour recording into 30-minute files, “Find chapters at the
 pauses” cuts at the pauses, and a chapter list beside the file cuts
 exactly where you said.</p>
-<h4 id="advanced-options-in-the-main-window">Advanced Options, in the
-main window</h4>
-<p>The exact encoder settings are on the main window, not in a second
+<h3
+id="quill-converter-2.0.0-release-notes-checking-a-video-frame-before-you-convert">Quill
+Converter 2.0.0 Release Notes: Checking a video frame before you
+convert</h3>
+<p>Before you spend an hour on a film, see one moment of it. Select a
+queued video, choose its output settings and press Ctrl+Alt+P (Convert
+&gt; Compare Converted Picture…). Type the time to check, in seconds.
+Quill Converter converts up to two seconds from there, on your own
+computer, and opens the comparison on the converted frame. The arrow
+keys switch to the source frame and back, and Tab reads each one’s
+dimensions, frame rate, duration and tracks. Back in the queue,
+Alt+Enter reports which tracks the chosen format will lose before you
+convert, and what the output really holds afterwards.</p>
+<p>The frames appear in the same picture panel QUILL Scan uses. It fits
+the window as you resize it and is never a Tab stop: it is there for
+anyone looking with you, and the words beside it already say what it
+shows.</p>
+<h4 id="a-safe-described-copy">A safe, described copy</h4>
+<p>Save safe copy of selected frame covers anything private with solid
+black rectangles and makes a new PNG from fresh pixels, with none of the
+original’s hidden details. Review or suggest alt text then starts with
+Purpose of the picture (Alt+P): Informative, Decorative, Functional,
+Image of text or Complex. A decorative picture’s alternative text is
+empty on purpose, so screen readers skip it, and nothing is sent
+anywhere.</p>
+<p>The purpose also steers any suggestion you ask for. A functional
+picture is described by what it does, an image of text by its exact
+words, and a complex one by its main point, with the detail in a longer
+description. You get four lengths, from Concise to Long, to edit, copy
+or save as text, and embedding them in the PNG stays off until you check
+it. A suggestion is one request you approve after seeing the exact
+picture, the named service and model, and which account pays: your own
+API key, or the ChatGPT plan you are signed in with. Revise this copy
+with AI asks for a change to a still that holds nothing sensitive, and
+shows the result as a separate picture to compare, keep or discard.</p>
+<p>Copy picture with description (Alt+C in the safe copy review) copies
+the safe copy so its short description arrives as alternative text when
+you paste it into Word, an Outlook email or a web editor. A list lets
+you choose what to copy: the picture with its description, the picture
+or the description alone, the picture as a file, or all of them at once.
+Nothing is sent or saved.</p>
+<p>If you have QUILL Studio too, Convert &gt; Inspect Compared Frames in
+Studio… (Ctrl+Alt+Shift+O) opens the two frames in Studio’s picture
+inspector, only when you ask. Without Studio, you are offered a PNG copy
+of the frame instead.</p>
+<h3 id="quill-converter-2.0.0-release-notes-choosing-what-to-make">Quill
+Converter 2.0.0 Release Notes: Choosing what to make</h3>
+<p>Quill Converter writes 25 sound formats and 9 video formats, and it
+reads 82 file types: everyday audio, lossless and archival formats such
+as WavPack, APE and DSD, film sound such as AC-3 and DTS, phone formats
+such as AMR, older formats such as RealAudio and Musepack, tracker
+music, and 30 kinds of video file.</p>
+<p>Each format is spoken with what it is for, so you choose by purpose
+rather than by acronym. M4B, for instance, is announced as the audiobook
+format that remembers your place in book players. The list only offers
+formats the converter can really write, so a hundred-file batch never
+stops halfway because something was missing.</p>
+<p>Some formats are fussy, and that is now the converter’s problem
+instead of yours. A format that only accepts certain sample rates, such
+as AC-3, MP2, Opus or AMR, gets the nearest rate it accepts. AMR is made
+mono. Lossless formats simply ignore a bit rate that means nothing to
+them.</p>
+<h4 id="video">Video</h4>
+<p>Converting a video to a sound format keeps its sound. Converting it
+to a video format keeps it a video: MP4 (H.264 or H.265), MKV, WebM,
+MOV, AVI, WMV, MPEG-2 or Ogg Theora. The video presets are named for the
+result rather than the settings behind it: Same quality, Phones and the
+web, up to 1080p, Smaller file, up to 720p, Smallest file, up to 480p,
+and Change the container only, which copies the picture and sound
+untouched in seconds.</p>
+<p>H.264 and H.265 run on the computer’s graphics chip when it has a
+video encoder, and most Windows computers from NVIDIA, Intel or AMD do.
+That is usually much faster than the processor alone. Quill Converter
+tries it once with a moment of test picture and uses it only if it
+works, and any file it fails on is converted again on the processor.
+There is nothing to set.</p>
+<p>A film’s described-audio track and its second language come through
+in MP4, MKV, MOV and WebM, and MKV keeps the subtitles. We would rather
+a converter never quietly drop the one track a blind viewer needed.</p>
+<h4 id="advanced-options-right-in-the-main-window">Advanced Options,
+right in the main window</h4>
+<p>The exact encoder settings live on the main window, not in a second
 window. View &gt; Advanced Options (Ctrl+Alt+V) shows or hides an
-Advanced section and moves focus into it: quality (bit rate), sample
-rate, channels, bit depth, what to do if a file already exists (number
-it, skip it or replace it), Broadcast polish where the build has the
-OptiLab Core engine, and “Look in subfolders too”. Each starts on its
-neutral choice, so showing them changes nothing until you change one,
-and they shape the same Convert as everything else on the page.</p>
-<h4 id="a-queue-you-can-work-with">A queue you can work with</h4>
-<p>Paste files you copied in File Explorer (Ctrl+V), drop them on the
-list, reorder with Alt+Up and Alt+Down, clear with Ctrl+Shift+Delete.
-File Properties (Alt+Enter) tells you what is inside a file – its
-length, tracks, languages, cover art and chapters – in plain words,
-before you convert it, and ends with the drive it is on and how much
-room is left there. Edit Tags (Ctrl+T) opens Audio Studio’s Tag Editor
-right inside Quill Converter: every tag of an MP3, M4A, M4B or MP4 over
-five pages, and its cover art. The Applications key or Shift+F10 on a
-file offers File Properties, Remove from Queue, Move Up and Move
-Down.</p>
-<h4 id="reasons-not-error-codes">Reasons, not error codes</h4>
-<p>When a file fails, the report says why in words you can act on – “The
-file is copy-protected and cannot be converted”, “The output drive is
-full” – followed by FFmpeg’s own line for support. The Conversion Report
-(Ctrl+R) lists every file and has a Copy All button for an email.</p>
-<p>Convert becomes Stop while it runs, and Stop is immediate: the file
-being converted stops as well, its unfinished output is removed, and the
-report lists what was not converted as “Not converted (stopped)”.
-Progress is counted inside each file from FFmpeg’s own progress output,
-so one long audiobook moves from 0 to 100 percent rather than sitting
-silent until it ends. It is spoken at 25, 50 and 75 percent; the status
-bar and tray tooltip update about once a second with the percentage and
-about how long is left (“Converting Book.m4b: 42 percent, about 3
-minutes left”); and a progress bar under the buttons fills as it goes.
-The bar stays out of the Tab order, since the status bar already says
-the same in words. Cover art is carried into MP3, MP2, M4A, M4B, M4R,
-FLAC, Ogg, Opus, Speex, WAV and AIFF copies where FFmpeg would have
-dropped it. And your format, presets, effects and output folder are
-remembered for next time, along with the queue itself.</p>
-<p>The end of a run says where the files went (“Converted all 12 files
-into the folder Converted in Music.”), and Stop says what is left. Help
-&gt; Activity… (Shift+F9) keeps the result, with Open Folder and a Retry
-that converts only the files that failed or were not reached.</p>
-<h4 id="help-that-matches-the-family">Help that matches the family</h4>
-<p>The Help menu now has the same doors as Quill Radio and QUILL Lite,
-on the same keys: F1 for the window you are in, the User Guide, Release
-Notes, What’s New (the changelog, Ctrl+Shift+F1) and Product
-Requirements, a Keyboard Shortcuts list (Ctrl+Alt+K), Get Help from
-Support (Ctrl+Alt+F2), Get FFmpeg for repair, and Check for Updates.</p>
-<p>Support is by email, to a person: <a
-href="mailto:support@community-access.org">support@community-access.org</a>.
-Get Help from Support writes the message in your own mail program, with
-the app’s version filled in, and nothing goes until you send it.</p>
-<h4 id="out-of-the-way-when-you-want-it">Out of the way when you want
-it</h4>
+Advanced section and moves focus into it. There you will find quality
+(bit rate), sample rate, channels, bit depth, what to do when a file
+already exists (number it, skip it or replace it), and “Look in
+subfolders too”. Every one starts on its neutral choice, so showing them
+changes nothing until you change one.</p>
+<p>Speech does not need a big file. Bit rate goes down to 32 kbps, so a
+talk or a podcast can be a small MP3, AAC or Opus file at 64 kbps or
+less. Ogg Vorbis cannot go that low, so it is given 48 kbps instead of
+failing.</p>
+<h3
+id="quill-converter-2.0.0-release-notes-documents-and-websites-too">Quill
+Converter 2.0.0 Release Notes: Documents and websites too</h3>
+<p>File &gt; Convert Documents with Scribe for Documents… (Alt+Shift+F6)
+sends PDFs, pictures of text, Office files and ebooks to Scribe for
+Documents, a service from Pneuma Solutions, and brings back Word,
+accessible HTML, tagged PDF, EPUB, DAISY, MP3 or braille into Quill
+Converter’s own output folder. Nothing is sent until you have read what
+will go and pressed Send and Convert. The jobs appear in File &gt;
+Scribe for Documents &gt; Conversions on This Computer (Alt+Shift+F7)
+rather than the sound queue, and Scribe’s MP3, or a DAISY book’s audio,
+can join the queue as a second step you choose.</p>
+<p>File &gt; Upload to WordPress… (Ctrl+Alt+W) puts what Quill Converter
+made into your site’s Media Library, with progress spoken and the web
+addresses on the clipboard when it is done. You connect the site once,
+in QUILL or QUILL Lite.</p>
+<h3 id="quill-converter-2.0.0-release-notes-downloads">Quill Converter
+2.0.0 Release Notes: Downloads</h3>
+<p>There are two downloads. Choose one.</p>
+<ul>
+<li>Quill-Converter-Setup-Shared-2.0.0.exe is the installer, and the one
+we recommend. It installs the shared QuillVille runtime if the computer
+does not already have it, then the app, with a Start Menu entry and an
+uninstaller.</li>
+<li>Quill-Converter-Portable-2.0.0.zip unpacks anywhere, a USB stick or
+a folder with spaces in its name included. It always unpacks into one
+<code>QuillConverter</code> folder, whichever unzipping program you use,
+keeps its settings in its own <code>data</code> folder next to the app,
+and writes nothing to the computer it runs on.</li>
+</ul>
+<h3
+id="quill-converter-2.0.0-release-notes-everything-is-included">Quill
+Converter 2.0.0 Release Notes: Everything is included</h3>
+<p>Nothing downloads the first time you use a feature. Both downloads
+carry:</p>
+<ul>
+<li>FFmpeg and ffprobe, which do the converting and read what is inside
+a file.</li>
+<li>The mpv playback engine, as the Chapter Workbench’s player.</li>
+<li>yt-dlp, for Convert from URL, and deno, the helper it needs for
+YouTube.</li>
+<li>mutagen, for carrying cover art and chapters into the converted
+copy.</li>
+</ul>
+<p>A conversion runs on your computer, and so does the frame comparison.
+The things that do, Check for Updates, Convert from URL, Auphonic,
+Scribe for Documents, the AI menu, picture suggestions and WordPress,
+each run only when you ask.</p>
+<h3 id="quill-converter-2.0.0-release-notes-fitting-into-your-day">Quill
+Converter 2.0.0 Release Notes: Fitting into your day</h3>
 <p>Minimize to Tray (Ctrl+W) tucks Quill Converter into the notification
 area, and a conversion carries on. If you would like one key that brings
 it back from any program, choose it in File &gt; Show and Hide Key…
 (Ctrl+Alt+Shift+H). There is none until you choose one, on purpose: a
 key like that works everywhere in Windows, so it would take the key away
 from any program that uses it. If another QuillVille app already uses
-the key you type, Quill Converter says which app and lets you pick
+the key you type, Quill Converter tells you which app and lets you pick
 another.</p>
-<p>Quill Converter’s own sounds play where you choose: the App Sounds
+<p>Quill Converter’s own sounds play where you choose. The App Sounds
 Play On… button in File &gt; Preferences… (Ctrl+,) sends them to the
-system default, any sound card or headset by name, or nowhere, and
+system default, to any sound card or headset by name, or nowhere, and
 Alt+Shift+M turns them off and on. Your screen reader is never
 moved.</p>
-<h4 id="find-any-command-by-name">Find any command by name</h4>
 <p>Can’t remember which menu something is in? Help &gt; Find a Setting
 or Command (Ctrl+Shift+P) searches every menu at once. Type part of a
-name, such as “tags”, arrow to the row you want and press Enter. An
-option also says whether it is on or off.</p>
-<h4 id="documents-with-scribe-for-documents-1">Documents, with Scribe
-for Documents</h4>
-<p>File &gt; Convert Documents with Scribe for Documents… (Alt+Shift+F6)
-sends PDFs, pictures of text, Office files and ebooks to Scribe for
-Documents, a service from Pneuma Solutions, and brings back Word,
-accessible HTML, tagged PDF, EPUB, DAISY, MP3 or braille, into
-Converter’s own output folder. Nothing is sent until you have read what
-will go and pressed Send and Convert. The jobs are in Conversions on
-This Computer (Alt+Shift+F7), not the audio queue, and Scribe’s MP3 or a
-DAISY book’s audio can join the queue as a second step you choose.</p>
-<h4 id="auphonic-only-when-you-ask-a-work-in-progress">Auphonic, only
-when you ask (a work in progress)</h4>
-<p>Since the update after 1.0.0, Auphonic is a beta you switch on. Check
-Auphonic (beta) in File &gt; Preferences (Ctrl+,) and everything below
-appears in the Convert menu at once; uncheck it and it is hidden again,
-with your token, history and waiting work kept. If you had already used
-Auphonic in Quill Converter, it starts on for you.</p>
-<p>Auphonic is a work in progress in this version: it has not yet had
-its full test with a real Auphonic account, so the menu and the
-confirmation both say so. Check the results before you rely on them.</p>
-<p>If you have an Auphonic account, Convert &gt; Process with Auphonic
-(Work in Progress)… (Ctrl+Shift+A) sends the queue’s sound files to it
-for post-production, as separate productions or as one multitrack
-production, and saves the results under your output folder. One
-confirmation lists every file that will and will not be sent, and every
-choice, before anything is uploaded.</p>
-<ul>
-<li>Tags, Cover and Chapter Marks sets an artist, album, cover picture
-and chapter marks, and More Options sets your own loudness and noise
-reduction, reverb and breath reduction, a second format, captions with a
-transcript, and chapters and show notes written by Auphonic.</li>
-<li>A production Auphonic has started is remembered, so Auphonic Work
-Waiting (Ctrl+Alt+A) fetches it later, after Stop, a lost connection or
-closing the app.</li>
-<li>Production History (Ctrl+Alt+H) lists every production you have
-sent. Press Enter on one to download its results again, never over a
-file you already have.</li>
-<li>Auphonic Account (Ctrl+Alt+Shift+A) shows your credits and plan, and
-signs you in or out. If Windows will not store or remove the token, it
-says so instead of claiming it worked.</li>
-</ul>
-<p>Nothing contacts Auphonic until you ask, Safe Mode turns it off, and
-converting itself stays on your computer.</p>
-<h4 id="ai-if-you-want-it">AI, if you want it</h4>
-<p>A new AI menu (Alt+I) does nothing until you use it. Choose Your AI
-(Ctrl+Shift+F8) picks the free AI (artificial intelligence), your
-ChatGPT subscription, GitHub Copilot, Codex or your own key. Ask
-(Ctrl+Shift+8) knows the queue’s file details and the last report. Will
-This Play on My Device? (Ctrl+Shift+D) says whether the queued files
-will play on the device you name, and what to convert them to if not.
-Make This Right for My Player… (Ctrl+F3) starts one conversion from a
-sentence, after telling you what it will do; it needs an AI that runs
-tasks. Check AI Description… (Alt+Shift+F3) sends one small sample
-picture that comes with Quill Converter, nothing of yours, after asking,
-and tells you whether the AI in use can describe pictures. About your
-files, the AI gets their details, never folders or the sound, and Safe
-Mode turns the menu off.</p>
-<p>If a key you save cannot be kept, because the file that holds your
-keys is locked or damaged, Use My Own AI Key says “Your key was not
-saved” and why, and the keys you saved before are never lost to it.</p>
-<h4 id="your-wordpress-site">Your WordPress site</h4>
-<p>File &gt; Upload to WordPress… (Ctrl+Alt+W) puts what Quill Converter
-made into your site’s Media Library, with progress spoken and the web
-addresses on the clipboard when it is done. You connect the site once,
-in QUILL or QUILL Lite.</p>
+name, such as “tags”, arrow to the row you want and press Enter. A
+setting also says whether it is on or off.</p>
+<p>Quill Converter also handles each monitor’s display scaling itself,
+so text stays sharp at 125, 150 and 200 percent, and windows and list
+columns keep their proportions.</p>
 <h3
-id="quill-converter-1.0.0-release-notes-your-version-and-updates">Quill
-Converter 1.0.0 Release Notes: Your version, and updates</h3>
-<p>Help &gt; About says your version and build, such as 1.0.0 (build 2).
+id="quill-converter-2.0.0-release-notes-getting-files-into-the-queue">Quill
+Converter 2.0.0 Release Notes: Getting files into the queue</h3>
+<p>The fastest way to convert a file is from where you already are. The
+installer adds Convert with Quill Converter to the File Explorer
+right-click menu for every sound and video type the app reads. It is
+checked by default, applies to your Windows account only, and the
+uninstaller removes it. Select fifty files, choose it once, and all
+fifty arrive in one window, in one queue, rather than fifty windows or
+one file and forty-nine lost.</p>
+<p>Inside the app, you can paste files you copied in File Explorer with
+Ctrl+V, drop them on the list, reorder them with Alt+Up and Alt+Down,
+and clear the queue with Ctrl+Shift+Delete. The Applications key or
+Shift+F10 on a file offers File Properties, Remove from Queue, Move Up
+and Move Down.</p>
+<h4 id="from-a-link">From a link</h4>
+<p>Paste a link into Convert from URL (Ctrl+U). One video downloads its
+sound. A playlist asks whether you want all of it or just the first few.
+A YouTube channel asks which section you want (videos, Shorts or live
+streams), how many of the newest, and from how recently. Every video’s
+sound joins the queue in order, numbered and tagged as one album with
+track numbers, ready for Ctrl+Enter. Or use Join into One File, and a
+lecture series becomes one audiobook with a chapter per video.</p>
+<p>Paste the same link next week and only the new videos download. A
+private or removed video is listed in the report instead of stopping the
+rest, and Stop works in the middle of a download just as it does
+everywhere else.</p>
+<h4 id="know-what-is-inside-a-file">Know what is inside a file</h4>
+<p>File Properties (Alt+Enter) tells you what is inside a file in plain
+words before you convert it: its length, its tracks and their languages,
+its cover art and its chapters. It ends with the drive the file is on
+and how much room is left there. Edit Tags (Ctrl+T) opens a full tag
+editor right inside Quill Converter: every tag of an MP3, M4A, M4B or
+MP4 file over five pages, cover art included.</p>
+<h3 id="quill-converter-2.0.0-release-notes-getting-help">Quill
+Converter 2.0.0 Release Notes: Getting help</h3>
+<p>Press F1 anywhere to hear what the window is for and what the control
+you are on does. The user guide (Help &gt; User Guide, Ctrl+F1) walks
+through everything, starting with your first conversion, and the Quill
+Converter Keyboard Reference beside it lists every key. Help &gt;
+Release Notes (Shift+F1) brings you back to this page.</p>
+<p>Write to <a
+href="mailto:support@community-access.org">support@community-access.org</a>,
+or use Help &gt; Get Help from Support… (Ctrl+Alt+F2), which writes the
+message in your own mail program with the app’s version filled in, and
+sends nothing until you do. A person at Community Access reads every
+message.</p>
+<h3 id="quill-converter-2.0.0-release-notes-known-limits">Quill
+Converter 2.0.0 Release Notes: Known limits</h3>
+<ul>
+<li>WebM (VP9) video is slow, and so is H.265 on a computer whose
+graphics chip has no video encoder. MP4 with H.264 is the fastest
+choice. Video files are converted one at a time.</li>
+<li>Change the container only can fail when a file’s picture or sound
+does not fit the new container. The report says so in those words, and
+Same quality is the choice to make instead.</li>
+<li>Copy-protected files cannot be converted, such as protected Audible
+books or iTunes purchases. The report says so.</li>
+<li>The Chapter Workbench saves MP3, M4B and M4A. For other formats,
+write a chapter list beside the file and choose it in Chapter marks, or
+convert to M4B or MP3 first.</li>
+<li>Preview ignores chapters. It plays fifteen seconds of sound.</li>
+</ul>
+<h3 id="quill-converter-2.0.0-release-notes-making-it-sound-right">Quill
+Converter 2.0.0 Release Notes: Making it sound right</h3>
+<p>The Effects choice on the main window offers twelve recipes named for
+what is wrong: Clean up speech, Podcast ready, Audiobook ACX ready (ACX
+is Audible’s Audiobook Creation Exchange), Clearer voice for listening,
+Louder dialogue for films and TV, Night listening, music and broadcast
+loudness, hum, background noise, long silences, and bass. You should not
+have to know what a de-esser is to fix sibilance.</p>
+<p>Custom Effects (Ctrl+E) puts every switch on one page, starting from
+the recipe you chose, so you can take Podcast ready and change just one
+thing. It also has loudness targets, gain, speed, fades, and “keep from”
+and “keep until” for trimming an intro or making a ringtone. Effects
+apply to the sound of video conversions too.</p>
+<h4 id="hear-it-before-you-convert">Hear it before you convert</h4>
+<p>Preview (Ctrl+P) plays fifteen seconds exactly as the result will
+sound. The clip really is converted in the chosen format with the chosen
+effects, then played back. Preview Original (Ctrl+Alt+O), the Hear
+Original button on the main window, plays the same fifteen seconds
+untouched. Compare them, change something, and compare again, all before
+you spend an hour converting a whole audiobook.</p>
+<h3
+id="quill-converter-2.0.0-release-notes-small-things-done-right">Quill
+Converter 2.0.0 Release Notes: Small things, done right</h3>
+<p>A first release still has a history, and these are the rough edges
+smoothed before anyone else met them.</p>
+<ul>
+<li>Mono stays at its proper level. Converting mono audio with Channels
+set to Mono no longer makes it quieter.</li>
+<li>Long fade-outs use far less memory, even on a very long
+recording.</li>
+<li>Damaged remembered settings never stop the app from starting. A
+value that makes no sense is replaced with a safe default, one setting
+at a time.</li>
+<li>DAISY tracks stay in order, and an Auphonic preset that is no longer
+in your account is named before Quill Converter chooses the account’s
+default.</li>
+<li>AIFF and AU files are written correctly, and 32-bit WAV is real
+32-bit float, as the Bit depth setting says.</li>
+<li>Several File Explorer selections make one queue, not a string of
+lost launches.</li>
+<li>A format’s limits never fail a file halfway through a batch.</li>
+<li>More secure sites connect. A site whose name has capital letters
+connects, and one whose first address drops the connection is tried at
+its next address, as a web browser does.</li>
+</ul>
+<h3 id="quill-converter-2.0.0-release-notes-start-here">Quill Converter
+2.0.0 Release Notes: Start here</h3>
+<p>This is Quill Converter’s first public release. It began as a small
+audio converter, and the months since went into making it the converter
+we wanted to hand people. Here is what you will find, with a chapter for
+each further down.</p>
+<ul>
+<li>Hear it before you commit. Effects are named for the problem they
+solve, and Ctrl+P plays fifteen seconds exactly as the result will
+sound.</li>
+<li>Convert from wherever you are. Right-click files in File Explorer,
+paste them into the queue, or paste a link to a video, a playlist or a
+channel.</li>
+<li>Sound and video, 82 formats in and 34 out, each one telling you what
+it is for.</li>
+<li>Chapters that survive, plus a Chapter Workbench to hear, name and
+move them, and commands to join and split recordings.</li>
+<li>Check one frame of a video before you convert it, and save a safe,
+described copy of it.</li>
+<li>Reasons, not error codes. When something fails, you hear why, in a
+sentence, and what to try next.</li>
+</ul>
+<h3 id="quill-converter-2.0.0-release-notes-try-this-first">Quill
+Converter 2.0.0 Release Notes: Try this first</h3>
+<ul>
+<li>Open Quill Converter. With nothing queued, focus starts on a Getting
+started line that says how to add files. Once files are queued, it opens
+on the list of files to convert.</li>
+<li>Press Alt+A to add a recording, or copy one in File Explorer and
+press Ctrl+V here.</li>
+<li>Press Alt+T and arrow through Convert to. Each format tells you what
+it is for. MP3 plays everywhere, so it is a good first choice.</li>
+<li>Press Alt+E, choose Clean up speech, and press Ctrl+P to hear
+fifteen seconds exactly as the result will sound. Ctrl+Alt+O plays the
+same fifteen seconds as they are now, so you can compare.</li>
+<li>Press Ctrl+Enter. Progress is spoken as it goes, and the new file
+lands in a folder called Converted beside the original. Your original is
+never changed.</li>
+<li>Press F1 on anything you are unsure of. It tells you what the window
+is for and what that control does.</li>
+</ul>
+<h3
+id="quill-converter-2.0.0-release-notes-while-it-converts-and-after">Quill
+Converter 2.0.0 Release Notes: While it converts, and after</h3>
+<p>Convert becomes Stop while it runs, and Stop is immediate. The file
+being converted stops as well, its unfinished output is removed, and the
+report lists what was left as “Not converted (stopped)”.</p>
+<p>Progress is counted inside each file, so one long audiobook moves
+steadily from 0 to 100 percent rather than sitting silent until it ends.
+You hear it at 25, 50 and 75 percent. The status bar and the tray icon’s
+tooltip update about once a second with the percentage and about how
+long is left (“Converting Book.m4b: 42 percent, about 3 minutes left”),
+and a progress bar under the buttons fills as it goes. The bar stays out
+of the Tab order, since the status bar already says the same thing in
+words.</p>
+<p>When a file fails, the report says why in words you can act on, such
+as “The file is copy-protected and cannot be converted” or “The output
+drive is full”, followed by a technical line for support. The Conversion
+Report (Ctrl+R) lists every file and has a Copy All button for an
+email.</p>
+<p>The end of a run tells you where the files went: “Converted all 12
+files into the folder Converted in Music.” Help &gt; Activity…
+(Shift+F9) keeps the result, with Open Folder and a Retry that converts
+only the files that failed or were not reached. Cover art is carried
+into MP3, M4A, M4B, FLAC, Ogg, Opus, WAV and AIFF copies, among others.
+And your format, presets, effects, output folder and the queue itself
+are all remembered for next time.</p>
+<h3
+id="quill-converter-2.0.0-release-notes-your-version-and-updates">Quill
+Converter 2.0.0 Release Notes: Your version, and updates</h3>
+<p>Help &gt; About says your version and build, such as 2.0.0 (build 1).
 If a fix comes out without a new version number, it is a newer build,
 and Help &gt; Check for Updates… (Ctrl+Alt+U) offers it to you. Check
 for Updates only looks when you ask, and it offers the same kind of
-download you have, the installer or the portable zip. Release installers
-are signed by Community Access, so Windows knows who they are from.</p>
-<h4 id="sharp-at-any-display-scaling">Sharp at any display scaling</h4>
-<p>Quill Converter handles each monitor’s scaling itself, so text stays
-sharp at 125, 150 and 200 percent and on monitors with different
-scaling, and windows and list columns keep their proportions.</p>
+download you already have, the installer or the portable ZIP.</p>
 <h3 id="quill-converter-changelog">Quill Converter Changelog</h3>
 <h4 id="quill-converter-changelog-quill-converter-changelog">Quill
 Converter Changelog</h4>
 <p>All notable changes to Quill Converter are recorded here, newest
-first. The release notes (<code>release-notes-1.0.md</code>) tell the
+first. The release notes (<code>release-notes-2.0.md</code>) tell the
 same story as a narrative; this file is the itemized list.</p>
 <p>Quill Converter runs the same conversion code as QUILL from the
 shared <code>quill</code> package – the app in
@@ -1599,12 +1706,188 @@ and <code>converter_advanced.py</code>, its windows in
 Audio Studio at the same time. The <code>standalone/converter</code>
 folder carries only the launcher, installer, icon and these
 documents.</p>
-<h5 id="section">1.0.0</h5>
+<h5 id="section">2.0.0</h5>
+<ul>
+<li>Help &gt; What’s New opens this version’s notes; Help &gt; Changelog
+has every version’s. What’s New (Ctrl+Shift+F1) opens the What’s New
+page for the version you have instead of the full changelog. If your
+copy has no page for its version, it asks whether to open the full
+changelog instead; Yes is the default, and No closes the question. The
+full changelog has its own row beside it, Help &gt; Changelog
+(Alt+Shift+F12), which opens the one on quillforall.org when your copy
+has none. The installer now puts both in the part of the install that is
+always installed, so a Compact or Custom install has them too.</li>
+<li>Auphonic multitrack: a ducking track needs a track to duck under. A
+mix with a ducking track and no foreground or automatic track is now
+refused before anything is uploaded, and Review and OK say why, instead
+of it being sent for Auphonic to ignore.</li>
+<li>About recommends QuillVille. When QuillVille is not on this
+computer, Help &gt; About says that QuillVille installs and updates the
+whole QUILL family in one place, and a Get QuillVille button opens its
+download page in your browser. QuillVille is free and never required,
+and Quill Converter never asks for it anywhere else; once it is
+installed, the line and the button are gone. The same in every app in
+the family.</li>
+<li>AI task notifications. Choose whether a Windows notification tells
+you when an AI task needs your answer, stops or finishes while Quill
+Converter is in the background: Off (the default), Only when a task
+needs me, or Every finished turn. Choosing it brings the task back,
+nothing is spoken while you are in another program, and each one is also
+kept in the Notification Center. In Preferences, or in Choose Your
+AI.</li>
+<li>Updates wait for unfinished AI work. If an AI reply is still
+arriving, or you have typed a message to the AI and not sent it, Install
+and restart now does not restart Quill Converter. A box says what is
+unfinished, and the update is installed when you close the app.</li>
+<li>Get Help from Support says how speech reached you. The report has a
+new Speech route line: whether the last announcement went through your
+screen reader, through a Windows voice because no screen reader was
+running, or was not spoken and why. It never includes what was said. If
+a screen reader is running and Quill Converter cannot reach it,
+Notifications says so once, and Quill Converter still never starts a
+second voice over your screen reader.</li>
+</ul>
 <p>The first public release of Quill Converter, for Windows x64: sound
 to sound, video to sound and video to video, on your own computer. The
 app was first built in July 2026 as an audio converter; that build was
-never published, and everything it had is part of 1.0.0, along with
+never published, and everything it had is part of 2.0.0, along with
 everything below.</p>
+<h6 id="f1-help-and-window-ids-2026-12-23-and-2026-12-24">F1 help and
+window IDs (2026-12-23 and 2026-12-24)</h6>
+<ul>
+<li>F1 answers for every control. All 140 controls in Quill Converter’s
+windows, check boxes and radio buttons included, have F1 help of their
+own. F1 reads the help for the control you are on first, then what the
+window is for.</li>
+<li>The queue’s context menu gives its window IDs back when it closes,
+and so does a rebuilt menu bar. Earlier builds could run out of window
+IDs during a long session and show “Out of window IDs”.</li>
+</ul>
+<h6 id="added-in-the-latest-testing-build-2026-12-22">Added in the
+latest testing build (2026-12-22)</h6>
+<ul>
+<li>Advanced per-track Auphonic beta controls expose supported
+filtering, noise, breath and hum settings, loop/trim and keep-offset.
+Multi-edit keeps untouched settings. Account and production displays
+distinguish unreported credits and status; short or untrusted result
+downloads are refused. The selected-track preview plays a short local
+sample, including approximate gain and pan, without touching source
+files or using credits. Split Channels extracts a single multichannel
+stream into individual mono tracks in a separate folder.</li>
+<li>A portable copy is told when only the installer is new. When a newer
+version had no portable download yet, Help &gt; Check for Updates told a
+portable copy of Quill Converter it was up to date. It now says the new
+version has only the installer, that the installer would set up a
+separate installed copy, and that nothing was changed. An installed copy
+is still offered the installer. An automatic check stays silent about
+it, as it does when there is nothing new.</li>
+</ul>
+<h6 id="added-in-the-latest-testing-build-2026-12-21">Added in the
+latest testing build (2026-12-21)</h6>
+<ul>
+<li>You choose where Auphonic (beta) results are saved, and how large an
+upload may be. File &gt; Preferences (Ctrl+,) gains an Auphonic box.
+Auphonic results are saved (Alt+R) offers a folder named after each file
+inside the output folder (as before, and still the default), beside each
+original file, or a folder you pick with Choose the Auphonic Results
+Folder… (Alt+C). It applies to sound and video results, to work fetched
+later from Auphonic Work Waiting and Production History, and it is the
+folder checked before anything is uploaded. Nothing is ever replaced: a
+taken name is numbered, such as “film (2).mp4”. Auphonic upload limit,
+in gigabytes (Alt+U) sets the largest file sent, from 1 to 64; it stays
+8 unless you change it, and it is Quill Converter’s own guard, not a
+limit of Auphonic’s.</li>
+<li>Finished files from Studio, Radio and Cast. QUILL Studio, Quill
+Radio and QUILL Cast each have Process with Auphonic in Quill Converter…
+(Alt+Shift+Q), which puts a finished file in this queue. Nothing is
+uploaded by the other app: you still choose Process with Auphonic here,
+and the confirmation still asks before every upload.</li>
+<li>Programme information for Auphonic (beta). Tags, Cover and Chapter
+Marks now holds the author, series or album, a short and a long
+description, an episode number and a website, sent with the production
+and listed in the confirmation and in Production History. They are for
+that production only, never remembered or saved in a preset. Show only
+my presets (Alt+Y) leaves Auphonic’s own presets out of the list. In
+Presets and Audition, leveler strength, loudness measurement (program,
+dialogue or RMS) and hum reduction join the settings you can take over
+from a preset, and the audition player gains Pause, Back 10 Seconds and
+Forward 10 Seconds. Auphonic’s names for the new fields have not yet
+been checked against a real account.</li>
+<li>Compression, voice filtering method, more formats and a bitrate for
+Auphonic (beta). In Presets and Audition, a single file or a batch can
+now take over the Compression method (Auto, Soft, Medium, Hard or off)
+and the Voice filtering method (High-pass filter, Voice AutoEQ, Voice
+AutoEQ with bandwidth extension or Studio Voice), as a multitrack track
+already could. Choosing Studio Voice (beta) asks first, in a window
+whose default is Cancel; it says the production uses your Auphonic
+credit and that Quill could not confirm what Auphonic charges for it.
+Output format gains WAV, 24-bit and AAC, in an MP4 file, and WAV now
+says it is 16-bit. A new Output bitrate list (Alt+B) offers rates for
+MP3, AAC and Opus, with Use the format’s default first, which sends no
+bitrate. None of these has been checked against a real Auphonic account
+yet, so each is sent only when you chose it.</li>
+<li>Auphonic checks the finished-files folder before sending anything.
+If the folder cannot be created or written to, Process with Auphonic
+says so in one sentence and sends nothing, so no credit is spent on a
+result that could not be saved. If a production’s waiting or history
+record cannot be saved, you are told once that the production continues
+but will not be listed in Work Waiting or History if the app
+closes.</li>
+<li>Production reports and a longer history for Auphonic (beta).
+Production History now keeps a plain-words report for each production
+that ended (how it ended, warnings, loudness measured before and after,
+processing time used), read once from Auphonic as it ends; Production
+Report (Alt+T) reads one on request. Load Older (Alt+D) adds the next
+100 older productions from your account, Download File… (Alt+F) saves
+just one of a production’s files with Save As and never over another
+file, and the list now keeps up to 1000 productions. Auphonic’s report
+fields have not yet been checked against a real account.</li>
+<li>Video through Auphonic (beta). Process with Auphonic now sends a
+video file whole, picture and sound, as a separate production, instead
+of refusing it. The Send to Auphonic? window says that the video itself
+is uploaded, how large each one is and at least how much credit it uses,
+and that Auphonic’s terms decide how long it is kept; Cancel is still
+its default. Output format gains Video, with the processed sound when a
+video is queued. The upload is streamed and can be stopped, a file over
+8 GB is refused before anything is sent, and Work Waiting and Production
+History say which productions were videos. A multitrack production still
+takes sound files only. Video has not yet been checked against a real
+Auphonic account.</li>
+<li>Multitrack Tracks for Auphonic (beta). In Process with Auphonic, a
+multitrack production now has a Multitrack Tracks… button (Alt+L): put
+the tracks in order (Alt+Up and Alt+Down), rename, remove or add them,
+set each track’s role in the mix, gain, compression, leveler strength,
+denoising, pan, speech or music and start offset, and set the final
+mix’s loudness and timing. Selecting several tracks changes only the
+settings you touch. A plain-words summary says what will be sent before
+anything is. The Send to Auphonic? window now defaults to Cancel.</li>
+<li>Track timing and track files for Auphonic multitrack (beta). When
+you ask Auphonic to line the tracks up, a track under about 70 seconds
+is named in the confirmation, because Auphonic needs about a minute of
+shared sound. After the production, the report says which tracks
+Auphonic shifted and by how much and which it could not line up, and
+whether it suggests Sync Tracks. More Options has Save each track as
+(Alt+K): every processed track as FLAC or WAV, unpacked safely into a
+new folder beside the final mix. Auphonic’s timing report and track zip
+have not yet been checked against a real production.</li>
+<li>Mix Locally for multitrack. Mix Locally… (Alt+L) in Multitrack
+Tracks mixes the tracks on your own computer with FFmpeg and the same
+settings you set for Auphonic: roles, gain, ducking, compression,
+leveler, denoising, pan, offsets and a two-pass loudness target. No
+account, no upload, no credit, and it works offline. It is not
+Auphonic’s result, and the window says what it leaves out. It can also
+save each processed track on its own.</li>
+<li>Presets and Audition for Auphonic (beta). Presets and Audition…
+(Alt+D) in Process with Auphonic changes a preset one setting at a time
+(use the preset’s value, set your own, or turn it off) instead of
+replacing all of its processing, reads what a preset says, applies a
+saved multitrack preset by track name after showing which tracks match,
+and saves your choices as a new or updated preset after a consent
+screen. Audition… hears the first three minutes of every track as a
+separate, billed production with its own consent. Quill never deletes a
+preset or production from your account. None of this has been checked
+against a real account.</li>
+</ul>
 <h6
 id="added-in-the-last-testing-builds-2026-12-14-and-2026-12-15">Added in
 the last testing builds (2026-12-14 and 2026-12-15)</h6>
@@ -1651,9 +1934,9 @@ copy of the selected frame instead. (#4154)</li>
 </ul>
 <h6 id="in-brief">In brief</h6>
 <ul>
-<li>Two downloads. <code>Quill-Converter-Setup-Shared-1.0.0.exe</code>
+<li>Two downloads. <code>Quill-Converter-Setup-Shared-2.0.0.exe</code>
 (the installer, Inno Setup 7, installs the shared QuillVille runtime if
-it is absent) and <code>Quill-Converter-Portable-1.0.0.zip</code>
+it is absent) and <code>Quill-Converter-Portable-2.0.0.zip</code>
 (unpack anywhere; settings stay in its own <code>data</code>
 folder).</li>
 <li>Nothing downloads on first use. FFmpeg and ffprobe, libmpv, yt-dlp
@@ -1867,7 +2150,7 @@ the pauses, and a chapter list beside the file cuts exactly where it
 says. With Remove all chapters chosen, Split uses each file’s own
 chapters and says so.</li>
 </ul>
-<h6 id="the-queue">The queue</h6>
+<h6 id="the-queue-1">The queue</h6>
 <ul>
 <li>An empty queue says how to fill it. While nothing is queued, a
 Getting started line before the list says “Nothing to convert yet. Add
@@ -2008,7 +2291,7 @@ Quill Converter closes.</li>
 <li>yt-dlp, and deno, its JavaScript runtime for YouTube, are bundled in
 both downloads. Unavailable in Safe Mode.</li>
 </ul>
-<h6 id="documents-with-scribe-for-documents-2">Documents, with Scribe
+<h6 id="documents-with-scribe-for-documents-1">Documents, with Scribe
 for Documents</h6>
 <ul>
 <li>File &gt; Convert Documents with Scribe for Documents…
@@ -2091,7 +2374,7 @@ the custom-processing and speech-recognition settings, and the caption
 and transcript formats. They were built from Auphonic’s published API
 and tested with recorded answers.</li>
 </ul>
-<h6 id="ai-if-you-want-it-1">AI, if you want it</h6>
+<h6 id="ai-if-you-want-it">AI, if you want it</h6>
 <ul>
 <li>An AI menu (Alt+I), laid out as in every QuillVille app: the ways to
 ask; what this app’s AI does; Which AI Am I Using and Choose Your AI;
@@ -2378,7 +2661,7 @@ refused.</p>
 <code>converter-ai.json</code>, in the same data folder.</p>
 <h4 id="your-version-and-updates">Your version and updates</h4>
 <p>Help &gt; About Quill Converter (Alt+F1) shows your version with a
-build number, such as 1.0.0 (build 2). The build number tells you which
+build number, such as 2.0.0 (build 1). The build number tells you which
 build of a version you have: when a fix comes out without a new version
 number, it is a newer build.</p>
 <p>Help &gt; Check for Updates… (Ctrl+Alt+U) asks whether a newer Quill
@@ -2394,6 +2677,27 @@ and Dev show a risk confirmation and save a copy of your small Converter
 settings before a move. Different QuillVille products can use different
 channels on the same computer, while Converter itself has one active
 channel at a time. Return to Stable from the same window.</p>
+<h4 id="moving-to-a-new-computer">Moving to a new computer</h4>
+<p>Quill Converter has no backup command of its own, because the family
+backup already carries its settings and its queue. Make the backup from
+any QUILL app: Tools &gt; Back Up Family Settings… in QuillVille
+(Ctrl+Shift+B), or Back Up Family Settings… in the File menu of QUILL,
+QUILL Lite, QUILL Player or QUILL Scan, the Station menu of Quill Radio
+or the Podcasts menu of QUILL Cast. They all make the same file: one
+ordinary zip with the settings of every QUILL app on the computer.</p>
+<p>On the new computer, install Quill Converter and restore the file
+with Tools &gt; Restore Family Settings… in QuillVille (Ctrl+Shift+R),
+or Restore Family Settings… in any of those apps. Close Quill Converter
+first. The restore says which apps it will change and writes nothing
+until you choose Yes.</p>
+<p>The files you converted are wherever you saved them, so copy those
+yourself.</p>
+<p>Caches, logs, recordings and downloads stay behind. So do passwords,
+keys and sign-ins: Windows protects them for the old computer only, so
+you sign in again on the new one. The whole story, with where each app
+keeps its data, is on the website: <a
+href="https://community-access.github.io/quill/moving-to-a-new-computer.html">Moving
+to a new computer</a>.</p>
 <h4 id="getting-help">Getting help</h4>
 <p>Support is run by Community Access, and the address is <a
 href="mailto:support@community-access.org">support@community-access.org</a>.
@@ -2563,7 +2867,7 @@ lists</p>
 <p>Stops the sample</p>
 <p>Any Scribe window</p>
 <p>F1</p>
-<p>What the window is for, then the control you are on</p>
+<p>The control you are on, then what the window is for</p>
 <p>These keys are the same in Quill Media Player, Quill Converter, QUILL
 Studio, QUILL Cast, Quill Beacon and QUILL Social. QUILL and QUILL Lite
 are different: there Alt+Shift with F6 to F11 are editing commands, and
@@ -2693,11 +2997,11 @@ window, so you know where everything is.</p>
 <h4 id="installing">Installing</h4>
 <p>There are two downloads. Choose one.</p>
 <ul>
-<li>Quill-Converter-Setup-Shared-1.0.0.exe – the installer, recommended
+<li>Quill-Converter-Setup-Shared-2.0.0.exe – the installer, recommended
 for most people. It installs the shared QuillVille runtime if this
 computer does not have it yet (the same runtime QUILL and Quill Radio
 use), then the app, with a Start Menu entry and an uninstaller.</li>
-<li>Quill-Converter-Portable-1.0.0.zip – the portable copy. Unpack it
+<li>Quill-Converter-Portable-2.0.0.zip – the portable copy. Unpack it
 anywhere, including a USB stick or a folder with spaces in its name, and
 run <code>QuillConverter.exe</code>. It unpacks into one folder,
 <code>QuillConverter</code>, with everything inside it, whichever
@@ -2715,12 +3019,13 @@ adapter.</p>
 <h5 id="the-file-explorer-right-click-menu">The File Explorer
 right-click menu</h5>
 <p>The installer offers three choices, each a standard Windows checkbox:
-Create a desktop icon (off by default), Add “Convert with Quill
-Converter” to the File Explorer right-click menu (on by default), and,
-on the last page, Launch Quill Converter (off by default). With the File
-Explorer entry on, right-click any audio or video file Quill Converter
-reads and choose Convert with Quill Converter. The file opens in Quill
-Converter, already queued.</p>
+Create a desktop icon (off on a first install; an update keeps whatever
+you chose last time), Add “Convert with Quill Converter” to the File
+Explorer right-click menu (on by default), and, on the last page, Launch
+Quill Converter now, already checked, so Quill Converter opens when you
+choose Finish. With the File Explorer entry on, right-click any audio or
+video file Quill Converter reads and choose Convert with Quill
+Converter. The file opens in Quill Converter, already queued.</p>
 <ul>
 <li>Select many files first and choose it once: they all land in the
 same window, in one queue. Quill Converter only ever runs one copy of
@@ -3779,19 +4084,43 @@ estimate what a production will cost.</p>
 <p>The token is kept in Windows Credential Manager, never in Quill
 Converter’s settings, and it is the same stored token the Audio Studio
 in QUILL uses – enter it in either place and both find it.</p>
+<h4 id="files-sent-from-studio-radio-and-cast">Files sent from Studio,
+Radio and Cast</h4>
+<p>Three family apps can put a finished file in this queue for you:</p>
+<ul>
+<li>QUILL Studio: Book Tools &gt; Process with Auphonic in Quill
+Converter…</li>
+<li>Quill Radio: Process with Auphonic in Quill Converter… in the
+Recordings window</li>
+<li>QUILL Cast: Episode &gt; Process with Auphonic in Quill
+Converter…</li>
+</ul>
+<p>The key is Alt+Shift+Q in all three. Quill Converter opens, or comes
+to the front if it is already running, with the files in the queue in
+the order they were sent.</p>
+<p>That is all the other app does. It uploads nothing and it does not
+start Process with Auphonic. You still choose Convert &gt; Process with
+Auphonic here, and the confirmation still asks before every upload, with
+Cancel as the default answer.</p>
+<p>The other apps send nothing while Auphonic (beta) is off here, or
+while they are running in Safe Mode. They say so in one sentence.</p>
 <h4 id="process-with-auphonic">Process with Auphonic</h4>
 <p>Queue the sound files, then choose Convert &gt; Process with Auphonic
 (Work in Progress)… (Ctrl+Shift+A). Quill Converter first checks the
-queue on this computer: a video file, a sound file holding a video
-picture, a folder, an empty file, or any format other than MP3, WAV,
+queue on this computer: a folder, an empty file, a file larger than the
+upload limit (8 GB unless you changed it; see Where results are saved,
+and the upload limit below), or any sound format other than MP3, WAV,
 FLAC, Ogg, Opus, M4A, M4B, AAC or AIFF is left out, and you are told
-why. A cover image is fine. If nothing can be sent, it says so and
+why. A cover image is fine. A video file is sent too, whole; Sending a
+video below says what that means. If nothing can be sent, it says so and
 stops.</p>
 <p>The Process with Auphonic window then asks for everything at
 once:</p>
 <ul>
-<li>Files to send, in queue order. The files that will go. To change the
-order, close the window and use Alt+Up and Alt+Down in the queue.</li>
+<li>Files to send, in queue order. The files that will go; a video’s row
+ends with “(video)”. To change the order, rename or remove tracks, or
+add files, use Multitrack Tracks… (Alt+L) for a multitrack production;
+for separate productions, use Alt+Up and Alt+Down in the queue.</li>
 <li>How to send them. Separate productions processes each file on its
 own, one after another, all with the same preset. One multitrack
 production mixes the files as tracks of one recording – each person’s
@@ -3812,49 +4141,372 @@ alone.</li>
 <li>Preset. Your account’s default preset, or one of your saved presets.
 The one you used last time is offered even before you check the
 account.</li>
+<li>Show only my presets (Alt+Y). Leaves the presets Auphonic supplies
+out of the list, so only the ones you saved are offered. A preset you
+have already chosen stays in the list even if Auphonic supplied it, and
+Quill says so. If Auphonic’s list does not say which presets are its
+own, nothing is hidden and Quill tells you. The choice is remembered for
+next time.</li>
 <li>Processing. Use the preset’s settings leaves the preset alone. Quick
 cleanup uses Auphonic’s filtering, leveling and loudness normalization
 instead, at Auphonic’s usual settings, and enables Reduce background
 noise, which is off unless you turn it on because it can also take out
 quiet background sounds you wanted to keep. Custom processing uses
-values you choose yourself in More Options (see “More options”
+values you choose yourself in More Options (see “More options” below).
+The preset, with some settings changed one by one keeps the preset and
+replaces only the settings you pick in Presets and Audition (see
 below).</li>
-<li>Output format. Use the preset’s outputs, or one format for every
-production: MP3, AAC (M4A), Opus, FLAC or WAV. A multitrack production
-saves only the final mix.</li>
-<li>Tags, Cover and Chapter Marks… (Alt+M) and More Options… (Alt+O).
-Two buttons that open smaller windows for the extras described below.
-Nothing is sent from either of them; what you choose there is used for
-this submission and is listed in the confirmation.</li>
+<li>Output format (Alt+F). Use the preset’s outputs, or one format for
+every production: MP3; AAC, in an M4A file; AAC, in an MP4 file (sound
+only, not a video); Opus; FLAC; WAV, 16-bit; or WAV, 24-bit. A
+multitrack production saves only the final mix. When a video is in the
+queue the list has one more row, Video, with the processed sound.</li>
+<li>Output bitrate (Alt+B). For MP3, AAC and Opus: how much data each
+second of sound uses, in kilobits per second. Higher keeps more detail
+and makes a larger file. Use the format’s default, the first choice,
+lets Auphonic pick and sends no bitrate at all. Only rates that format
+offers are listed; changing the format keeps your rate if the new format
+has it and otherwise goes back to the format’s default. WAV, FLAC, a
+video and the preset’s own outputs have no bitrate, so the list is
+unavailable and Tab passes it. The bitrate belongs to this format only,
+not to Also save as in More Options, and it is not stored in a preset
+you save. Both choices are remembered for next time. A bitrate is not a
+sampling rate: Quill cannot ask Auphonic for a particular sampling
+rate.</li>
+<li>Tags, Cover and Chapter Marks… (Alt+M), More Options… (Alt+O),
+Multitrack Tracks… (Alt+L, multitrack only) and Presets and Audition…
+(Alt+D). Four buttons that open smaller windows for the extras described
+below. Nothing is sent from any of them; what you choose there is used
+for this submission and is listed in the confirmation.</li>
 </ul>
 <p>Press Review. If something is missing – no token, too few files for a
 multitrack production, no title – you are told what, and the window
 stays open.</p>
+<h4 id="multitrack-tracks">Multitrack Tracks</h4>
+<p>Choose One multitrack production, then Multitrack Tracks… (Alt+L) to
+set up the mix. Nothing is sent from this window; OK keeps your work for
+this submission and Cancel throws it away.</p>
+<p>The Tracks, in mix order list (Alt+T) shows one line per track: its
+number, its name and what it will get, such as
+<code>2. Music: ducking background role, gain -6 decibels</code>. It is
+a plain list, so you can arrow through it and select more than one track
+with Control+Arrow and Control+Space.</p>
+<ul>
+<li>Move Up (Alt+U) and Move Down (Alt+D), or Alt+Up and Alt+Down from
+the list. They move every selected track, and the track keeps its
+settings. Quill says where it went, such as “Music moved to position 2
+of 4.”</li>
+<li>Rename… (Alt+R). The track’s name, which is what Auphonic and the
+summary call it. The file keeps its own name. A name that is empty or
+taken is refused with the reason.</li>
+<li>Remove (Alt+V), or the Delete key. Takes the selected tracks out of
+the mix. Your files are not touched and stay in the queue.</li>
+<li>Add Files… (Alt+A). Adds sound files as the last tracks. A file that
+cannot be sent is listed with the reason.</li>
+<li>Track Settings… (Alt+S). Opens the settings of the selected tracks:
+Role in the mix (Automatic, Foreground, Background, Ducking background,
+Unchanged), Track gain, Background gain and Ducking fade time (for
+background and ducking tracks only), Compression, Leveler strength,
+Noise method, Voice filtering, Filtering method, Noise reduction amount,
+Breath reduction, Hum frequency and Hum reduction amount, Loop and trim,
+Keep start offset when syncing, Speech or music, Pan and Start offset in
+seconds. The advanced choices are validated against the surrounding
+settings; for example, breath reduction requires a compatible noise
+method. Studio Voice (beta) remains available through Presets and
+Audition with its separate consent. Every choice begins with Not chosen,
+which sends nothing and leaves the preset or Auphonic to decide. When
+more than one track is selected, the window shows the values of the
+first one selected, and only the settings you change are applied to all
+of the selected tracks. A setting you leave alone keeps each track’s own
+value, so editing three tracks at once never flattens two of them to the
+first one’s.</li>
+<li>Split Channels… (Alt+H). Select one multichannel source track, then
+choose Split Channels. The local splitter accepts a single audio stream
+with 2 to 32 channels, writing separate mono WAVs in a new folder beside
+the source. Stop discards unfinished files. Add Files to Mix adds the
+completed files as new tracks in channel order; the original remains in
+the mix until you remove it. Nothing is uploaded or overwritten.</li>
+<li>Preview Selected Tracks… (Alt+P). Select one track to hear it alone,
+or several to hear together and mute the others. Play prepares up to
+fifteen seconds of local sound with the selected gain, pan and
+approximate local effects. Stop ends preparation or playback. Nothing is
+sent or retained, and no source is changed. This does not reproduce
+Auphonic processing, start offsets, sync, ducking or final mix
+loudness.</li>
+<li>Final Mix Settings… (Alt+M). What belongs to the whole mix: Even out
+the levels, Normalize loudness, Loudness measurement (program, dialogue
+or RMS), Loudness target, Peak limit, Dual mono and Track timing. Choose
+“The tracks already start together” when they were recorded together;
+ask Auphonic to line them up only when they have to be, which needs
+about a minute of sound the tracks share. Quill never assumes: the
+summary says which you chose, or that you chose nothing.</li>
+<li>Summary of the mix (Alt+X). A read-only text, in plain words, of
+what will be sent: every track in order with the file it comes from, its
+name and its settings, then the final mix, and then anything that stops
+the mix from being sent yet. It changes as you edit, so you can read it
+before you press OK. OK stays open and tells you why while the mix
+cannot be sent, such as fewer than two tracks, a ducking fade on a track
+that is not a ducking track, or a ducking track with no foreground or
+automatic track to be lowered under. Nothing is dropped silently.</li>
+</ul>
+<p>Per-track settings cannot be combined with Quick cleanup or Custom
+processing, because one would replace the other: Review tells you so.
+Renaming and reordering alone can be combined with either. The
+confirmation lists every track in order with its settings, so what you
+approve is what is sent.</p>
+<h5 id="timing-track-files-and-the-report-afterward">Timing, track files
+and the report afterward</h5>
+<p>If you chose Ask Auphonic to line the tracks up (Sync Tracks), Quill
+measures the tracks before it asks you to confirm. Auphonic needs about
+a minute of sound the tracks share, and its own limit is about 70
+seconds, so a shorter track is named in the confirmation, under Before
+you send, with its length. It is a warning, not a refusal: you can still
+send, or go back and choose that the tracks already start together.</p>
+<p>In More Options, Save each track as (Alt+K, multitrack only) asks
+Auphonic for every track as it was processed, as FLAC or WAV, besides
+the final mix. It needs an output format chosen. Quill downloads the zip
+the way it downloads everything else, never replacing a file, then
+unpacks it into a new folder beside the mix, named after it with
+“tracks” added, and removes the zip once every track is out. If the zip
+is not safe to unpack (a name that would land outside the folder, too
+many files, or an impossible size), nothing is unpacked, the zip is kept
+as it came, and the report says why. When captions and a transcript are
+on, the confirmation also names the tracks as the speakers the
+transcript will have, so name each track after the person on it.</p>
+<p>When a multitrack production finishes, the report says in plain words
+what Auphonic did about timing: which tracks it shifted and by how much,
+which one was the reference and did not move, which it could not line
+up, and, if you did not ask for Sync Tracks, whether Auphonic suggests
+it. Auphonic’s timing report has not yet been checked against a real
+production, so this wording may change; if Auphonic says nothing about
+timing, neither does Quill.</p>
+<h4 id="mix-locally-no-account-no-upload">Mix Locally (no account, no
+upload)</h4>
+<p>Mix Locally… (Alt+L) in Multitrack Tracks mixes the same tracks and
+the same settings on your own computer with FFmpeg. It needs no Auphonic
+account, sends nothing anywhere, uses no credit and works with no
+network at all, so it is also the way to hear what a set of settings
+does before you spend credit on a real production.</p>
+<p>It is not Auphonic’s result. Auphonic’s levelers, noise reduction,
+speech-and-music detection and loudness processing are its own and are
+not available offline, so the same settings sound different here. The
+window says so first, in the text called What this does on this computer
+(Alt+W), which lists every track in order with its settings, the
+loudness steps, and what a local mix leaves out or does differently.
+Read it before you rely on the mix.</p>
+<p>What a local mix does with your settings:</p>
+<ul>
+<li>Gain, pan and start offset are applied exactly. Pan places the sound
+by lowering the far side.</li>
+<li>Compression uses the same three strengths as Quill Cast. Leveler
+strength evens the level more as the percentage rises. Denoising and hum
+removal use FFmpeg’s noise reduction and notch filters at the amount and
+frequency you chose; hum needs 50 or 60 hertz, because automatic hum
+detection is Auphonic’s.</li>
+<li>Ducking background lowers the track while a foreground track speaks.
+It is done by a compressor that listens to the foreground tracks, so the
+drop is roughly the size you chose, not exactly. A mix with a ducking
+track needs at least one foreground track.</li>
+<li>Unchanged tracks keep their sound; only their start offset is
+applied.</li>
+<li>Loudness target and peak limit are reached in two passes: the mix is
+measured, then adjusted to the target with the peaks kept under the
+ceiling. If you turn normalization off, nothing is adjusted except a
+limiter that keeps the peaks under the ceiling.</li>
+<li>Dual mono makes both channels identical.</li>
+<li>Left out, and named in the text: Voice AutoEQ and Studio Voice,
+breath reduction, keeping only the speech, speech-or-music choices, loop
+and trim, dialogue and RMS loudness, and Sync Tracks (a local mix puts
+the tracks together as they are, with only the offsets you set).</li>
+</ul>
+<p>In the window, Save the mix as (Alt+A) chooses WAV, FLAC or MP3. Also
+save each processed track as its own WAV (Alt+T) writes every track
+after its own settings, still lined up, so you can finish the edit in
+another editor; a ducking track is saved without its ducking. Mix Now
+(Alt+M) starts the mix; Progress (Alt+G) says where it is, and Quill
+speaks it every fifteen seconds. Stop (Alt+S) ends it at once and saves
+nothing.</p>
+<p>The mix is saved beside the first track as
+<code>&amp;lt;name&gt; - Local mix</code>, and a name that is taken gets
+<code>(2)</code>, <code>(3)</code> and so on: nothing is ever replaced
+and your own files are never changed. Safe Mode does not turn Mix
+Locally off, because it only works on files you chose, on this
+computer.</p>
+<p>If you recorded with QUILL Capture or QUILL Studio and kept separate
+tracks, the tracks already start together and are as long as the take,
+so no alignment is needed; the shared mixing code can take such a take
+or a folder of takes as its list of tracks.</p>
+<h4 id="presets-and-audition">Presets and Audition</h4>
+<p>Presets and Audition… (Alt+D) changes a preset one setting at a time
+and lets you hear the first three minutes before you send the whole
+thing. Opening it sends nothing.</p>
+<p>Fields. The list names every setting you can take over from the
+preset: even out the levels, loudness target, peak limit, voice
+filtering, noise, reverb and breath reduction, leveler strength, how
+loudness is measured (program, dialogue or RMS), hum reduction
+(automatic, 50 or 60 hertz), the compression method and the voice
+filtering method. Each line says whose value it is. For the field you
+are on, This field chooses Use the preset’s value (the usual choice:
+Quill sends nothing for it, so Auphonic applies the preset’s own), Set
+it myself, or, where the field can be turned off, Turn it off; Value
+picks your value from the field’s own list. Every field you leave alone
+stays exactly as the preset has it. This is different from Custom
+processing, which replaces all of the preset’s processing at once. Read
+Preset Settings asks Auphonic what the preset says, in one request that
+changes nothing, so a line can read “replacing the preset’s -16 LUFS”
+instead of not knowing. Use These Settings sets Processing to the preset
+with your changes.</p>
+<p>Compression method holds back brief loud moments: Auto lets Auphonic
+decide, and Soft, Medium and Hard hold them back more and more firmly.
+Hard makes speech very even and can sound flat. Turn it off switches
+compression off and leaves the leveler working. This is about loudness;
+it has nothing to do with making the file smaller. A compression method
+needs the leveler on: with Even out the levels turned off, Quill says so
+instead of sending both.</p>
+<p>Voice filtering method chooses how the voice’s tone is treated:
+High-pass filter for low rumble from a desk or stand, Voice AutoEQ for a
+muddy or sharp voice, Voice AutoEQ with bandwidth extension for a
+muffled telephone voice, or Studio Voice (beta). It has no off of its
+own; to have no filtering, turn Voice filtering off. In a multitrack
+production both of these settings go to every track, the same as
+choosing them for each track.</p>
+<p>Studio Voice (beta) rebuilds a damaged or distorted voice far more
+than the other methods, and it can change how a person sounds. It is
+still a beta at Auphonic. The moment you choose it, Use Studio Voice
+(Beta)? asks first, in a window whose default is Cancel, so Enter
+declines. It says that a production using it is paid for from your own
+Auphonic credit like every production, and that Quill could not confirm
+what Auphonic charges for Studio Voice and cannot show a price, so check
+Auphonic’s pricing if the cost matters. Cancel leaves the field as it
+was. Nothing is sent from that window, and the Send to Auphonic?
+confirmation names Studio Voice again before anything is uploaded.
+Audition it before using it on a recording that matters.</p>
+<p>The new format rows, the bitrate, and compression and voice filtering
+method on a single production have not yet been checked against a real
+Auphonic account. Quill sends each of them only when you chose it: left
+alone, nothing is sent and the preset decides.</p>
+<p>Multitrack presets. A multitrack preset remembers each track by name,
+never by file, with its settings and the final mix. After Read Preset
+Settings, Apply Multitrack Preset… matches the saved names to your
+tracks and shows the match before changing anything: which tracks have
+saved settings, which have none (a renamed track is the usual reason),
+and which saved names no track carries. Only Yes applies it, and a track
+with no match keeps what it has. A track’s start offset and the Sync
+Tracks choice are not part of a preset, since they describe these
+recordings.</p>
+<p>Save as Preset… writes your choices to your Auphonic account as a new
+preset, or updates the one you read. It asks first, in a window that
+defaults to Cancel and says exactly what is stored: settings only, never
+audio, tags, cover art or chapter marks. Updating a multitrack preset
+changes only its final mix and output; its saved tracks stay as they
+are. Saving uses no credit. Quill never deletes a preset or a production
+from your account; to remove one, use auphonic.com.</p>
+<p>Audition… is a separate production, and it is billed. Quill cuts the
+first three minutes of the file (or of every track, for a multitrack
+production) on this computer, all of them before anything is uploaded;
+if one cannot be prepared, nothing is sent. Its own confirmation, which
+defaults to Cancel, names the credit it uses, which is at least three
+minutes. The samples are processed with your settings, with no
+transcript or extras, and come back as a WAV. The Auphonic Audition
+window shows where it is and says so about every fifteen seconds, then
+Play, Pause (Alt+U), Back 10 Seconds (Alt+B), Forward 10 Seconds (Alt+F)
+and Stop play the result: Pause holds the place and Play carries on from
+it, and Back and Forward say where you are, such as “At 1:15 of 3:00”.
+If no audio engine can start on the computer, Play and Stop still work,
+Pause, Back and Forward are dimmed, and the window says so. A multitrack
+audition reports the same timing sentences as the full production.
+Return to Settings deletes the temporary sound and does not send the
+full production: that is the ordinary Review, with its own confirmation,
+and it uses credit again. Auphonic’s preset and audition requests have
+not yet been checked against a real account, so this wording may
+change.</p>
 <h4 id="the-confirmation">The confirmation</h4>
 <p>The Send to Auphonic? window shows, in one read-only text you can
 arrow through: first, that Auphonic is a work in progress in this
 version; then that the files go to Auphonic using your account and
 credits; every file that will be sent and every one that will not, with
-the reason; whether these are separate productions or one multitrack
-production, with its title and track order; the preset; the processing,
-the noise choice and the format, saying plainly when they replace the
-preset’s own; and where the results will be saved. Upload and Process
-sends them. Cancel (Escape) sends nothing at all.</p>
+the reason; for a video, that the whole video is uploaded, its size and
+the credit it uses; whether these are separate productions or one
+multitrack production, with its title and track order; the preset; the
+processing, the noise choice and the format, saying plainly when they
+replace the preset’s own; and where the results will be saved. Upload
+and Process sends them. Cancel (Escape) sends nothing at all, and it is
+the button Enter presses: sending takes a deliberate choice.</p>
 <p>Each separate production carries its file’s title, artist and album,
 and its chapter marks, to Auphonic. A multitrack production carries only
 its title: tags and chapters from different tracks are never mixed
 together. Anything you typed in Tags, Cover and Chapter Marks replaces
-those, and the confirmation says so in its own lines.</p>
+those, and the confirmation says so in its own lines. Programme
+information you typed there (see below) is listed too.</p>
+<h4 id="sending-a-video">Sending a video</h4>
+<p>Auphonic can take a video, process its sound and hand the video back.
+Quill Converter sends a video file as it is, the whole file, picture and
+sound, as a separate production: one video, or several in a batch, mixed
+with sound files if you like. Nothing is taken out of the video on this
+computer first. A video is a file with a moving picture in it; a cover
+image is not one.</p>
+<p>Two things are different from a sound file, and the Send to Auphonic?
+window says both before anything is uploaded:</p>
+<ul>
+<li>The picture leaves this computer. The window says that the whole
+video is uploaded, names each video with its size and at least how much
+Auphonic credit it uses (its length, and never less than three minutes),
+and says that Auphonic’s own terms decide how long it keeps the video.
+Cancel is the button Enter presses.</li>
+<li>The upload is large. A video goes up a piece at a time, so its size
+does not matter to this computer’s memory, and the progress is spoken as
+it is for any file. Press Ctrl+Enter to stop: a production stopped
+during its upload is never started and uses no credit. A file larger
+than the upload limit is not sent at all. That limit is 8 GB unless you
+change it in Preferences (anything from 1 to 64 GB), and it is Quill
+Converter’s own, to stop a file queued by mistake; Auphonic may have a
+different one.</li>
+</ul>
+<p>What comes back depends on Output format:</p>
+<ul>
+<li>Video, with the processed sound returns the video with its new
+sound. Every file in the batch must be a video for this choice.</li>
+<li>Any sound format (MP3, AAC, Opus, FLAC or WAV) returns sound only.
+The picture is uploaded but not returned.</li>
+<li>Use the preset’s outputs returns whatever the preset asks for: a
+video only if the preset makes one.</li>
+</ul>
+<p>The result is saved like any other: in a folder named after the file
+inside the output folder, or beside the original, or in the folder you
+chose (Where results are saved, and the upload limit, above). It is
+never saved over a file that is already there: a second “film.mp4”
+becomes “film (2).mp4”. Your original video is not changed.</p>
+<p>These video formats are sent: MP4, M4V, MOV, MKV, WebM and AVI. Any
+other video is left out with the reason; convert it to MP4 first, which
+Quill Converter does on this computer. A video cannot be a track of a
+multitrack production, which takes sound files only, and Review says
+so.</p>
+<p>A video production waits, resumes and is remembered like a sound one.
+Auphonic Work Waiting and Production History both say which productions
+were videos, and fetching one later saves its video too.</p>
+<p>Sending video has not yet been checked against a real Auphonic
+account. In particular, the name Quill Converter uses to ask for a video
+back, the video formats Auphonic accepts and any size limit of
+Auphonic’s own are unconfirmed, so this may change.</p>
 <h4 id="tags-cover-art-and-chapter-marks">Tags, cover art and chapter
 marks</h4>
 <p>The Tags, Cover and Chapter Marks window (Alt+M in Process with
 Auphonic) sets what your productions carry besides their sound:</p>
 <ul>
-<li>Artist (Alt+A) and Album (Alt+L). Typed here, they replace each
-file’s own artist and album tags in every production. Leave a box empty
-to keep the files’ own. They work for a multitrack production too,
-because they are yours rather than something merged from the
-tracks.</li>
+<li>Programme information. Six facts about the episode, sent to Auphonic
+with the production: Author or artist (Alt+A), Series or album (Alt+L),
+Short description (Alt+S), Long description (Alt+N), Episode number
+(Alt+E) and Website (Alt+W). The author and series replace each file’s
+own artist and album tags in every production. Leave a box empty to send
+nothing for it (the files’ own artist and album are kept). They work for
+a multitrack production too, because they are yours rather than
+something merged from the tracks. The short description is up to 255
+characters, the long one up to 4000, the episode number a short number
+or label, and the website an address starting with http:// or https://;
+OK stays closed and says which one is wrong. Programme information
+belongs to this one production: it is never kept for next time and never
+saved in a preset. Each production’s Production History entry lists what
+it was sent with.</li>
 <li>Cover image, with Choose Cover Image… (Alt+C) and Remove Cover
 (Alt+R). Pick a JPEG or PNG picture of up to 10 MB; it is uploaded with
 each production and Auphonic puts it into the results as cover art. The
@@ -3874,8 +4526,8 @@ chapter line that cannot be read is named by its number, such as
 open.</p>
 <p>Example. You are sending one interview, <code>interview.wav</code>,
 and want it tagged for your show with two chapters. Press Ctrl+Shift+A,
-then Alt+M. Type <code>Jeff Bishop</code> in Artist and
-<code>Access Hour</code> in Album, press Alt+C and choose
+then Alt+M. Type <code>Jeff Bishop</code> in Author or artist and
+<code>Access Hour</code> in Series or album, press Alt+C and choose
 <code>show-art.png</code>, then check Send these chapter marks and
 type:</p>
 <pre><code>0:00:00 Welcome
@@ -3977,6 +4629,41 @@ damaged, you hear “Your key was not saved” and why. It never says a key
 was saved when it was not, and a failed save never costs the other keys
 you have already saved. A damaged key file is set aside beside the new
 one rather than deleted.</p>
+<h4 id="ai-task-notifications">AI task notifications</h4>
+<p>When you start an AI task or ask the AI something and then go to
+another program, Quill Converter can tell you when the task needs you or
+is done. It is off until you turn it on.</p>
+<p>There are three levels:</p>
+<ul>
+<li>Off, the default: nothing pops up.</li>
+<li>Only when a task needs me: a Windows notification when a task is
+waiting for your answer, or when it stopped.</li>
+<li>Every finished turn: those, and a notification each time a task or a
+question to the AI finishes.</li>
+</ul>
+<p>To turn it on, press AI Task Notifications… in Preferences and choose
+a level. You can also choose it in Notify me about AI tasks in Choose
+Your AI, in the AI menu.</p>
+<p>What to expect:</p>
+<ul>
+<li>A notification appears only while Quill Converter is in the
+background. When Quill Converter is in front, it tells you the usual way
+instead.</li>
+<li>Quill Converter never speaks while you are in another program. The
+notification is the telling, and your screen reader reads it.</li>
+<li>Choose the notification to bring the task’s window back. If a
+question is still waiting, it opens there.</li>
+<li>The notification says only what happened and the task’s name, such
+as “AI task finished: Ask”. It never shows your question, your document
+or a command, because it can appear on the lock screen.</li>
+<li>Do Not Disturb, Focus Assist and Quiet Hours hold the notification
+back. Quiet Hours never hold back a task that needs you. A sound plays
+with the notification only when this app’s sounds are on.</li>
+<li>You’ll also find each one in the Notification Center, so a
+notification you missed is not lost. Opening it there brings the task
+back too, and once you answer the question it is no longer marked
+New.</li>
+</ul>
 <h4 id="will-this-play-on-my-device">Will This Play on My Device?</h4>
 <p>Queue your files, then choose AI &gt; Will This Play on My Device?…
 (Ctrl+Shift+D). It asks which device you mean. Type something like
@@ -4030,12 +4717,12 @@ the main window’s own choices, so you can see exactly what it picked,
 and starts Convert Now, Join into One File or Split by Chapters, the
 same as if you had pressed them. A joined file goes in the output folder
 under a new name; nothing is ever written over.</p>
-<p>This needs an AI that can run tasks: GitHub Copilot, Codex, or your
-own key with a provider that runs tasks. With any other AI in use the
-menu item says “(needs an AI that runs tasks)”, and choosing it offers
-to switch instead of sending anything. While a task runs, anything you
-type goes to it as a follow-up. When it finishes it tells you what it
-started and anything it could not do.</p>
+<p>This needs an AI that can run tasks: My ChatGPT plan, GitHub Copilot,
+Codex, or your own key with a provider that runs tasks. With any other
+AI in use the menu item says “(needs an AI that runs tasks)”, and
+choosing it offers to switch instead of sending anything. While a task
+runs, anything you type goes to it as a follow-up. When it finishes it
+tells you what it started and anything it could not do.</p>
 <h4 id="ask">Ask</h4>
 <p>AI &gt; Ask… (Ctrl+Shift+8) opens a conversation about your files.
 Every message carries the queue’s details, the Convert to choice, and
@@ -4074,7 +4761,7 @@ key that shows or hides Quill Converter from anywhere in Windows. There
 is no key until you choose one. Type the key you want, or leave the box
 empty for none. If another QuillVille app already uses it, Quill
 Converter tells you whose it is and lets you try another. If you tried a
-test copy before 1.0.0, Ctrl+Alt+Shift+C did this; other QuillVille apps
+test copy before 2.0.0, Ctrl+Alt+Shift+C did this; other QuillVille apps
 use that key for menu commands, so it is off now, and Quill Converter
 tells you so once.</li>
 <li>The tray icon’s menu has Show and Exit.</li>
@@ -4094,7 +4781,9 @@ window, so Help &gt; Find a Setting or Command (Ctrl+Shift+P) searches
 every menu at once. File &gt; Preferences… (Ctrl+,) holds the few
 switches that are not on a menu of their own, with a Find a setting box
 at its top. One of them is Auphonic (beta), off unless you check it,
-which shows or hides everything to do with Auphonic (Chapter 7).</p>
+which shows or hides everything to do with Auphonic (Chapter 7). In the
+same box are where Auphonic results are saved and the largest file it
+uploads.</p>
 <ul>
 <li>Press Ctrl+Shift+P.</li>
 <li>Type part of what you are looking for, such as “tags”. The list
@@ -4298,6 +4987,11 @@ licence texts are at the end.</p>
 licence, LICENSE.txt, are also in the folder where Quill Converter is
 installed or unpacked, so you can open them without starting the
 app.</p>
+<p>If QuillVille is not on this computer, About tells you about it in
+one line, with a Get QuillVille button. The button opens the QuillVille
+download page in your browser. QuillVille is free, and you do not need
+it: Quill Converter works the same without it. Once QuillVille is
+installed, the line and the button go away.</p>
 <h2 id="miscellaneous">Miscellaneous</h2>
 <h3
 id="quill-converter-change-any-sound-or-video-file-into-the-format-you-need">Quill
@@ -4312,9 +5006,9 @@ pick what you want them to become, and press Convert. You can even hear
 fifteen seconds of the result first. It is free, and it works with your
 screen reader from the moment it opens.</p>
 <p>Read the announcement Read the user guide Read the release notes</p>
-<h5 id="coming-soon-quill-converter-1.0">Coming soon: Quill Converter
-1.0</h5>
-<p>Quill Converter 1.0 is in its final round of testing. When it is
+<h5 id="coming-soon-quill-converter-2.0">Coming soon: Quill Converter
+2.0</h5>
+<p>Quill Converter 2.0 is in its final round of testing. When it is
 released, the installer and the portable ZIP will be offered right here,
 and announced on the QUILL home page. Until then, everything about it is
 below: read the user guide now, and you will know your way around before
@@ -4403,7 +5097,7 @@ display or on your phone.</p>
 format, effect and window, explained one step at a time.</p>
 <p>Download the user guide as an EPUB (48 KB)</p>
 <h6 id="announcement">Announcement</h6>
-<p>A short note on what Quill Converter 1.0 is and who it is for.</p>
+<p>A short note on what Quill Converter 2.0 is and who it is for.</p>
 <p>Download the announcement as an EPUB (9 KB)</p>
 <h6 id="keyboard-reference-1">Keyboard reference</h6>
 <p>Every key in one place, by menu and by window, with every access

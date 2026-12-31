@@ -556,6 +556,7 @@ TV Voices: Updating Both Samsung Add-ons</a></li>
 <li><a href="#soundwave-changes">soundWave: Changes</a></li>
 <li><a href="#soundwave-features">soundWave: Features</a></li>
 <li><a href="#soundwave-install">soundWave: Install</a></li>
+<li><a href="#soundwave-live-mode">soundWave: Live Mode</a></li>
 <li><a href="#soundwave-quick-start">soundWave: Quick Start</a></li>
 </ul></li>
 <li>StreamSift
@@ -1218,7 +1219,9 @@ tools.</li>
 <li>Optional automatic voice-library previews, preview start/stop
 shortcuts and renaming voices owned by your account.</li>
 <li>Automatic dubbing from local audio/video or a public HTTPS source,
-with saved jobs and safe resume.</li>
+with saved jobs and safe resume. New jobs can use library voices instead
+of cloning speakers. For video, optional Lipsync saves an MP4 alongside
+the audio and costs extra.</li>
 <li>Pronunciation dictionaries and generation history.</li>
 <li>Audio-device selection, optional sequential playback and reusable
 projects.</li>
@@ -2398,16 +2401,26 @@ runs only after a folder becomes available again.</li>
 same-folder launches show the running copy, and different-folder
 launches close the older copy before the new one starts.</li>
 <li>Folders, Add-ons, Options, and Help menus provide keyboard-first
-access to folder management, one grouped INI cleanup submenu for
-orphaned <code>nvda.ini</code> and <code>gestures.ini</code> sections,
-add-on pack export, local add-on install, pending add-on work review,
-Preferences, updates, project links, contact, donate, and About.</li>
+access to folder management, cleanup, add-on pack export, local add-on
+install, pending add-on work review, Preferences, updates, project
+links, contact, donate, and About.</li>
+<li>Under Folders, Clean up INI sections and voice data, review saved
+synthesizer settings and recognised Dengjen or Orpheus Reborn data
+folders separately. Nothing is preselected. NVDA Sync keeps the original
+INI and moves checked folders into recovery outside the profile.</li>
 <li>The <code>nvda.ini</code> cleanup tool lists top-level sections in a
 chosen NVDA data folder and can delete, copy, or move them into a
 configured secondary folder, keeping nested subsections with their
-parent. Its orphan selector leaves NVDA core and current add-on sections
-unchecked, selecting only non-core sections that cannot be tied to an
-add-on currently present in that NVDA folder.</li>
+parent. Scan for possible leftovers compares configured copies and
+explains matches and unavailable locations. It clears all checks and
+never assumes an unknown section can be removed.</li>
+<li>Restore individual synthesizer settings and voice folders from dated
+recovery folders with automatic sync off. Existing items are skipped and
+the backup stays intact. Older backups support individual voice folders
+only.</li>
+<li>Root folders named Backup or Backups stay local during configuration
+sync, stale cleanup and portable program updates. Nested add-on folders
+are unaffected.</li>
 <li>The <code>gestures.ini</code> cleanup tool uses the same workflow
 for input gesture sections, preserving raw gesture lines such as
 <code>None = kb:h</code> and comma-separated bindings.</li>
@@ -2462,6 +2475,10 @@ child/parent folder. Portable program-file updates compare before
 writing, create optional ZIP backups beside the portable folder, exclude
 user content from backups, refuse installed NVDA targets, and refuse
 portable copies that are currently running.</li>
+<li>Portable updates include systemConfig add-ons but skip their
+<code>.cache</code> folders, linked folders and restricted systemConfig
+folders on both sides. Skipped folders are logged and left out of
+program backups and stale-file cleanup.</li>
 <li>Command-line switches support closing, showing, syncing the running
 app, one-shot syncs, component selection, and cache handling.</li>
 <li>The main window shows a visible log for the current run. New
@@ -2794,147 +2811,155 @@ downloads and the latest version.</p>
 installed speech engines.</p>
 <h3 id="soundwave-changes">soundWave: Changes</h3>
 <ul>
-<li>1.2.20: Fixed preview and rendering with Rehnuma Awaz 2.0.7 for
+<li><p>1.3.1: Added Live mode, corrected the Language and Voice
+selectors for Orpheus Native and added its speech settings. Previews now
+use NVDA’s selected output device.</p></li>
+<li><p>1.2.21: Added the Ukrainian interface and manual. Thanks to <a
+href="https://github.com/OnjLouis/soundWave/pull/20">George-br</a> for
+the translation. F1 and the Help button now open the manual in NVDA’s
+language when available, with English as the fallback.</p></li>
+<li><p>1.2.20: Fixed preview and rendering with Rehnuma Awaz 2.0.7 for
 Urdu, English, and mixed text. If Rehnuma Awaz sends English to another
 synthesizer during live speech, SoundWave uses its built-in English
 voice for the preview and recording without changing NVDA’s speech
 settings. Thanks for the detailed report in <a
 href="https://github.com/OnjLouis/soundWave/issues/19">Issue
-#19</a>.</li>
-<li>1.2.19: Improved the Polish interface and manual, and fixed the Help
-shortcut announced by NVDA in translated interfaces. Thanks to DJ Graco
-for <a href="https://github.com/OnjLouis/soundWave/pull/18">PR
-#18</a>.</li>
-<li>1.2.18: SoundWave preview and render settings no longer overwrite
+#19</a>.</p></li>
+<li><p>1.2.19: Improved the Polish interface and manual, and fixed the
+Help shortcut announced by NVDA in translated interfaces. Thanks to DJ
+Graco for <a href="https://github.com/OnjLouis/soundWave/pull/18">PR
+#18</a>.</p></li>
+<li><p>1.2.18: SoundWave preview and render settings no longer overwrite
 NVDA’s speech settings. Fixes <a
 href="https://github.com/OnjLouis/soundWave/issues/17">Issue 17</a>,
-reported with Lion Speech and ElevenLabsTTS.</li>
-<li>1.2.17: Fixed live speech becoming silent when eSpeak NG is
+reported with Lion Speech and ElevenLabsTTS.</p></li>
+<li><p>1.2.17: Fixed live speech becoming silent when eSpeak NG is
 selected, previewed or used for rendering, including when NVDA also uses
 eSpeak. Voice discovery and rendering now use an isolated worker with
 NVDA’s installed engine and voice data. Cancellation and synth switching
 leave live speech independent. Fixes <a
 href="https://github.com/OnjLouis/soundWave/issues/16">Issue
-16</a>.</li>
-<li>1.2.16: Fixed silence or failed synthesizer switching during generic
-NVDA rendering, including Phonon. Live speech and NVDA notification
-sounds remain separate from the rendered audio. Improved capture of
-players created later by the rendering synthesizer. Tested with NVDA
-2026.3.</li>
-<li>1.2.15: Added Model selection for NVDA synthesizers that expose it,
-including Ollama Speech. Model changes refresh dependent Language and
-Voice choices. Voice tests and renders apply Model, Language and Voice
-in order and remember the selected model. Custom language selectors,
-including locale filters, are now recognised correctly.</li>
-<li>1.2.14: Fixed the NVDA synthesizer settings ring controlling a
+16</a>.</p></li>
+<li><p>1.2.16: Fixed silence or failed synthesizer switching during
+generic NVDA rendering, including Phonon. Live speech and NVDA
+notification sounds remain separate from the rendered audio. Improved
+capture of players created later by the rendering synthesizer. Tested
+with NVDA 2026.3.</p></li>
+<li><p>1.2.15: Added Model selection for NVDA synthesizers that expose
+it, including Ollama Speech. Model changes refresh dependent Language
+and Voice choices. Voice tests and renders apply Model, Language and
+Voice in order and remember the selected model. Custom language
+selectors, including locale filters, are now recognised
+correctly.</p></li>
+<li><p>1.2.14: Fixed the NVDA synthesizer settings ring controlling a
 discarded preview/render instance after using SoundWave. Temporary
 synthesizers now leave the active speech controls and voice dictionary
 attached to the speaking synthesizer, without changing its settings or
-requiring a restart.</li>
-<li>1.2.13: Fixed IBMTTS/Eloquence runtime detection and worker startup,
-with compatible cleanup on older Python runtimes. Thanks to Aksel
-Christoffersen for <a
+requiring a restart.</p></li>
+<li><p>1.2.13: Fixed IBMTTS/Eloquence runtime detection and worker
+startup, with compatible cleanup on older Python runtimes. Thanks to
+Aksel Christoffersen for <a
 href="https://github.com/OnjLouis/soundWave/pull/15">PR 15</a>.
 Voice-settings failures now appear in an accessible error dialog and the
 NVDA log. Closes Issue <a
 href="https://github.com/OnjLouis/soundWave/issues/14">14</a>. The
 minimum supported NVDA version remains 2025.1; these fixes do not
-establish full support for older NVDA versions.</li>
-<li>1.2.12: Added engine-reported IBMTTS/Eloquence languages, variants,
-sample rate, pitch, inflection, volume, head size, roughness and
-breathiness. Voice tests and rendering use the same settings, keeping
-NVDA’s current speech independent and waiting for complete audio before
-saving. Addresses Issue <a
-href="https://github.com/OnjLouis/soundWave/issues/14">14</a>.</li>
-<li>1.2.11: Fixed IBMTTS discovery for externally installed libraries,
-custom library filenames, and portable NVDA. SoundWave uses the library
-location configured in IBMTTS and keeps Eloquence and IBMTTS detection
-separate. Addresses Issue <a
-href="https://github.com/OnjLouis/soundWave/issues/14">14</a>.</li>
-<li>1.2.10: Typed-text input now opens empty instead of copying
+establish full support for older NVDA versions.</p></li>
+<li><p>1.2.12: Added engine-reported IBMTTS/Eloquence languages,
+variants, sample rate, pitch, inflection, volume, head size, roughness
+and breathiness. Voice tests and rendering use the same settings,
+keeping NVDA’s current speech independent and waiting for complete audio
+before saving. Addresses Issue <a
+href="https://github.com/OnjLouis/soundWave/issues/14">14</a>.</p></li>
+<li><p>1.2.11: Fixed IBMTTS discovery for externally installed
+libraries, custom library filenames, and portable NVDA. SoundWave uses
+the library location configured in IBMTTS and keeps Eloquence and IBMTTS
+detection separate. Addresses Issue <a
+href="https://github.com/OnjLouis/soundWave/issues/14">14</a>.</p></li>
+<li><p>1.2.10: Typed-text input now opens empty instead of copying
 clipboard contents into the editor. After an output filename is chosen,
 SoundWave saves the submitted text as a collision-safe UTF-8
 <code>.txt</code> file beside the audio before rendering begins,
-preserving it even when synthesis or audio conversion fails.</li>
-<li>1.2.9: Added safe direct rendering for Loquendo TTS 7 through an
+preserving it even when synthesis or audio conversion fails.</p></li>
+<li><p>1.2.9: Added safe direct rendering for Loquendo TTS 7 through an
 isolated 32-bit helper, preserving voice settings and Loquendo inline
 controls such as expressive vocal effects. SoundWave no longer starts
 NVDA’s separate speech host for Loquendo rendering, preventing no-audio
 attempts, temporary host-log floods, and host shutdown hangs. Generic
 capture now rejects other separate-host synthesizers that do not yet
-have a dedicated rendering path.</li>
-<li>1.2.8: Added direct support for Dengjen Neural Voices while
+have a dedicated rendering path.</p></li>
+<li><p>1.2.8: Added direct support for Dengjen Neural Voices while
 retaining Sonata compatibility and remembered voice selection. Improved
 long Samsung Galaxy Voices, Samsung TV Voices, and Nokia TTS rendering
 with engine-appropriate chunking and Nokia text normalization. Generic
 NVDA capture now records only the selected render synthesizer,
 preventing ordinary NVDA speech and sounds from entering output files or
-causing mixed-format failures.</li>
-<li>1.2.7: Made optional NVDA synthesizer setting detection safe for
+causing mixed-format failures.</p></li>
+<li><p>1.2.7: Made optional NVDA synthesizer setting detection safe for
 bridged and proxied drivers, preventing unsupported settings such as
-Rate boost from stopping the options dialog. Closes issue #12.</li>
-<li>1.2.6: Changed Escape and the progress window close control to hide
-an active render instead of cancelling it; only the Cancel button now
-cancels. Fixed cancellation cleanup so SoundWave does not remain
+Rate boost from stopping the options dialog. Closes issue #12.</p></li>
+<li><p>1.2.6: Changed Escape and the progress window close control to
+hide an active render instead of cancelling it; only the Cancel button
+now cancels. Fixed cancellation cleanup so SoundWave does not remain
 incorrectly marked as already open. Long renders now time out only after
 five minutes without measurable progress, and Pocket TTS can recover
 from difficult model fragments through deeper adaptive splitting. A
 2,990-character Pocket TTS render completed successfully in just over
-seven minutes during release testing.</li>
-<li>1.2.5: Fixed the Sonata options dialog so Sonata capture opens and
-renders again. SoundWave now keeps one render workflow open at a time,
-raises the existing dialog when its command is pressed again, and brings
-the completion summary forward after automatically opening the output
-folder.</li>
-<li>1.2.4: Added language selection for Keynote Gold/BestSpeech and
+seven minutes during release testing.</p></li>
+<li><p>1.2.5: Fixed the Sonata options dialog so Sonata capture opens
+and renders again. SoundWave now keeps one render workflow open at a
+time, raises the existing dialog when its command is pressed again, and
+brings the completion summary forward after automatically opening the
+output folder.</p></li>
+<li><p>1.2.4: Added language selection for Keynote Gold/BestSpeech and
 generic NVDA synthesizers that expose a language setting. Pocket TTS
 render options now include its native 1 to 10 Flow steps quality
 control. Long Pocket TTS renders recover safely from the model’s known
 zero-length transformer-state failure by retrying only the affected
-segment in smaller pieces, without retaining partial audio.</li>
-<li>1.2.3: Updated Prose 2000 rendering to use the synth’s native
+segment in smaller pieces, without retaining partial audio.</p></li>
+<li><p>1.2.3: Updated Prose 2000 rendering to use the synth’s native
 firmware Rate, Pitch and Volume controls. Removed inert Voice and
 Variant choices from the Prose options dialog while retaining
-compatibility with older Prose builds.</li>
-<li>1.2.2: Updated the Polish and Slovak interface translations and
+compatibility with older Prose builds.</p></li>
+<li><p>1.2.2: Updated the Polish and Slovak interface translations and
 manuals from issue #11. Added a release workflow that generates and
 attaches a current translation template (<code>soundWave.pot</code>) for
-translators. Closes issue #11.</li>
-<li>1.2.1: Added safe, direct Prose 2000 rendering through its isolated
-host. Voice testing and final rendering no longer use soundWave’s
-generic NVDA audio interception for Prose, preventing audio-hook
-conflicts and preserving Prose rate, Rate Boost, and volume
-settings.</li>
-<li>1.2.0: Added optional post-render Sonic-style pitch processing,
+translators. Closes issue #11.</p></li>
+<li><p>1.2.1: Added safe, direct Prose 2000 rendering through its
+isolated host. Voice testing and final rendering no longer use
+soundWave’s generic NVDA audio interception for Prose, preventing
+audio-hook conflicts and preserving Prose rate, Rate Boost, and volume
+settings.</p></li>
+<li><p>1.2.0: Added optional post-render Sonic-style pitch processing,
 Polish and Slovak interface localization, Polish and Slovak manuals, and
 an output-folder write check before rendering starts. Closes issues #7
-and #8. Based on PR #9 and PR #10.</li>
-<li>1.1.2: Added a dedicated Orpheus Classic capture path. SoundWave now
-renders Orpheus Classic through its normal NVDA driver flow while
+and #8. Based on PR #9 and PR #10.</p></li>
+<li><p>1.1.2: Added a dedicated Orpheus Classic capture path. SoundWave
+now renders Orpheus Classic through its normal NVDA driver flow while
 capturing the generated audio directly, which avoids very
-short/truncated output from the generic NVDA capture path.</li>
-<li>1.1.1: Improved long Google TTS renders by reusing one bridge
+short/truncated output from the generic NVDA capture path.</p></li>
+<li><p>1.1.1: Improved long Google TTS renders by reusing one bridge
 instance, using smaller Google chunks, and retrying recoverable DevTools
 bridge failures. Added progress minimization/restoration and friendlier
 long-duration reporting. Restored generic NVDA synth settings after
-capture to reduce voice/language state leaks. Closes issue #5.</li>
-<li>1.1.0: Major rendering update. Added folder/batch input,
+capture to reduce voice/language state leaks. Closes issue #5.</p></li>
+<li><p>1.1.0: Major rendering update. Added folder/batch input,
 MP3/FLAC/M4A output, configurable output naming, optional dialog
 skipping, Google TTS dialog preview/render fixes, Pocket TTS direct
 rendering improvements including EOS sensitivity, Supertonic chunking,
 batch playlist playback, and split specialist synth support into
-separate modules.</li>
-<li>1.0.4: Added googleTtsForNvda rendering support.</li>
-<li>1.0.3: Added SAPI5 pitch support and changed SAPI5 WAV rendering to
-use the selected voice’s default SAPI output format where
-available.</li>
-<li>1.0.2: Added pitch and volume controls where available, improved
+separate modules.</p></li>
+<li><p>1.0.4: Added googleTtsForNvda rendering support.</p></li>
+<li><p>1.0.3: Added SAPI5 pitch support and changed SAPI5 WAV rendering
+to use the selected voice’s default SAPI output format where
+available.</p></li>
+<li><p>1.0.2: Added pitch and volume controls where available, improved
 numeric keyboard adjustment, remembered render details state, added
 voice names to suggested filenames, and improved dialog help/keyboard
-access.</li>
-<li>1.0.1: Aligned update handling with NVDA Add-on Store
-distribution.</li>
-<li>1.0.0: Initial release.</li>
+access.</p></li>
+<li><p>1.0.1: Aligned update handling with NVDA Add-on Store
+distribution.</p></li>
+<li><p>1.0.0: Initial release.</p></li>
 </ul>
 <h3 id="soundwave-features">soundWave: Features</h3>
 <ul>
@@ -2957,6 +2982,14 @@ single-render files, batch folders, and batch files.</li>
 rendered audio, or hide the summary.</li>
 <li>Use NVDA’s add-on update channel for store-compatible updates.</li>
 </ul>
+<h4 id="documentation">Documentation</h4>
+<ul>
+<li><p>Full help: <a
+href="https://github.com/OnjLouis/soundWave/blob/main/source/doc/en/readme.html"><code>source/doc/en/readme.html</code></a></p></li>
+<li><p>Ukrainian help: <a
+href="https://github.com/OnjLouis/soundWave/blob/main/source/doc/uk/readme.html">Довідка
+soundWave</a></p></li>
+</ul>
 <h3 id="soundwave-install">soundWave: Install</h3>
 <ol type="1">
 <li>Download <code>soundWave.nvda-addon</code> from Releases.</li>
@@ -2965,6 +2998,19 @@ rendered audio, or hide the summary.</li>
 </ol>
 <p>Latest packaged add-on: <a
 href="https://github.com/OnjLouis/soundWave/blob/main/soundWave.nvda-addon"><code>soundWave.nvda-addon</code></a></p>
+<h3 id="soundwave-live-mode">soundWave: Live Mode</h3>
+<p>Choose a synthesizer, then press Alt+L instead of OK. Set the voice
+and press OK. In the editor, Ctrl+Enter plays the text, Ctrl+Shift+Enter
+plays a selection, and Enter inserts a line break. Escape stops
+playback. Use Ctrl+O to open text, Ctrl+S to save it, and Ctrl+R to
+render the full text to audio.</p>
+<p>Live mode skips NVDA’s usual symbol processing and SoundWave’s
+blank-line cleanup. The synthesizer can still apply its own rules. Use
+normal rendering for long documents and legacy Orpheus.</p>
+<p>For Orpheus Native, adjust Word pause, Phrase pause and Intonation in
+the voice dialog. More Orpheus settings includes the other synth ring
+controls. SoundWave remembers these separately from your screen
+reader.</p>
 <h3 id="soundwave-quick-start">soundWave: Quick Start</h3>
 <ol type="1">
 <li>Press <code>NVDA+Ctrl+=</code> to open soundWave.</li>

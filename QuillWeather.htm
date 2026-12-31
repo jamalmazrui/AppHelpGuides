@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en-US" xml:lang="en-US">
 <head>
   <meta charset="utf-8" />
-  <meta name="generator" content="pandoc 3.14" />
+  <meta name="generator" content="pandoc 3.15" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
   <title>Quill Weather help</title>
   <style>
@@ -141,6 +141,27 @@
     #TOC a:not(:hover) {
       text-decoration: none;
     }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
     span.smallcaps{font-variant: small-caps;}
     em, em em em, em em em em em {
       font-style: italic;
@@ -164,27 +185,7 @@
       margin: 0 0.8em 0.2em -1.6em;
       vertical-align: middle;
     }
-    @media print {
-      html {
-        color-scheme: light only;
-      }
-      html, body, pre, code {
-        background-color: transparent;
-      }
-      body, a, a:visited, blockquote {
-        color: black;
-      }
-      pre, code {
-        padding: 0;
-      }
-      p, h2, h3 {
-        orphans: 3;
-        widows: 3;
-      }
-      h2, h3, h4 {
-        page-break-after: avoid;
-      }
-    }  </style>
+  </style>
 </head>
 <body>
 <nav id="TOC" role="doc-toc" aria-label="Contents">
@@ -222,12 +223,28 @@ href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA
 <ul>
 <li>Release notes and changes
 <ul>
+<li><a href="#changelog-3.0.0---2026-12-02">Changelog: [3.0.0] -
+2026-12-02</a></li>
+<li><a href="#changelog-3.0.1---2026-12-07">Changelog: [3.0.1] -
+2026-12-07</a></li>
+<li><a href="#changelog-3.0.2---2026-12-10">Changelog: [3.0.2] -
+2026-12-10</a></li>
+<li><a href="#changelog-3.0.3---2026-12-10">Changelog: [3.0.3] -
+2026-12-10</a></li>
+<li><a href="#changelog-3.1.0---2026-12-14">Changelog: [3.1.0] -
+2026-12-14</a></li>
+<li><a href="#changelog-3.1.1---2026-12-14">Changelog: [3.1.1] -
+2026-12-14</a></li>
+<li><a href="#changelog-3.2.0">Changelog: [3.2.0]</a></li>
 <li><a href="#quill-weather-3.0-release-notes">Quill Weather 3.0 —
 Release Notes</a></li>
 <li><a href="#quill-weather-3.1-release-notes">Quill Weather 3.1 —
 Release Notes</a></li>
 <li><a href="#quill-weather-3.1-a-shorter-walk-to-the-forecast">Quill
 Weather 3.1: a shorter walk to the forecast</a></li>
+<li><a href="#quill-weather-3.2.0">Quill Weather 3.2.0</a></li>
+<li><a href="#quill-weather-3.2.0-release-notes">Quill Weather 3.2.0
+Release Notes</a></li>
 </ul></li>
 <li>Tutorials and lessons
 <ul>
@@ -250,6 +267,8 @@ Guide</a></li>
 <li><a
 href="#quill-weather-user-guide-asking-the-ai-about-the-weather">Quill
 Weather User Guide: Asking the AI about the weather</a></li>
+<li><a href="#quill-weather-user-guide-browse-weather-alerts">Quill
+Weather User Guide: Browse Weather Alerts</a></li>
 <li><a href="#quill-weather-user-guide-customizing-features">Quill
 Weather User Guide: Customizing features</a></li>
 <li><a
@@ -264,6 +283,8 @@ href="#quill-weather-user-guide-how-quill-weather-talks-to-you">Quill
 Weather User Guide: How Quill Weather talks to you</a></li>
 <li><a href="#quill-weather-user-guide-licences-and-notices">Quill
 Weather User Guide: Licences and notices</a></li>
+<li><a href="#quill-weather-user-guide-moving-to-a-new-computer">Quill
+Weather User Guide: Moving to a new computer</a></li>
 <li><a href="#quill-weather-user-guide-quillins">Quill Weather User
 Guide: Quillins</a></li>
 <li><a href="#quill-weather-user-guide-reaching-the-other-apps">Quill
@@ -296,17 +317,834 @@ User Guide: What’s new in 3.0.2</a></li>
 User Guide: What’s new in 3.0.3</a></li>
 <li><a href="#quill-weather-user-guide-whats-new-in-3.1">Quill Weather
 User Guide: What’s new in 3.1</a></li>
+<li><a href="#quill-weather-user-guide-whats-new-in-3.2">Quill Weather
+User Guide: What’s new in 3.2</a></li>
 <li><a
 href="#quill-weather-user-guide-where-quill-weathers-own-sounds-play">Quill
 Weather User Guide: Where Quill Weather’s own sounds play</a></li>
 </ul></li>
 <li>Miscellaneous
 <ul>
-<li><a href="#quill-weather-3.1.1-the-twelve-days-of-quillmas">Quill
-Weather 3.1.1: The Twelve Days of QUILLMas</a></li>
+<li><a href="#quill-weather-3.2-the-twelve-days-of-quillmas">Quill
+Weather 3.2: The Twelve Days of QUILLMas</a></li>
+<li><a href="#quill-weather-key-card">Quill Weather Key Card</a></li>
 </ul></li>
 </ul>
 <h2 id="release-notes-and-changes">Release notes and changes</h2>
+<h3 id="changelog-3.0.0---2026-12-02">Changelog: [3.0.0] -
+2026-12-02</h3>
+<p>Quill Weather 3.0.0 is the first public release, published on 2
+December 2026 as build 2 and then build 3; build 3 was its last build,
+and 3.0.1 replaces it. Earlier numbers (2.2.0, 2.2.1 and 2.3.0) and the
+November previews were test copies, never public releases. If you ran
+one, the release notes explain how to move to 3.0.0 by hand. This
+section is the complete record of the app, grouped by what you do with
+it; fixes found during testing are collected under Fixes, and the two
+builds follow under their own headings.</p>
+<h4 id="the-first-things-you-notice">The first things you notice</h4>
+<ul>
+<li>The home window now opens on the selected place’s readable forecast,
+with a Location chooser and Places menu. Settings are named groups,
+Ctrl+Comma opens them, and startup can show the report, Weather Center
+or tray. Quick Weather returns a spoken result or plain-language
+failure, including from the tray; App Sounds On is clearly a switch;
+Exit no longer adds redundant speech.</li>
+<li>The Weather Alert window opens for a new alert or one issued while
+Weather was closed that has never been told. It holds the issuer’s full
+text, keeps focus and caret where the reader is, groups simultaneous
+alerts with Previous and Next, and offers Copy and Close. A previously
+told active alert is named in the delayed start summary instead.
+Filters, quiet hours, snoozes and Safe Mode still govern delivery; Test
+Alert uses the same window.</li>
+<li>Shared Ask, help, tutorial, About and update reading fields are
+generously sized, word-wrapped and given spoken names. First-run Ask
+opens Choose Your AI and saves the recommended model, avoiding the extra
+sign-in and missing-model error.</li>
+<li>A second launch returns to the running copy, and a single click on
+the tray icon restores the window with focus. Bare ZIP searches prefer
+real US postcodes and identify the country. There is no menu for opening
+the other QuillVille apps, and no keys or tray links for them; hand-offs
+such as sending a NOAA Weather Radio station to Quill Radio remain.</li>
+</ul>
+<h4 id="the-window-is-the-weather">The window is the weather</h4>
+<ul>
+<li>The main window shows the weather. It opens on a Weather report for
+your primary place: active alerts first, then current conditions and the
+forecasts, as text you read line by line, with a title and a blank line
+before each part and one forecast period to a paragraph. A Location box
+(Alt+L) above it switches between your saved places at once, and so do
+Ctrl+Page Down / Ctrl+Page Up and Alt+1 to Alt+9 from anywhere. When the
+weather arrives it says one short sentence (“Tucson: 96 degrees
+Fahrenheit, clear. No alerts.”), never the whole report. Looking at a
+place does not change your primary place; Places &gt; Make This the
+Primary Place (Ctrl+Alt+Shift+Home) does. Every command is on the menu
+bar, with the place commands in a Places menu (Refresh is F5).</li>
+<li>Weather Now (Ctrl+Shift+W) and Active Alerts (Ctrl+Shift+Alt+A) put
+focus in the report (Active Alerts on its alerts line). The Weather
+Center, with its lists and detail boxes, is Places &gt; Open in Weather
+Center… (Ctrl+Shift+C).</li>
+<li>Weather Settings is in categories, like a browser’s settings:
+General, Report and Forecast, Current Conditions, Quick Weather, Alerts
+and Alert Sound, each a named group, with Ctrl+Tab between them. The
+report’s details and the Quick Weather line are separate pages, so a
+check box such as Feels-like temperature always says which one it
+belongs to.</li>
+<li>Choose what Quill Weather shows when it starts, in Settings &gt;
+General: the weather report, the Weather Center, or nothing (it stays in
+the tray).</li>
+<li>Read-only text boxes (the report, the Weather Center’s detail boxes,
+Weather Around Me, Alert Feed Status, Weather History, Weather on a Past
+Date, Report Fields) are sized to show about 80 characters by many
+lines, measured from the font, and their windows open at three quarters
+of the screen.</li>
+</ul>
+<h4 id="alerts-you-can-trust">Alerts you can trust</h4>
+<h5
+id="alert-feed-status-and-no-alerts-is-never-confused-with-could-not-reach-the-service">Alert
+Feed Status, and “no alerts” is never confused with “could not reach the
+service”</h5>
+<ul>
+<li>A failed check is never treated as “no alerts”. It does not clear
+the alerts you already had and never says all clear. If checks keep
+failing for about ten minutes (sooner while an alert is active), Quill
+Weather says once, “Quill Weather cannot reach the National Weather
+Service. Alerts may be missing. The last successful check was at 3:12
+PM, and it found no alerts.” It repeats only after about half an hour of
+still failing, and says once when it recovers. The background check
+shows the same as a notification, and the tray tooltip shows the state.
+When monitoring starts, a place that could not be checked is named as
+unchecked rather than counted as clear.</li>
+<li>Weather menu &gt; Alert Feed Status (Ctrl+Alt+8) is a report, with
+Copy, of how the alert feed is doing for each place you watch: the
+state, the last successful check, the last attempt, what went wrong in
+plain words, and the last alerts the service provided, marked last known
+when they are old. It also lists the data feeds behind history, the next
+few hours, pollen and sea conditions. In Safe Mode it says network
+checks are off, not that the service is unreachable.</li>
+</ul>
+<h5 id="alert-choices-which-places-and-which-alerts">Alert Choices:
+which places and which alerts</h5>
+<ul>
+<li>Weather menu &gt; Alert Choices (Ctrl+Alt+Shift+C) lets you switch
+saved places on or off without deleting them, and choose which alerts
+you hear about: Everything, Essentials (tornado, severe thunderstorm and
+flash flood warnings, and anything Extreme), Safety (all warnings and
+Extreme or Severe watches), or your own by category, kind and
+severity.</li>
+<li>Each choice can speak and interrupt, speak quietly, play a sound
+only, or show in the list only, with its own sound for each severity.
+Quiet hours let only Extreme alerts break through.</li>
+<li>If you never open it, nothing changes. Extreme alerts are always
+told unless you turn that off after a plain warning, and an alert your
+choices keep quiet is never lost: it stays in the alert list and in
+Alert Feed Status, which counts how many were hidden. Every save says
+one sentence about what you chose.</li>
+<li>Its access keys are all different, so every control can be reached
+with Alt and a letter.</li>
+<li>Test Alert in Alert Choices plays the sound set for the sample’s
+severity, using the sounds as set in that window, saved or not, so you
+can hear each one before it matters.</li>
+<li>Alert severity to show and Hide these alert events in Weather
+Settings apply everywhere: the alert list, spoken alerts, sounds, toasts
+and Quick Weather’s count. Alert Feed Status counts what was held back.
+(Alert Choices never removes an alert from the alert list; these two
+Settings choices do.)</li>
+</ul>
+<h5 id="snooze-schedule-and-group-your-places">Snooze, schedule and
+group your places</h5>
+<ul>
+<li>A place can be snoozed for 1, 4 or 12 hours or until tomorrow
+morning, watched until a date and time (a trip), given a schedule such
+as weekdays 8 to 6, and put in groups such as Family or Travel to watch
+or stop watching together. A snoozed place is still checked, and Extreme
+alerts still break through.</li>
+<li>Weather &gt; Watch This Place (Ctrl+Alt+Shift+U) and a Watched
+Places submenu in the tray switch places quickly. The start-watching
+summary and Alert Feed Status say which places are not watched and
+why.</li>
+</ul>
+<h5 id="weather-guardian-watches-every-place-you-have-saved">Weather
+Guardian watches every place you have saved</h5>
+<ul>
+<li>Monitoring covers every location in your list, with no extra setup.
+Each place is checked on the same schedule, and each new alert is spoken
+with its place named (“A Tornado Warning is in effect for Tucson,
+Arizona”), plays the alert sound and drops its own tray notification.
+When monitoring starts, one summary covers all of them (“3 places:
+Tucson, Boston, and Reno. No active alerts right now.”), and says how
+often it checks (“every minute”, “every 2 minutes”). It never says “all
+clear”: an alert app does not claim certainty it does not have.</li>
+<li>Quill Weather does not host Quillins and has no Quillins menu: every
+alert comes from the official alert services.</li>
+<li>It interrupts speech for the most serious events (tornado, flash
+flood), tells you when alerts have cleared, keeps watching while
+minimized to the tray, resumes on launch, checks as often as once a
+minute while a warning is live and eases off when the sky clears.</li>
+<li>Start Weather Monitoring (Ctrl+Alt+Shift+M) and Pause Alert Checks
+(Ctrl+Alt+Shift+P) are on the Weather menu.</li>
+<li>Test Alert (Ctrl+Alt+Shift+T) rehearses the whole experience (words,
+sound, tray notification and alert window), clearly marked as a test,
+and sends nothing over the internet.</li>
+<li>The alert sound is configurable in Weather Settings: silence it,
+choose your own <code>.wav</code> (with Play and Use Default), and set
+how many times it repeats (1 to 10). Play, pressed again or with Escape,
+stops the sound, repeats and all, and closing Settings stops it too;
+stopping a preview never cuts off a real alert.</li>
+</ul>
+<h5 id="alerts-for-canada-and-norway">Alerts for Canada and Norway</h5>
+<ul>
+<li>Places in Canada get Environment Canada’s alerts (in English or
+French) and places in Norway get MET Norway’s (in Norwegian or English),
+with nothing to set up. They join the same Active Alerts list,
+announcements, Alert Choices, quiet hours and Alert Feed Status as US
+alerts.</li>
+<li>A service is asked only about places it covers. A service that
+cannot be reached is said to be unreachable, never counted as “no
+alerts”, and a place no service covers is told so instead of showing all
+clear. Credits for Environment Canada, MET Norway and Open-Meteo are in
+Help &gt; About.</li>
+</ul>
+<h5 id="alerts-for-europe-through-meteoalarm">Alerts for Europe through
+MeteoAlarm</h5>
+<ul>
+<li>Places in most of Europe get their national weather service’s
+warnings through MeteoAlarm, with no setup, account or payment. Each
+alert’s details name its national service and the time it was issued,
+link to www.meteoalarm.org, and carry MeteoAlarm’s notice that delays
+are possible; the warning’s own words are never changed.</li>
+<li>While a European place is watched and Quill Weather is running, it
+checks every five minutes. It does not claim real-time delivery. The
+first European place downloads MeteoAlarm’s area list (about 30
+megabytes) once.</li>
+</ul>
+<h5 id="watch-a-whole-us-forecast-zone-or-county">Watch a whole US
+forecast zone or county</h5>
+<ul>
+<li>In Add Location, type a National Weather Service zone or county code
+such as <code>MDZ013</code> (a forecast zone) or <code>MDC031</code> (a
+county) and press Search. The place is saved with that code, and from
+then on its alerts are the ones issued for the whole zone or county, so
+an alert for a boundary neighbour is not missed. The forecast, hourly
+forecast and observations use the middle of the area. Weather Guardian
+and the background check use the code too. A code the Weather Service
+does not know is said plainly, and nothing is saved.</li>
+</ul>
+<h4 id="weather-reports">Weather reports</h4>
+<h5 id="the-weather-center-and-quick-weather">The Weather Center and
+Quick Weather</h5>
+<ul>
+<li>Weather Now (Ctrl+Shift+W) opens the Weather Center: active alerts
+with their full official instructions, a warm current-conditions
+paragraph, an hour-by-hour forecast, the National Weather Service period
+forecast, and an extended daily outlook of up to 16 days, all
+arrow-navigable, copyable text written for speech. It includes moon
+phase, illumination, moonrise and moonset (computed locally), and a
+two-clock time summary that gives the local time there and here and says
+when the reading was checked.</li>
+<li>Quick Weather (Ctrl+Shift+Q) speaks a one-line summary of your
+primary place without opening a window, ending with how old the reading
+is when Data age is checked in Settings (it is, by default). Its alert
+count and most urgent alert follow the same Settings choices as Weather
+Now. Active Alerts (Ctrl+Shift+Alt+A) opens the Weather Center with
+focus on the alerts list.</li>
+<li>A saved place is called by the friendly name you gave it, such as
+Home or Summer Home, in Weather Now, Quick Weather, the local-time
+sentence and alert monitoring. If the name is empty, the place name from
+the search is used.</li>
+<li>The Weather Center keeps your place when it refreshes: each list
+keeps the alert, period, hour or day you were on, and its details. An
+alert you were on that expired is named once at the end of the summary,
+and you land on its neighbour. A slow answer for a place you chose
+before is ignored, and redrawing after Settings says the summary again
+only when it changed.</li>
+<li>When Refresh cannot reach the service, the status line says why,
+that the window still shows the earlier reading (and for which place, if
+it is not the one chosen), when it was checked, and that Refresh (Alt+R)
+tries again. The “Right now it is” line says when the reading was
+checked.</li>
+<li>Refresh every (minutes) in Weather Settings makes an open Weather
+Now refresh on that interval, quietly: it says nothing while it loads
+and speaks only if the alerts change. Show detailed forecast text, when
+cleared, hides the detail box under the Forecast list.</li>
+<li>Its Close button closes the window, and Weather Center’s Remove
+Location asks first (see Everyday use).</li>
+</ul>
+<h5 id="wind-in-your-countrys-own-unit">Wind in your country’s own
+unit</h5>
+<ul>
+<li>A new Quill Weather shows wind in meters per second where that is
+what the national forecasters use (Norway, Sweden, Finland, Denmark,
+Iceland, the Baltic states, Russia, Ukraine, Belarus, China, Japan,
+South Korea and the Netherlands), in miles per hour in the United States
+and United Kingdom, and in kilometers per hour elsewhere. It follows the
+country of the first place you save, only until you choose a wind unit
+in Settings; after that it never changes. The “next few hours” line and
+the extra report fields use your wind unit too, instead of following the
+temperature scale. The list of countries follows Kelly Ford’s
+WeatherFast (MIT).</li>
+</ul>
+<h5
+id="the-next-four-hours-rain-or-snow-soon-and-the-daylight-change">The
+next four hours, rain or snow soon, and the daylight change</h5>
+<ul>
+<li>Weather menu &gt; Next Few Hours (Ctrl+Shift+U) speaks the next four
+hours at a glance (the temperature trend, any change in the sky, the
+highest chance of precipitation and notable wind) and how much more or
+less daylight there is than yesterday.</li>
+<li>It and Weather Now begin with whether rain or snow is starting in
+the next 2 hours, from Open-Meteo’s 15-minute forecast: “Light rain
+starting in about 30 minutes”, “Moderate rain now, stopping in about 45
+minutes”, or “No rain or snow expected in the next 2 hours”. Outside
+North America and central Europe, where Open-Meteo estimates the
+15-minute steps from hourly data, it says so.</li>
+<li>Weather Now ends with the same glance and daylight lines. Each of
+the three can be turned off in Settings. All come from one Open-Meteo
+request inside the same daily budget, and a request that fails is said
+as such.</li>
+</ul>
+<h5 id="report-fields">Report Fields</h5>
+<ul>
+<li>Weather menu &gt; Report Fields (Ctrl+Shift+E) adds any of 21 extra
+Open-Meteo details to the end of the current conditions in Weather Now,
+in the order you choose: wind gusts, snow on the ground, the freezing
+level, visibility, dew point, wet-bulb temperature, pressure,
+thunderstorm energy (CAPE), the UV index this hour, sunlight strength,
+sunshine, low and high cloud, ground temperature, soil moisture,
+evapotranspiration, vapour pressure deficit, and day or night. Each is
+said in your units, and they ride the same single request as the
+next-hours lines.</li>
+</ul>
+<h5 id="pollen-and-sea-conditions">Pollen and sea conditions</h5>
+<ul>
+<li>Weather Now adds pollen for places in Europe (“Pollen: birch high,
+grass low.”, from Copernicus CAMS through Open-Meteo, which covers only
+Europe, so nothing is asked or shown elsewhere) and sea conditions for
+coastal places (“Sea: waves 10 feet from the west every 14 seconds,
+swell 10 feet, sea temperature 67 degrees.”). An inland place is asked
+once and then left alone. Each can be turned off in Settings, and a
+service that cannot be reached is said as such.</li>
+</ul>
+<h5 id="weather-around-me-a-spoken-stand-in-for-radar">Weather Around
+Me, a spoken stand-in for radar</h5>
+<ul>
+<li>Weather menu &gt; Weather Around Me (Ctrl+Shift+R) checks the
+current weather at the eight compass points about 25 and 50 miles from
+your primary place, all in one request, and reads it as lines like “Rain
+25 miles west, moving toward you.” or “Snow 50 miles east, moving
+away.”, using the wind at each place to judge which way it is heading.
+The report says once that this is a rough guide, and Copy puts it on the
+clipboard with the data credit.</li>
+</ul>
+<h5 id="forecast-sources">Forecast Sources</h5>
+<ul>
+<li>Weather menu &gt; Forecast Sources has seven commands, each also in
+the Command Palette: Right Now at the Station (Ctrl+Alt+Shift+O),
+Forecast Discussion (Ctrl+Alt+Shift+D), Hazardous Weather Outlook
+(Ctrl+Alt+Shift+Z), UV Index Today (Ctrl+Alt+Shift+V), Warmer or Colder
+Than Usual (Ctrl+Alt+Shift+E), Severe Storm Outlook (Ctrl+Alt+Shift+S)
+and Tropical Storms (Ctrl+Alt+Shift+G).</li>
+<li>Weather Now adds a line for UV, for a day that is warmer or colder
+than usual, for a severe storm outlook and for a nearby tropical storm,
+and only when there is something to say. A severe storm outlook is an
+outlook, never called a warning.</li>
+</ul>
+<h5 id="your-local-noaa-weather-radio">Your local NOAA Weather
+Radio</h5>
+<ul>
+<li>Find your Local NOAA Weather Radio Station (Ctrl+Alt+N) finds the
+transmitter covering your saved place, names it and says where to hear
+it: Quill Weather has no radio engine, so playing it is Quill Radio’s
+job (Quill Radio and QUILL say Listen). The directory of 1,035
+transmitters ships inside the app for offline lookup, and Update NOAA
+Weather Radio Directory (Ctrl+Alt+Shift+N) refreshes it.</li>
+</ul>
+<h4 id="history">History</h4>
+<h5 id="weather-on-a-past-date">Weather on a Past Date</h5>
+<ul>
+<li>Weather menu &gt; Weather on a Past Date (Ctrl+Alt+D) shows any day
+since 1940 for any saved place, read like the current report and then
+hour by hour, with how it compared with normal.</li>
+<li>Type the date in plain words: 2011-03-14, March 14, 2011, 3/14/2011
+(in your system’s order, and it says which order it read), yesterday, 3
+days ago, or a year or a month to list every day in it.</li>
+<li>Alt+Left and Alt+Right move a day, with Shift a week, Ctrl+Page Up
+and Ctrl+Page Down a month, and Ctrl+Shift+Page Up and Ctrl+Shift+Page
+Down a year; each move says the new date first. It keeps your last 10
+dates, copies a day as text, and saves a date range as CSV or text.</li>
+</ul>
+<h5 id="weather-history">Weather History</h5>
+<ul>
+<li>Weather menu &gt; Weather History (Ctrl+Shift+T) looks at today’s
+date or any date over up to 85 years, or a date range, and says in plain
+words how it compares with normal and what the records are: US station
+records and 1991 to 2020 normals from NOAA’s Regional Climate Centers
+(RCC-ACIS), and Copernicus ERA5 history through Open-Meteo.</li>
+<li>Every day looked up is kept on your computer. Quill Weather stays
+well inside Open-Meteo’s free limits and waits when asked to slow down.
+A service that cannot be reached is said as such, never as “no data”. A
+range longer than 366 days, or reaching before 1940 or past today,
+begins by saying what was left out.</li>
+</ul>
+<h4 id="everyday-use">Everyday use</h4>
+<h5 id="getting-started-and-weather-settings">Getting started and
+Weather Settings</h5>
+<ul>
+<li>Before you have a place, the main window shows a Getting started
+line: “No weather location yet. Add Location (Ctrl+Alt+Shift+L) finds a
+place anywhere in the world by ZIP code, city or address, over the
+internet.” The window opens with focus on it, and the line goes as soon
+as you have a place. An empty Weather Center shows the same with its own
+button’s key, Alt+A, and opens on Add Location.</li>
+<li>Weather Settings holds its controls in a scrolling area with Save
+and Cancel always in view, so they stay reachable on a small or
+high-magnification screen. Every control has its own access key, or none
+where the window ran out of letters.</li>
+<li>Remove Location asks “Remove … from your saved locations?” and
+defaults to No; keeping the place is said aloud.</li>
+<li>The first place you save in a running Quill Weather starts the alert
+watch, as one saved before launch always did, unless you had turned
+monitoring off.</li>
+<li>Add Location says plainly when the place could not be saved (a
+read-only or full data folder) and leaves your list as it was.</li>
+<li>A Settings window that cannot write its file says “Weather settings
+were not saved: the data folder could not be written. Your choices are
+still in this window.” and stays open.</li>
+</ul>
+<h5 id="help-tutorials-and-finding-a-command">Help, tutorials and
+finding a command</h5>
+<ul>
+<li>Help &gt; Tutorials (Ctrl+Alt+F1) holds 25 guided lessons in four
+tracks: your first ten minutes, being warned (nine lessons about the
+alert watch), looking further (history, the next few hours, Weather
+Around Me, Report Fields, pollen and the sea, Forecast Sources, the
+hourly forecast and the moon), and making it yours. A step names a
+command, not a key; Try it runs it; Follow me moves you on when the app
+can see you have done the step.</li>
+<li>Help &gt; Command Palette (Ctrl+Shift+P) finds every Weather command
+by name, with its key; Escape closes it.</li>
+<li>Help &gt; What’s New (Ctrl+Shift+F1) opens this changelog in your
+browser. Help &gt; Product Requirements (Alt+Shift+F1) opens the roadmap
+document, offline. Help &gt; User Guide and Help &gt; Release Notes open
+the documents beside the app.</li>
+<li>Help &gt; Activity (Shift+F9) lists recent results and any retry;
+Repeat Last Result (F9) speaks the latest important result again.</li>
+<li>F1 in every Weather window says what the window is for and then what
+the focused control does.</li>
+</ul>
+<h4 id="ai-when-you-ask-for-it">AI, when you ask for it</h4>
+<ul>
+<li>An AI menu (Alt+I) holds Ask (Ctrl+Shift+8), Should I Go Out?
+(Ctrl+Shift+G), Which AI Am I Using (Ctrl+F8), Choose Your AI
+(Ctrl+Shift+F8) and an Accounts and Usage submenu with Use My Own AI Key
+(Alt+F2), Use My ChatGPT Subscription (Alt+F5), AI Usage
+(Ctrl+Alt+Shift+F2) and the Privacy Agreement (Ctrl+Alt+Shift+K). The
+menu reads in the same four groups in every QuillVille app. Quill
+Weather signs in on its own, as “QUILL Weather”, so signing in here does
+not sign in any other app.</li>
+<li>Should I Go Out? answers in plain words from the forecast for your
+primary place. Any active alert comes first, in the Weather Service’s
+own words; the AI never rewords one.</li>
+<li>Ask talks about the forecast: your place’s name (never its
+coordinates), the current conditions, the next hours, the forecast and
+the alert names go with each message.</li>
+<li>A line in the main window says which AI is in use; Enter on it opens
+Choose Your AI. Your own key can be OpenAI, Google Gemini, Anthropic
+Claude, OpenRouter, Ollama Cloud, a service of your own, or Ollama on
+this computer, which is free and sends nothing.</li>
+<li>Text only: no radar or maps. The alert watch never uses AI, nothing
+runs on a timer, and Safe Mode turns every AI command off.</li>
+</ul>
+<h4 id="sound-and-braille">Sound and braille</h4>
+<ul>
+<li>Options &gt; App Sounds Play On (Ctrl+Shift+S) offers System
+default, None, or any sound card or headset by name; a weather alert is
+still spoken when its sound is off. After a change one sound plays on
+the new card. If that card is unplugged the sounds play on the system
+default until it is back, and Quill Weather says so once. Options &gt;
+App Sounds (Alt+Shift+M) turns Quill Weather’s sounds off and back
+on.</li>
+<li>Quill Weather plays the QUILL family’s sound scheme: Ink (the
+default) or VS Code Signals, chosen in QUILL or QUILL Lite; anything it
+has no sound for stays quiet or is spoken instead.</li>
+<li>Everything Quill Weather tells you is written to a connected braille
+display as well as spoken, through one shared announcement service. A
+burst of different messages settles into one write, and an error is held
+on the display. A failure on one channel takes down only that
+channel.</li>
+</ul>
+<h4 id="the-app-the-tray-and-the-family">The app, the tray and the
+family</h4>
+<h5 id="windows-tray-and-starting-at-login">Windows, tray and starting
+at login</h5>
+<ul>
+<li>A main window that is the weather report, a menu bar, a system tray
+icon, and one running copy at a time, so it runs alongside QUILL, Quill
+Radio and the other apps.</li>
+<li>Closing the window can keep the watch going in the tray; Options
+&gt; Start Quill Weather with Windows begins the watch at sign-in; Check
+for alerts in the background registers a Windows scheduled task that
+checks on your interval and raises a notification with no Quill Weather
+process running, now for every watched place. Options &gt; Customize
+Features switches whole areas (Alert Monitoring, NOAA Weather Radio) on
+or off.</li>
+<li>The app has no system-wide show and hide key until you choose one:
+File &gt; Show and Hide Key lets you type one, or leave it empty, and
+refuses a key any QuillVille app uses.</li>
+<li>Tray preferences and Windows startup or background choices report a
+failed change and keep the menu check marks accurate.</li>
+</ul>
+<h5 id="editions-installing-and-updating">Editions, installing and
+updating</h5>
+<ul>
+<li>Two complete editions: a portable ZIP that keeps settings and places
+in its own <code>data</code> folder and runs fully offline, and a
+shared-runtime installer that installs per user with no administrator
+prompt and records Weather’s own version. A portable copy never adds a
+Windows startup entry or a scheduled background task.</li>
+<li>Help &gt; Check for Updates offers a portable copy the portable ZIP
+and an installed copy the installer, from the shared Quill release feed,
+reading only Quill Weather’s own downloads.</li>
+<li>Quill Weather handles each monitor’s scaling itself, so text stays
+sharp at 125, 150 and 200 percent. Setting the environment variable
+<code>QUILL_DPI_UNAWARE</code> to <code>1</code> turns this off, for
+diagnosing a display problem.</li>
+<li>Quill Weather has its own icon, a sun behind a cloud on a sky-blue
+tile.</li>
+<li>The installer’s shared runtime includes PyMuPDF, under the AGPL-3.0
+licence, for other apps in the family; Quill Weather does not itself
+expose it. Its exact source, and that of every other GPL, LGPL or AGPL
+part, is published with each release, and the portable edition leaves it
+out. See Licences and Notices.</li>
+</ul>
+<h4 id="fixes">Fixes</h4>
+<h5 id="everyday-use-1">Everyday use</h5>
+<ul>
+<li>Quick Weather always says something: the line, why the weather could
+not be had (also for errors that were not the weather service’s own), or
+that there is no place yet. From the tray, with no window open, it also
+shows the line as a notification, which the screen reader reads.</li>
+<li>Exit, and closing to the tray, no longer speak what the screen
+reader already says. Exit says nothing and no longer shows a hidden
+window on its way out; closing to the tray says only “Still watching, in
+the tray.” Closing the Weather Center says “Exited Weather Center” only
+when announcements of entering and leaving windows are on.</li>
+<li>Options &gt; App Sounds On (Alt+Shift+M) is named for what it is, a
+switch that says “Quill Weather’s sounds on” or “off”; App Sounds Play
+On… (Ctrl+Shift+S) is the window that chooses where they play.</li>
+</ul>
+<h5 id="alerts">Alerts</h5>
+<ul>
+<li>Alert monitoring used to stop for good, without a word, after one
+reply from the Weather Service that was cut short. Now that check is
+missed and the next one runs on time.</li>
+<li>With the app closed, the background check looked only at the first
+place you watch. It now checks them all, and the alert names its
+place.</li>
+<li>A settings or watch file Quill Weather cannot use used to stop the
+app starting or be replaced without a word. A file with a number it
+cannot use (such as 1e309), or one that is not valid JSON, is now copied
+beside itself as a <code>.damaged</code> file, the defaults are used,
+and Quill Weather says where the copy is once it is up. Alert feed
+health reads such a number as unknown, a saved place with an impossible
+position is left out, and an impossible snooze time is ignored.</li>
+<li>Saving Weather Center’s Settings no longer puts back a Close to Tray
+or Start in Tray choice you changed from the tray while it was
+open.</li>
+</ul>
+<h5 id="weather-center-and-windows">Weather Center and windows</h5>
+<ul>
+<li>The Weather Center’s Close button did nothing when the window ran as
+its own window; it now closes it, and a late announcement after closing
+no longer fires.</li>
+<li>The Weather Center’s status line now has a spoken name, “Weather
+source and freshness status”, and other controls that read as a bare
+“edit” or “list” now have names.</li>
+<li>“Getting weather” for an AI question used to be followed by nothing
+when the forecast could not be read; it now says it could not get the
+weather.</li>
+<li>Starting Quill Weather with the <code>--safe-mode</code> option now
+turns Safe Mode on, as the environment variable already did.</li>
+</ul>
+<h4 id="build-3-faster-searches-reports-and-a-status-row">Build 3:
+faster searches, reports and a status row</h4>
+<ul>
+<li>A five-digit US ZIP code is searched worldwide first; if that finds
+nothing, times out or fails, Quill Weather looks it up in a US postcode
+directory and names the country of each result. Every search and weather
+request ends in a result or a plain failure, never a “Searching…” that
+goes quiet.</li>
+<li>The parts of a report are fetched at the same time, and a part that
+could not be had is a note in the report. A place known to be outside
+the United States no longer waits on the National Weather Service.</li>
+<li>Add Location is the first item in the Weather menu.</li>
+<li>F6 or Shift+F6 moves into a row of status cells: Location, Alerts,
+Monitoring and AI. Left and Right Arrow, Home and End move along the
+row, Enter acts on a cell, and Escape, F6 or Shift+F6 takes you back.
+The cells add no Tab stops.</li>
+</ul>
+<h4 id="build-2-exit-really-exits-when-an-update-is-applied">Build 2:
+Exit really exits when an update is applied</h4>
+<ul>
+<li>When you install an update right away, Quill Weather now exits
+completely, even if the Close button keeps monitoring in the tray, so
+the update can finish and start the new copy. If the update cannot be
+prepared, the app stays open. The installer is per user and never asks
+for administrator permission.</li>
+<li>Copies older than build 2 cannot be repaired from the inside: move
+them to 3.0.0 by hand the first time, as the release notes
+describe.</li>
+</ul>
+<h3 id="changelog-3.0.1---2026-12-07">Changelog: [3.0.1] -
+2026-12-07</h3>
+<h4 id="braille-with-jaws-the-report-boxes-are-plain-text-boxes">Braille
+with JAWS: the report boxes are plain text boxes</h4>
+<ul>
+<li>A braille user with JAWS found every Weather report blank on the
+display: a cursor on an empty line while speech read the text. Every
+read-only report box in Quill Weather (the home report, the Weather
+Center details, Weather History, Weather on a Past Date, Weather Around
+Me, Alert Feed Status, the Weather Alert window and the Report Fields
+and Alert Choices boxes) is now a plain text box, which JAWS shows in
+braille line by line. NVDA reads both kinds, so nothing changes for
+NVDA. Long reports still fit in full.</li>
+</ul>
+<h4 id="every-part-of-the-report-names-its-source">Every part of the
+report names its source</h4>
+<ul>
+<li>The current conditions say where and when they were measured, for
+example “Observed at Asheville Regional Airport, 2:54 PM (National
+Weather Service).”, and which details came from Open-Meteo instead. The
+forecast, the hourly forecast and the daily outlook each name who made
+them.</li>
+<li>When the report holds figures from more than one source, one line
+says: “Figures in different sections can differ because they come from
+different sources.”</li>
+<li>The next few hours no longer say “66 now” under an observed 60. The
+figure is labelled a forecast (“Forecast through 5 PM: 66 this hour,
+rising to 70.”), and it is left out when a reading less than an hour old
+is shown above it.</li>
+</ul>
+<h4 id="weather-history-agrees-with-the-record">Weather History agrees
+with the record</h4>
+<ul>
+<li>In the United States, “the same date over the years” now comes from
+the same weather station as the record and the normals, so the warmest
+year in the list can no longer be cooler or warmer than the record in a
+way that contradicts it. Elsewhere, and before a station’s record began,
+the years are ERA5 reanalysis, and the summary says which source each
+figure came from.</li>
+</ul>
+<h4
+id="alerts-on-battery-a-forecast-that-does-not-blank-failures-said">Alerts
+on battery, a forecast that does not blank, failures said</h4>
+<ul>
+<li>The background alert check now runs on battery. It was registered
+with Task Scheduler’s defaults, which skip a task on battery and stop it
+when the charger is pulled, so a laptop on battery heard no alerts. It
+is now registered to run on battery, keep running on battery, and catch
+up a missed check; a check set up by an earlier version is updated the
+next time Quill Weather starts.</li>
+<li>One empty field in a National Weather Service reply no longer blanks
+the whole forecast. The period with no temperature says “temperature
+unknown” and the rest of the forecast is read as before.</li>
+<li>Turning alert monitoring off and on (or changing which places are
+watched) no longer leaves the old timer behind, and a check still under
+way from before the change is no longer counted in the new one.</li>
+<li>Quick Weather, Listen to NOAA Weather Radio and Update NOAA Weather
+Radio Directory always answer: after “Getting…” you hear the result or
+why it could not be had, never silence.</li>
+<li>Weather data is fetched over HTTPS only, every step of the way: a
+server redirecting to plain HTTP is refused.</li>
+</ul>
+<h4 id="a-compact-report-for-braille-displays">A compact report for
+braille displays</h4>
+<ul>
+<li>View &gt; Compact Report (Ctrl+Shift+K), also Report style in
+Settings, writes each section as a heading line and then one figure to a
+line, such as “Temperature: 60 degrees Fahrenheit”, for a 40-cell
+braille display. Sentences remain the default.</li>
+</ul>
+<h4 id="ai-usage-billing-help">AI Usage billing help</h4>
+<ul>
+<li>The AI Usage window now explains that Open Billing opens the
+selected AI provider’s billing page where that provider offers one.</li>
+</ul>
+<h3 id="changelog-3.0.2---2026-12-10">Changelog: [3.0.2] -
+2026-12-10</h3>
+<h4 id="your-own-ai-key-keeps-working-when-a-model-is-retired">Your own
+AI key keeps working when a model is retired</h4>
+<ul>
+<li>A Google Gemini key works again for new accounts. Google stopped
+offering Gemini 2.5 Flash, the model Weather asked for by default, to
+new keys, so a good key was answered with “404 … no longer available”
+(issue #4156). The default is now Gemini 3.5 Flash, and when a provider
+retires a model, Weather asks your account which models it offers and
+uses the closest one, the same kind as before. That choice is remembered
+for every QuillVille app on this computer, so it happens once.</li>
+<li>OpenRouter says what to change. An OpenRouter account set to send
+requests only through provider keys added to OpenRouter itself (“BYOK”)
+now hears one sentence saying where to turn that off, instead of
+OpenRouter’s message cut off mid-sentence, and setup no longer calls
+such a key ready.</li>
+</ul>
+<h4 id="choose-your-ai-lists-only-what-weather-can-use">Choose Your AI
+lists only what Weather can use</h4>
+<ul>
+<li>Choose Your AI no longer lists GitHub Copilot or Codex. They are for
+writing and code, and Weather reads forecasts, so the two rows were
+heard on every visit and could never be used here. The list is now
+QUILL’s free AI, your ChatGPT plan, your own key and Auto; Auto never
+picks the two, and AI Usage has no line for them.</li>
+<li>Ask is unavailable while no AI can receive anything: in Safe Mode,
+with AI turned off, or when the plan or key you chose was signed out or
+removed. Which AI Am I Using, Choose Your AI and Accounts and Usage stay
+available.</li>
+</ul>
+<h3 id="changelog-3.0.3---2026-12-10">Changelog: [3.0.3] -
+2026-12-10</h3>
+<h4 id="suggest-my-location">Suggest My Location</h4>
+<ul>
+<li>Be offered your town instead of typing it. In Add Weather Location,
+the new Suggest My Location button (Alt+M) asks a keyless location
+service, ipapi.co (or ipwho.is if the first does not answer), where your
+internet connection appears to be, and offers that town at the top of
+the results, marked “approximate”. Add it like any place, or ignore it:
+nothing is saved unless you choose Add Selected, and nothing is looked
+up unless you press the button.</li>
+<li>It asks first, and keeps nothing. The first time, a question says
+what is sent (your internet address, which any website sees, and nothing
+else), with Don’t Look Up as the default and a “Don’t ask me again” box;
+Ask before each Suggest My Location request in Settings, General turns
+the question back on. The internet address is never read or stored, and
+a place already saved nearby is named rather than offered twice. Safe
+Mode sends nothing.</li>
+<li>The first-run line mentions it, in the window and in Weather
+Now.</li>
+</ul>
+<h3 id="changelog-3.1.0---2026-12-14">Changelog: [3.1.0] -
+2026-12-14</h3>
+<h4 id="easier-to-reach">Easier to reach</h4>
+<ul>
+<li>Show weather (Alt+S) switches between Current conditions, Forecast
+periods, Hourly forecast, Daily outlook, Next hour and the local reports
+without moving keyboard focus. Tab reaches it, between Location and the
+weather report; the Tab order is Location, Show weather, Active alerts
+(when shown), Weather report.</li>
+<li>Active alerts is a button of its own that opens the official alert
+text, with Previous and Next when several apply. Tab past the button to
+go straight to the forecast; Escape returns to the control that opened
+the alert.</li>
+<li>Enter adds a place. In Add Location, type a ZIP code or city and
+press Enter: one match is added at once, and with several, Enter on the
+chosen one adds it. To give the place a Friendly name (Alt+N), type it
+before that Enter.</li>
+</ul>
+<h4 id="reports">Reports</h4>
+<ul>
+<li>Weather Brief (Ctrl+Shift+B, or Weather &gt; Weather Brief) puts
+active alerts, current conditions and next-hour precipitation in one
+readable window.</li>
+<li>Next hour estimates when rain or snow may start in the coming hour,
+how heavy it may get and how much may fall, from Open-Meteo’s forecast.
+When that forecast is unavailable, Quill Weather says so rather than
+calling the hour dry.</li>
+<li>Active Alerts can explain what changed in a linked National Weather
+Service update, while keeping the complete warning available. It can
+also show an official approximate time when a current severe
+thunderstorm or tornado warning explicitly names the selected place and
+gives a time. Quill Weather doesn’t estimate its own arrival times.</li>
+<li>Weather &gt; NOAA Weather Radio lists county transmitters with call
+sign and frequency, and Listen on GWES opens a matching stream listed by
+GWES in your browser.</li>
+</ul>
+<h4 id="local-reports">Local reports</h4>
+<ul>
+<li>Recent Rain uses NOAA radar estimates for the past hour and day.
+These are estimates of what already fell, separate from the
+forecast.</li>
+<li>Flood Risk separates official flooding alerts from the Weather
+Prediction Center’s excessive rainfall outlook. A risk area describes a
+regional outlook, not the expected water level at an address.</li>
+<li>Storms Nearby, marked experimental in its own report, checks fresh
+NOAA reports when you ask and says roughly where storm cells are, or
+that a storm area overlaps your place, in the lower 48 states. It adds a
+cell’s recent observed movement only when three recent NOAA observations
+agree; uncertain movement is left out. It does not predict the storm’s
+path or give speed or arrival times, and it is not a warning or an
+all-clear.</li>
+<li>Tropical Systems, Coastal Water Levels, and Aurora appear in Show
+weather only when there is relevant information for the selected place.
+Weather &gt; Forecast Sources &gt; Tropical Storms, Weather &gt; Check
+Coastal Water Levels and Weather &gt; Check Aurora check them on
+request. Conditions and coverage vary by source.</li>
+</ul>
+<h4 id="connections">Connections</h4>
+<ul>
+<li>Weather services that wouldn’t connect now do. A service whose
+address is written with capital letters now connects, and when a
+service’s first address drops the connection, Quill Weather tries its
+next one, the way a web browser does.</li>
+</ul>
+<h4 id="not-in-this-release">Not in this release</h4>
+<ul>
+<li>Lightning Nearby stays experimental and is off, because reading the
+satellite files still needs testing in the Windows build. Quill Weather
+does not estimate when a storm might reach you. Neither would ever be an
+all-clear or replace official warnings.</li>
+</ul>
+<h3 id="changelog-3.1.1---2026-12-14">Changelog: [3.1.1] -
+2026-12-14</h3>
+<p>Two fixes for Settings, found the day 3.1.0 came out, and two menu
+letters that were taken twice.</p>
+<h4 id="settings">Settings</h4>
+<ul>
+<li>Ctrl+Comma opens Settings again. Ctrl+Comma opens the settings in
+every QUILL app, and Quill Weather meant it to as well, but in 3.1.0 the
+key did nothing: the menu row left the shortcut off, so the key was
+never connected. Weather &gt; Settings… now shows Ctrl+, and the key
+opens it.</li>
+<li>Each setting says its own name. In 3.1.0 several boxes in Settings
+were read with the name of the box before them, so a screen reader said
+“Report style” on Forecast periods to show, and the boxes for hourly
+hours, daily outlook days, refresh minutes and alert sound repeats were
+misnamed the same way. Each box now reads its own label. In Alert
+choices, the alert category and alert type lists no longer read both
+labels at once.</li>
+</ul>
+<h4 id="menus">Menus</h4>
+<ul>
+<li>The Weather menu opens with Alt+A. In 3.1.0 the Weather menu and the
+Window menu both answered to W, so Alt+W moved between the two instead
+of opening either. Window keeps W, as it has in Windows programs
+generally, and Weather is now Alt+A.</li>
+<li>Find your Local NOAA Weather Radio Station is L in the Weather menu.
+It shared R with Weather Around Me, so pressing R stopped on one of them
+instead of choosing. Weather Around Me keeps R.</li>
+</ul>
+<h3 id="changelog-3.2.0">Changelog: [3.2.0]</h3>
+<ul>
+<li>Browse Weather Alerts by region or by searching for a place. Filter
+by severity, hazard category, event, area, or issuer, save filter
+defaults, open a hazard digest, and read or copy the official warning
+and instructions.</li>
+<li>Browse Countries offers bundled cities in Add Location. Duplicate
+saved places are detected, and Move This Place Earlier and Move This
+Place Later save a new order while keeping your current place
+selected.</li>
+<li>Compact Report applies to hourly and daily outlooks, Weather Center
+details, past-date reports and copies, and Weather Around Me.</li>
+<li>Missing wind speed, incomplete precipitation coverage, and
+unavailable alert data have distinct messages. The alert browser
+identifies the source and check time and labels earlier results retained
+after a failed refresh.</li>
+</ul>
+<h4 id="tray-menu">Tray menu</h4>
+<ul>
+<li>You can open the Weather tray menu and check Watched Places many
+times. Closing the menu now releases its temporary commands. Earlier
+builds could run out of window IDs during a long session. This change
+leaves the places you watch and their alerts alone.</li>
+</ul>
 <h3 id="quill-weather-3.0-release-notes">Quill Weather 3.0 — Release
 Notes</h3>
 <h4
@@ -404,7 +1242,7 @@ the result or the reason it could not be had, never silence.</p>
 <p>HTTPS all the way. Weather data was already fetched over HTTPS; now
 every redirect must stay on HTTPS too, and a server pointing to plain
 HTTP is refused.</p>
-<h6 id="ai-usage-billing-help">AI Usage billing help</h6>
+<h6 id="ai-usage-billing-help-1">AI Usage billing help</h6>
 <p>The AI Usage window now explains that Open Billing opens the selected
 provider’s billing page where available.</p>
 <h5 id="updating-to-3.0.1">Updating to 3.0.1</h5>
@@ -466,7 +1304,7 @@ The QuillVille cross-app menu, its open-app shortcuts and the tray’s
 other-app links are gone; feature hand-offs such as NOAA Weather Radio
 to Quill Radio remain.</li>
 </ul>
-<h6 id="alerts-you-can-trust">Alerts you can trust</h6>
+<h6 id="alerts-you-can-trust-1">Alerts you can trust</h6>
 <ul>
 <li>“No alerts” is never confused with “could not reach the service”. If
 checks keep failing for about ten minutes, Quill Weather says so once,
@@ -493,7 +1331,7 @@ told so, never shown as all clear.</li>
 <li>Watch a whole US zone or county. In Add Location, type a code such
 as MDZ013 or MDC031 to get the alerts issued for the whole area.</li>
 </ul>
-<h6 id="weather-reports">Weather reports</h6>
+<h6 id="weather-reports-1">Weather reports</h6>
 <ul>
 <li>Weather Now (Ctrl+Shift+W) opens the Weather Center: alerts with
 their official instructions, current conditions, an hourly forecast, the
@@ -529,7 +1367,7 @@ it; Quill Radio plays it.</li>
 <li>Places are called by the friendly name you gave them, such as Home
 or Summer Home.</li>
 </ul>
-<h6 id="history">History</h6>
+<h6 id="history-1">History</h6>
 <ul>
 <li>Weather on a Past Date (Ctrl+Alt+D) shows any day since 1940 for a
 saved place, hour by hour, and how it compared with normal. Type the
@@ -539,7 +1377,7 @@ day, week, month or year with the keys it describes.</li>
 range up to 85 years back, compares with normal and what the records
 are, from NOAA station records and Copernicus ERA5.</li>
 </ul>
-<h6 id="everyday-use">Everyday use</h6>
+<h6 id="everyday-use-2">Everyday use</h6>
 <ul>
 <li>Before your first place, the window says how to add one, with the
 key.</li>
@@ -558,7 +1396,7 @@ and on.</li>
 <li>No system-wide show and hide key until you choose one, under File
 &gt; Show and Hide Key.</li>
 </ul>
-<h6 id="ai-when-you-ask-for-it">AI, when you ask for it</h6>
+<h6 id="ai-when-you-ask-for-it-1">AI, when you ask for it</h6>
 <p>The AI menu (Alt+I) does nothing until you use it.</p>
 <ul>
 <li>Should I Go Out? (Ctrl+Shift+G) answers in plain words from the
@@ -584,7 +1422,7 @@ task; install Weather to use those two Windows features.</li>
 <li>Text stays sharp at 125, 150 and 200 percent display scaling, and
 Weather has its own sun-and-cloud icon.</li>
 </ul>
-<h6 id="build-3-faster-searches-reports-and-a-status-row">Build 3:
+<h6 id="build-3-faster-searches-reports-and-a-status-row-1">Build 3:
 faster searches, reports and a status row</h6>
 <ul>
 <li>A five-digit US ZIP code is searched worldwide first; if that search
@@ -603,7 +1441,7 @@ Monitoring and AI. Left and Right Arrow, Home and End move along the
 row, Enter acts on a cell, and Escape, F6 or Shift+F6 takes you back to
 where you were. The cells add no Tab stops.</li>
 </ul>
-<h6 id="build-2-exit-really-exits-when-an-update-is-applied">Build 2:
+<h6 id="build-2-exit-really-exits-when-an-update-is-applied-1">Build 2:
 Exit really exits when an update is applied</h6>
 <p>When you install an update right away, Quill Weather now exits
 completely, even if the Close button is set to keep monitoring in the
@@ -734,7 +1572,7 @@ different, such as a new end time, before the full warning. When a
 current tornado or severe thunderstorm warning names your selected place
 and gives a time, that official line is shown too. Quill Weather never
 calculates an arrival time of its own.</p>
-<h6 id="local-reports">Local reports</h6>
+<h6 id="local-reports-1">Local reports</h6>
 <p>Recent Rain looks backward: NOAA’s radar estimate of what fell near
 your place in the past hour and day. Your own rain gauge may differ, and
 no reading is not the same as no rain.</p>
@@ -774,7 +1612,7 @@ that wouldn’t connect now do</h6>
 <p>A weather service whose address is written with capital letters now
 connects, and when a service’s first address drops the connection, Quill
 Weather tries its next address, the way a web browser does.</p>
-<h6 id="not-in-this-release">Not in this release</h6>
+<h6 id="not-in-this-release-1">Not in this release</h6>
 <p>Satellite Lightning Nearby stays experimental and is turned off,
 because reading the satellite files still needs testing in the Windows
 build. Quill Weather also does not estimate when a storm might reach
@@ -883,6 +1721,180 @@ have every detail and every key.</p>
 <p>Thank you to the people who told us where they got stuck and what
 they wanted to hear instead. You made this a shorter walk to the
 forecast for everyone.</p>
+<h3 id="quill-weather-3.2.0">Quill Weather 3.2.0</h3>
+<h4 id="quill-weather-3.2.0-quill-weather-3.2.0">Quill Weather
+3.2.0</h4>
+<p>It is Friday evening and you are packing for a weekend at your
+sister’s place, three states away. Your own sky is clear, but what about
+hers? Is there a flood watch where she lives? Until now, finding out
+meant adding her town to your saved places, checking it, and remembering
+to tidy it away afterwards. In Quill Weather 3.2.0 you simply ask.</p>
+<p>Open Weather &gt; Browse Weather Alerts…, choose Search for a place,
+type her town, and press Load Alerts. Quill Weather checks the official
+sources and tells you, in plain words, what it found and when it looked.
+Nothing is added to your saved places. The same window reaches every
+National Weather Service area in the United States, all of Canada,
+Norway, and the countries that publish through MeteoAlarm, so it works
+just as well for a cousin in Toronto or a holiday in Oslo.</p>
+<p>When the list is long, narrow it down. Choose a severity, pick a
+hazard, or type a word such as a county name, and only the alerts that
+match remain. Hazard Summary gives you the short version: how many
+alerts there are for each hazard, and the earliest time any of them is
+due to end. When one alert matters, press Enter on it to read the
+issuer’s own wording and instructions, line by line, ready to copy.</p>
+<p>The rest of 3.2.0 makes the places you keep feel more like yours.
+When you add a place you can browse each country’s bundled cities, and
+you can move your saved places into the order you actually use them, so
+Next Place and Previous Place walk the list the way you think about it.
+And if you like your weather short, Compact Report now reaches the
+hourly and daily forecasts, Weather Center, Weather on a Past Date and
+Weather Around Me, with the high, the low and the chance of rain each on
+a line of its own.</p>
+<p>Quill Weather is free for Windows, and version 3.2.0 is being
+prepared now. The Quill Weather user guide walks through each task with
+the keyboard, and the Quill Weather 3.2.0 release notes have every
+detail.</p>
+<h3 id="quill-weather-3.2.0-release-notes">Quill Weather 3.2.0 Release
+Notes</h3>
+<h4
+id="quill-weather-3.2.0-release-notes-quill-weather-3.2.0-release-notes">Quill
+Weather 3.2.0 Release Notes</h4>
+<h5 id="section">3.2.4</h5>
+<p>Quill Weather 3.2.4 is about trusting what the measurements say.
+Current conditions used to come from the first station on the National
+Weather Service’s list, which on a mountain could be an airport
+thousands of feet below you. Now Quill Weather looks at up to four
+nearby stations, weighs distance and height, uses the best one with a
+reading from the last hour, and tells you where it is: “Observed at
+Asheville Regional Airport (KAVL), December 27 at 2:08 PM (National
+Weather Service). About 27.4 miles from the selected location. Station
+elevation 2,165 feet. About 4,232 feet lower than the selected
+location’s estimated terrain elevation (Open-Meteo).” An old reading is
+called one, and a model estimate is never presented as a
+measurement.</p>
+<p>Recent Rain no longer calls everything rain. NOAA’s estimate and a
+volunteer gauge’s total are the liquid equivalent of rain and melted
+snow, so you hear “Gauge-informed NOAA MRMS estimate: about 0.42 inches
+of liquid-equivalent precipitation in the 24 hours ending 7:00 AM
+Eastern time on December 27, 2026.” Every line starts with the NOAA
+estimate it comes from, gauge-informed or radar-only, so one line heard
+on its own still says which it is. Each nearby CoCoRaHS gauge gives its
+new snowfall separately, for example “New snowfall depth: 3.5 inches.”,
+and says “not reported” when the observer did not measure snow, which
+never means no snow fell.</p>
+<p>Help &gt; What’s New now always opens: the installer always puts the
+changelog in place, and a copy without one opens the changelog on
+quillforall.org. The user guide has a new section on moving to a new
+computer. Help &gt; Check for Updates offers 3.2.4 to 3.2.3, and your
+places, alert choices and settings carry over.</p>
+<h5 id="section-1">3.2.3</h5>
+<p>Quill Weather 3.2.3 makes Next hour say clock times instead of
+“periods”. The forecast comes in 15-minute periods that end on the
+quarter hour, and 3.2.2 spoke of “the first partial forecast period” and
+“the final period”. Now, in the place’s own time zone, it says for
+example “This forecast covers 10:15 AM to 11:15 AM, in four 15-minute
+periods. The 15 minutes under way now, until 10:15 AM, are not counted
+in the total.”, and gives a clock time beside the minutes from now for
+when precipitation is first forecast and when the last wet period ends.
+The amounts and the total do not change. The nearby volunteer rain
+gauges in Recent Rain now end with a source line naming CoCoRaHS, the
+Community Collaborative Rain, Hail and Snow Network. Help &gt; Check for
+Updates offers 3.2.3 to 3.2.2, and your places, alert choices and
+settings carry over.</p>
+<p>Quill Weather 3.2.0 was released on 24 December 2026, the first app
+offered in QuillVille, and build 2 follows it. These notes cover
+everything that is new since 3.1. Help &gt; About shows the exact build
+you have.</p>
+<h5 id="build-2">Build 2</h5>
+<p>Build 2 fixes an “Out of window IDs” error that could appear when
+closing Quill Weather after a long session. It also makes Install and
+restart now more dependable: when an update brings a newer copy of the
+QuillVille Runtime, the shared program Quill Weather runs on, Quill
+Weather now opens again after the update finishes. Help &gt; Check for
+Updates offers build 2 to build 1, and your places, alert choices and
+settings carry over.</p>
+<h5 id="start-here">Start here</h5>
+<p>Three things change in this release, and each has its own part
+below.</p>
+<ul>
+<li>You can check alerts anywhere, without saving the place. Weather
+&gt; Browse Weather Alerts looks up official alerts for a region or for
+any place you search for.</li>
+<li>Your saved places are easier to find and to arrange. Browse a
+country’s bundled cities when you add a place, and move saved places
+into the order you want.</li>
+<li>Compact Report reaches further. More of the app follows your choice
+of a short report, and a daily outlook is easier to read line by
+line.</li>
+</ul>
+<p>A small repair to the tray menu closes the list.</p>
+<h5 id="check-the-alerts-wherever-you-are-headed">Check the alerts
+wherever you are headed</h5>
+<p>Open Weather &gt; Browse Weather Alerts…, or find Browse Weather
+Alerts in the Command Palette. First choose where to look. You can check
+every National Weather Service area at once, one U.S. state or territory
+by its two-letter code (such as AZ), all of Canada, or Norway or one of
+the countries that publish through MeteoAlarm. To check one particular
+place, choose Search for a place and type a city, postal code, address,
+named place, forecast zone or coordinates. If the search finds more than
+one match, Quill Weather asks which you mean. The place is checked, not
+saved, so your list of places stays exactly as it was.</p>
+<p>Press Load Alerts and listen to the Check status line. It names the
+source and the time of the check, and it tells three outcomes apart: a
+clear result with no alerts, an area the source does not cover, and a
+feed that could not be reached. If a later refresh fails, the browser
+keeps the results it already had and says they are earlier results, with
+the time they were checked.</p>
+<h6 id="narrow-the-list-to-what-matters">Narrow the list to what
+matters</h6>
+<p>Three filters work together. Severity keeps one level, from Extreme
+down to Minor. Hazard type keeps one category or one official event.
+Filter by hazard, area or issuer keeps the alerts whose words match what
+you type. For example, load Arizona, type Pima in the filter, and choose
+a flood category to see only the flood alerts for Pima County. When you
+have filters you like, Save Filters as Default keeps them for the next
+time the browser opens.</p>
+<p>For a quick overview, press Hazard Summary. It groups the matching
+alerts by hazard, and for each one says how many alerts and areas there
+are and the earliest known end time.</p>
+<h6 id="read-the-whole-alert">Read the whole alert</h6>
+<p>Arrow to an alert in Results and press Enter, or choose Open Full
+Alert. The issuer’s original wording and instructions open in a window
+you can read with the arrow keys and copy. For Norway and the MeteoAlarm
+countries, the full warning is fetched when you open it. If only the
+feed’s summary is available, the window says so at the top.</p>
+<p>The browser is for looking. Which alerts your background watch
+announces is still decided in Alert Choices (Ctrl+Alt+Shift+C).</p>
+<h5 id="find-and-arrange-your-saved-places">Find and arrange your saved
+places</h5>
+<p>When you add a place with Weather &gt; Add Location…
+(Ctrl+Alt+Shift+L), you can now choose Browse Countries, pick a country,
+and browse the cities that come with Quill Weather. For anywhere that is
+not on that list, the search field works as before. If a place you
+choose is already saved, Quill Weather tells you rather than adding it
+twice.</p>
+<p>To change the order of your saved places, open the Places menu and
+choose Move This Place Earlier or Move This Place Later. The place you
+are on stays selected while it moves, and Next Place (Ctrl+Page Down)
+and Previous Place (Ctrl+Page Up) follow the new order.</p>
+<h5 id="read-more-of-the-app-in-compact-style">Read more of the app in
+Compact style</h5>
+<p>Choose View &gt; Compact Report (Ctrl+Shift+K), or change Report
+style in Settings (Ctrl+Comma). In 3.2.0 your choice carries through to
+the hourly and daily forecasts, the details in Weather Center, Weather
+on a Past Date (including the text you copy from it), and Weather Around
+Me.</p>
+<p>A daily outlook now gives the high, the low and the chance of
+precipitation a line each, so you can arrow straight to the one you
+want. When a wind speed is missing, the report says it is unavailable
+instead of leaving a gap. And when Weather Around Me can only check part
+of the area for nearby precipitation, it tells you the coverage is
+incomplete.</p>
+<h5 id="a-steadier-tray-menu">A steadier tray menu</h5>
+<p>The Watched Places submenu on the tray icon could, after being opened
+many times in a long session, run the menu out of room and stop
+responding. It now tidies up after itself each time it closes, so it
+keeps working however often you use it.</p>
 <h2 id="tutorials-and-lessons">Tutorials and lessons</h2>
 <h3 id="quill-weather-tutorials">Quill Weather Tutorials</h3>
 <h4 id="quill-weather-tutorials-quill-weather-tutorials">Quill Weather
@@ -1270,7 +2282,7 @@ speak. Or: The quiet hours start time must be hours and minutes, like
 <p>Quiet hours with Extreme breaking through is the setting most people
 want: sleep, and still be woken for the one that matters.</p>
 <p>Next: Snooze, schedule and group your places.</p>
-<h4 id="snooze-schedule-and-group-your-places">Snooze, schedule and
+<h4 id="snooze-schedule-and-group-your-places-1">Snooze, schedule and
 group your places</h4>
 <p>Switch places on and off, snooze one for an hour, watch another for a
 trip, give a place a working-hours schedule, and group places
@@ -1613,7 +2625,7 @@ the family.
 Tutorials: Looking further</h3>
 <p>The weather on other days, around you and in the forecasters’ own
 words, and the extras you can add to a report.</p>
-<h4 id="weather-on-a-past-date">Weather on a past date</h4>
+<h4 id="weather-on-a-past-date-1">Weather on a past date</h4>
 <p>Look up what the weather was on any day since 1940, move a day, a
 week, a month or a year at a time, and save a run of days to a file.</p>
 <p>8 steps, about 8 minutes.</p>
@@ -2255,8 +3267,9 @@ line names its zone, after Source and the office, so you can read the
 code from there.
 <ul>
 <li>Keys: Ctrl+Shift+W</li>
-<li>You should hear: Source: National Weather Service office, then zone
-and the code, then the observing station.</li>
+<li>You should hear: Sources: the National Weather Service office and
+any other source, then Zone and the code, then the observing
+station.</li>
 </ul></li>
 <li>Type the code into Add Location. Open Add Location, type the code
 into the search field and press Enter. Capital or small letters both
@@ -2358,13 +3371,13 @@ closed to the tray meanwhile.
 <li>You should hear: The document opening in your browser.</li>
 </ul></li>
 <li>Press F1 wherever you are standing. F1 answers for the control under
-focus: what this window is for, then what this control does and how to
-drive it, in a field you can arrow through and copy. Escape puts you
-back exactly where you were.
+focus: first what this control does and how to drive it, then what this
+window is for, in a field you can arrow through and copy. Escape puts
+you back exactly where you were.
 <ul>
 <li>Keys: F1</li>
-<li>You should hear: The window’s purpose, then the control’s own
-help.</li>
+<li>You should hear: The control’s own help, then the window’s
+purpose.</li>
 </ul></li>
 <li>Stay current. Check for Updates, in the Help menu, compares your
 version with the newest Quill Weather release and, when there is one,
@@ -2666,7 +3679,7 @@ User Guide</h4>
 app. It reads you the weather for the places you save, and it watches
 those places for official weather alerts and speaks each new one as it
 is issued, even while the window is hidden in the system tray. This
-guide is for Quill Weather 3.1.0, published on 14 December 2026.</p>
+guide covers Quill Weather 3.2.0.</p>
 <p>The first half of this guide covers the app itself: its window, the
 tray, how monitoring and alert choices work, its menus, help and
 updates. The second half, “Weather features – full reference”, covers
@@ -2738,6 +3751,64 @@ does nothing.</li>
 <li>Your choice is kept in <code>weather-ai.json</code> in Quill
 Weather’s data folder. It holds names, never a key or a password.</li>
 </ul>
+<h4 id="ai-task-notifications">AI task notifications</h4>
+<p>When you start an AI task or ask the AI something and then go to
+another program, Quill Weather can tell you when the task needs you or
+is done. It is off until you turn it on.</p>
+<p>There are three levels:</p>
+<ul>
+<li>Off, the default: nothing pops up.</li>
+<li>Only when a task needs me: a Windows notification when a task is
+waiting for your answer, or when it stopped.</li>
+<li>Every finished turn: those, and a notification each time a task or a
+question to the AI finishes.</li>
+</ul>
+<p>To turn it on, open Choose Your AI in the AI menu and choose a level
+in Notify me about AI tasks. Your choice is saved at once.</p>
+<p>What to expect:</p>
+<ul>
+<li>A notification appears only while Quill Weather is in the
+background. When Quill Weather is in front, it tells you the usual way
+instead.</li>
+<li>Quill Weather never speaks while you are in another program. The
+notification is the telling, and your screen reader reads it.</li>
+<li>Choose the notification to bring the task’s window back. If a
+question is still waiting, it opens there.</li>
+<li>The notification says only what happened and the task’s name, such
+as “AI task finished: Ask”. It never shows your question, your document
+or a command, because it can appear on the lock screen.</li>
+<li>Do Not Disturb, Focus Assist and Quiet Hours hold the notification
+back. Quiet Hours never hold back a task that needs you. A sound plays
+with the notification only when this app’s sounds are on.</li>
+<li>You’ll also find each one in the Notification Center, so a
+notification you missed is not lost. Opening it there brings the task
+back too, and once you answer the question it is no longer marked
+New.</li>
+</ul>
+<h3 id="quill-weather-user-guide-browse-weather-alerts">Quill Weather
+User Guide: Browse Weather Alerts</h3>
+<p>Press Ctrl+Alt+Shift+B, or choose Browse Weather Alerts… from the
+Weather menu (Alt+A, then E) or Command Palette. Select all National
+Weather Service areas, a U.S. state or territory, Canada, a MeteoAlarm
+country, Norway, or Search for a place. Place search accepts a city,
+postal code, address, named place, forecast zone, or coordinates. If
+several matches come back, choose the intended place before checking
+alerts.</p>
+<p>Select Load Alerts to check that scope. The status gives the source,
+the checked time and any coverage or provider problem. On a failed
+refresh, the browser labels earlier results with the time of their last
+check.</p>
+<p>Filter by severity, hazard type, or words in the hazard, affected
+area, headline, or issuer. Hazard Summary counts alerts by hazard and
+lists the earliest known end. Press Enter on a result or use Open Full
+Alert to read and copy the issuer’s alert and instructions. For
+MeteoAlarm, the browser fetches the full alert when opened and labels
+cases where only the summary is available. Save Filters as Default
+remembers browser filters between sessions. Alert Choices still controls
+what your monitor delivers.</p>
+<p>Browse Countries in Add Location uses the bundled city list. Pick a
+country, then select a city to save. Use the regular search for other
+places.</p>
 <h3 id="quill-weather-user-guide-customizing-features">Quill Weather
 User Guide: Customizing features</h3>
 <p>Options &gt; Customize Features… (Ctrl+Alt+F) lists the app’s
@@ -2792,7 +3863,10 @@ portable) keeps everything on the stick.</li>
 (<code>Quill-Weather-Setup-Shared-&amp;lt;version&gt;.exe</code>) runs
 per user, without an administrator prompt. It includes the shared
 runtime and installs it if it is not already present, plus the app, with
-a Start Menu entry and an uninstaller.</li>
+a Start Menu entry and an uninstaller. Setup offers Create a desktop
+icon; it starts unchecked, and an update keeps whatever you chose last
+time. The last page has Launch Quill Weather now, already checked, so
+Quill Weather opens when you choose Finish.</li>
 </ul>
 <p>Both downloads include the runtime they need and work without a
 first-launch runtime download. The portable launcher also stays offline
@@ -2868,11 +3942,15 @@ closes the palette without running anything.</li>
 </ul>
 <p>It lists only Quill Weather’s own commands, not those of the other
 QuillVille apps.</p>
-<p>Help &gt; What’s New (Ctrl+Shift+F1) opens Quill Weather’s changelog
-in your browser: what is in the version you have, grouped by subject.
-Every QuillVille app has the same door on the same key. If the changelog
-is missing from the build, it says “What’s New in Quill Weather was not
-found in this build.”</p>
+<p>Help &gt; What’s New (Ctrl+Shift+F1) opens what is new in the version
+you have, in your browser. If your copy has no page for its version, it
+asks whether to open the full changelog instead: Yes, the default, opens
+it, and No closes the question.</p>
+<p>Help &gt; Changelog (Alt+Shift+F12) opens Quill Weather’s changelog:
+every version’s changes, grouped by subject. Every QuillVille app has
+the same two doors on the same keys. If your copy has no changelog, it
+opens the Quill Weather changelog on quillforall.org instead and says
+so.</p>
 <p>Help &gt; Get Help from Support… (Ctrl+Alt+F2) opens a form that
 reaches a person who can reply. Help &gt; About Quill Weather
 (Ctrl+Alt+A) shows the version with its build number, what the app is,
@@ -2936,6 +4014,40 @@ licence texts are at the end.</p>
 licence, LICENSE.txt, are also in the folder where Quill Weather is
 installed or unpacked, so you can open them without starting the
 app.</p>
+<p>If QuillVille is not on this computer, About tells you about it in
+one line, with a Get QuillVille button. The button opens the QuillVille
+download page in your browser. QuillVille is free, and you do not need
+it: Quill Weather works the same without it. Once QuillVille is
+installed, the line and the button go away.</p>
+<h3 id="quill-weather-user-guide-moving-to-a-new-computer">Quill Weather
+User Guide: Moving to a new computer</h3>
+<p>Quill Weather’s File menu has the two commands for it:</p>
+<ul>
+<li>File &gt; Back Up Family Settings… (Ctrl+Shift+F10) saves one
+ordinary zip file with the settings of every QUILL app on this computer,
+not only Quill Weather’s. Choose where to save it, such as a memory
+stick, an email to yourself or a cloud folder. From Quill Weather it
+carries your places, the alerts you chose, the places you watch, your
+alert monitoring and the dates you looked up, as well as its
+settings.</li>
+<li>File &gt; Restore Family Settings… (Ctrl+Shift+F11) reads that file
+back on the new computer. It says which apps the backup changes, asks
+you to close any other QUILL app that is open, and writes nothing until
+you choose Yes. Then close Quill Weather: the settings are put back the
+next time a QUILL app starts while no other QUILL app is open, and that
+app says which apps it restored.</li>
+</ul>
+<p>You can also make and restore the same file from any other QUILL app:
+Tools &gt; Back Up Family Settings… in QuillVille (Ctrl+Shift+B), the
+File menu of QUILL, QUILL Lite, QUILL Player or QUILL Scan, the Station
+menu of Quill Radio or the Podcasts menu of QUILL Cast. A backup made in
+any of them restores in any other.</p>
+<p>Caches, logs, recordings and downloads stay behind. So do passwords,
+keys and sign-ins: Windows protects them for the old computer only, so
+you sign in again on the new one. The whole story, with where each app
+keeps its data, is on the website: <a
+href="https://community-access.github.io/quill/moving-to-a-new-computer.html">Moving
+to a new computer</a>.</p>
 <h3 id="quill-weather-user-guide-quillins">Quill Weather User Guide:
 Quillins</h3>
 <p>Quillins – QUILL’s small, sandboxed, permission-gated add-ons – are
@@ -3061,6 +4173,17 @@ directly to the report.</li>
 line, or Ctrl+Home to return to the start. Alt+R goes straight to the
 report. Shift+Tab goes back through the same controls in reverse order.
 Press F1 for help with the focused control.</li>
+<li>The report’s last line lists every source whose figures it shows,
+each once: for example “Sources: National Weather Service, Open-Meteo
+and NOAA Storm Prediction Center.” Lines in the report still say where
+they came from, such as “Observed at Asheville Regional Airport (KAVL),
+December 27 at 2:08 PM (National Weather Service). About 27.4 miles from
+the selected location. Station elevation 2,165 feet.” In the United
+States, Quill Weather looks at up to four nearby stations and uses the
+one that best fits your place by distance and height, with a reading
+from the last hour. The line also says how much higher or lower the
+station is than your place, and an older reading says “This is an older
+observation, not a fresh reading.”</li>
 </ul>
 <p>When the window first opens for a saved place, focus is already in
 Weather report. Listen for a short current-weather summary when data
@@ -3099,12 +4222,45 @@ you</h4>
 <ul>
 <li>Next hour is for the walk you’re about to take. It estimates when
 precipitation may start, how heavy it may get, and how much may fall.
-For example, “Rain possible in 25 to 40 minutes” is a forecast, not a
-countdown or a radar observation. An unavailable forecast does not mean
-dry weather.</li>
+The model forecasts in 15-minute periods that end on the quarter hour,
+and Next hour names them by clock time in the place’s own time zone.
+Checked at 10:07, for example, it says “This forecast covers 10:15 AM to
+11:15 AM, in four 15-minute periods. The 15 minutes under way now, until
+10:15 AM, are not counted in the total.” It then tells you when
+precipitation is first forecast, such as “between 10:30 AM and 10:45 AM
+(23 to 38 minutes from now)”, and when the last wet period ends. That is
+a forecast, not a countdown or a radar observation. An unavailable
+forecast does not mean dry weather.</li>
 <li>Recent Rain looks backward. NOAA estimates what fell near the saved
 point in the past hour or 24 hours. Check when the period ended; your
-own rain gauge may differ. No reading is not zero rain.</li>
+own rain gauge may differ. NOAA’s figure is the liquid equivalent: rain
+plus melted snow and ice, so it does not say whether it rained or
+snowed. It gives one of three answers. If anything fell, you hear how
+much, for example “Gauge-informed NOAA MRMS estimate: about 0.26 inches
+of liquid-equivalent precipitation in the 24 hours ending 6:00 AM
+Pacific time on December 27, 2026”. If nothing fell, you hear
+“Gauge-informed NOAA MRMS estimate: no measurable precipitation in the
+24 hours ending 9:00 AM Eastern time on December 27, 2026”. If NOAA
+could not be reached, or it has no estimate for your spot, you hear
+“Recent rain is unavailable” and the reason. “Unavailable” never means
+it stayed dry. NOAA makes two estimates, and every line starts with the
+one it comes from: “Gauge-informed NOAA MRMS estimate” is the radar
+figure checked against rain gauges, usually the closer of the two, and
+“Radar-only NOAA MRMS estimate” is radar alone, for the past hour and 24
+hours. The last line names the NOAA estimates it used. While Recent Rain
+is showing, Rain Details below the report names the source, the exact
+times and the place it measured, and lets you choose a 24-hour window
+that ends at 7 a.m. to match a morning gauge reading. For a place in the
+United States, Recent Rain also lists up to three nearby CoCoRaHS
+volunteer precipitation gauges within about 25 miles, with what each
+measured and when. Those are people’s own daily readings, labelled
+separately from NOAA’s estimate. Each gives its total and, separately,
+its new snowfall, for example “Total liquid-equivalent precipitation:
+0.42 inches. New snowfall depth: 3.5 inches.” “Not reported” means the
+observer did not measure snow, never that none fell. The list ends with
+its own source line: “Source: CoCoRaHS, the Community Collaborative
+Rain, Hail and Snow Network (volunteer observers).” Copy Rain Details
+puts the same text on the clipboard.</li>
 <li>Flood Risk puts any applicable official flood alert first; Weather
 &gt; Active Alerts opens the full alert and its instructions. A regional
 outlook below it might say, for example, “Slight risk of excessive
@@ -3215,6 +4371,9 @@ Weather follows. Every saved place is watched for alerts either way.</p>
 sentence;</li>
 <li>Make This the Primary Place (Ctrl+Alt+Shift+Home) – says “Denver is
 now your primary place. Quick Weather follows it.”;</li>
+<li>Move This Place Earlier and Move This Place Later save the order
+used by the Location list and the next and previous place commands. The
+location you are reading stays selected.</li>
 <li>Remove This Place… (Ctrl+Shift+Del, or Delete in Location) – asks
 first, and No is the default;</li>
 <li>Open in Weather Center… (Ctrl+Shift+C) – the same weather as lists,
@@ -3334,9 +4493,9 @@ Nothing about your progress leaves this computer.</p>
 <p>Reading rather than doing. Read it all shows a whole tutorial as one
 page of text, and The whole book as a document opens all 25 of them as
 one page – generated from the same lessons the window teaches from, so
-the two cannot disagree. It ships as <code>docs/tutorials.md</code>
-beside this guide. The document states the keys the app ships with; only
-the window can know the ones you rebound.</p>
+the two cannot disagree. It also ships beside this guide as the
+Tutorials document. The document states the keys the app ships with;
+only the window can know the ones you rebound.</p>
 <h3 id="quill-weather-user-guide-updating">Quill Weather User Guide:
 Updating</h3>
 <p>Help &gt; About shows your version with a build number, such as 3.0.1
@@ -3351,6 +4510,30 @@ update. Weather updates on its own schedule, separate from Radio.
 Because the QuillVille Runtime is shared, an app update is usually just
 the small app itself; the large runtime is downloaded only when a new
 one is required, and again with a fully accessible progress bar.</p>
+<p>When you choose Install and restart now, Quill Weather closes and a
+small window opens in its place, titled “Updating Quill Weather”. It
+says what the update is doing, for example “Waiting for Quill Weather to
+close”, “Installing the shared runtime: 40 percent” or “Finishing”, with
+a progress bar beside it, and you hear each new step, at most every
+thirty seconds. The installer runs quietly, with no pages to answer.</p>
+<ul>
+<li>Cancel stops the update before anything is changed, and Weather
+opens again as it was. It is there only while stopping is safe. Once the
+update is replacing files it is turned off, and you hear why: stopping
+part-way could leave Weather broken.</li>
+<li>Close, or Escape, closes only that window. The update keeps
+going.</li>
+</ul>
+<p>When it is done, Weather opens again by itself and says, for example,
+“Updated to 3.2.5.” If the new version cannot be installed or does not
+start, Weather goes back to the version you had and tells you what
+happened; nothing of yours is changed. An update that brings a new
+QuillVille Runtime makes Windows close the small window part-way. The
+update carries on, and Weather still opens again when it is done.</p>
+<p>If you would rather answer the installer’s own pages, turn on Show
+Each Installer’s Full Setup Window in QuillVille’s Options menu. A
+portable copy updates without this window: Weather closes, its folder is
+swapped for the new one, and it opens again.</p>
 <p>Help &gt; Release Channel… chooses Stable, Beta or Dev for Weather.
 Opening it changes nothing. A move to Beta or Dev explains the risk and
 saves a copy of Weather’s settings before anything changes. Each
@@ -3371,9 +4554,9 @@ MeteoAlarm for most of the rest of Europe. The period forecast list and
 the hourly forecast list are for the United States only (they come from
 the National Weather Service). For any other place, Weather Now shows
 the Open-Meteo current conditions and daily outlook instead, and its
-status line says “Source: Open-Meteo forecast”. For a place that no
-alert service covers, Quill Weather says so plainly. It does not say “no
-alerts”, because it cannot know.</p>
+last line says “Source: Open-Meteo”. For a place that no alert service
+covers, Quill Weather says so plainly. It does not say “no alerts”,
+because it cannot know.</p>
 <p>Everything comes from free, no-account, no-key sources: the National
 Weather Service (api.weather.gov) for observations, the forecast, and US
 alerts; Environment Canada (api.weather.gc.ca) for Canadian alerts; MET
@@ -3440,7 +4623,7 @@ primary place in a country with its own wind unit also sets your wind
 unit, and says so: “Wind is shown in meters per second for this
 country.” (see Units under Settings).</li>
 </ul>
-<h5 id="suggest-my-location">Suggest My Location</h5>
+<h5 id="suggest-my-location-1">Suggest My Location</h5>
 <p>If you would rather not type, press Suggest My Location (Alt+M),
 beside Search. Quill Weather offers the town your internet connection
 appears to come from, as a suggestion you can add or ignore.</p>
@@ -3593,11 +4776,12 @@ days out by default (0 to 16 in Settings; 0 removes it), each day a
 friendly line: “Monday, July 20: Clear. High 98, low 75 degrees. Sunrise
 5:42 AM, sunset 7:38 PM.” Arrow the list to read each day in Selected
 day (Alt+D) below.</li>
-<li>A status line naming the National Weather Service office and zone
-and the observation station (“Source: National Weather Service office
-TSA – zone OKZ062 – observed at KTUL”), or “Source: Open-Meteo forecast”
-outside the United States, followed by any notes about data that could
-not be fetched. You reach it by Tab; it is read-only.</li>
+<li>A status line naming every source whose figures are shown, once
+each, then the zone, the observation station and when it was checked
+(“Sources: National Weather Service office TSA and Open-Meteo. Zone
+OKZ062. Observed at KTUL. Checked July 20 at 2:00 PM.”), or “Source:
+Open-Meteo” outside the United States, followed by any notes about data
+that could not be fetched. You reach it by Tab; it is read-only.</li>
 </ul>
 <p>Press Refresh (Alt+R) at any time to pull the latest. Close closes
 the window and leaves any radio you are playing and the alert watch
@@ -3716,7 +4900,7 @@ places, so the report always ends by saying it is a rough guide. It
 counts as 17 of Open-Meteo’s daily calls. If Open-Meteo cannot be
 reached it says so (and why) instead of opening the window, and Alert
 Feed Status shows it under Data feeds.</p>
-<h4 id="report-fields">Report Fields</h4>
+<h4 id="report-fields-1">Report Fields</h4>
 <p>Weather menu &gt; Report Fields… (or Ctrl+Shift+E) adds extra details
 from Open-Meteo to the end of the current conditions in Weather Now,
 such as wind gusts, snow on the ground, the freezing level, thunderstorm
@@ -3771,7 +4955,7 @@ from the west every 14 seconds, swell 10 feet, sea temperature 67
 degrees.” Inland places have no sea line.</li>
 </ul>
 <p>Turn either off in Settings.</p>
-<h4 id="weather-on-a-past-date-1">Weather on a Past Date</h4>
+<h4 id="weather-on-a-past-date-2">Weather on a Past Date</h4>
 <p>Weather menu &gt; Weather on a Past Date… (or Ctrl+Alt+D) shows one
 past day’s weather for any saved place, read like the current report. It
 needs the internet (it shows the Safe Mode message in Safe Mode).</p>
@@ -3872,7 +5056,7 @@ range is at most 366 days. If some days could not be fetched it says
 “Some days could not be fetched and are not in the file.” The file is in
 your units with the credits as the last line (CSV) or the end
 (text).</p>
-<h4 id="weather-history">Weather History</h4>
+<h4 id="weather-history-1">Weather History</h4>
 <p>Weather menu &gt; Weather History… (or Ctrl+Shift+T) looks up the
 weather of the past for any saved place. It needs the internet (Safe
 Mode shows the Safe Mode message instead of opening it). The window
@@ -4140,7 +5324,7 @@ on the alerts list. It loads the primary place first; arrow through the
 list and read each alert’s text in the box below. If automatic refresh
 is off, press Refresh (Alt+R). With no saved place it focuses Add
 Location instead. In Safe Mode it shows the Safe Mode message.</p>
-<h4 id="settings">Settings</h4>
+<h4 id="settings-1">Settings</h4>
 <p>Weather menu &gt; Settings… (Ctrl+,, the key that opens settings in
 every QuillVille app, or the Settings… button in the Weather Center,
 Alt+S) opens Weather Settings. It works in Safe Mode too. It is laid out
@@ -4417,7 +5601,7 @@ your interval, looks for new warnings, and shows a toast if it finds one
 <p>If you also use Quill Radio, its own Station &gt; Start Quill Radio
 with Windows launches Quill Radio when you sign in. That item is on
 Quill Radio’s menu, not on Quill Weather’s.</p>
-<h4 id="your-local-noaa-weather-radio">Your local NOAA Weather
+<h4 id="your-local-noaa-weather-radio-1">Your local NOAA Weather
 Radio</h4>
 <p>NOAA Weather Radio is the National Weather Service’s own broadcast
 voice – continuous forecasts, conditions, and warnings from real VHF
@@ -4857,6 +6041,25 @@ next one, the way a web browser does.</li>
 part of this release, and Quill Weather does not estimate when a storm
 might reach you. Missing, stale or out-of-coverage data is never an
 all-clear.</p>
+<h3 id="quill-weather-user-guide-whats-new-in-3.2">Quill Weather User
+Guide: What’s new in 3.2</h3>
+<ul>
+<li>Browse Weather Alerts by region or by searching for a place. Filter
+by severity, hazard category, event, area, or issuer, save filter
+defaults, open a hazard digest, and read or copy the official warning
+and instructions.</li>
+<li>Browse Countries offers bundled cities in Add Location. Duplicate
+saved places are detected, and Move This Place Earlier and Move This
+Place Later save a new order while keeping your current place
+selected.</li>
+<li>Compact Report applies to hourly and daily outlooks, Weather Center
+details, past-date reports and copies, and Weather Around Me.</li>
+<li>Missing wind speed, incomplete precipitation coverage, and
+unavailable alert data have distinct messages. The alert browser
+identifies the source and check time and labels earlier results retained
+after a failed refresh.</li>
+</ul>
+<p>See the 3.2.0 release notes for a full walkthrough.</p>
 <h3
 id="quill-weather-user-guide-where-quill-weathers-own-sounds-play">Quill
 Weather User Guide: Where Quill Weather’s own sounds play</h3>
@@ -4899,8 +6102,8 @@ QUILL or QUILL Lite, and Quill Weather plays it too, from the next time
 it starts. Anything VS Code Signals has no sound for stays quiet, or is
 spoken instead.</p>
 <h2 id="miscellaneous">Miscellaneous</h2>
-<h3 id="quill-weather-3.1.1-the-twelve-days-of-quillmas">Quill Weather
-3.1.1: The Twelve Days of QUILLMas</h3>
+<h3 id="quill-weather-3.2-the-twelve-days-of-quillmas">Quill Weather
+3.2: The Twelve Days of QUILLMas</h3>
 <p>Somewhere at the North Pole, a very busy elf has just asked a very
 important question: “Santa, what’s the weather along the way?”</p>
 <p>Santa checks his list. The reindeer check their harnesses. And Quill
@@ -4969,6 +6172,50 @@ windows, or a desert sunset, we hope Quill Weather makes the sky a
 little easier to understand—and the season a little brighter.</p>
 <p>From all of us at QUILL: happy holidays, happy QUILLMas, and safe
 travels to you, your loved ones, and one very hardworking sleigh.</p>
+<h4
+id="new-in-quill-weather-3.2-alerts-anywhere-places-in-your-order">New
+in Quill Weather 3.2: alerts anywhere, places in your order</h4>
+<p>Quill Weather 3.2.0, published on 24 December 2026, is the first app
+offered in QuillVille, the new QUILL app home. Your places, alert
+choices and settings carry over when you update.</p>
+<ul>
+<li>Check alerts anywhere. Weather &gt; Browse Weather Alerts covers the
+United States, Canada, Norway and the countries that take part in
+MeteoAlarm. Look at a whole area, a US state by its two-letter code, or
+choose Search for a place and type a city, postal code, address or
+coordinates, all without adding it to your saved places.</li>
+<li>Narrow and summarise. Filter by severity, hazard, event or words in
+the alert, and choose Save Filters as Default. Hazard Summary groups the
+alerts by hazard with the earliest time each one ends. Press Enter on an
+alert to read the issuer’s own wording and instructions, and copy
+them.</li>
+<li>Honest about the source. The status line says where alerts came from
+and when they were checked, and a failed refresh keeps the earlier
+results, marked as earlier. Your background watch is unchanged and still
+follows Alert Choices (Ctrl+Alt+Shift+C).</li>
+<li>Browse Countries. Add Location (Ctrl+Alt+Shift+L) lists the cities
+Quill Weather knows by country, and tells you when a place is already
+saved.</li>
+<li>Your places, in your order. Move This Place Earlier and Move This
+Place Later on the Places menu; Next Place and Previous Place follow the
+new order.</li>
+<li>More in Compact style. Hourly and daily outlooks, Weather Center,
+Weather Around Me and Weather on a Past Date follow Compact Report
+(Ctrl+Shift+K).</li>
+<li>Clearer when something is missing. A missing wind speed, incomplete
+radar coverage and unreachable alert data each say so, so a gap never
+sounds like an all clear.</li>
+<li>Fixed: the tray menu’s Watched Places can be opened as often as you
+like.</li>
+</ul>
+<p>Read the full Quill Weather 3.2 release notes</p>
+<h4 id="track-santa-tonight">Track Santa tonight</h4>
+<p>Follow Santa’s journey on Christmas Eve with an accessible tracker,
+then use Browse Weather Alerts and Weather Around Me to keep an eye on
+the skies along his route, and on the places you know and love.</p>
+<p><a
+href="https://santa-christmas-eve-accessible-tracker.mildmongoose2048.chatgpt.site/">Open
+Santa’s Christmas Eve Tracker (external site)</a></p>
 <h4 id="new-in-quill-weather-3.1-a-shorter-walk-to-the-forecast">New in
 Quill Weather 3.1: a shorter walk to the forecast</h4>
 <p>Quill Weather 3.1.0, published on 14 December 2026, gives the
@@ -5070,27 +6317,37 @@ reason, never silence.</li>
 </ul>
 <p>Read the full 3.0.1 release notes.</p>
 <h4 id="bring-quill-weather-along">Bring Quill Weather along</h4>
-<p>Quill Weather 3.1.1 (build 1) is the Stable release. It is free, for
-Windows 10 and later, 64-bit.</p>
+<p>Quill Weather 3.2.4 (build 1) is the Stable release. It is free, for
+Windows 10 and later, 64-bit. Released on December 27, current
+conditions come from the nearby station that best suits your place, and
+you hear the station, how far away it is and how high it sits; Recent
+Rain and the volunteer gauges say liquid-equivalent precipitation and
+give new snowfall separately; and Back Up and Restore Family Settings
+are in the File menu. It builds on 3.2.3, in which Next Hour gives clock
+times in the place’s own time zone, and on 3.2.2, in which Recent Rain
+says “No rain” on a dry day. Copies of 3.2.0 to 3.2.3 are offered it
+through QuillVille and Help &gt; Check for Updates.</p>
 <p><a
-href="https://github.com/Community-Access/quill/releases/download/quill-weather-v3.1.1-build.1/Quill-Weather-Setup-Shared-3.1.1.exe">Download
-installer (344 MiB)</a> <a
-href="https://github.com/Community-Access/quill/releases/download/quill-weather-v3.1.1-build.1/Quill-Weather-Portable-3.1.1.zip">Download
-portable ZIP (122 MiB)</a></p>
+href="https://github.com/Community-Access/quill/releases/download/quill-weather-v3.2.4-build.3/Quill-Weather-Setup-Shared-3.2.4.exe">Download
+installer (319 MiB)</a> <a
+href="https://github.com/Community-Access/quill/releases/download/quill-weather-v3.2.4-build.3/Quill-Weather-Portable-3.2.4.zip">Download
+portable ZIP (117 MiB)</a></p>
 <p>Both editions are digitally signed. The installer includes the shared
 runtime and adds a Start menu entry. For the portable edition, extract
 the ZIP completely, open the <code>QuillWeather</code> folder, then run
 <code>QuillWeather.exe</code>. Weather reports and alerts need an
 internet connection.</p>
 <p><a
-href="https://github.com/Community-Access/quill/releases/tag/quill-weather-v3.1.1-build.1">Source,
+href="https://github.com/Community-Access/quill/releases/tag/quill-weather-v3.2.4-build.3">Source,
 license files, and SHA-256 checksums</a> · Weather user guide · Detailed
 release notes · Guided lessons</p>
+<p>You can also install and update Quill Weather from QuillVille.</p>
 <h4 id="already-using-quill-weather">Already using Quill Weather?</h4>
 <p>Choose Help &gt; Check for Updates (Ctrl+Alt+U). Copies on 3.0.0
-build 2 or build 3, and on 3.0.1, 3.0.2, 3.0.3 and 3.1.0, are offered
-3.1.1. Your places, settings and alert choices carry over, and the
-update picks the installer or the portable ZIP to match your copy.</p>
+build 2 or build 3, and on 3.0.1, 3.0.2, 3.0.3, 3.1.0 and 3.1.1, are
+offered 3.2.0. Your places, settings and alert choices carry over, and
+the update picks the installer or the portable ZIP to match your
+copy.</p>
 <p>Older 2.2.0 copies, and 3.0.0 build 1, contain an updater that can
 download the wrong package and fail to exit cleanly. Update those copies
 manually. Use the installer for an installed copy and the portable ZIP
@@ -5111,6 +6368,74 @@ copy.</p>
 <p>Quill Weather and Quill Radio update independently. For help, use
 Help &gt; Get Help from Support in Weather or email <a
 href="mailto:support@community-access.org">support@community-access.org</a>.</p>
+<h3 id="quill-weather-key-card">Quill Weather Key Card</h3>
+<h4 id="quill-weather-key-card-quill-weather-key-card">Quill Weather Key
+Card</h4>
+<p>Quill Weather reports the weather for your places and watches for
+alerts.</p>
+<p>These are the 20 keys you will use most, grouped by task. Every key
+here is a default: if you change a key in the app, the app’s menus show
+your own. Press F1 on any control to hear what it does, and Alt to reach
+the menus.</p>
+<h5 id="the-weather-now">The weather now</h5>
+<p>Key</p>
+<p>Action</p>
+<p>Ctrl+Shift+W</p>
+<p>Weather Now</p>
+<p>Ctrl+Shift+Q</p>
+<p>Quick Weather</p>
+<p>Ctrl+Shift+U</p>
+<p>Next Few Hours</p>
+<p>Ctrl+Alt+Shift+O</p>
+<p>Right Now at the Station</p>
+<p>Ctrl+Shift+R</p>
+<p>Weather Around Me</p>
+<h5 id="alerts-1">Alerts</h5>
+<p>Key</p>
+<p>Action</p>
+<p>Ctrl+Shift+Alt+A</p>
+<p>Active Alerts</p>
+<p>Ctrl+Alt+Shift+C</p>
+<p>Alert Choices</p>
+<p>Ctrl+Alt+Shift+M</p>
+<p>Start or Stop Weather Monitoring</p>
+<p>Ctrl+Alt+Shift+P</p>
+<p>Pause or Resume Alert Checks</p>
+<h5 id="places">Places</h5>
+<p>Key</p>
+<p>Action</p>
+<p>Ctrl+PgDn</p>
+<p>Next Place</p>
+<p>Ctrl+PgUp</p>
+<p>Previous Place</p>
+<p>F5</p>
+<p>Refresh</p>
+<p>Ctrl+Alt+Shift+L</p>
+<p>Add Location</p>
+<h5 id="look-further">Look further</h5>
+<p>Key</p>
+<p>Action</p>
+<p>Ctrl+Shift+T</p>
+<p>Weather History</p>
+<p>Ctrl+Alt+D</p>
+<p>Weather on a Past Date</p>
+<p>Ctrl+Alt+Shift+D</p>
+<p>Forecast Discussion</p>
+<h5 id="help-and-settings">Help and settings</h5>
+<p>Key</p>
+<p>Action</p>
+<p>Ctrl+,</p>
+<p>Settings</p>
+<p>Ctrl+Alt+F1</p>
+<p>Tutorials</p>
+<p>Ctrl+Alt+G</p>
+<p>User Guide</p>
+<p>Alt+Shift+/</p>
+<p>Key Card</p>
+<h5 id="more-keys">More keys</h5>
+<p>Every other key is in the Quill Weather user guide and in <a
+href="https://community-access.github.io/quill/docs/keyboard-reference.html">the
+family keyboard reference</a>.</p>
 </main>
 </body>
 </html>
